@@ -1,0 +1,12 @@
+{
+  "scope": "committed excerpt only; not full 6947-hit output",
+  "n": 300,
+  "unique_target_ids": 300,
+  "identity_min_pct": 32.6,
+  "identity_median_pct": 42.8,
+  "identity_max_pct": 49.7,
+  "coverage_min_pct": 90.6,
+  "coverage_ge90": 300,
+  "identity_ge45": 55,
+  "identity_ge47": 6
+}

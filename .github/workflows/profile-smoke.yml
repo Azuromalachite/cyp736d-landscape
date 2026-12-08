@@ -1,0 +1,31 @@
+name: Profile mining smoke test
+on:
+  pull_request:
+    paths:
+      - 'PROFILE-R01/**'
+      - '.github/workflows/profile-smoke.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests and baseline audit
+        run: |
+          python3 -m unittest discover -s PROFILE-R01/tests -v
+          python3 PROFILE-R01/audit_baseline.py --out /tmp/profile-baseline.json
+      - name: Install small search dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y hmmer mafft ncbi-blast+
+      - name: Run small fixed and iterative workflow
+        run: |
+          python3 PROFILE-R01/run_profiles.py --targets MIN-R01/min_r01_curated_seeds.fasta --out /tmp/profile-smoke --threads 2 --iterations 2
+          test -s /tmp/profile-smoke/targets.scores.tsv
+          test -s /tmp/profile-smoke/psiblast.xml
+          test -s /tmp/profile-smoke/jack.final.tbl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-smoke
+          path: /tmp/profile-smoke/
