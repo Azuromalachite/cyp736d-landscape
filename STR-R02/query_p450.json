@@ -1,0 +1,33 @@
+{
+  "type": "group",
+  "logical_operator": "and",
+  "nodes": [
+    {
+      "type": "terminal",
+      "service": "text",
+      "parameters": {
+        "operator": "exact_match",
+        "value": "PF00067",
+        "attribute": "rcsb_polymer_entity_annotation.annotation_id"
+      }
+    },
+    {
+      "type": "terminal",
+      "service": "text_chem",
+      "parameters": {
+        "operator": "exact_match",
+        "value": "HEM",
+        "attribute": "rcsb_chem_comp_container_identifiers.comp_id"
+      }
+    },
+    {
+      "type": "terminal",
+      "service": "text",
+      "parameters": {
+        "operator": "less_or_equal",
+        "value": 2.8,
+        "attribute": "rcsb_entry_info.resolution_combined"
+      }
+    }
+  ]
+}

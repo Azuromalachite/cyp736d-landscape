@@ -1,0 +1,7 @@
+{
+  "database": "protein",
+  "query": "Asparagales[Organism] AND CYP736",
+  "total_count": 0,
+  "returned_count": 0,
+  "ids": []
+}

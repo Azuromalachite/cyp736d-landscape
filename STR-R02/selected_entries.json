@@ -1,0 +1,4260 @@
+{
+  "11IH": {
+    "pdb_id": "11IH",
+    "res": 1.7,
+    "uniprots": [
+      "Q9UNU6"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "A1C9D",
+      "HEM"
+    ]
+  },
+  "4L4E": {
+    "pdb_id": "4L4E",
+    "res": 1.261,
+    "uniprots": [
+      "P00183"
+    ],
+    "orgs": [
+      "Pseudomonas putida"
+    ],
+    "ligs": [
+      "CAM",
+      "CYN",
+      "HEM",
+      "K"
+    ]
+  },
+  "2IJ2": {
+    "pdb_id": "2IJ2",
+    "res": 1.2,
+    "uniprots": [
+      "P14779"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "1JFB": {
+    "pdb_id": "1JFB",
+    "res": 1.0,
+    "uniprots": [
+      "P23295"
+    ],
+    "orgs": [
+      "Fusarium oxysporum"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM"
+    ]
+  },
+  "8EUK": {
+    "pdb_id": "8EUK",
+    "res": 1.98,
+    "uniprots": [
+      "P33006"
+    ],
+    "orgs": [
+      "Pseudomonas sp."
+    ],
+    "ligs": [
+      "EDO",
+      "HEM"
+    ]
+  },
+  "2CIB": {
+    "pdb_id": "2CIB",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPP9"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CM6",
+      "HEM"
+    ]
+  },
+  "1Z8O": {
+    "pdb_id": "1Z8O",
+    "res": 1.7,
+    "uniprots": [
+      "Q00441"
+    ],
+    "orgs": [
+      "Saccharopolyspora erythraea"
+    ],
+    "ligs": [
+      "DEB",
+      "HEM",
+      "OXY"
+    ]
+  },
+  "1IO7": {
+    "pdb_id": "1IO7",
+    "res": 1.5,
+    "uniprots": [
+      "Q55080"
+    ],
+    "orgs": [
+      "Saccharolobus solfataricus"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "1GWI": {
+    "pdb_id": "1GWI",
+    "res": 1.92,
+    "uniprots": [
+      "Q9L142"
+    ],
+    "orgs": [
+      "Streptomyces coelicolor A3(2)"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7WYG": {
+    "pdb_id": "7WYG",
+    "res": 2.0,
+    "uniprots": [
+      "O31440"
+    ],
+    "orgs": [
+      "Bacillus subtilis"
+    ],
+    "ligs": [
+      "HEM",
+      "MG",
+      "PAM",
+      "PEG"
+    ]
+  },
+  "1LFK": {
+    "pdb_id": "1LFK",
+    "res": 1.7,
+    "uniprots": [
+      "Q8RN04"
+    ],
+    "orgs": [
+      "Amycolatopsis orientalis"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "1N40": {
+    "pdb_id": "1N40",
+    "res": 1.06,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "OXY",
+      "SO4"
+    ]
+  },
+  "1NR6": {
+    "pdb_id": "1NR6",
+    "res": 2.1,
+    "uniprots": [
+      "P00179"
+    ],
+    "orgs": [
+      "Oryctolagus cuniculus"
+    ],
+    "ligs": [
+      "DIF",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "1N97": {
+    "pdb_id": "1N97",
+    "res": 1.8,
+    "uniprots": [
+      "Q746J6"
+    ],
+    "orgs": [
+      "Thermus thermophilus HB27"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "SRT"
+    ]
+  },
+  "1Q5D": {
+    "pdb_id": "1Q5D",
+    "res": 1.93,
+    "uniprots": [
+      "Q9KIZ4"
+    ],
+    "orgs": [
+      "Sorangium cellulosum"
+    ],
+    "ligs": [
+      "EPB",
+      "HEM"
+    ]
+  },
+  "2NNJ": {
+    "pdb_id": "2NNJ",
+    "res": 2.28,
+    "uniprots": [
+      "P10632"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "225",
+      "HEM",
+      "PLM",
+      "SO4"
+    ]
+  },
+  "1S1F": {
+    "pdb_id": "1S1F",
+    "res": 1.5,
+    "uniprots": [
+      "Q9FCA6"
+    ],
+    "orgs": [
+      "Streptomyces coelicolor A3(2)"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "HG",
+      "MLA",
+      "PIM"
+    ]
+  },
+  "1PO5": {
+    "pdb_id": "1PO5",
+    "res": 1.6,
+    "uniprots": [
+      "P00178"
+    ],
+    "orgs": [
+      "Oryctolagus cuniculus"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "4FB2": {
+    "pdb_id": "4FB2",
+    "res": 1.37,
+    "uniprots": [
+      "Q8VQF6"
+    ],
+    "orgs": [
+      "Citrobacter braakii"
+    ],
+    "ligs": [
+      "CL",
+      "EDO",
+      "HEM"
+    ]
+  },
+  "5VCC": {
+    "pdb_id": "5VCC",
+    "res": 1.7,
+    "uniprots": [
+      "P08684"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "EDO",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "1UED": {
+    "pdb_id": "1UED",
+    "res": 1.9,
+    "uniprots": [
+      "Q8RN03"
+    ],
+    "orgs": [
+      "Amycolatopsis orientalis"
+    ],
+    "ligs": [
+      "HEM",
+      "PEG",
+      "PG4"
+    ]
+  },
+  "2FDV": {
+    "pdb_id": "2FDV",
+    "res": 1.65,
+    "uniprots": [
+      "P11509"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "D2G",
+      "EDO",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "22YX": {
+    "pdb_id": "22YX",
+    "res": 1.59,
+    "uniprots": [
+      "A0A1H6EVJ0"
+    ],
+    "orgs": [
+      "Nonomuraea solani",
+      "synthetic construct"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "TRS"
+    ]
+  },
+  "9DOE": {
+    "pdb_id": "9DOE",
+    "res": 1.265,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "ANN",
+      "CL",
+      "HEM"
+    ]
+  },
+  "3ZPI": {
+    "pdb_id": "3ZPI",
+    "res": 1.63,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "EDO",
+      "FMT",
+      "HEM",
+      "NA",
+      "TLA"
+    ]
+  },
+  "2DKK": {
+    "pdb_id": "2DKK",
+    "res": 1.97,
+    "uniprots": [
+      "Q9KZF5"
+    ],
+    "orgs": [
+      "Streptomyces coelicolor A3(2)"
+    ],
+    "ligs": [
+      "HEM",
+      "IMD"
+    ]
+  },
+  "2HI4": {
+    "pdb_id": "2HI4",
+    "res": 1.95,
+    "uniprots": [
+      "P05177"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "BHF",
+      "HEM"
+    ]
+  },
+  "3B6H": {
+    "pdb_id": "3B6H",
+    "res": 1.62,
+    "uniprots": [
+      "Q16647"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "BOG",
+      "HEM",
+      "MXD"
+    ]
+  },
+  "2JJN": {
+    "pdb_id": "2JJN",
+    "res": 1.59,
+    "uniprots": [
+      "P48635"
+    ],
+    "orgs": [
+      "Saccharopolyspora erythraea"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2PG5": {
+    "pdb_id": "2PG5",
+    "res": 1.95,
+    "uniprots": [
+      "Q16696"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM"
+    ]
+  },
+  "3DSK": {
+    "pdb_id": "3DSK",
+    "res": 1.55,
+    "uniprots": [
+      "Q96242"
+    ],
+    "orgs": [
+      "Arabidopsis thaliana"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "OCT",
+      "T25"
+    ]
+  },
+  "2UUQ": {
+    "pdb_id": "2UUQ",
+    "res": 1.46,
+    "uniprots": [
+      "P9WPN5"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "IPA"
+    ]
+  },
+  "2VE3": {
+    "pdb_id": "2VE3",
+    "res": 2.1,
+    "uniprots": [
+      "Q59990"
+    ],
+    "orgs": [
+      "Synechocystis sp. PCC 6803"
+    ],
+    "ligs": [
+      "HEM",
+      "REA"
+    ]
+  },
+  "4DNJ": {
+    "pdb_id": "4DNJ",
+    "res": 1.8,
+    "uniprots": [
+      "Q6N8N2"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris CGA009"
+    ],
+    "ligs": [
+      "ANN",
+      "CL",
+      "HEM"
+    ]
+  },
+  "1WIY": {
+    "pdb_id": "1WIY",
+    "res": 2.0,
+    "uniprots": [
+      "Q53W59"
+    ],
+    "orgs": [
+      "Thermus thermophilus"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "1R9O": {
+    "pdb_id": "1R9O",
+    "res": 2.0,
+    "uniprots": [
+      "P11712"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "FLP",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "1ODO": {
+    "pdb_id": "1ODO",
+    "res": 1.85,
+    "uniprots": [
+      "Q9KZR7"
+    ],
+    "orgs": [
+      "Streptomyces coelicolor A3(2)"
+    ],
+    "ligs": [
+      "HEM",
+      "PIM"
+    ]
+  },
+  "9JHW": {
+    "pdb_id": "9JHW",
+    "res": 1.4,
+    "uniprots": [
+      "P18326"
+    ],
+    "orgs": [
+      "Streptomyces griseolus"
+    ],
+    "ligs": [
+      "DIF",
+      "HEM",
+      "TRS"
+    ]
+  },
+  "4C27": {
+    "pdb_id": "4C27",
+    "res": 1.95,
+    "uniprots": [
+      "Q7Z1V1"
+    ],
+    "orgs": [
+      "Trypanosoma cruzi"
+    ],
+    "ligs": [
+      "26N",
+      "CL",
+      "EDO",
+      "HEM"
+    ]
+  },
+  "6WGW": {
+    "pdb_id": "6WGW",
+    "res": 1.73,
+    "uniprots": [
+      "Q2GB12"
+    ],
+    "orgs": [
+      "Novosphingobium aromaticivorans"
+    ],
+    "ligs": [
+      "CAH",
+      "CAM",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4G3J": {
+    "pdb_id": "4G3J",
+    "res": 1.83,
+    "uniprots": [
+      "Q385E8"
+    ],
+    "orgs": [
+      "Trypanosoma brucei"
+    ],
+    "ligs": [
+      "HEM",
+      "VNT"
+    ]
+  },
+  "2Y5N": {
+    "pdb_id": "2Y5N",
+    "res": 1.62,
+    "uniprots": [
+      "Q59523"
+    ],
+    "orgs": [
+      "Micromonospora griseorubida"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "MG",
+      "MYV"
+    ]
+  },
+  "4APY": {
+    "pdb_id": "4APY",
+    "res": 2.0,
+    "uniprots": [
+      "A0R4Y3"
+    ],
+    "orgs": [
+      "Mycolicibacterium smegmatis MC2 155"
+    ],
+    "ligs": [
+      "CL",
+      "EDO",
+      "HEM"
+    ]
+  },
+  "44YL": {
+    "pdb_id": "44YL",
+    "res": 1.5,
+    "uniprots": [
+      "A0ABT1JCW3"
+    ],
+    "orgs": [
+      "Actinoalloteichus caeruleus DSM 43889"
+    ],
+    "ligs": [
+      "G5I",
+      "HEM",
+      "NA"
+    ]
+  },
+  "2YOO": {
+    "pdb_id": "2YOO",
+    "res": 1.69,
+    "uniprots": [
+      "A0R4Q6"
+    ],
+    "orgs": [
+      "Mycolicibacterium smegmatis MC2 155"
+    ],
+    "ligs": [
+      "HEM",
+      "K2B",
+      "MG"
+    ]
+  },
+  "5GXG": {
+    "pdb_id": "5GXG",
+    "res": 1.7,
+    "uniprots": [
+      "P00183",
+      "P00259"
+    ],
+    "orgs": [
+      "Pseudomonas putida"
+    ],
+    "ligs": [
+      "DTT",
+      "FES",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3A4G": {
+    "pdb_id": "3A4G",
+    "res": 1.75,
+    "uniprots": [
+      "C4B644"
+    ],
+    "orgs": [
+      "Pseudonocardia autotrophica"
+    ],
+    "ligs": [
+      "HEM",
+      "PG0"
+    ]
+  },
+  "3V8D": {
+    "pdb_id": "3V8D",
+    "res": 1.9,
+    "uniprots": [
+      "P22680"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "0GV",
+      "HEM",
+      "SO4",
+      "UNX"
+    ]
+  },
+  "5UFG": {
+    "pdb_id": "5UFG",
+    "res": 1.76,
+    "uniprots": [
+      "P20813"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "85D",
+      "CM5",
+      "HEM"
+    ]
+  },
+  "3TKT": {
+    "pdb_id": "3TKT",
+    "res": 2.2,
+    "uniprots": [
+      "Q2G3H6"
+    ],
+    "orgs": [
+      "Novosphingobium aromaticivorans DSM 12444"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "3TBG": {
+    "pdb_id": "3TBG",
+    "res": 2.1,
+    "uniprots": [
+      "P10635"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "PO4",
+      "RTZ",
+      "ZN"
+    ]
+  },
+  "3E6I": {
+    "pdb_id": "3E6I",
+    "res": 2.2,
+    "uniprots": [
+      "P05181"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "HEM",
+      "LZ1"
+    ]
+  },
+  "3S79": {
+    "pdb_id": "3S79",
+    "res": 2.75,
+    "uniprots": [
+      "P11511"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "ASD",
+      "HEM",
+      "PO4"
+    ]
+  },
+  "3R9B": {
+    "pdb_id": "3R9B",
+    "res": 1.89,
+    "uniprots": [
+      "A0R5U2"
+    ],
+    "orgs": [
+      "Mycolicibacterium smegmatis MC2 155"
+    ],
+    "ligs": [
+      "D12",
+      "EDO",
+      "HEM",
+      "K",
+      "NA",
+      "PO4"
+    ]
+  },
+  "3P3O": {
+    "pdb_id": "3P3O",
+    "res": 1.54,
+    "uniprots": [
+      "Q70KH6"
+    ],
+    "orgs": [
+      "Streptomyces thioluteus"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3OFT": {
+    "pdb_id": "3OFT",
+    "res": 1.9,
+    "uniprots": [
+      "Q2G637"
+    ],
+    "orgs": [
+      "Novosphingobium aromaticivorans DSM 12444"
+    ],
+    "ligs": [
+      "HEM",
+      "HX2"
+    ]
+  },
+  "4DXY": {
+    "pdb_id": "4DXY",
+    "res": 2.0,
+    "uniprots": [
+      "Q2G8A2"
+    ],
+    "orgs": [
+      "Novosphingobium aromaticivorans DSM 12444"
+    ],
+    "ligs": [
+      "HEM",
+      "PEG"
+    ]
+  },
+  "3NC3": {
+    "pdb_id": "3NC3",
+    "res": 2.66,
+    "uniprots": [
+      "O34926"
+    ],
+    "orgs": [
+      "Bacillus subtilis"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "MG"
+    ]
+  },
+  "3N9Y": {
+    "pdb_id": "3N9Y",
+    "res": 2.1,
+    "uniprots": [
+      "P05108",
+      "P10109"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "CLR",
+      "FES",
+      "HEM"
+    ]
+  },
+  "3MZS": {
+    "pdb_id": "3MZS",
+    "res": 2.5,
+    "uniprots": [
+      "P00189"
+    ],
+    "orgs": [
+      "Bos taurus"
+    ],
+    "ligs": [
+      "HC9",
+      "HEM",
+      "IPA"
+    ]
+  },
+  "6UEZ": {
+    "pdb_id": "6UEZ",
+    "res": 1.98,
+    "uniprots": [
+      "Q16850"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "HEM",
+      "LAN"
+    ]
+  },
+  "3L4D": {
+    "pdb_id": "3L4D",
+    "res": 2.75,
+    "uniprots": [
+      "A2TEF2"
+    ],
+    "orgs": [
+      "Leishmania infantum"
+    ],
+    "ligs": [
+      "HEM",
+      "N8E",
+      "TPF"
+    ]
+  },
+  "3K9V": {
+    "pdb_id": "3K9V",
+    "res": 2.5,
+    "uniprots": [
+      "Q09128"
+    ],
+    "orgs": [
+      "Rattus norvegicus"
+    ],
+    "ligs": [
+      "CPS",
+      "HEM"
+    ]
+  },
+  "3IVY": {
+    "pdb_id": "3IVY",
+    "res": 1.352,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "3EJB": {
+    "pdb_id": "3EJB",
+    "res": 2.0,
+    "uniprots": [
+      "P0A6A8",
+      "P53554"
+    ],
+    "orgs": [
+      "Bacillus subtilis",
+      "Escherichia coli K-12"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "HTG",
+      "ZMP"
+    ]
+  },
+  "3CZH": {
+    "pdb_id": "3CZH",
+    "res": 2.3,
+    "uniprots": [
+      "Q6VVX0"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "D2V",
+      "HEM",
+      "UNX"
+    ]
+  },
+  "3DAN": {
+    "pdb_id": "3DAN",
+    "res": 1.8,
+    "uniprots": [
+      "Q40778"
+    ],
+    "orgs": [
+      "Parthenium argentatum"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "3DBG": {
+    "pdb_id": "3DBG",
+    "res": 2.6,
+    "uniprots": [
+      "Q9K498"
+    ],
+    "orgs": [
+      "Streptomyces coelicolor A3(2)"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "3B98": {
+    "pdb_id": "3B98",
+    "res": 2.08,
+    "uniprots": [
+      "F1RE08"
+    ],
+    "orgs": [
+      "Danio rerio"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "3B4X": {
+    "pdb_id": "3B4X",
+    "res": 1.94,
+    "uniprots": [
+      "Q972I2"
+    ],
+    "orgs": [
+      "Sulfurisphaera tokodaii"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "7P5T": {
+    "pdb_id": "7P5T",
+    "res": 1.3,
+    "uniprots": [
+      "P9WPL5"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "5YG",
+      "BR",
+      "HEM",
+      "K"
+    ]
+  },
+  "7ZB9": {
+    "pdb_id": "7ZB9",
+    "res": 1.15,
+    "uniprots": [
+      "P9WPP3"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "M65",
+      "MG",
+      "PGE"
+    ]
+  },
+  "4DVQ": {
+    "pdb_id": "4DVQ",
+    "res": 2.49,
+    "uniprots": [
+      "P19099"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "1CA",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4GGV": {
+    "pdb_id": "4GGV",
+    "res": 2.331,
+    "uniprots": [
+      "D9WMR2"
+    ],
+    "orgs": [
+      "Streptomyces himastatinicus ATCC 53653"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "4I8V": {
+    "pdb_id": "4I8V",
+    "res": 2.6,
+    "uniprots": [
+      "P04798"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "BHF",
+      "HEM",
+      "NO3"
+    ]
+  },
+  "9KG5": {
+    "pdb_id": "9KG5",
+    "res": 1.85,
+    "uniprots": [
+      "Q5YNS8"
+    ],
+    "orgs": [
+      "Nocardia farcinica IFM 10152"
+    ],
+    "ligs": [
+      "CD",
+      "CL",
+      "GOL",
+      "HEM",
+      "K",
+      "TES"
+    ]
+  },
+  "4RM4": {
+    "pdb_id": "4RM4",
+    "res": 1.771,
+    "uniprots": [
+      "O34374"
+    ],
+    "orgs": [
+      "Bacillus subtilis subsp. subtilis"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "4TPN": {
+    "pdb_id": "4TPN",
+    "res": 1.18,
+    "uniprots": [
+      "C9ZDC6"
+    ],
+    "orgs": [
+      "Streptomyces scabiei 87.22"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "LI",
+      "SO4"
+    ]
+  },
+  "6CR2": {
+    "pdb_id": "6CR2",
+    "res": 2.38,
+    "uniprots": [
+      "E9QY26"
+    ],
+    "orgs": [
+      "Aspergillus fumigatus Af293"
+    ],
+    "ligs": [
+      "HEM",
+      "LFV"
+    ]
+  },
+  "4Y8W": {
+    "pdb_id": "4Y8W",
+    "res": 2.64,
+    "uniprots": [
+      "P08686"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "STR"
+    ]
+  },
+  "4YT3": {
+    "pdb_id": "4YT3",
+    "res": 1.8,
+    "uniprots": [
+      "Q06069"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "ACT",
+      "HEM"
+    ]
+  },
+  "5CWE": {
+    "pdb_id": "5CWE",
+    "res": 2.39,
+    "uniprots": [
+      "Q82LM3"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis MA-4680 = NBRC 14893"
+    ],
+    "ligs": [
+      "DAO",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "8VK6": {
+    "pdb_id": "8VK6",
+    "res": 1.89,
+    "uniprots": [
+      "P10614"
+    ],
+    "orgs": [
+      "Saccharomyces cerevisiae YJM789"
+    ],
+    "ligs": [
+      "1PE",
+      "A1AB6",
+      "HEM",
+      "LMT"
+    ]
+  },
+  "5FOI": {
+    "pdb_id": "5FOI",
+    "res": 2.21,
+    "uniprots": [
+      "Q83WF5"
+    ],
+    "orgs": [
+      "Micromonospora griseorubida"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "MY8",
+      "SPD"
+    ]
+  },
+  "5FYF": {
+    "pdb_id": "5FYF",
+    "res": 2.04,
+    "uniprots": [
+      "A1TY82"
+    ],
+    "orgs": [
+      "Marinobacter nauticus"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM"
+    ]
+  },
+  "5XJN": {
+    "pdb_id": "5XJN",
+    "res": 1.7,
+    "uniprots": [
+      "Q8NSW2"
+    ],
+    "orgs": [
+      "Corynebacterium glutamicum ATCC 13032"
+    ],
+    "ligs": [
+      "88L",
+      "HEM"
+    ]
+  },
+  "5HDI": {
+    "pdb_id": "5HDI",
+    "res": 1.54,
+    "uniprots": [
+      "P9WPL1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "5JLC": {
+    "pdb_id": "5JLC",
+    "res": 2.4,
+    "uniprots": [
+      "P50859"
+    ],
+    "orgs": [
+      "Nakaseomyces glabratus CBS 138"
+    ],
+    "ligs": [
+      "1PE",
+      "1YN",
+      "CL",
+      "HEM",
+      "PGE"
+    ]
+  },
+  "5L1R": {
+    "pdb_id": "5L1R",
+    "res": 2.0,
+    "uniprots": [
+      "E3VWI3"
+    ],
+    "orgs": [
+      "Streptomyces arenae"
+    ],
+    "ligs": [
+      "BCN",
+      "HEM"
+    ]
+  },
+  "5LIE": {
+    "pdb_id": "5LIE",
+    "res": 1.799,
+    "uniprots": [
+      "P9WPN8"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "IMD"
+    ]
+  },
+  "6F8A": {
+    "pdb_id": "6F8A",
+    "res": 1.35,
+    "uniprots": [
+      "A9FDB7"
+    ],
+    "orgs": [
+      "Sorangium cellulosum So ce56"
+    ],
+    "ligs": [
+      "HEM",
+      "HIS"
+    ]
+  },
+  "5NCB": {
+    "pdb_id": "5NCB",
+    "res": 1.44,
+    "uniprots": [
+      "A0A076MY51"
+    ],
+    "orgs": [
+      "Amycolatopsis sp. ATCC 39116"
+    ],
+    "ligs": [
+      "HEM",
+      "JZ3"
+    ]
+  },
+  "6C93": {
+    "pdb_id": "6C93",
+    "res": 2.674,
+    "uniprots": [
+      "P15128"
+    ],
+    "orgs": [
+      "Oryctolagus cuniculus"
+    ],
+    "ligs": [
+      "HEM",
+      "OCT"
+    ]
+  },
+  "5NWS": {
+    "pdb_id": "5NWS",
+    "res": 2.227,
+    "uniprots": [
+      "A0AAE6YGY9"
+    ],
+    "orgs": [
+      "Streptomyces antibioticus"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "PG4"
+    ]
+  },
+  "5EDT": {
+    "pdb_id": "5EDT",
+    "res": 2.45,
+    "uniprots": [
+      "P0A515"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "5MK",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4YZR": {
+    "pdb_id": "4YZR",
+    "res": 1.35,
+    "uniprots": [
+      "O31785"
+    ],
+    "orgs": [
+      "Bacillus subtilis subsp. subtilis str. 168"
+    ],
+    "ligs": [
+      "HEM",
+      "HIS"
+    ]
+  },
+  "4UBS": {
+    "pdb_id": "4UBS",
+    "res": 2.2,
+    "uniprots": [
+      "Q825I8"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis MA-4680 = NBRC 14893"
+    ],
+    "ligs": [
+      "DIF",
+      "HEM",
+      "PEG",
+      "PGE",
+      "PO4"
+    ]
+  },
+  "5XW2": {
+    "pdb_id": "5XW2",
+    "res": 1.298,
+    "uniprots": [
+      "D9WMQ6"
+    ],
+    "orgs": [
+      "Streptomyces himastatinicus ATCC 53653"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "MG"
+    ]
+  },
+  "5TZ1": {
+    "pdb_id": "5TZ1",
+    "res": 2.0,
+    "uniprots": [
+      "P10613"
+    ],
+    "orgs": [
+      "Candida albicans"
+    ],
+    "ligs": [
+      "HEM",
+      "VT1"
+    ]
+  },
+  "5VWS": {
+    "pdb_id": "5VWS",
+    "res": 2.411,
+    "uniprots": [
+      "D6Y4Z8"
+    ],
+    "orgs": [
+      "Thermobispora bispora DSM 43833"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "5Y1I": {
+    "pdb_id": "5Y1I",
+    "res": 2.0,
+    "uniprots": [
+      "E0D207"
+    ],
+    "orgs": [
+      "Streptomyces graminofaciens"
+    ],
+    "ligs": [
+      "HEM",
+      "PEG",
+      "PGE"
+    ]
+  },
+  "5YLW": {
+    "pdb_id": "5YLW",
+    "res": 1.7,
+    "uniprots": [
+      "S4UX02"
+    ],
+    "orgs": [
+      "Salvia miltiorrhiza"
+    ],
+    "ligs": [
+      "HEM",
+      "MN"
+    ]
+  },
+  "6A15": {
+    "pdb_id": "6A15",
+    "res": 1.79,
+    "uniprots": [
+      "O64989"
+    ],
+    "orgs": [
+      "Arabidopsis thaliana"
+    ],
+    "ligs": [
+      "CL",
+      "CLR",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "6A7I": {
+    "pdb_id": "6A7I",
+    "res": 2.19,
+    "uniprots": [
+      "A0ABW6EWY5"
+    ],
+    "orgs": [
+      "Streptomyces sp. JS01"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "6A7J": {
+    "pdb_id": "6A7J",
+    "res": 2.71,
+    "uniprots": [
+      "A0A1V0UEC8"
+    ],
+    "orgs": [
+      "Streptomyces violaceoruber"
+    ],
+    "ligs": [
+      "HEM",
+      "TES"
+    ]
+  },
+  "6B11": {
+    "pdb_id": "6B11",
+    "res": 1.99,
+    "uniprots": [
+      "Q9ZHQ1"
+    ],
+    "orgs": [
+      "Streptomyces fradiae"
+    ],
+    "ligs": [
+      "CGM",
+      "EDO",
+      "HEM"
+    ]
+  },
+  "6BLD": {
+    "pdb_id": "6BLD",
+    "res": 1.997,
+    "uniprots": [
+      "B2HMF7"
+    ],
+    "orgs": [
+      "Mycobacterium marinum M"
+    ],
+    "ligs": [
+      "DXJ",
+      "HEM"
+    ]
+  },
+  "6WW0": {
+    "pdb_id": "6WW0",
+    "res": 2.01,
+    "uniprots": [
+      "P05093"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "UDJ"
+    ]
+  },
+  "6G5O": {
+    "pdb_id": "6G5O",
+    "res": 2.25,
+    "uniprots": [
+      "G0L713"
+    ],
+    "orgs": [
+      "Zobellia galactanivorans"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "6LDL": {
+    "pdb_id": "6LDL",
+    "res": 1.38,
+    "uniprots": [
+      "A0A0K6ITW2"
+    ],
+    "orgs": [
+      "Tepidiphilus thermophilus"
+    ],
+    "ligs": [
+      "BCN",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "6GK6": {
+    "pdb_id": "6GK6",
+    "res": 1.6,
+    "uniprots": [
+      "A9ERX9"
+    ],
+    "orgs": [
+      "Sorangium cellulosum So ce56"
+    ],
+    "ligs": [
+      "HEM",
+      "MYR"
+    ]
+  },
+  "6HQL": {
+    "pdb_id": "6HQL",
+    "res": 1.49,
+    "uniprots": [
+      "P0DPQ7"
+    ],
+    "orgs": [
+      "Amycolatopsis sp. ATCC 39116"
+    ],
+    "ligs": [
+      "HEM",
+      "JZ3"
+    ]
+  },
+  "6J85": {
+    "pdb_id": "6J85",
+    "res": 2.2,
+    "uniprots": [
+      "A0A1M4Y7D5"
+    ],
+    "orgs": [
+      "Streptoalloteichus hindustanus"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "7CL8": {
+    "pdb_id": "7CL8",
+    "res": 1.42,
+    "uniprots": [
+      "Q82GL5"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis MA-4680 = NBRC 14893"
+    ],
+    "ligs": [
+      "HEM",
+      "PEG",
+      "PGE",
+      "TES"
+    ]
+  },
+  "6L8H": {
+    "pdb_id": "6L8H",
+    "res": 2.0,
+    "uniprots": [
+      "Q6TBX7"
+    ],
+    "orgs": [
+      "Arabidopsis thaliana"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "SOG"
+    ]
+  },
+  "7E7F": {
+    "pdb_id": "7E7F",
+    "res": 1.4,
+    "uniprots": [
+      "P15538"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "CHD",
+      "GOL",
+      "HEM",
+      "MYT"
+    ]
+  },
+  "6MCW": {
+    "pdb_id": "6MCW",
+    "res": 2.4,
+    "uniprots": [
+      "Q603T8"
+    ],
+    "orgs": [
+      "Methylococcus capsulatus str. Bath"
+    ],
+    "ligs": [
+      "HEM",
+      "JDJ"
+    ]
+  },
+  "6MJM": {
+    "pdb_id": "6MJM",
+    "res": 2.2,
+    "uniprots": [
+      "P20815"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM"
+    ]
+  },
+  "6VBY": {
+    "pdb_id": "6VBY",
+    "res": 1.7,
+    "uniprots": [
+      "Q94IP1"
+    ],
+    "orgs": [
+      "Sorghum bicolor"
+    ],
+    "ligs": [
+      "EPE",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "6GMF": {
+    "pdb_id": "6GMF",
+    "res": 1.55,
+    "uniprots": [
+      "A0A017T5A5"
+    ],
+    "orgs": [
+      "Chondromyces apiculatus DSM 436"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "6FYJ": {
+    "pdb_id": "6FYJ",
+    "res": 1.3,
+    "uniprots": [
+      "I3DZK9"
+    ],
+    "orgs": [
+      "Bacillus methanolicus"
+    ],
+    "ligs": [
+      "HEM",
+      "MYR",
+      "PEG"
+    ]
+  },
+  "8FKB": {
+    "pdb_id": "8FKB",
+    "res": 1.42,
+    "uniprots": [
+      "B2HHT9"
+    ],
+    "orgs": [
+      "Mycobacterium marinum ATCC BAA-535"
+    ],
+    "ligs": [
+      "FOF",
+      "HEM",
+      "PEG",
+      "PGE",
+      "SO4"
+    ]
+  },
+  "5YHJ": {
+    "pdb_id": "5YHJ",
+    "res": 2.3,
+    "uniprots": [
+      "C4L2G9"
+    ],
+    "orgs": [
+      "Exiguobacterium sp. AT1b"
+    ],
+    "ligs": [
+      "HEM",
+      "MYR"
+    ]
+  },
+  "9U7W": {
+    "pdb_id": "9U7W",
+    "res": 1.09,
+    "uniprots": [
+      "A0A160P685"
+    ],
+    "orgs": [
+      "Streptomyces laurentii"
+    ],
+    "ligs": [
+      "DMS",
+      "EDO",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "7F3H": {
+    "pdb_id": "7F3H",
+    "res": 2.5,
+    "uniprots": [
+      "A0A2I9DQ46"
+    ],
+    "orgs": [
+      "Deinococcus aerius"
+    ],
+    "ligs": [
+      "HEM",
+      "SER",
+      "SO4"
+    ]
+  },
+  "7N6F": {
+    "pdb_id": "7N6F",
+    "res": 1.4,
+    "uniprots": [
+      "Q9Y6A2"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "0I1",
+      "EDO",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "7MK8": {
+    "pdb_id": "7MK8",
+    "res": 2.15,
+    "uniprots": [
+      "P24462"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "DTV",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7P6L": {
+    "pdb_id": "7P6L",
+    "res": 2.33,
+    "uniprots": [
+      "G2QDZ3"
+    ],
+    "orgs": [
+      "Thermothelomyces thermophilus ATCC 42464"
+    ],
+    "ligs": [
+      "DAO",
+      "HEM"
+    ]
+  },
+  "7TLO": {
+    "pdb_id": "7TLO",
+    "res": 1.55,
+    "uniprots": [
+      "B2HI07"
+    ],
+    "orgs": [
+      "Mycobacterium marinum ATCC BAA-535"
+    ],
+    "ligs": [
+      "ACT",
+      "HEM"
+    ]
+  },
+  "7TEF": {
+    "pdb_id": "7TEF",
+    "res": 1.98,
+    "uniprots": [
+      "B2HH81"
+    ],
+    "orgs": [
+      "Mycobacterium marinum"
+    ],
+    "ligs": [
+      "BTB",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7TTO": {
+    "pdb_id": "7TTO",
+    "res": 1.6,
+    "uniprots": [
+      "A0A1V0AG67"
+    ],
+    "orgs": [
+      "[Actinomadura] parvosata subsp. kistnae"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "7WEX": {
+    "pdb_id": "7WEX",
+    "res": 1.99,
+    "uniprots": [
+      "Q82A10"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis MA-4680 = NBRC 14893"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM"
+    ]
+  },
+  "7WZM": {
+    "pdb_id": "7WZM",
+    "res": 1.68,
+    "uniprots": [
+      "Q82D73"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis"
+    ],
+    "ligs": [
+      "HEM",
+      "OLA"
+    ]
+  },
+  "8AMO": {
+    "pdb_id": "8AMO",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPL3"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "8D8P": {
+    "pdb_id": "8D8P",
+    "res": 2.75,
+    "uniprots": [
+      "A0A1Y1RQ53"
+    ],
+    "orgs": [
+      "Rothia nasimurium"
+    ],
+    "ligs": [
+      "HEM",
+      "PLM",
+      "SO4"
+    ]
+  },
+  "8E83": {
+    "pdb_id": "8E83",
+    "res": 2.0,
+    "uniprots": [
+      "A0A072UMR6"
+    ],
+    "orgs": [
+      "Medicago truncatula"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "8FBC": {
+    "pdb_id": "8FBC",
+    "res": 1.53,
+    "uniprots": [
+      "A0ABW2R7M8"
+    ],
+    "orgs": [
+      "metagenome"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "8FIB": {
+    "pdb_id": "8FIB",
+    "res": 1.68,
+    "uniprots": [
+      "A0A0M2KDV0"
+    ],
+    "orgs": [
+      "Erwinia tracheiphila PSU-1"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "8HKJ": {
+    "pdb_id": "8HKJ",
+    "res": 2.8,
+    "uniprots": [
+      "Q81BF4"
+    ],
+    "orgs": [
+      "Bacillus cereus"
+    ],
+    "ligs": [
+      "HEM",
+      "PLM"
+    ]
+  },
+  "8HG9": {
+    "pdb_id": "8HG9",
+    "res": 2.79,
+    "uniprots": [
+      "A0ABX3CPN0"
+    ],
+    "orgs": [
+      "Bacillus sp. (in: firmicutes)"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "8AMQ": {
+    "pdb_id": "8AMQ",
+    "res": 1.6,
+    "uniprots": [
+      "O53937",
+      "P9WPL3"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "F3S",
+      "HEM",
+      "NI"
+    ]
+  },
+  "7SH5": {
+    "pdb_id": "7SH5",
+    "res": 1.83,
+    "uniprots": [
+      "A0PUV7"
+    ],
+    "orgs": [
+      "Mycobacterium ulcerans Agy99"
+    ],
+    "ligs": [
+      "ACT",
+      "HEM",
+      "K2B",
+      "NA"
+    ]
+  },
+  "9S7F": {
+    "pdb_id": "9S7F",
+    "res": 1.767,
+    "uniprots": [
+      "Q9ZAU3"
+    ],
+    "orgs": [
+      "Streptomyces peucetius"
+    ],
+    "ligs": [
+      "A1L3V",
+      "HEM"
+    ]
+  },
+  "9MS3": {
+    "pdb_id": "9MS3",
+    "res": 2.25,
+    "uniprots": [
+      "F2K081"
+    ],
+    "orgs": [
+      "Marinomonas mediterranea"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "Y8I"
+    ]
+  },
+  "9XHO": {
+    "pdb_id": "9XHO",
+    "res": 1.9067,
+    "uniprots": [
+      "A0A2G1XAS5"
+    ],
+    "orgs": [
+      "Streptomyces cinnamoneus"
+    ],
+    "ligs": [
+      "HEM",
+      "IMD",
+      "PEG"
+    ]
+  },
+  "9WUK": {
+    "pdb_id": "9WUK",
+    "res": 2.34,
+    "uniprots": [
+      "O08394"
+    ],
+    "orgs": [
+      "Shimazuella soli"
+    ],
+    "ligs": [
+      "FAD",
+      "FMN",
+      "HEM"
+    ]
+  },
+  "9WAT": {
+    "pdb_id": "9WAT",
+    "res": 2.1,
+    "uniprots": [
+      "A0A7W7ABW1"
+    ],
+    "orgs": [
+      "Novosphingobium sp. 28-62-57"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "9ULW": {
+    "pdb_id": "9ULW",
+    "res": 2.62,
+    "uniprots": [
+      "A0A3N1PKS7"
+    ],
+    "orgs": [
+      "Gallaecimonas pentaromativorans"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "9O5I": {
+    "pdb_id": "9O5I",
+    "res": 2.0,
+    "uniprots": [
+      "A0A918H2T3"
+    ],
+    "orgs": [
+      "Streptomyces purpureus"
+    ],
+    "ligs": [
+      "CL",
+      "EDO",
+      "GOL",
+      "HEM",
+      "MG",
+      "NI"
+    ]
+  },
+  "9DUJ": {
+    "pdb_id": "9DUJ",
+    "res": 1.51,
+    "uniprots": [
+      "A0A224AU14"
+    ],
+    "orgs": [
+      "Streptomyces atratus"
+    ],
+    "ligs": [
+      "ACT",
+      "CL",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "9LW0": {
+    "pdb_id": "9LW0",
+    "res": 2.12,
+    "uniprots": [
+      "A7HYW5"
+    ],
+    "orgs": [
+      "Parvibaculum lavamentivorans DS-1"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "9KPP": {
+    "pdb_id": "9KPP",
+    "res": 1.85,
+    "uniprots": [
+      "A0A239NBQ6"
+    ],
+    "orgs": [
+      "Actinomadura sp."
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "9JQM": {
+    "pdb_id": "9JQM",
+    "res": 2.44,
+    "uniprots": [
+      "A0A1M7CBV6"
+    ],
+    "orgs": [
+      "Lacicoccus alkaliphilus DSM 16010"
+    ],
+    "ligs": [
+      "DCR",
+      "GOL",
+      "HEM"
+    ]
+  },
+  "9CJG": {
+    "pdb_id": "9CJG",
+    "res": 1.85,
+    "uniprots": [
+      "A0A1H9KM06"
+    ],
+    "orgs": [
+      "Actinokineospora terrae"
+    ],
+    "ligs": [
+      "1BO",
+      "FMT",
+      "HEM"
+    ]
+  },
+  "8Z9S": {
+    "pdb_id": "8Z9S",
+    "res": 1.69,
+    "uniprots": [
+      "A0A917YWB9"
+    ],
+    "orgs": [
+      "Streptomyces aculeolatus"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "PEG",
+      "PGE"
+    ]
+  },
+  "8YZA": {
+    "pdb_id": "8YZA",
+    "res": 2.0,
+    "uniprots": [
+      "A0ABP4H5I1"
+    ],
+    "orgs": [
+      "Kitasatospora mediocidica KCTC 9733"
+    ],
+    "ligs": [
+      "GUN",
+      "HEM",
+      "UYM"
+    ]
+  },
+  "8YHN": {
+    "pdb_id": "8YHN",
+    "res": 1.986,
+    "uniprots": [
+      "Q82ES4"
+    ],
+    "orgs": [
+      "Streptomyces avermitilis"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM"
+    ]
+  },
+  "8X1W": {
+    "pdb_id": "8X1W",
+    "res": 2.1,
+    "uniprots": [
+      "Q6WG30"
+    ],
+    "orgs": [
+      "Taxus cuspidata"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "8W7G": {
+    "pdb_id": "8W7G",
+    "res": 1.8,
+    "uniprots": [
+      "A0A1H5RFX8"
+    ],
+    "orgs": [
+      "Amycolatopsis pretoriensis"
+    ],
+    "ligs": [
+      "HEM"
+    ]
+  },
+  "8W1K": {
+    "pdb_id": "8W1K",
+    "res": 1.7,
+    "uniprots": [
+      "C0XPZ5"
+    ],
+    "orgs": [
+      "Corynebacterium lipophiloflavum"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "OLA",
+      "PEG",
+      "PGE"
+    ]
+  },
+  "8Q6Y": {
+    "pdb_id": "8Q6Y",
+    "res": 1.81,
+    "uniprots": [
+      "A0A0F4JF04"
+    ],
+    "orgs": [
+      "Streptomyces katrae"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "HPA",
+      "YTT"
+    ]
+  },
+  "1F4T": {
+    "pdb_id": "1F4T",
+    "res": 1.93,
+    "uniprots": [
+      "Q55080"
+    ],
+    "orgs": [
+      "Saccharolobus solfataricus"
+    ],
+    "ligs": [
+      "HEM",
+      "PIM",
+      "SO4",
+      "ZN"
+    ]
+  },
+  "1F4U": {
+    "pdb_id": "1F4U",
+    "res": 2.69,
+    "uniprots": [
+      "Q55080"
+    ],
+    "orgs": [
+      "Saccharolobus solfataricus"
+    ],
+    "ligs": [
+      "HEM",
+      "IMD",
+      "SO4"
+    ]
+  },
+  "1N6B": {
+    "pdb_id": "1N6B",
+    "res": 2.3,
+    "uniprots": [
+      "P00179"
+    ],
+    "orgs": [
+      "Oryctolagus cuniculus"
+    ],
+    "ligs": [
+      "DMZ",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "1PHE": {
+    "pdb_id": "1PHE",
+    "res": 1.6,
+    "uniprots": [
+      "P00183"
+    ],
+    "orgs": [
+      "Pseudomonas putida"
+    ],
+    "ligs": [
+      "HEM",
+      "PIY",
+      "SO4"
+    ]
+  },
+  "2C6H": {
+    "pdb_id": "2C6H",
+    "res": 2.35,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "HEM",
+      "PXI",
+      "SO4"
+    ]
+  },
+  "2FDU": {
+    "pdb_id": "2FDU",
+    "res": 1.85,
+    "uniprots": [
+      "P11509"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "D1G",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2FDY": {
+    "pdb_id": "2FDY",
+    "res": 1.95,
+    "uniprots": [
+      "P11509"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "D4G",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2IJ5": {
+    "pdb_id": "2IJ5",
+    "res": 1.6,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2NNH": {
+    "pdb_id": "2NNH",
+    "res": 2.6,
+    "uniprots": [
+      "P10632"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "9CR",
+      "HEM",
+      "PLM",
+      "SO4"
+    ]
+  },
+  "2NNI": {
+    "pdb_id": "2NNI",
+    "res": 2.8,
+    "uniprots": [
+      "P10632"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "HEM",
+      "MTK",
+      "PLM",
+      "SO4"
+    ]
+  },
+  "2WGY": {
+    "pdb_id": "2WGY",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPN5"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "IPA",
+      "SO4"
+    ]
+  },
+  "2VKU": {
+    "pdb_id": "2VKU",
+    "res": 1.95,
+    "uniprots": [
+      "P9WPP9"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "DBE",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2JJP": {
+    "pdb_id": "2JJP",
+    "res": 2.1,
+    "uniprots": [
+      "P48635"
+    ],
+    "orgs": [
+      "Saccharopolyspora erythraea"
+    ],
+    "ligs": [
+      "HEM",
+      "KLN",
+      "SO4"
+    ]
+  },
+  "4DNZ": {
+    "pdb_id": "4DNZ",
+    "res": 2.6,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4C0C": {
+    "pdb_id": "4C0C",
+    "res": 2.04,
+    "uniprots": [
+      "Q7Z1V1"
+    ],
+    "orgs": [
+      "Trypanosoma cruzi"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "SO4",
+      "WVH"
+    ]
+  },
+  "4BF4": {
+    "pdb_id": "4BF4",
+    "res": 2.7,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "17Q",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4B7S": {
+    "pdb_id": "4B7S",
+    "res": 1.84,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "QLE",
+      "SO4"
+    ]
+  },
+  "4AW3": {
+    "pdb_id": "4AW3",
+    "res": 2.05,
+    "uniprots": [
+      "Q59523"
+    ],
+    "orgs": [
+      "Micromonospora griseorubida"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "MYV",
+      "SO4"
+    ]
+  },
+  "3ZBY": {
+    "pdb_id": "3ZBY",
+    "res": 1.93,
+    "uniprots": [
+      "A0R4Q6"
+    ],
+    "orgs": [
+      "Mycolicibacterium smegmatis MC2 155"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3W9C": {
+    "pdb_id": "3W9C",
+    "res": 2.5,
+    "uniprots": [
+      "P00183",
+      "P00259"
+    ],
+    "orgs": [
+      "Pseudomonas putida"
+    ],
+    "ligs": [
+      "FES",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3P3X": {
+    "pdb_id": "3P3X",
+    "res": 2.3,
+    "uniprots": [
+      "Q70KH6"
+    ],
+    "orgs": [
+      "Streptomyces thioluteus"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3P3L": {
+    "pdb_id": "3P3L",
+    "res": 2.1,
+    "uniprots": [
+      "Q70KH6"
+    ],
+    "orgs": [
+      "Streptomyces thioluteus"
+    ],
+    "ligs": [
+      "CL",
+      "EPE",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3NPL": {
+    "pdb_id": "3NPL",
+    "res": 2.4,
+    "uniprots": [
+      "P14779"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "HEM",
+      "RU8",
+      "SO4"
+    ]
+  },
+  "3KX5": {
+    "pdb_id": "3KX5",
+    "res": 1.686,
+    "uniprots": [
+      "P14779"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3G5H": {
+    "pdb_id": "3G5H",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "YTT"
+    ]
+  },
+  "3G5F": {
+    "pdb_id": "3G5F",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CY1": {
+    "pdb_id": "3CY1",
+    "res": 1.75,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CY0": {
+    "pdb_id": "3CY0",
+    "res": 1.9,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CXZ": {
+    "pdb_id": "3CXZ",
+    "res": 1.08,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CXY": {
+    "pdb_id": "3CXY",
+    "res": 1.45,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CXX": {
+    "pdb_id": "3CXX",
+    "res": 1.9,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "3CXV": {
+    "pdb_id": "3CXV",
+    "res": 1.7,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2Y98": {
+    "pdb_id": "2Y98",
+    "res": 1.65,
+    "uniprots": [
+      "Q59523"
+    ],
+    "orgs": [
+      "Micromonospora griseorubida"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "MIV",
+      "SO4"
+    ]
+  },
+  "2XN8": {
+    "pdb_id": "2XN8",
+    "res": 1.64,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2X5W": {
+    "pdb_id": "2X5W",
+    "res": 1.58,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "K2B",
+      "SO4"
+    ]
+  },
+  "2WI9": {
+    "pdb_id": "2WI9",
+    "res": 2.0,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "1D2",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "2WHW": {
+    "pdb_id": "2WHW",
+    "res": 2.2,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "1D4",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4DO1": {
+    "pdb_id": "4DO1",
+    "res": 2.0,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "ANN",
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4EGN": {
+    "pdb_id": "4EGN",
+    "res": 2.0,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4",
+      "TWO"
+    ]
+  },
+  "4EGO": {
+    "pdb_id": "4EGO",
+    "res": 1.76,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "1F1",
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4FMX": {
+    "pdb_id": "4FMX",
+    "res": 1.554,
+    "uniprots": [
+      "Q8VQF6"
+    ],
+    "orgs": [
+      "Citrobacter braakii"
+    ],
+    "ligs": [
+      "CNL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4G1X": {
+    "pdb_id": "4G1X",
+    "res": 1.3,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "DMS",
+      "HEM",
+      "SO4",
+      "TQU"
+    ]
+  },
+  "4G2G": {
+    "pdb_id": "4G2G",
+    "res": 2.25,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "DMS",
+      "HEM",
+      "SO4",
+      "TDH"
+    ]
+  },
+  "4G45": {
+    "pdb_id": "4G45",
+    "res": 1.53,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "MQN",
+      "SO4"
+    ]
+  },
+  "4G46": {
+    "pdb_id": "4G46",
+    "res": 1.52,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "TTY"
+    ]
+  },
+  "4G48": {
+    "pdb_id": "4G48",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "PZB",
+      "SO4"
+    ]
+  },
+  "4ICT": {
+    "pdb_id": "4ICT",
+    "res": 1.8,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "1ED",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4IPS": {
+    "pdb_id": "4IPS",
+    "res": 1.2,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "1G4",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4IPW": {
+    "pdb_id": "4IPW",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "1G7",
+      "GOL",
+      "HEM",
+      "PO4",
+      "SO4"
+    ]
+  },
+  "4IQ7": {
+    "pdb_id": "4IQ7",
+    "res": 1.9,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "1G9",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4IQ9": {
+    "pdb_id": "4IQ9",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "1GB",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4JLT": {
+    "pdb_id": "4JLT",
+    "res": 2.14,
+    "uniprots": [
+      "P00178"
+    ],
+    "orgs": [
+      "Oryctolagus cuniculus"
+    ],
+    "ligs": [
+      "8PR",
+      "CM5",
+      "GOL",
+      "HEM",
+      "PO4",
+      "SO4"
+    ]
+  },
+  "4KTF": {
+    "pdb_id": "4KTF",
+    "res": 1.35,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "1TM",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4KTJ": {
+    "pdb_id": "4KTJ",
+    "res": 1.35,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "KTJ",
+      "SO4"
+    ]
+  },
+  "4KTK": {
+    "pdb_id": "4KTK",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "KTK",
+      "SO4"
+    ]
+  },
+  "4KTL": {
+    "pdb_id": "4KTL",
+    "res": 1.95,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "1CQ",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4L6G": {
+    "pdb_id": "4L6G",
+    "res": 1.371,
+    "uniprots": [
+      "Q8VQF6"
+    ],
+    "orgs": [
+      "Citrobacter braakii"
+    ],
+    "ligs": [
+      "CNL",
+      "HEM",
+      "PGE",
+      "SO4"
+    ]
+  },
+  "4L77": {
+    "pdb_id": "4L77",
+    "res": 1.379,
+    "uniprots": [
+      "Q8VQF6"
+    ],
+    "orgs": [
+      "Citrobacter braakii"
+    ],
+    "ligs": [
+      "CNL",
+      "HEM",
+      "PEG",
+      "PG4",
+      "SO4"
+    ]
+  },
+  "4NZ2": {
+    "pdb_id": "4NZ2",
+    "res": 2.45,
+    "uniprots": [
+      "P11712"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "2QJ",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4TPO": {
+    "pdb_id": "4TPO",
+    "res": 1.225,
+    "uniprots": [
+      "C9ZDC6"
+    ],
+    "orgs": [
+      "Streptomyces scabiei 87.22"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "SO4",
+      "TRP"
+    ]
+  },
+  "4UQH": {
+    "pdb_id": "4UQH",
+    "res": 2.43,
+    "uniprots": [
+      "Q7Z1V1"
+    ],
+    "orgs": [
+      "Trypanosoma cruzi"
+    ],
+    "ligs": [
+      "25S",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4UVR": {
+    "pdb_id": "4UVR",
+    "res": 2.48,
+    "uniprots": [
+      "Q7Z1V1"
+    ],
+    "orgs": [
+      "Trypanosoma cruzi"
+    ],
+    "ligs": [
+      "HEM",
+      "J5Y",
+      "SO4"
+    ]
+  },
+  "4WG2": {
+    "pdb_id": "4WG2",
+    "res": 2.66,
+    "uniprots": [
+      "P14779"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5GWE": {
+    "pdb_id": "5GWE",
+    "res": 2.0,
+    "uniprots": [
+      "Q8NSW2"
+    ],
+    "orgs": [
+      "Corynebacterium glutamicum ATCC 13032"
+    ],
+    "ligs": [
+      "GWM",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBE": {
+    "pdb_id": "5IBE",
+    "res": 1.624,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69M",
+      "HEM",
+      "MES",
+      "SO4"
+    ]
+  },
+  "5IBF": {
+    "pdb_id": "5IBF",
+    "res": 1.7,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69W",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBI": {
+    "pdb_id": "5IBI",
+    "res": 2.2,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69U",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBJ": {
+    "pdb_id": "5IBJ",
+    "res": 2.5,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69T",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5LIV": {
+    "pdb_id": "5LIV",
+    "res": 2.67,
+    "uniprots": [
+      "A9FDB7"
+    ],
+    "orgs": [
+      "Sorangium cellulosum So ce56"
+    ],
+    "ligs": [
+      "DMS",
+      "GOL",
+      "HEM",
+      "MES",
+      "SO4"
+    ]
+  },
+  "5O4L": {
+    "pdb_id": "5O4L",
+    "res": 1.64,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis CDC1551"
+    ],
+    "ligs": [
+      "9KB",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5OP9": {
+    "pdb_id": "5OP9",
+    "res": 1.455,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "BZ6",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5OPA": {
+    "pdb_id": "5OPA",
+    "res": 1.345,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis CDC1551"
+    ],
+    "ligs": [
+      "A2W",
+      "HEM",
+      "PEG",
+      "SO4"
+    ]
+  },
+  "5O4K": {
+    "pdb_id": "5O4K",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis CDC1551"
+    ],
+    "ligs": [
+      "9KE",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBH": {
+    "pdb_id": "5IBH",
+    "res": 2.0201,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69R",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBG": {
+    "pdb_id": "5IBG",
+    "res": 2.1,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "69S",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "5IBD": {
+    "pdb_id": "5IBD",
+    "res": 1.77,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "GGJ",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "4LHT": {
+    "pdb_id": "4LHT",
+    "res": 2.137,
+    "uniprots": [
+      "Q8VQF6"
+    ],
+    "orgs": [
+      "Citrobacter braakii"
+    ],
+    "ligs": [
+      "CL",
+      "CNL",
+      "HEM",
+      "PEG",
+      "PG4",
+      "PGE",
+      "SO4"
+    ]
+  },
+  "4G47": {
+    "pdb_id": "4G47",
+    "res": 1.34,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "TZF"
+    ]
+  },
+  "4G44": {
+    "pdb_id": "4G44",
+    "res": 1.24,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "TZM"
+    ]
+  },
+  "5WP2": {
+    "pdb_id": "5WP2",
+    "res": 1.439,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "CYN",
+      "HEM",
+      "SO4",
+      "YTT"
+    ]
+  },
+  "5YQH": {
+    "pdb_id": "5YQH",
+    "res": 2.3,
+    "uniprots": [
+      "Q2IU02"
+    ],
+    "orgs": [
+      "Rhodopseudomonas palustris HaA2"
+    ],
+    "ligs": [
+      "8ZX",
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "6GEO": {
+    "pdb_id": "6GEO",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis CDC1551"
+    ],
+    "ligs": [
+      "EW2",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "6RQ0": {
+    "pdb_id": "6RQ0",
+    "res": 1.6,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KE2",
+      "MES",
+      "SO4"
+    ]
+  },
+  "6RQ3": {
+    "pdb_id": "6RQ3",
+    "res": 1.5,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "MES",
+      "OUC",
+      "SO4"
+    ]
+  },
+  "6RQ5": {
+    "pdb_id": "6RQ5",
+    "res": 1.55,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KEB",
+      "MES",
+      "SO4"
+    ]
+  },
+  "6RQ6": {
+    "pdb_id": "6RQ6",
+    "res": 1.42,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "MES",
+      "R2H",
+      "SO4"
+    ]
+  },
+  "6RQ9": {
+    "pdb_id": "6RQ9",
+    "res": 1.4,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KEQ",
+      "MES",
+      "SO4"
+    ]
+  },
+  "6RQB": {
+    "pdb_id": "6RQB",
+    "res": 1.459,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "Q47",
+      "SO4"
+    ]
+  },
+  "6RQE": {
+    "pdb_id": "6RQE",
+    "res": 1.37,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KEZ",
+      "SO4"
+    ]
+  },
+  "6RQD": {
+    "pdb_id": "6RQD",
+    "res": 1.499,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KEW",
+      "SO4"
+    ]
+  },
+  "6RQ8": {
+    "pdb_id": "6RQ8",
+    "res": 1.41,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KEH",
+      "MES",
+      "SO4"
+    ]
+  },
+  "6RQ1": {
+    "pdb_id": "6RQ1",
+    "res": 1.49,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis"
+    ],
+    "ligs": [
+      "HEM",
+      "KE5",
+      "MES",
+      "SO4"
+    ]
+  },
+  "6GEQ": {
+    "pdb_id": "6GEQ",
+    "res": 1.6,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis CDC1551"
+    ],
+    "ligs": [
+      "EW5",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "6CVC": {
+    "pdb_id": "6CVC",
+    "res": 2.2,
+    "uniprots": [
+      "B2HHT9"
+    ],
+    "orgs": [
+      "Mycobacterium marinum M"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7KVK": {
+    "pdb_id": "7KVK",
+    "res": 2.55,
+    "uniprots": [
+      "P08684"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "EDO",
+      "GOL",
+      "HEM",
+      "SO4",
+      "X7J"
+    ]
+  },
+  "7KVO": {
+    "pdb_id": "7KVO",
+    "res": 2.65,
+    "uniprots": [
+      "P08684"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "X6S"
+    ]
+  },
+  "7KVS": {
+    "pdb_id": "7KVS",
+    "res": 2.5,
+    "uniprots": [
+      "P08684"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "EDO",
+      "GOL",
+      "HEM",
+      "SO4",
+      "X74"
+    ]
+  },
+  "7NQN": {
+    "pdb_id": "7NQN",
+    "res": 1.6,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "MES",
+      "SO4",
+      "UMT"
+    ]
+  },
+  "7R1I": {
+    "pdb_id": "7R1I",
+    "res": 2.24,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "HIH",
+      "SO4"
+    ]
+  },
+  "7R3U": {
+    "pdb_id": "7R3U",
+    "res": 1.86,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "2QC",
+      "CL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7XBM": {
+    "pdb_id": "7XBM",
+    "res": 2.4,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "CAC",
+      "GOL",
+      "HEM",
+      "PEG",
+      "SO4"
+    ]
+  },
+  "7ZIC": {
+    "pdb_id": "7ZIC",
+    "res": 1.9,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "5YG",
+      "CL",
+      "GOL",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7ZLT": {
+    "pdb_id": "7ZLT",
+    "res": 1.9,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "JFI",
+      "SO4"
+    ]
+  },
+  "7ZQR": {
+    "pdb_id": "7ZQR",
+    "res": 1.79,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "GOL",
+      "HEM",
+      "JK9",
+      "SO4"
+    ]
+  },
+  "7ZSU": {
+    "pdb_id": "7ZSU",
+    "res": 2.2,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "JV3",
+      "SO4"
+    ]
+  },
+  "7ZXD": {
+    "pdb_id": "7ZXD",
+    "res": 2.09,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "KB9",
+      "SO4"
+    ]
+  },
+  "8DSG": {
+    "pdb_id": "8DSG",
+    "res": 1.87,
+    "uniprots": [
+      "P14779"
+    ],
+    "orgs": [
+      "Priestia megaterium"
+    ],
+    "ligs": [
+      "BTB",
+      "EDO",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "8FJO": {
+    "pdb_id": "8FJO",
+    "res": 1.69,
+    "uniprots": [
+      "B2HHT9"
+    ],
+    "orgs": [
+      "Mycobacterium marinum ATCC BAA-535"
+    ],
+    "ligs": [
+      "HEM",
+      "NH4",
+      "PEG",
+      "PGE",
+      "SO4",
+      "Y7R"
+    ]
+  },
+  "8GUE": {
+    "pdb_id": "8GUE",
+    "res": 1.9,
+    "uniprots": [
+      "O87605"
+    ],
+    "orgs": [
+      "Streptomyces venezuelae"
+    ],
+    "ligs": [
+      "EDO",
+      "HEM",
+      "NRB",
+      "PEG",
+      "SO4",
+      "TRS"
+    ]
+  },
+  "8FLO": {
+    "pdb_id": "8FLO",
+    "res": 1.71,
+    "uniprots": [
+      "B2HHT9"
+    ],
+    "orgs": [
+      "Mycobacterium marinum ATCC BAA-535"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "PEG",
+      "SO4"
+    ]
+  },
+  "7ZT0": {
+    "pdb_id": "7ZT0",
+    "res": 1.99,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "HEM",
+      "JUR",
+      "SO4"
+    ]
+  },
+  "7ZLZ": {
+    "pdb_id": "7ZLZ",
+    "res": 1.89,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "JFC",
+      "SO4"
+    ]
+  },
+  "7YXF": {
+    "pdb_id": "7YXF",
+    "res": 1.85,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "I6Y",
+      "SO4"
+    ]
+  },
+  "7QWN": {
+    "pdb_id": "7QWN",
+    "res": 1.93,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "CL",
+      "DQE",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "7KVQ": {
+    "pdb_id": "7KVQ",
+    "res": 2.75,
+    "uniprots": [
+      "P08684"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "EDO",
+      "GOL",
+      "HEM",
+      "SO4",
+      "X7D"
+    ]
+  },
+  "9O35": {
+    "pdb_id": "9O35",
+    "res": 2.19,
+    "uniprots": [
+      "Q9ZAU3"
+    ],
+    "orgs": [
+      "Streptomyces peucetius subsp. caesius ATCC 27952"
+    ],
+    "ligs": [
+      "DM1",
+      "HEM",
+      "SO4"
+    ]
+  },
+  "9MS2": {
+    "pdb_id": "9MS2",
+    "res": 2.25,
+    "uniprots": [
+      "P20815"
+    ],
+    "orgs": [
+      "Homo sapiens"
+    ],
+    "ligs": [
+      "A1BNX",
+      "EDO",
+      "HEM",
+      "PEG",
+      "SO4"
+    ]
+  },
+  "9IY1": {
+    "pdb_id": "9IY1",
+    "res": 2.29,
+    "uniprots": [
+      "O31440"
+    ],
+    "orgs": [
+      "Bacillus subtilis subsp. subtilis str. 168"
+    ],
+    "ligs": [
+      "GOL",
+      "HEM",
+      "PEG",
+      "PLM",
+      "SO4"
+    ]
+  },
+  "8TDQ": {
+    "pdb_id": "8TDQ",
+    "res": 1.65,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "SO4",
+      "YTT"
+    ]
+  },
+  "8TDP": {
+    "pdb_id": "8TDP",
+    "res": 1.85,
+    "uniprots": [
+      "P9WPP7"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "HEM",
+      "PEO",
+      "SO4",
+      "YTT"
+    ]
+  },
+  "8S4M": {
+    "pdb_id": "8S4M",
+    "res": 2.1,
+    "uniprots": [
+      "P9WPP1"
+    ],
+    "orgs": [
+      "Mycobacterium tuberculosis H37Rv"
+    ],
+    "ligs": [
+      "A1H47",
+      "HEM",
+      "SO4"
+    ]
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "CYP736D_or_Iridaceae": [],
+  "CYP736A_family": [
+    {
+      "accession": "A0A068Q6L2",
+      "id": "C7317_PRUMU",
+      "organism": "Prunus mume",
+      "length": 518,
+      "reviewed": true,
+      "name": "Cytochrome P450 736A117"
+    },
+    {
+      "accession": "H2DH18",
+      "id": "C7A12_PANGI",
+      "organism": "Panax ginseng",
+      "length": 500,
+      "reviewed": true,
+      "name": "Cytochrome P450 CYP736A12"
+    },
+    {
+      "accession": "A0A3S9H6G7",
+      "id": "A0A3S9H6G7_PANGI",
+      "organism": "Panax ginseng",
+      "length": 505,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A225"
+    },
+    {
+      "accession": "A0A3S9H6H7",
+      "id": "A0A3S9H6H7_PANGI",
+      "organism": "Panax ginseng",
+      "length": 504,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A226"
+    },
+    {
+      "accession": "A0A022Q7W7",
+      "id": "A0A022Q7W7_ERYGU",
+      "organism": "Erythranthe guttata",
+      "length": 505,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A022QUV2",
+      "id": "A0A022QUV2_ERYGU",
+      "organism": "Erythranthe guttata",
+      "length": 502,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A0E3SY51",
+      "id": "A0A0E3SY51_MALDO",
+      "organism": "Malus domestica",
+      "length": 499,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A163"
+    },
+    {
+      "accession": "A0A0E3X4Z4",
+      "id": "A0A0E3X4Z4_MALDO",
+      "organism": "Malus domestica",
+      "length": 499,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A163"
+    },
+    {
+      "accession": "A0A0N9XF29",
+      "id": "A0A0N9XF29_LOTJA",
+      "organism": "Lotus japonicus",
+      "length": 507,
+      "reviewed": false,
+      "name": "Cytochrome P450"
+    },
+    {
+      "accession": "A0A0R0IG49",
+      "id": "A0A0R0IG49_SOYBN",
+      "organism": "Glycine max",
+      "length": 511,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1J6HXN5",
+      "id": "A0A1J6HXN5_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 477,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6IDQ3",
+      "id": "A0A1J6IDQ3_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 496,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6ITF3",
+      "id": "A0A1J6ITF3_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 499,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6IUP6",
+      "id": "A0A1J6IUP6_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 476,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6KAK4",
+      "id": "A0A1J6KAK4_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 495,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6KD66",
+      "id": "A0A1J6KD66_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 501,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1J6KDV4",
+      "id": "A0A1J6KDV4_NICAT",
+      "organism": "Nicotiana attenuata",
+      "length": 318,
+      "reviewed": false,
+      "name": "Cytochrome p450 cyp736a12"
+    },
+    {
+      "accession": "A0A1S2Z0Q4",
+      "id": "A0A1S2Z0Q4_CICAR",
+      "organism": "Cicer arietinum",
+      "length": 504,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3DZ03",
+      "id": "A0A1S3DZ03_CICAR",
+      "organism": "Cicer arietinum",
+      "length": 514,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3DZ68",
+      "id": "A0A1S3DZ68_CICAR",
+      "organism": "Cicer arietinum",
+      "length": 510,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3E013",
+      "id": "A0A1S3E013_CICAR",
+      "organism": "Cicer arietinum",
+      "length": 512,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3UUS6",
+      "id": "A0A1S3UUS6_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 509,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3UY03",
+      "id": "A0A1S3UY03_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 512,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    },
+    {
+      "accession": "A0A1S3UY27",
+      "id": "A0A1S3UY27_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 511,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12"
+    },
+    {
+      "accession": "A0A1S3VF41",
+      "id": "A0A1S3VF41_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 513,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like"
+    }
+  ],
+  "CYP93C_family": [
+    {
+      "accession": "Q9SWR5",
+      "id": "C93C1_SOYBN",
+      "organism": "Glycine max",
+      "length": 521,
+      "reviewed": true,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "Q9SXS3",
+      "id": "C93C2_GLYEC",
+      "organism": "Glycyrrhiza echinata",
+      "length": 523,
+      "reviewed": true,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "G4XV71",
+      "id": "C93C2_GLYUR",
+      "organism": "Glycyrrhiza uralensis",
+      "length": 523,
+      "reviewed": true,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "Q49BZ0",
+      "id": "Q49BZ0_MEDTR",
+      "organism": "Medicago truncatula",
+      "length": 522,
+      "reviewed": false,
+      "name": "Isoflavone synthase 1"
+    },
+    {
+      "accession": "A0A371EB20",
+      "id": "A0A371EB20_MUCPR",
+      "organism": "Mucuna pruriens",
+      "length": 526,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A1S3UCA3",
+      "id": "A0A1S3UCA3_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 522,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A1S3W0M8",
+      "id": "A0A1S3W0M8_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 521,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A444ZWH8",
+      "id": "A0A444ZWH8_ARAHY",
+      "organism": "Arachis hypogaea",
+      "length": 524,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A977SPV5",
+      "id": "A0A977SPV5_9FABA",
+      "organism": "Neustanthus phaseoloides",
+      "length": 521,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0ABU6S9F6",
+      "id": "A0ABU6S9F6_9FABA",
+      "organism": "Stylosanthes scabra",
+      "length": 520,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A5LGW8",
+      "id": "A5LGW8_LOTJA",
+      "organism": "Lotus japonicus",
+      "length": 522,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A8B8KN96",
+      "id": "A0A8B8KN96_ABRPR",
+      "organism": "Abrus precatorius",
+      "length": 524,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0ABU6QUS9",
+      "id": "A0ABU6QUS9_9FABA",
+      "organism": "Stylosanthes scabra",
+      "length": 525,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A977SPV3",
+      "id": "A0A977SPV3_PUEML",
+      "organism": "Pueraria montana var. lobata",
+      "length": 521,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase"
+    },
+    {
+      "accession": "A0A1S3VUW3",
+      "id": "A0A1S3VUW3_VIGRR",
+      "organism": "Vigna radiata var. radiata",
+      "length": 324,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase-like"
+    },
+    {
+      "accession": "A0A8B8KWU5",
+      "id": "A0A8B8KWU5_ABRPR",
+      "organism": "Abrus precatorius",
+      "length": 524,
+      "reviewed": false,
+      "name": "2-hydroxyisoflavanone synthase-like"
+    },
+    {
+      "accession": "Q7XAU5",
+      "id": "Q7XAU5_PEA",
+      "organism": "Pisum sativum",
+      "length": 524,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0A3Q7K757",
+      "id": "A0A3Q7K757_CICAR",
+      "organism": "Cicer arietinum",
+      "length": 524,
+      "reviewed": false,
+      "name": "Isoflavone synthase precursor"
+    },
+    {
+      "accession": "A0A445DQV2",
+      "id": "A0A445DQV2_ARAHY",
+      "organism": "Arachis hypogaea",
+      "length": 454,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0A9D4VN24",
+      "id": "A0A9D4VN24_PEA",
+      "organism": "Pisum sativum",
+      "length": 524,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0AAN9MC90",
+      "id": "A0AAN9MC90_PHACN",
+      "organism": "Phaseolus coccineus",
+      "length": 521,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0AAN9MXZ1",
+      "id": "A0AAN9MXZ1_CANGL",
+      "organism": "Canavalia gladiata",
+      "length": 523,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0AAN9XPD7",
+      "id": "A0AAN9XPD7_PSOTE",
+      "organism": "Psophocarpus tetragonolobus",
+      "length": 521,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0AAV1B9X2",
+      "id": "A0AAV1B9X2_VICFA",
+      "organism": "Vicia faba",
+      "length": 524,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    },
+    {
+      "accession": "A0AAV1WST2",
+      "id": "A0AAV1WST2_LUPLU",
+      "organism": "Lupinus luteus",
+      "length": 520,
+      "reviewed": false,
+      "name": "Isoflavone synthase"
+    }
+  ],
+  "CYP71F53_Beta": [
+    {
+      "accession": "A0A0J8BE80",
+      "id": "A0A0J8BE80_BETVV",
+      "organism": "Beta vulgaris subsp. vulgaris",
+      "length": 637,
+      "reviewed": false,
+      "name": "Lon N-terminal domain-containing protein"
+    },
+    {
+      "accession": "A0A0J8BC00",
+      "id": "A0A0J8BC00_BETVV",
+      "organism": "Beta vulgaris subsp. vulgaris",
+      "length": 358,
+      "reviewed": false,
+      "name": "NmrA-like domain-containing protein"
+    }
+  ],
+  "CtF6H": []
+}

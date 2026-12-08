@@ -1,0 +1,8 @@
+structures/
+*.cif
+*.cif.gz
+*.pdb
+*.pdb.gz
+_batch_meta.json
+__pycache__/
+*.pyc
