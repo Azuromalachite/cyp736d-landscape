@@ -1,5 +1,5 @@
 id	priority	dependency	deliverable	status
-ACT-BENCH-R01	P0	none	Frozen audited benchmark panel and split	proposed
+ACT-BENCH-R01	P0	none	Coordinate-level QC & CCD descriptor audit completed (ACT-BENCH/bench_r01_report.md, bench_r01_audit.json); formal freeze pending wwPDB RSCC/RSR inspection & 8X3E holdout decision	coordinate_qc_completed_pending_rscc_freeze
 ACT-BENCH-R02	P0	R01	ACD heme preparation integrity audit	proposed
 ACT-BENCH-R03	P0	R01,R02	Matched docking and cofolding arm outputs and run manifests	proposed
 ACT-BENCH-R04	P0	R03	Pose recovery contact recovery and failure taxonomy	proposed

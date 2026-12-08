@@ -1,0 +1,374 @@
+[
+  {
+    "pdb_id": "2CPP",
+    "role": "development_control",
+    "enzyme": "CYP101A1 P450cam",
+    "ligand_name": "camphor",
+    "expected_ccd": "CAM",
+    "ccd_descriptors": {
+      "ccd_id": "CAM",
+      "ccd_name": "CAMPHOR",
+      "formula": "C10 H16 O",
+      "smiles_canonical": "CC1(C)[C@@H]2CC[C@@]1(C)C(=O)C2",
+      "inchikey": "DSSYKIVIOFKYAU-XCBNKYQSSA-N"
+    },
+    "cif_sha256": "9a4ebe0f42fae120151231fe307c44bac9cf1bf58f40485ca9afa720e067202b",
+    "resolution_A": 1.63,
+    "r_free": null,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 1,
+    "primary_chain": "A",
+    "qc_decision": "pre_audit_pass",
+    "qc_flags": [
+      "A: no_struct_conn_FE_SG_link"
+    ],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys357",
+        "fe_sg_A": 2.198,
+        "fe_sg_struct_conn": false,
+        "fe_oop_signed_A": 0.433,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [],
+        "substrates": [
+          {
+            "chain": "A",
+            "comp_id": "CAM",
+            "seq_id": "422",
+            "heavy_atoms": 11,
+            "min_occ": 1.0,
+            "mean_b": 16.2,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 4.21,
+            "closest_atom_to_fe": "C5",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [
+              {
+                "lig_atom": "O",
+                "prot_atom": "Tyr96.OH",
+                "prot_chain": "A",
+                "dist_A": 2.65
+              }
+            ],
+            "pocket_residue_count_le_4_0A": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pdb_id": "6A15",
+    "role": "heldout_candidate",
+    "enzyme": "Arabidopsis CYP90B1",
+    "ligand_name": "cholesterol",
+    "expected_ccd": "CLR",
+    "ccd_descriptors": {
+      "ccd_id": "CLR",
+      "ccd_name": "CHOLESTEROL",
+      "formula": "C27 H46 O",
+      "smiles_canonical": "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+      "inchikey": "HVYWMOMLDIMFJA-DPAQBDIFSA-N"
+    },
+    "cif_sha256": "680ae915f5e9238367eb8a00e4c2659ae383a47aa67f8b8b3515aa2a1e571091",
+    "resolution_A": 1.79,
+    "r_free": 0.187,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 1,
+    "primary_chain": "A",
+    "qc_decision": "pre_audit_pass",
+    "qc_flags": [
+      "A: no_struct_conn_FE_SG_link"
+    ],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys462",
+        "fe_sg_A": 2.382,
+        "fe_sg_struct_conn": false,
+        "fe_oop_signed_A": 0.256,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [],
+        "substrates": [
+          {
+            "chain": "A",
+            "comp_id": "CLR",
+            "seq_id": "602",
+            "heavy_atoms": 28,
+            "min_occ": 1.0,
+            "mean_b": 14.8,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 4.07,
+            "closest_atom_to_fe": "C22",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [
+              {
+                "lig_atom": "O1",
+                "prot_atom": "His385.NE2",
+                "prot_chain": "A",
+                "dist_A": 2.88
+              }
+            ],
+            "pocket_residue_count_le_4_0A": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pdb_id": "8X3E",
+    "role": "heldout_candidate",
+    "enzyme": "Taxus CYP725A4",
+    "ligand_name": "taxa-4,11-diene",
+    "expected_ccd": "A1L3H",
+    "ccd_descriptors": {
+      "ccd_id": "A1L3H",
+      "ccd_name": "(1~{R},3~{R},8~{R})-4,8,12,15,15-pentamethyltricyclo[9.3.1.0^{3,8}]pentadeca-4,11-diene",
+      "formula": "C20 H32",
+      "smiles_canonical": "CC1=C2CC[C@@]3(C)CCC=C(C)[C@@H]3C[C@@H](CC1)C2(C)C",
+      "inchikey": "FRJSECSOXKQMOD-IMFGXOCKSA-N"
+    },
+    "cif_sha256": "db1af988022b39b75f918aa431f1a5f4098aa334a0c4e42034f4da1ffa10ede7",
+    "resolution_A": 2.5,
+    "r_free": 0.3109,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 1,
+    "primary_chain": "A",
+    "qc_decision": "pre_audit_caveats",
+    "qc_flags": [
+      "elevated_r_free (0.311)",
+      "A: no_struct_conn_FE_SG_link",
+      "A: elongated_Fe_SG (2.694 A)"
+    ],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys413",
+        "fe_sg_A": 2.694,
+        "fe_sg_struct_conn": false,
+        "fe_oop_signed_A": -0.067,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [],
+        "substrates": [
+          {
+            "chain": "A",
+            "comp_id": "A1L3H",
+            "seq_id": "701",
+            "heavy_atoms": 20,
+            "min_occ": 1.0,
+            "mean_b": 42.9,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 3.89,
+            "closest_atom_to_fe": "C19",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [],
+            "pocket_residue_count_le_4_0A": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pdb_id": "2VE3",
+    "role": "heldout_candidate",
+    "enzyme": "Cyanobacterial CYP120A1",
+    "ligand_name": "retinoic acid",
+    "expected_ccd": "REA",
+    "ccd_descriptors": {
+      "ccd_id": "REA",
+      "ccd_name": "RETINOIC ACID",
+      "formula": "C20 H28 O2",
+      "smiles_canonical": "CC1=C(\\C=C\\C(C)=C\\C=C\\C(C)=C\\C(O)=O)C(C)(C)CCC1",
+      "inchikey": "SHGAZHPCJJPHSC-YCNIQYBTSA-N"
+    },
+    "cif_sha256": "591b2451a74be2c46167bb2696904f2e941e8a1c98c0dcd6c2f7ffe87054f8eb",
+    "resolution_A": 2.1,
+    "r_free": 0.267,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 2,
+    "primary_chain": "A",
+    "qc_decision": "pre_audit_pass",
+    "qc_flags": [],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys391",
+        "fe_sg_A": 2.559,
+        "fe_sg_struct_conn": true,
+        "fe_oop_signed_A": 0.295,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [],
+        "substrates": [
+          {
+            "chain": "A",
+            "comp_id": "REA",
+            "seq_id": "1445",
+            "heavy_atoms": 22,
+            "min_occ": 1.0,
+            "mean_b": 17.4,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 4.37,
+            "closest_atom_to_fe": "C16",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [
+              {
+                "lig_atom": "O2",
+                "prot_atom": "Gln345.NE2",
+                "prot_chain": "A",
+                "dist_A": 2.8
+              },
+              {
+                "lig_atom": "O2",
+                "prot_atom": "Gln345.OE1",
+                "prot_chain": "A",
+                "dist_A": 2.9
+              }
+            ],
+            "pocket_residue_count_le_4_0A": 15
+          }
+        ]
+      },
+      {
+        "chain": "B",
+        "cys_res": "Cys391",
+        "fe_sg_A": 2.313,
+        "fe_sg_struct_conn": true,
+        "fe_oop_signed_A": 0.281,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [],
+        "substrates": [
+          {
+            "chain": "B",
+            "comp_id": "REA",
+            "seq_id": "1445",
+            "heavy_atoms": 22,
+            "min_occ": 1.0,
+            "mean_b": 24.8,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 4.38,
+            "closest_atom_to_fe": "C16",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [
+              {
+                "lig_atom": "O2",
+                "prot_atom": "Gln345.OE1",
+                "prot_chain": "B",
+                "dist_A": 2.49
+              },
+              {
+                "lig_atom": "O1",
+                "prot_atom": "Gln345.OE1",
+                "prot_chain": "B",
+                "dist_A": 3.39
+              }
+            ],
+            "pocket_residue_count_le_4_0A": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pdb_id": "3G5H",
+    "role": "heldout_candidate",
+    "enzyme": "Mycobacterium CYP121A1",
+    "ligand_name": "cyclo(L-Tyr-L-Tyr)",
+    "expected_ccd": "YTT",
+    "ccd_descriptors": {
+      "ccd_id": "YTT",
+      "ccd_name": "(3S,6S)-3,6-bis(4-hydroxybenzyl)piperazine-2,5-dione",
+      "formula": "C18 H18 N2 O4",
+      "smiles_canonical": "Oc1ccc(C[C@@H]2NC(=O)[C@H](Cc3ccc(O)cc3)NC2=O)cc1",
+      "inchikey": "NGPCLOGFGKJCBP-HOTGVXAUSA-N"
+    },
+    "cif_sha256": "b1044cae2c654018ad7cef5e4812df8c192c2e7de7d5ee684c08cd58db976465",
+    "resolution_A": 1.4,
+    "r_free": 0.18061,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 1,
+    "primary_chain": "A",
+    "qc_decision": "pre_audit_pass",
+    "qc_flags": [],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys345",
+        "fe_sg_A": 2.351,
+        "fe_sg_struct_conn": true,
+        "fe_oop_signed_A": 0.201,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [
+          2.437
+        ],
+        "substrates": [
+          {
+            "chain": "A",
+            "comp_id": "YTT",
+            "seq_id": "397",
+            "heavy_atoms": 24,
+            "min_occ": 1.0,
+            "mean_b": 10.4,
+            "has_altloc": false,
+            "min_dist_to_fe_A": 6.07,
+            "closest_atom_to_fe": "CE1",
+            "on_distal_side": true,
+            "hbond_candidates_le_3_5A": [
+              {
+                "lig_atom": "OB",
+                "prot_atom": "Asn85.ND2",
+                "prot_chain": "A",
+                "dist_A": 2.97
+              }
+            ],
+            "pocket_residue_count_le_4_0A": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pdb_id": "8E83",
+    "role": "stress_test_only",
+    "enzyme": "Medicago CYP93C20",
+    "ligand_name": "none (controversial heme)",
+    "expected_ccd": null,
+    "ccd_descriptors": {},
+    "cif_sha256": "3f292f147a7c98e9034b36314089ac79d25bd6fb5a7351a25db6ffe27a3c9bbb",
+    "resolution_A": 2.0,
+    "r_free": 0.2277,
+    "method": "X-RAY DIFFRACTION",
+    "chain_count": 2,
+    "primary_chain": "A",
+    "qc_decision": "stress_test_only",
+    "qc_flags": [
+      "B: elongated_Fe_SG (2.622 A)",
+      "stress_test_no_native_substrate"
+    ],
+    "chains": [
+      {
+        "chain": "A",
+        "cys_res": "Cys449",
+        "fe_sg_A": 2.561,
+        "fe_sg_struct_conn": true,
+        "fe_oop_signed_A": -0.087,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [
+          2.507
+        ],
+        "substrates": []
+      },
+      {
+        "chain": "B",
+        "cys_res": "Cys449",
+        "fe_sg_A": 2.622,
+        "fe_sg_struct_conn": true,
+        "fe_oop_signed_A": -0.08,
+        "hem_heavy_atoms": 43,
+        "distal_water_A": [
+          2.468
+        ],
+        "substrates": []
+      }
+    ]
+  }
+]
