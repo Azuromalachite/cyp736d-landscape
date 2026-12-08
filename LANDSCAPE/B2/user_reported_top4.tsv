@@ -1,5 +1,0 @@
-input_accession	preferred_accession	organism	length	global_identity_pct_reported	heme_motif	i_helix_window	record_status	evidence
-UPI00155A06C3	UPI00155A06C3	Vitis riparia / Vitis piasezkii	498	45.5	PFGSGRRGCPG	AGSMDTSATA	UniParc XP_034690251; KAL6339129	user_reported_JSON_not_available
-UPI00155A9E82	UPI00155A9E82	Vitis riparia	494	37.1	PFGSGRRGCPG	AASMDTSATT	UniParc XP_034691214	user_reported_JSON_not_available
-A0A5B7AFN4	UPI0011B2A827	Davidia involucrata	498	43.5	PFGSGRRGCPG	AASMDTSATA	deleted_UniProtKB	user_reported_JSON_not_available
-A0A4S4E4Q8	A0A4S4E4Q8	Camellia sinensis var. sinensis	503	49.3	PFGAGRRGCPG	AASMDTSSTA	active_UniProtKB; AFDB_reported	user_reported_JSON_not_available

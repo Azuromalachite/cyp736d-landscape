@@ -2,7 +2,7 @@ priority	organism	family	data_type	accession	role	source
 P0	Iris domestica	Iridaceae	CDS	OP413819	positive_crosswalk	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
 P0	Iris germanica	Iridaceae	SRA_project	PRJNA739545	positive_control_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
 P0	Iris tectorum	Iridaceae	SRA_project	PRJNA739549	positive_control_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
-P0	Iris dichotoma or Iris domestica	Iridaceae	SRA_project	PRJNA690976	verify_sample_taxonomy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
+P0	Iris dichotoma	Iridaceae	SRA_project	PRJNA690976	verified_ncbi_title_Iris_dichotoma	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
 P0	Iris pallida	Iridaceae	TSA_rhizome	GKDS00000000	candidate_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
 P0	Iris pallida	Iridaceae	TSA_leaf	GKDR00000000	candidate_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
 P0	Iris pallida	Iridaceae	genome	GCA_029216955.1	genomic_validation	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA813844

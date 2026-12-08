@@ -1,12 +1,21 @@
-# C — taxonomic gap mining
+# Workstream C — Targeted Monocot Sequence Resource Inventory & Local BLAST Workflow
 
-All entries in resources.tsv are resource leads verified at publication/project level; none has been downloaded or searched. Sample labels, assembly releases, coverage and actual downloadable proteomes still need checking. SRA BioProject is raw reads, not assembled transcript FASTA. For OneKP select Iridaceae and other Asparagales first using sample taxonomy and peptide/transcript files (https://pmc.ncbi.nlm.nih.gov/articles/PMC6808545/); do not conflate absence in expressed tissue with gene absence.
+## Live NCBI Resource Audit ([`resources_live_audit.json`](resources_live_audit.json))
+Of the **13** literature-backed target resources in [`resources.tsv`](resources.tsv), all **12 / 12** NCBI-hosted records were verified live via [`audit_resources.py`](audit_resources.py) (NCBI E-utilities); **1** external non-NCBI archive is tracked separately:
+- **Verified positive CDS crosswalk (1 / 1):** `OP413819` (*Iris domestica* `IFS` CDS) translates identically to `WYV92565.1` (`531 aa`, SHA-256 `584ee5aa4dda`).
+- **Verified live NCBI TSA (Transcriptome Shotgun Assembly), Assembly, & BioProject records (11 / 11):**
+  - *Iris pallida* TSAs: `GKDS00000000` (rhizome, uid `2474902311`) and `GKDR00000000` (leaf, uid `2474902310`); genome assembly `GCA_029216955.1` (uid `16183171`).
+  - *Iris* RNA-seq / genome BioProjects: `PRJNA739545` (*I. germanica*), `PRJNA739549` (*I. tectorum*), `PRJNA690976` (resolved NCBI title: *Iris dichotoma* Pall.), `PRJDB38638` (*I. domestica*).
+  - Non-Iridaceae Asparagales / monocot controls: `GCF_001876935.1` (*Asparagus officinalis*), `GCA_001263595.1` (*Phalaenopsis equestris*), `GCA_905187595.1` (*Allium cepa*), `PRJEB21674` (OneKP 1,000 Plant Transcriptomes monocots).
+- **External non-NCBI archive (1):** `CRA025616` (CNCB GSA, China National Center for Bioinformation Genome Sequence Archive; tracked externally).
 
-Stage full protein FASTA or assembled transcript nucleotide FASTA, with source manifest containing accession, release, source URL, taxonomy ID, tissue, completeness and checksum. For NCBI assemblies, e.g. `datasets download genome accession GCF_001876935.1 --include protein,genome,gff3 --filename asparagus.zip` (NCBI datasets CLI, inspect contents; not all assemblies have annotation). Start with proteomes; prefer I. pallida rhizome TSA over its ~10 Gb genome for initial mining. TSA master accession denotes a collection, retrieve component contigs via NCBI assembly/TSA download not a single master FASTA. For genomes use splice-aware protein-to-genome mapping (miniprot or exonerate) after protein/translated screen; don't interpret individual TBLASTN HSPs as complete genes.
-
+## Reproduction & Local BLAST+ Execution (Compute Workstation `WS2`)
+Refresh the live NCBI metadata audit (Python 3.10+ stdlib only):
 ```bash
-python3 LANDSCAPE/C/search_dataset.py --target /path/proteins.faa --kind protein --dataset asparagus_GCF_001876935.1 --out results/tax/asparagus_protein --threads 16
-python3 LANDSCAPE/C/search_dataset.py --target /path/rhizome_transcripts.fna --kind nucleotide --dataset iris_pallida_GKDS --out results/tax/pallida_rhizome --threads 16
+python3 LANDSCAPE/C/audit_resources.py --resources LANDSCAPE/C/resources.tsv --out LANDSCAPE/C/resources_live_audit.json
 ```
 
-Search all existing motif-bearing seed records (exact sequence dedup) including anchor, A controls and CYP93C/CYP71F outgroups. Targeted search is permissive (E <= 1e-5), retains all reported HSPs with coordinates/frame/coverage; no motif inclusion filter. If positive control fails, troubleshoot database and thresholds. Candidate transcripts require ORF verification and linkage to source contig; genomic HSPs require exon chaining with strand/phase verification and transcript support. Next use Package B fixed HMM, independent gene tree with CYP736 family/outgroups and alignment sensitivity before subfamily annotation. Score recovery by dataset not by search-hit count; include status and denominators. No-hit is conditional on data/search, not biological absence.
+Local `blastp`/`tblastn` searches remain pending staging of uncompressed target FASTAs and BLAST+ on `WS2`. [`search_dataset.py`](search_dataset.py) streams FASTAs line-by-line (O(1) sequence memory for multi-gigabase assemblies) and bounds `-max_target_seqs` (default `5000`):
+```bash
+python3 LANDSCAPE/C/search_dataset.py --target /path/to/GKDS00000000.fsa_nt --kind nucleotide --dataset Iris_pallida_rhizome_TSA --out results/c_iris_pallida_rhizome --threads 16 --max-target-seqs 5000
+```
