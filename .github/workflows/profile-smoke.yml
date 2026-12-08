@@ -3,8 +3,12 @@ on:
   pull_request:
     paths:
       - 'PROFILE-R01/**'
+      - 'MIN-R01/**'
+      - 'MIN-R02/**'
       - '.github/workflows/profile-smoke.yml'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -18,7 +22,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y hmmer mafft ncbi-blast+
-      - name: Run small fixed and iterative workflow
+      - name: Run small plumbing smoke test (not held-out evaluation)
         run: |
           python3 PROFILE-R01/run_profiles.py --targets MIN-R01/min_r01_curated_seeds.fasta --out /tmp/profile-smoke --threads 2 --iterations 2
           test -s /tmp/profile-smoke/targets.scores.tsv
@@ -29,3 +33,4 @@ jobs:
         with:
           name: profile-smoke
           path: /tmp/profile-smoke/
+          if-no-files-found: ignore

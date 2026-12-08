@@ -12,8 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ANCHOR = ROOT / "MIN-R02/bcifs_wyv92565.fasta"
 MIXED = ROOT / "MIN-R01/min_r01_curated_seeds.fasta"
-CONTROL_IDS = {"YGF80921.1", "XOD31304.1", "WMZ41223.1", "AHN09742.1",
-               "CYP736A107_AHN09742", "CYP736A163_Malus", "CYP736A167_Santalum"}
+CONTROL_PREFIX = "CYP736A"
 
 def read_fasta(path):
     records = []
@@ -25,7 +24,7 @@ def read_fasta(path):
         if not seq or not re.fullmatch("[ACDEFGHIKLMNPQRSTVWYBXZJUO]+", seq):
             raise ValueError(f"invalid ungapped protein sequence: {name}")
         records.append((name, seq))
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line.startswith(">"):
@@ -52,7 +51,7 @@ def dedup(records):
     return list(seen.values()), aliases
 
 def write_fasta(path, records):
-    with path.open("w") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for name, seq in records:
             f.write(f">{name}\n{seq}\n")
 
@@ -65,7 +64,7 @@ def file_sha(path):
 
 def default_controls():
     return [(name, seq) for name, seq in read_fasta(MIXED)
-            if name.split("|")[0] in CONTROL_IDS]
+            if name.split("|")[0].startswith(CONTROL_PREFIX)]
 
 def prepare_seeds(d, non_d, anchor):
     if anchor[1] not in {seq for _, seq in d}:
@@ -87,7 +86,7 @@ def prepare_seeds(d, non_d, anchor):
 
 def parse_tbl(path):
     scores = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         fields = line.split()
@@ -105,7 +104,7 @@ def compare_scores(path, records, tables):
     known = {name for name, _ in records}
     if any(set(scores) - known for scores in maps.values()):
         raise ValueError("unexpected target identifier in search table")
-    with path.open("w") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(["target", "length", "D_evalue", "D_bits",
                          "nonD_evalue", "nonD_bits", "family_evalue", "family_bits",
@@ -114,7 +113,7 @@ def compare_scores(path, records, tables):
             d = maps["D"].get(name, ("", ""))
             n = maps["nonD"].get(name, ("", ""))
             fam = maps["family"].get(name, ("", ""))
-            delta = d[1] - n[1] if d[1] != "" and n[1] != "" else ""
+            delta = round(d[1] - n[1], 1) if d[1] != "" and n[1] != "" else ""
             writer.writerow([name, len(seq), *d, *n, *fam, delta])
 
 def main():
@@ -137,7 +136,10 @@ def main():
         p.error("missing tools: " + ", ".join(missing))
     targets_path = a.targets.resolve()
     targets = read_fasta(targets_path)
-    anchor = read_fasta(ANCHOR)[0]
+    anchor_recs = read_fasta(ANCHOR)
+    if len(anchor_recs) != 1:
+        raise ValueError(f"expected single anchor sequence in {ANCHOR}, found {len(anchor_recs)}")
+    anchor = anchor_recs[0]
     d_raw = read_fasta(a.d_seeds) if a.d_seeds else [anchor]
     n_raw = read_fasta(a.non_d_seeds) if a.non_d_seeds else default_controls()
     d, n, aliases = prepare_seeds(d_raw, n_raw, anchor)
@@ -146,6 +148,7 @@ def main():
     manifest = {"status": "running", "inputs": {},
                 "D_unique": len(d), "nonD_unique": len(n),
                 "D_model_mode": "singleton" if len(d) == 1 else "curated_multiseed_unvalidated",
+                "jackhmmer_mode": "single_anchor_only",
                 "nonD_panel": "user_supplied" if a.non_d_seeds else "CYP736A_only",
                 "target_count": len(targets), "commands": [], "versions": {},
                 "threads": a.threads, "iterations": a.iterations,
@@ -153,13 +156,13 @@ def main():
     for path in [targets_path, ANCHOR, a.d_seeds or ANCHOR, a.non_d_seeds or MIXED]:
         manifest["inputs"][str(path.resolve())] = file_sha(path)
     def flush():
-        (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     def run(args, log):
         args = list(map(str, args))
         entry = {"argv": args, "log": log}
         manifest["commands"].append(entry)
         flush()
-        with (out / log).open("w") as stdout, (out / (log + ".stderr")).open("w") as stderr:
+        with (out / log).open("wb") as stdout, (out / (log + ".stderr")).open("wb") as stderr:
             r = subprocess.run(args, cwd=out, stdout=stdout, stderr=stderr, check=False)
         entry["exit_code"] = r.returncode
         flush()
@@ -167,10 +170,10 @@ def main():
     try:
         for tool in tools:
             flag = "--version" if tool == "mafft" else "-version" if tool in {"makeblastdb", "psiblast"} else "-h"
-            v = subprocess.run([tool, flag], capture_output=True, text=True, check=False)
+            v = subprocess.run([tool, flag], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
             manifest["versions"][tool] = (v.stdout + v.stderr).splitlines()[:5]
         flush()
-        (out / "seed_aliases.json").write_text(json.dumps(aliases, indent=2) + "\n")
+        (out / "seed_aliases.json").write_text(json.dumps(aliases, indent=2) + "\n", encoding="utf-8", newline="\n")
         write_fasta(out / "anchor.faa", [d[0]])
         write_fasta(out / "training_refs.faa", d + n)
         # BLAST and HMMER use first-token target IDs; normalize for consistent reporting.

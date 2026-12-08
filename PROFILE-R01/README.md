@@ -1,19 +1,20 @@
-# Package B — CYP736D profile mining (HMM-R01–04)
+# Package B — `CYP736D` Profile Mining (`HMM-R01`–`HMM-R04`)
 
-## State (2026-12-08)
-This is an executable workflow and a measured audit of the committed 300-hit excerpt, not a completed HMMER/PSI-BLAST search. No full hit FASTA/A3M or database snapshot is tracked, only a summary log. The current repository supplies one sequence-resolved D anchor (WYV92565.1), not a validated multi-seed D alignment. Package A PR #1 is independent; this branch starts from main so it can be reviewed separately.
+## Scope & Status
+Executable HMMER, PSI-BLAST, and jackhmmer workflow plus a verified baseline audit ([`baseline_observed.json`](baseline_observed.json)) of the committed 300-row UniRef100 MMseqs2 excerpt (`MIN-R02/bcifs_mmseqs2.md`). No full 6,947-hit FASTA or database snapshot is tracked in Git. The repository currently supplies a single sequence-resolved `CYP736D` anchor (`BcIFS` / `WYV92565.1`, `MIN-R02/bcifs_wyv92565.fasta`); `D` therefore runs in **singleton mode** until additional verified `CYP736D` sequences are curated.
 
-## Run on WS2
-From repository root, create an environment (or reuse an existing compatible one):
+## Nomenclature Shorthand
+- **`D` (`CYP736D`):** Isoflavone-synthase subfamily anchored by *Iris domestica* `BcIFS` (`WYV92565.1`).
+- **`nonD` (default: `CYP736A`-only):** Four Pfam `PF00067`-validated `CYP736A` control sequences (`CYP736A107_Sorbus`, `CYP736A163_Malus`, `CYP736A167_Santalum`, `CYP736A61_Solanum`) selected from `MIN-R01/min_r01_curated_seeds.fasta`. Note that `CYP736A107_Sorbus` and `CYP736A163_Malus` are closely related Rosaceae paralogs; supply `--non-d-seeds` for balanced `CYP736A/B/C/E` controls. Legume `CYP93C` outgroups in `MIN-R01` are excluded from default training.
+
+## Execution (Compute Workstation `WS2` / Linux CI)
+Install `mafft`, `hmmer`, and `ncbi-blast+`, then run from repository root:
 ```bash
-micromamba create -n cyp-profile -c conda-forge -c bioconda python=3.11 mafft hmmer blast
-micromamba activate cyp-profile
 python3 -m unittest discover -s PROFILE-R01/tests -v
-python3 PROFILE-R01/audit_baseline.py --out results/profile-baseline.json
+python3 PROFILE-R01/audit_baseline.py --input MIN-R02/bcifs_mmseqs2.md --out results/profile-baseline.json
 ```
 
-For the original MMseqs2 hits, provide a FASTA of actual full-length database sequences, preserving UniRef IDs where possible. Do not turn the A3M alignment into full-length FASTA by stripping gaps: insertions and unaligned regions may be missing. Keep database release, export method, ID mapping, original alignment output and target FASTA checksums. The 300-row markdown file cannot substitute for sequence bytes.
-
+Score a full-length protein FASTA (do not reconstruct full-length targets by degapping an A3M alignment, which omits unaligned termini/insertions):
 ```bash
 python3 PROFILE-R01/run_profiles.py \
   --targets /path/to/full_length_hits.faa \
@@ -21,7 +22,7 @@ python3 PROFILE-R01/run_profiles.py \
   --threads 16
 ```
 
-For an independent search against a larger plant proteome or UniRef snapshot, run with a new output directory and its FASTA. For a genuine curated multi-seed D alignment, specify a publication-supported FASTA containing the BcIFS anchor plus validated nonidentical homologs:
+With curated multi-seed `CYP736D` and balanced non-`D` `CYP736` FASTAs:
 ```bash
 python3 PROFILE-R01/run_profiles.py \
   --targets /path/to/plant_proteomes.faa \
@@ -31,17 +32,13 @@ python3 PROFILE-R01/run_profiles.py \
   --threads 32 --iterations 3
 ```
 
-Default control panel is seven records selected explicitly from MIN-R01's CYP736A entries (including an alias); exact duplicate sequences are grouped. It is **A-only**, not an ABC/E panel. The optional non-D FASTA should contain curated A/B/C/E sequences with a separate accession/evidence register; don't infer CYP classification from hit identity. Current MIN-R01 also includes CYP93C and other outgroups, which are excluded from training; the TaCYP71F53 and CtF6H headers conflict with the expected reaction annotations and require separate accession review.
+## Outputs & Interpretation Caveats
+- **Fixed models:** `D.hmm`, `nonD.hmm`, and pooled `family.hmm`, raw HMMER sequence/domain tables (`.tbl`, `.domtbl`), and `targets.scores.tsv` reporting raw bitscore, E-value, and exploratory `D_minus_nonD_bits_diagnostic = D_bits - nonD_bits` (blank if either hit is absent).
+- **Iterative models:** PSI-BLAST (`psiblast.xml` + per-iteration ASCII PSSMs; uses `-in_msa D.aln.faa` when `--d-seeds` provides multiple sequences) and `jackhmmer` (recorded as `jackhmmer_mode: single_anchor_only` in `manifest.json`, always initialized from `anchor.faa`).
+- **Interpretation:** In singleton `D` mode, `D_bits - nonD_bits` compares a 1-sequence profile against a 4-sequence `CYP736A`-only profile (with Rosaceae redundancy) and is exploratory only—not a calibrated classifier. Inspect `.domtbl` coverage and phylogenetic placement before assigning subfamily membership. Full HMMER/BLAST database searches have not yet been executed; local unit tests cover parsers, baseline audit, and seed-deduplication/leakage logic, while `.github/workflows/profile-smoke.yml` validates end-to-end tool plumbing in CI.
 
-## What gets produced
-- D / nonD / family training FASTAs, exact-sequence alias register, MAFFT alignments, fixed HMMs, and raw HMMER sequence/domain outputs.
-- Search against the supplied target FASTA plus separate training-reference scores (not independent validation). Each target has raw bitscore, E-value and a D-minus-nonD diagnostic if both are reported. Missing scores remain missing.
-- PSI-BLAST initialized with the D anchor or the curated D alignment, XML report and per-iteration ASCII PSSM files; jackhmmer single-anchor iterative comparison with checkpoint models/alignments. Both are unconstrained expansion baselines, not classifiers. Preserve all rounds and inspect inclusion drift before using new seeds.
-- Manifest: input hashes, tool versions, actual command lines and exit codes; no output-dir reuse to avoid mixing runs.
-
-## Interpretation
-D with one unique sequence is explicitly a singleton model. The family and nonD models are biased toward A until supplied with broader verified seeds. Raw bit-score differences are exploratory, not calibrated decision thresholds; no automatic positive labels. For a stronger study use held-out clades, leave-one-seed-out validation, length/coverage and domain QC, and phylogenetic placement. Equal identity or strong significance does not imply isoflavone synthase activity.
-PSI-BLAST and jackhmmer inclusion thresholds (1e-5), report thresholds (1e-3) and 3 iterations are starting values, not optimized. Check profile drift with iteration XML, alignments and checkpoints. A fixed HMM is never updated automatically with unverified search hits.
-
-## Task map
-HMM-R01 singleton / multi-seed D model; HMM-R02 competing and pooled family models (A-only default); HMM-R03 score supplied full-length MMseqs2 targets; HMM-R04 iterative PSI-BLAST and jackhmmer. No real search has run in the authoring environment: binaries and outbound DNS unavailable. Unit tests cover parsers and seed logic, not external search integration. 
+## Task Map
+- **`HMM-R01`:** Build fixed singleton (or curated multi-seed) `CYP736D` profile (`D.hmm`).
+- **`HMM-R02`:** Build competing non-`D` (`nonD.hmm`, default `CYP736A`-only) and pooled `CYP736` family (`family.hmm`) profiles with exact-sequence deduplication and train/control leakage guards.
+- **`HMM-R03`:** Score supplied full-length UniRef/MMseqs2 or proteome FASTA targets against all three fixed profiles.
+- **`HMM-R04`:** Run iterative `psiblast` and `jackhmmer` expansion baselines (`E = 1e-3`, inclusion `1e-5`, 3 iterations) with checkpoint/PSSM retention for drift auditing.
