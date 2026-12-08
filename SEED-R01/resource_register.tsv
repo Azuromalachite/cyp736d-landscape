@@ -1,0 +1,7 @@
+organism	resource_type	accession	source
+Iris germanica	SRA BioProject	PRJNA739545	https://doi.org/10.1038/s41467-026-74916-x
+Iris tectorum	SRA BioProject	PRJNA739549	https://doi.org/10.1038/s41467-026-74916-x
+Iris dichotoma or Belamcanda chinensis	SRA BioProject	PRJNA690976	https://doi.org/10.1038/s41467-026-74916-x
+Iris pallida	genome assembly	GCA_029216955.1	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA813844
+Iris pallida	TSA	GKDS00000000	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
+Iris pallida	TSA	GKDR00000000	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
