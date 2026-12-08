@@ -1,0 +1,7 @@
+pdb_id	enzyme	ligand_description	ccd_id	role	chemistry_or_reason	status	source
+2CPP	CYP101A1 P450cam	camphor	CAM	development_control	classical substrate anchoring Tyr96 (verified: CAM.O -> Tyr96.OH = 2.65 Å)	pre_audit_pass	https://www.rcsb.org/structure/2CPP
+6A15	Arabidopsis CYP90B1	cholesterol	CLR	heldout_candidate	plant steroid oxidation (verified: CLR.O1 -> His385.NE2 = 2.88 Å)	pre_audit_pass	https://www.rcsb.org/structure/6A15
+8X3E	Taxus CYP725A4	taxa-4,11-diene	A1L3H	heldout_candidate	plant alternative oxidation chemistry (caveat: R-free=0.311, Fe-SG=2.69 Å, no FE-SG link)	pre_audit_caveats	https://www.rcsb.org/structure/8X3E
+2VE3	Cyanobacterial CYP120A1	retinoic acid	REA	heldout_candidate	extended hydrophobic substrate with polar terminus (verified: REA.O2 -> Gln345.NE2 = 2.80 Å; 2 chains)	pre_audit_pass	https://www.rcsb.org/structure/2VE3
+3G5H	Mycobacterium CYP121A1	cyclo(L-Tyr-L-Tyr)	YTT	heldout_candidate	aromatic oxygenated substrate C-C coupling (verified: YTT.OB -> Asn85.ND2 = 2.97 Å; distal water 2.44 Å)	pre_audit_pass	https://www.rcsb.org/structure/3G5H
+8E83	Medicago CYP93C20	no validated native substrate pose	none	stress_test_only	controversial displaced/tilted heme (41.6/41.3 deg tilt vs 5YLW; audited in STR-R01 and STR-R02)	stress_test_only	https://www.rcsb.org/structure/8E83
