@@ -1,0 +1,14 @@
+priority	organism	family	data_type	accession	role	source
+P0	Iris domestica	Iridaceae	CDS	OP413819	positive_crosswalk	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
+P0	Iris germanica	Iridaceae	SRA_project	PRJNA739545	positive_control_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
+P0	Iris tectorum	Iridaceae	SRA_project	PRJNA739549	positive_control_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
+P0	Iris dichotoma	Iridaceae	SRA_project	PRJNA690976	verified_ncbi_title_Iris_dichotoma	https://pmc.ncbi.nlm.nih.gov/articles/PMC13454174/
+P0	Iris pallida	Iridaceae	TSA_rhizome	GKDS00000000	candidate_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
+P0	Iris pallida	Iridaceae	TSA_leaf	GKDR00000000	candidate_recovery	https://pmc.ncbi.nlm.nih.gov/articles/PMC10565908/
+P0	Iris pallida	Iridaceae	genome	GCA_029216955.1	genomic_validation	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA813844
+P0	Iris domestica	Iridaceae	genome_RNAseq_project	PRJDB38638	genomic_validation	https://www.ncbi.nlm.nih.gov/bioproject/PRJDB38638
+P0	Iris domestica	Iridaceae	GSA_raw_data	CRA025616	genomic_validation	https://doi.org/10.1016/j.cj.2025.10.012
+P0	Asparagus officinalis	Asparagaceae	RefSeq_genome	GCF_001876935.1	outside_Iridaceae	https://www.ncbi.nlm.nih.gov/bioproject/376608
+P0	Phalaenopsis equestris	Orchidaceae	GenBank_genome	GCA_001263595.1	outside_Iridaceae	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA192198
+P1	Allium cepa	Amaryllidaceae	GenBank_genome	GCA_905187595.1	outside_Iridaceae	https://pmc.ncbi.nlm.nih.gov/articles/PMC11865573/
+P1	OneKP monocots	multiple	transcriptome_protein_collection	PRJEB21674	broad_sampling	https://pmc.ncbi.nlm.nih.gov/articles/PMC6808545/

@@ -1,0 +1,7 @@
+position	observed	window_or_segment	status
+222	L	NTRELLTLLGT	published_Lys222_discrepancy
+330	T	EVFMDTLRTPV	matches_published_residue
+456	S	DFRFLSFGSGR	matches_published_residue
+271-288		KQQQQHDREEEEEEGSVV	anchor_segment_not_verified_insertion
+326-331		VFMDTL	I_helix_candidate_window
+456-466		SFGSGRRICIG	heme_loop_motif

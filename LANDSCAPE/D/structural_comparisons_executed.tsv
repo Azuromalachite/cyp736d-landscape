@@ -1,0 +1,10 @@
+comparison	alignment_mode	state_class	ref_file	ref_chain	ref_sha256_prefix	target_file	target_chain	target_sha256_prefix	ref_plddt_filter	target_plddt_filter	direct_seq_id_pct	core_n	core_rmsd_A	I_helix_rmsd_A	proximal_loop_rmsd_A	L_helix_rmsd_A	C_term_rmsd_A
+AF_A0A4S4E4Q8_vs_AF_A0A0G7ZP13	anchor	heme_free_AF_vs_heme_free_AF	AF-A0A4S4E4Q8-F1.cif	A	5aad2215356f	AF-A0A0G7ZP13-F1.cif	A	a313eda6ba3a	70.0	70.0		348	1.632	0.671	0.292		
+AF_A0A4S4E4Q8_vs_AF_A0A0E3SY51	anchor	heme_free_AF_vs_heme_free_AF	AF-A0A4S4E4Q8-F1.cif	A	5aad2215356f	AF-A0A0E3SY51-F1.cif	A	8234b9170b3a	70.0	70.0		363	0.626	0.425	0.306		
+AF_A0A4S4E4Q8_vs_AF_A0A371G8U6	anchor	heme_free_AF_vs_heme_free_AF	AF-A0A4S4E4Q8-F1.cif	A	5aad2215356f	AF-A0A371G8U6-F1.cif	A	74ba48f58da9	70.0	70.0		362	0.513	0.288	0.123		
+AF_A0A4S4E4Q8_vs_AF_A0A072UMR6	anchor	heme_free_AF_vs_heme_free_AF	AF-A0A4S4E4Q8-F1.cif	A	5aad2215356f	AF-A0A072UMR6-F1.cif	A	dc802d833916	70.0	70.0		339	2.019	0.764	0.446		
+AF_A0A072UMR6_vs_PDB_8E83_A_direct	direct	heme_free_AF_vs_heme_only_crystal	AF-A0A072UMR6-F1.cif	A	dc802d833916	pdb_00008e83.cif	A	3f292f147a7c	70.0	none	99.1	126	1.425	1.383	11.304	1.655	1.46
+AF_A0A072UMR6_vs_PDB_8E83_B_direct	direct	heme_free_AF_vs_heme_only_crystal	AF-A0A072UMR6-F1.cif	A	dc802d833916	pdb_00008e83.cif	B	3f292f147a7c	70.0	none	99.3	127	1.522	1.407	11.368	1.684	1.285
+AF_A0A072UMR6_vs_PDB_5YLW_A_direct	direct	heme_free_AF_vs_heme_only_crystal	AF-A0A072UMR6-F1.cif	A	dc802d833916	pdb_00005ylw.cif	A	f78c6f407824	70.0	none	34.7	131	1.909	0.77	1.061	1.369	6.716
+PDB_5YLW_A_vs_PDB_8E83_A_direct	direct	heme_only_crystal_vs_heme_only_crystal	pdb_00005ylw.cif	A	f78c6f407824	pdb_00008e83.cif	A	3f292f147a7c	none	none	35.6	123	3.659	1.911	12.007	1.692	7.575
+PDB_5YLW_A_vs_PDB_8E83_B_direct	direct	heme_only_crystal_vs_heme_only_crystal	pdb_00005ylw.cif	A	f78c6f407824	pdb_00008e83.cif	B	3f292f147a7c	none	none	35.3	128	2.26	1.868	11.494	1.513	7.819

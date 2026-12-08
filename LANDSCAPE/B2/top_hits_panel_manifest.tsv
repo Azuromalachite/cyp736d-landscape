@@ -1,0 +1,11 @@
+id	source_file	resolved_accession	organism	role
+UPI00155A06C3|UPI00155A06C3	SEED-R02/closest_hits.tsv	UPI00155A06C3	Vitis riparia	highest_identity_MMseqs2_hit (49.7%)
+UPI00155A9E82|UPI00155A9E82	SEED-R02/closest_hits.tsv	UPI00155A9E82	Vitis riparia	high_identity_MMseqs2_hit (47.4%)
+A0A5B7AFN4|UPI0011B2A827	SEED-R02/closest_hits.tsv	UPI0011B2A827	Davidia involucrata	deleted_UniProtKB_resolved_via_UniParc (47.4%)
+A0A2G5CBM9|A0A2G5CBM9	SEED-R02/closest_hits.tsv	A0A2G5CBM9	Aquilegia coerulea	high_identity_MMseqs2_hit (47.2%)
+UPI0011D1893F|UPI0011D1893F	SEED-R02/closest_hits.tsv	UPI0011D1893F	Syzygium oleosum	high_identity_MMseqs2_hit (47.0%)
+A0A2P5AAL5|A0A2P5AAL5	SEED-R02/closest_hits.tsv	A0A2P5AAL5	Parasponia andersonii	high_identity_MMseqs2_hit (47.0%)
+A0A4S4E4Q8|A0A4S4E4Q8	SEED-R02/closest_hits.tsv	A0A4S4E4Q8	Camellia sinensis var. sinensis	closest_UniProtKB_eudicot_hit (46.5%)
+A0A5J5C087|A0A5J5C087	SEED-R02/closest_hits.tsv	A0A5J5C087	Nyssa sinensis	high_identity_MMseqs2_hit (46.5%)
+A0A0G7ZNY2|A0A0G7ZNY2	SEED-R02/closest_hits.tsv	A0A0G7ZNY2	Picea glauca	rank_1_by_Evalue_MMseqs2_hit (42.8%)
+A0A0G7ZP13|Picea_glauca_CYP736B6_Ser	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZP13	Picea glauca	sole_natural_preheme_Ser_control_in_UniProt_CYP736
