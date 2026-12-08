@@ -1,10 +1,10 @@
-accession	record_type	reported_rank_in_table	identity_pct	query_coverage_pct	evalue	alignment_length	provenance_status
-UPI00155A06C3	uniparc	12	49.7	91.3	6.80e-139	472	pending
-UPI00155A9E82	uniparc	18	47.4	93.8	1.74e-138	485	pending
-A0A5B7AFN4	uniprotkb	121	47.4	91.5	4.34e-135	472	pending
-A0A2G5CBM9	uniprotkb	155	47.2	91.9	2.83e-134	473	pending
-UPI0011D1893F	uniparc	25	47.0	91.1	6.08e-138	473	pending
-A0A2P5AAL5	uniprotkb	72	47.0	92.3	2.60e-136	478	pending
-A0A4S4E4Q8	uniprotkb	15	46.5	94.5	1.27e-138	494	pending
-A0A5J5C087	uniprotkb	187	46.5	94.5	7.24e-134	484	pending
-A0A0G7ZNY2	uniprotkb	1	42.8	94.7	5.79e-146	489	pending
+accession	record_type	reported_rank_in_table	identity_pct	query_coverage_pct	evalue	alignment_length	provenance_status	resolved_accession	length_aa	sequence_sha256_prefix	primary_organism
+UPI00155A06C3	uniparc	12	49.7	91.3	6.80e-139	472	resolved	UPI00155A06C3	498	57fee1aa	Vitis riparia
+UPI00155A9E82	uniparc	18	47.4	93.8	1.74e-138	485	resolved	UPI00155A9E82	494	b23aac29	Vitis riparia
+A0A5B7AFN4	uniprotkb	121	47.4	91.5	4.34e-135	472	resolved_via_uniparc	UPI0011B2A827	498	6b8581e8	Davidia involucrata
+A0A2G5CBM9	uniprotkb	155	47.2	91.9	2.83e-134	473	resolved	A0A2G5CBM9	479	2f447bec	Aquilegia coerulea
+UPI0011D1893F	uniparc	25	47.0	91.1	6.08e-138	473	resolved	UPI0011D1893F	520	b88cd133	Syzygium oleosum
+A0A2P5AAL5	uniprotkb	72	47.0	92.3	2.60e-136	478	resolved	A0A2P5AAL5	506	d65ca153	Parasponia andersonii
+A0A4S4E4Q8	uniprotkb	15	46.5	94.5	1.27e-138	494	resolved	A0A4S4E4Q8	503	2e600e19	Camellia sinensis var. sinensis
+A0A5J5C087	uniprotkb	187	46.5	94.5	7.24e-134	484	resolved	A0A5J5C087	499	9da070ba	Nyssa sinensis
+A0A0G7ZNY2	uniprotkb	1	42.8	94.7	5.79e-146	489	resolved	A0A0G7ZNY2	505	c431236f	Picea glauca

@@ -1,38 +1,31 @@
-# Package A — seed and provenance audit (2026-12-08)
+# Package A — Seed and Provenance Audit (`SEED-R01` / `SEED-R02`)
 
 ## Status
-SEED-R01: literature register established; one local protein sequence; accession crosswalk and remaining exact sequences unresolved.
-SEED-R02: committed top-300 table audited; database provenance retrieval blocked in current environment. No new functional assignments.
+- **`SEED-R01` (Seed Register):** Literature register established in [`seed_register.tsv`](seed_register.tsv) and [`resource_register.tsv`](resource_register.tsv) for *Iris domestica* (formerly *Belamcanda chinensis*) isoflavone synthase (`BcIFS`, subfamily `CYP736D`), *Iris germanica* (`IgIFS` / `IgCYP736D1`), and *Iris tectorum* (`ItIFS`). The **`OP413819` CDS ↔ `WYV92565.1` crosswalk is verified (`100%` exact SHA-256 match)**; `IgIFS`, `ItIFS`, and `IgCYP736D1` remain pending publisher-supplement sequence extraction.
+- **`SEED-R02` (Hit Provenance):** Executed [`SEED-R02/fetch_provenance.py`](../SEED-R02/fetch_provenance.py) against live NCBI, UniProtKB, and UniParc APIs (**12 / 12 manifest records resolved, 0 retrieval/parse failures**: 1 local anchor file `WYV92565.1_local` + 2 live NCBI records `WYV92565.1` and `OP413819` + 9 live UniProtKB/UniParc hit records). Full machine-readable output is archived in [`SEED-R02/provenance_summary.json`](../SEED-R02/provenance_summary.json) and tabulated in [`SEED-R02/closest_hits.tsv`](../SEED-R02/closest_hits.tsv).
 
-## Evidence
-- Zhao et al. 2026, [Nature Communications](https://doi.org/10.1038/s41467-026-74916-x), Fig. 2c, Supplementary Figs. 4, 13, 70 and Data availability. The paper identifies Bch12G003021 as BcIFS and lists nucleotide accession OP413819 for IFS. It reports homologous IFSs from three Iridaceae species and genistein from BcIFS assays. The local WYV92565.1 sequence (531 aa per MIN-R01) is the anchor, not yet independently matched to the OP413819 CDS translation.
-- Akashi et al. 2026, [Plant and Cell Physiology](https://doi.org/10.1093/pcp/pcag151), abstract and [supplementary data landing page](https://academic.oup.com/pcp/advance-article/doi/10.1093/pcp/pcag151/9005862). Functional screening identified I. germanica CYP736D1 and detected 2-hydroxyisoflavanone. Its sequence and accession were not recovered from accessible text. Compare it with IgIFS by exact sequence and source clone, not by name.
-- The paper's BcIFS and Akashi enzyme differ in reported substrate/product profiles; do not collapse functional observations even if sequence aliases eventually match.
-- The three species' BioProjects are recorded in resource_register.tsv; a BioProject is not a protein accession. Zhao's data availability uses ambiguous wording for PRJNA690976; verify organism at sample level.
+## Verified Crosswalk & Literature Evidence
+- **Zhao et al. (2026), [Nature Communications](https://doi.org/10.1038/s41467-026-74916-x):** NCBI nucleotide accession **`OP413819`** (*Iris domestica* isoflavone synthase `IFS` mRNA, complete CDS) contains a single CDS (`1..1596`) with `/protein_id="WYV92565.1"` whose 531-aa translation matches local `MIN-R02/bcifs_wyv92565.fasta` identically (`sha256 = 584ee5aa4dda`, 0 differences; grouped as a 3-record exact-sequence group with `WYV92565.1_local` and live NCBI `WYV92565.1` in `provenance_summary.json`).
+- **Residue-numbering verification (`L222` vs. `K222`):** Both `OP413819` and `WYV92565.1` carry **`Leu222` (`L`)**, **`Thr330` (`T`)**, and **`Ser456` (`S`)** (axial `Cys464` in `SFGSGRRICIG`), whereas Zhao et al. (Supplementary Fig. 72) cite catalytic triad residues `Lys222`, `Thr330`, and `Ser456`. Nearby lysines in `WYV92565.1` sit at `Lys209`, `Lys216`, `Lys238`, and `Lys247`. Do not map `Lys222` onto position 222 without verifying the source construct numbering from Supplementary Fig. 72.
+- **Akashi et al. (2026), [Plant and Cell Physiology](https://doi.org/10.1093/pcp/pcag151):** Functional screening identified *Iris germanica* `CYP736D1` producing 2-hydroxyisoflavanone. Its sequence is not yet deposited in UniProtKB or NCBI Protein and remains tracked as `sequence_pending_external_supplement` without conflating it with `BcIFS` or `IgIFS`.
 
-## Baseline audit
-MIN-R02/bcifs_mmseqs2.md is an API job log plus a 300-row excerpt sorted by significance, not a full global all-sequence alignment. It reports 6,947 parsed UniRef100 A3M hits, but the full JSON/A3M and exact database release are not tracked. The maximum reported identity in the visible 300 rows is 49.7% (rank 12). Two entries tie at 47.4%, followed by 47.2%, two at 47.0%, and two at 46.5%. The top significance row (A0A0G7ZNY2) has 42.8% identity. Include this row as a comparison.
-Equal rounded identity is not evidence of identical sequences: UPI00155A9E82 and A0A5B7AFN4 have different reported coverage and alignment length. Resolve by sequence hash and source cross-references. Camellia assignment is user-reported, not independently verified.
-The local seed collection is mixed CYP families and includes duplicate records (e.g. AHN09742.1 and its UniProt equivalent). Do not train a D-specific HMM from that entire file.
+## Executed Provenance Audit of 9 Registered UniRef100 Hits
+`MIN-R02/bcifs_mmseqs2.md` contains the top 300 UniRef100 MMseqs2 hits (out of 6,947 parsed from `uniref.a3m`) ranked by E-value. Live resolution of the 9 registered hits in [`SEED-R02/closest_hits.tsv`](../SEED-R02/closest_hits.tsv) (covering rank #1 by E-value plus the highest-identity hits at `46.5%–49.7%` in the 300-row excerpt; all 9 are uncharacterized TrEMBL/UniParc entries without biochemical assays) established:
+- **Zero exact-sequence duplicates among the 9 hits:** All 9 targets have distinct SHA-256 hashes (lengths `479–520 aa`), proving that tied rounded MMseqs2 identities (`47.4%`, `47.0%`, `46.5%`) represent distinct proteins from distinct taxa.
+- **Obsolete UniProtKB resolution:** `A0A5B7AFN4` is deleted/inactive in UniProtKB and resolves via `extraAttributes.uniParcId` to **`UPI0011B2A827`** (*Davidia involucrata*, 498 aa).
+- **Taxonomic distribution (0 monocots among the 9 audited hits):** 8 hits are eudicots (*Vitis riparia* ×2 [with *V. piasezkii* also linked on `UPI00155A06C3`], *Davidia involucrata*, *Aquilegia coerulea*, *Syzygium oleosum*, *Parasponia andersonii*, *Camellia sinensis var. sinensis*, *Nyssa sinensis*) and rank #1 by E-value (`A0A0G7ZNY2`, `42.8%`) is a conifer (*Picea glauca*). Note that E-value ranks 2–11 and remaining `>=45%` hits outside these 9 rows were not individually fetched here.
+- **Seed panel on `main`:** `MIN-R01/min_r01_curated_seeds.fasta` holds 8 Pfam `PF00067` (Cytochrome P450)-validated unique sequences; `BcIFS` (`WYV92565.1`) remains the sole verified `CYP736D` sequence anchor.
 
-## Next run (WS2 or internet-enabled machine)
-From repo root, run:
+## Reproduction
+Requires Python 3.10+ (stdlib only), outbound HTTPS access (NCBI/UniProt), and local `MIN-R02/bcifs_wyv92565.fasta`. From repository root:
 ```bash
-python3 SEED-R02/fetch_provenance.py --out results/package-a
+python3 SEED-R02/fetch_provenance.py --out results/package-a --write-summary SEED-R02/provenance_summary.json
 ```
-Fetches direct UniParc/UniProtKB JSON for the registered hits and NCBI protein FASTA / GenBank nucleotide record. Preserves raw responses, URLs, timestamp, status, raw and sequence SHA256, complete UniParc cross-reference payloads and duplicate sequence groups. Does not overwrite existing MIN-R01/MIN-R02.
-For the nucleotide record, inspect CDS /protein_id and /translation; require exact match to the local BcIFS anchor before promoting the crosswalk. If multiple CDSs occur, document the selected feature and coordinates.
-Download the Nature source data and supplement 70, and Akashi supplementary ZIP from the publisher; extract machine-readable sequences or contact authors if only an alignment image exists. Verify translations against deposited clones and retain untrimmed sequence and construct details. Never infer missing residues from a figure.
-Audit release metadata, original search settings, whether exact self hits were suppressed, and recompute identity/coverage on full-length recovered targets. A negative annotation query is not evidence of gene absence.
 
-## Release gate for Package B
-- [ ] OP413819 CDS crosswalk to WYV92565.1 verified
-- [ ] Independent publication-supported IgIFS/ItIFS/CYP736D1 sequences recovered or explicit unavailability recorded
-- [ ] Exact-sequence duplicates grouped, assay provenance preserved
-- [ ] At least two distinct validated CYP736D sequences for an exploratory profile; with fewer, use single-anchor search, not a validated subfamily classifier
-- [ ] Top-hit source organisms and record status resolved, or retained as explicit unresolved candidates
-- [ ] Full hit export archived with database snapshot and search parameters
-Use non-D CYP736 sequences as competitive controls, not confirmed functional negatives. Train/test separation must group identical and closely related sequences.
-
-## Limitations
-Direct NCBI and UniProt pages/API endpoints were inaccessible to the browser; container network DNS resolution failed. No new accession sequence or cross-reference has been independently fetched. The register distinguishes paper-backed evidence from available sequence bytes. The retrieval script is provided for execution, not a completed provenance result. No HMM training or phylogeny performed.
+## Release Gate for Package B (`PROFILE-R01`)
+- [x] `OP413819` CDS crosswalk to `WYV92565.1` verified (`exact_match = True`, `L222 / T330 / S456`)
+- [ ] Independent publication-supported `IgIFS` / `ItIFS` / `IgCYP736D1` sequences recovered from publisher supplements
+- [x] Exact-sequence duplicates verified across all resolved records (`0` among the 9 audited hits; `OP413819` grouped as `WYV92565.1` CDS alias in `provenance_summary.json`; all 9 hits verified as uncharacterized database entries without biochemical assays)
+- [ ] At least two distinct validated `CYP736D` sequences for a multi-seed profile (singleton mode required until additional *Iris* sequences are recovered)
+- [x] Registered top-9 hit source organisms, active/deleted status, `uniParcId` links, and SHA-256 hashes resolved (`0` failures)
+- [ ] Full 6,947-hit FASTA export archived with database snapshot
