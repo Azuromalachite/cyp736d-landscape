@@ -1,0 +1,12 @@
+# C — taxonomic gap mining
+
+All entries in resources.tsv are resource leads verified at publication/project level; none has been downloaded or searched. Sample labels, assembly releases, coverage and actual downloadable proteomes still need checking. SRA BioProject is raw reads, not assembled transcript FASTA. For OneKP select Iridaceae and other Asparagales first using sample taxonomy and peptide/transcript files (https://pmc.ncbi.nlm.nih.gov/articles/PMC6808545/); do not conflate absence in expressed tissue with gene absence.
+
+Stage full protein FASTA or assembled transcript nucleotide FASTA, with source manifest containing accession, release, source URL, taxonomy ID, tissue, completeness and checksum. For NCBI assemblies, e.g. `datasets download genome accession GCF_001876935.1 --include protein,genome,gff3 --filename asparagus.zip` (NCBI datasets CLI, inspect contents; not all assemblies have annotation). Start with proteomes; prefer I. pallida rhizome TSA over its ~10 Gb genome for initial mining. TSA master accession denotes a collection, retrieve component contigs via NCBI assembly/TSA download not a single master FASTA. For genomes use splice-aware protein-to-genome mapping (miniprot or exonerate) after protein/translated screen; don't interpret individual TBLASTN HSPs as complete genes.
+
+```bash
+python3 LANDSCAPE/C/search_dataset.py --target /path/proteins.faa --kind protein --dataset asparagus_GCF_001876935.1 --out results/tax/asparagus_protein --threads 16
+python3 LANDSCAPE/C/search_dataset.py --target /path/rhizome_transcripts.fna --kind nucleotide --dataset iris_pallida_GKDS --out results/tax/pallida_rhizome --threads 16
+```
+
+Search all existing motif-bearing seed records (exact sequence dedup) including anchor, A controls and CYP93C/CYP71F outgroups. Targeted search is permissive (E <= 1e-5), retains all reported HSPs with coordinates/frame/coverage; no motif inclusion filter. If positive control fails, troubleshoot database and thresholds. Candidate transcripts require ORF verification and linkage to source contig; genomic HSPs require exon chaining with strand/phase verification and transcript support. Next use Package B fixed HMM, independent gene tree with CYP736 family/outgroups and alignment sensitivity before subfamily annotation. Score recovery by dataset not by search-hit count; include status and denominators. No-hit is conditional on data/search, not biological absence.
