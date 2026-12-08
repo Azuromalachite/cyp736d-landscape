@@ -1,0 +1,20 @@
+field	type	description
+model_id	string	Unique receptor preparation and structure provenance link
+pose_id	string	Unique ligand pose and run provenance link
+cofactor_state	enum	apo ferric other declared hypothetical_compound_I
+protein_accession	string	Source sequence accession and version
+chain	string	Coordinate chain identifier
+model_residue_id	string	Coordinate residue number including insertion code
+anchor_position	integer_or_null	Verified BcIFS mapping or null
+protein_residue	string	Observed model residue name
+protein_atom	string_or_null	Named atom or defined group/centroid
+ligand_id	string	Ligand stereochemistry and atom-map provenance
+ligand_atom	string	Mapped atom name or defined group/centroid
+interaction_type	string	Hbond candidate nonpolar aromatic cation_pi clash heme reactive_geometry
+distance_A	float_or_null	Measured distance in coordinates
+angle_deg	float_or_null	Angle with definition in geometry_definition
+geometry_definition	string	Atom ordering or centroid geometry and screening threshold
+evidence_tag	enum	E1 E2 M1 M2 H U
+confidence	string	Model pLDDT/local uncertainty or experimental metadata
+method_version	string	Detection method and version
+notes	string	Missing H ambiguous mapping or alternative pose notes
