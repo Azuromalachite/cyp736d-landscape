@@ -4,5 +4,7 @@ structures/
 *.pdb
 *.pdb.gz
 _batch_meta.json
+pdb_p450_hem_entries.json
+pdb_p450_metadata.json
 __pycache__/
 *.pyc

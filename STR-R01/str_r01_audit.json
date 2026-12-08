@@ -1,7 +1,8 @@
 [
   {
     "pdb_id": "1DT6",
-    "resolution_A": "3.0",
+    "resolution_A": 3.0,
+    "r_free": 0.313,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:SM502",
@@ -14,81 +15,142 @@
         "chain": "A",
         "hem_seq": "501",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 33.67,
         "med_hem_b": 35.31,
         "med_chain_ca_b": 54.24,
-        "fe_out_of_n4_plane_A": 0.165,
+        "fe_out_of_n4_plane_signed_A": -0.165,
+        "fe_sg_tilt_deg": 3.0,
+        "heme_loop_angle_deg": 80.3,
+        "heme_lhelix_angle_deg": 71.3,
         "proximal_cys": {
           "chain": "A",
           "res_id": "432",
           "fe_sg_dist_A": 2.461,
-          "sg_b": 45.77
+          "sg_occ": 1.0,
+          "sg_b": 45.77,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [],
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "HIS365.NE2(A)",
+            "comp": "HIS",
+            "seq": "365",
+            "atom": "NE2",
+            "partner": "His365.NE2",
             "dist_A": 3.0
           },
           {
             "heme_atom": "O1A",
-            "partner": "ARG430.O(A)",
+            "comp": "ARG",
+            "seq": "430",
+            "atom": "O",
+            "partner": "Arg430.O",
             "dist_A": 3.34
           },
           {
             "heme_atom": "O1D",
-            "partner": "ARG124.NH1(A)",
+            "comp": "ARG",
+            "seq": "124",
+            "atom": "NH1",
+            "partner": "Arg124.NH1",
             "dist_A": 3.09
           },
           {
             "heme_atom": "O1D",
-            "partner": "TRP120.NE1(A)",
+            "comp": "TRP",
+            "seq": "120",
+            "atom": "NE1",
+            "partner": "Trp120.NE1",
             "dist_A": 3.5
           },
           {
             "heme_atom": "O2A",
-            "partner": "SER426.OG(A)",
+            "comp": "SER",
+            "seq": "426",
+            "atom": "OG",
+            "partner": "Ser426.OG",
             "dist_A": 2.54
           },
           {
             "heme_atom": "O2A",
-            "partner": "HIS365.NE2(A)",
+            "comp": "HIS",
+            "seq": "365",
+            "atom": "NE2",
+            "partner": "His365.NE2",
             "dist_A": 3.02
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG430.O(A)",
+            "comp": "ARG",
+            "seq": "430",
+            "atom": "O",
+            "partner": "Arg430.O",
             "dist_A": 3.03
           },
           {
             "heme_atom": "O2A",
-            "partner": "ASN362.OD1(A)",
+            "comp": "ASN",
+            "seq": "362",
+            "atom": "OD1",
+            "partner": "Asn362.OD1",
             "dist_A": 3.45
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG430.NE(A)",
+            "comp": "ARG",
+            "seq": "430",
+            "atom": "NE",
+            "partner": "Arg430.NE",
             "dist_A": 2.68
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG430.NH2(A)",
+            "comp": "ARG",
+            "seq": "430",
+            "atom": "NH2",
+            "partner": "Arg430.NH2",
             "dist_A": 2.89
           },
           {
             "heme_atom": "O2D",
-            "partner": "ILE112.O(A)",
+            "comp": "ILE",
+            "seq": "112",
+            "atom": "O",
+            "partner": "Ile112.O",
             "dist_A": 3.34
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Lys418.NZ",
+            "so4_atom": "SO4 505(A).O1",
+            "dist_A": 2.6
+          }
+        ],
+        "proximal_arg_to_propionate": [
+          {
+            "residue": "Arg430",
+            "arg_atom": "NE",
+            "heme_atom": "O2D",
+            "min_dist_A": 2.68
+          }
+        ],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 0.472,
+          "fe_displacement_A": 0.35,
+          "heme_normal_tilt_deg": 4.2
+        }
       }
     ],
     "chain_A_vs_B": null
   },
   {
     "pdb_id": "4G46",
-    "resolution_A": "1.52",
+    "resolution_A": 1.52,
+    "r_free": 0.17201,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:SO4402",
@@ -102,15 +164,22 @@
         "chain": "A",
         "hem_seq": "401",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 6.24,
         "med_hem_b": 5.73,
-        "med_chain_ca_b": 7.61,
-        "fe_out_of_n4_plane_A": 0.19,
+        "med_chain_ca_b": 7.6,
+        "fe_out_of_n4_plane_signed_A": 0.19,
+        "fe_sg_tilt_deg": 7.0,
+        "heme_loop_angle_deg": 89.8,
+        "heme_lhelix_angle_deg": 77.0,
         "proximal_cys": {
           "chain": "A",
           "res_id": "345",
           "fe_sg_dist_A": 2.288,
-          "sg_b": 7.39
+          "sg_occ": 1.0,
+          "sg_b": 7.39,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -126,37 +195,121 @@
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG286.NH2(A)",
+            "comp": "ARG",
+            "seq": "286",
+            "atom": "NH2",
+            "partner": "Arg286.NH2",
             "dist_A": 2.78
           },
           {
             "heme_atom": "O1D",
-            "partner": "HIS343.ND1(A)",
+            "comp": "HIS",
+            "seq": "343",
+            "atom": "ND1",
+            "partner": "His343.ND1",
             "dist_A": 2.96
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG286.NH1(A)",
+            "comp": "ARG",
+            "seq": "286",
+            "atom": "NH1",
+            "partner": "Arg286.NH1",
             "dist_A": 2.89
           },
           {
             "heme_atom": "O2D",
-            "partner": "HIS343.ND1(A)",
+            "comp": "HIS",
+            "seq": "343",
+            "atom": "ND1",
+            "partner": "His343.ND1",
             "dist_A": 2.97
           },
           {
             "heme_atom": "O2D",
-            "partner": "MET62.SD(A)",
+            "comp": "MET",
+            "seq": "62",
+            "atom": "SD",
+            "partner": "Met62.SD",
             "dist_A": 3.42
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O3",
+            "dist_A": 2.46
+          },
+          {
+            "protein_atom": "Thr333.N",
+            "so4_atom": "SO4 402(A).O3",
+            "dist_A": 2.73
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O1",
+            "dist_A": 3.02
+          },
+          {
+            "protein_atom": "His343.NE2",
+            "so4_atom": "SO4 404(A).O4",
+            "dist_A": 3.07
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).S",
+            "dist_A": 3.14
+          },
+          {
+            "protein_atom": "Pro330.O",
+            "so4_atom": "SO4 402(A).O4",
+            "dist_A": 3.19
+          },
+          {
+            "protein_atom": "Thr333.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.23
+          },
+          {
+            "protein_atom": "Ser334.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.23
+          },
+          {
+            "protein_atom": "Asn331.O",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.3
+          },
+          {
+            "protein_atom": "Pro332.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.42
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.46
+          },
+          {
+            "protein_atom": "Thr333.N",
+            "so4_atom": "SO4 402(A).S",
+            "dist_A": 3.48
+          }
+        ],
+        "proximal_arg_to_propionate": [],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 0.402,
+          "fe_displacement_A": 0.22,
+          "heme_normal_tilt_deg": 3.3
+        }
       }
     ],
     "chain_A_vs_B": null
   },
   {
     "pdb_id": "4G47",
-    "resolution_A": "1.34",
+    "resolution_A": 1.34,
+    "r_free": 0.17703,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:SO4402",
@@ -170,15 +323,22 @@
         "chain": "A",
         "hem_seq": "401",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 8.65,
         "med_hem_b": 8.58,
-        "med_chain_ca_b": 10.14,
-        "fe_out_of_n4_plane_A": 0.201,
+        "med_chain_ca_b": 10.12,
+        "fe_out_of_n4_plane_signed_A": 0.201,
+        "fe_sg_tilt_deg": 7.8,
+        "heme_loop_angle_deg": 89.2,
+        "heme_lhelix_angle_deg": 76.1,
         "proximal_cys": {
           "chain": "A",
           "res_id": "345",
           "fe_sg_dist_A": 2.352,
-          "sg_b": 9.8
+          "sg_occ": 1.0,
+          "sg_b": 9.8,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -203,37 +363,121 @@
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG286.NH2(A)",
+            "comp": "ARG",
+            "seq": "286",
+            "atom": "NH2",
+            "partner": "Arg286.NH2",
             "dist_A": 2.75
           },
           {
             "heme_atom": "O1D",
-            "partner": "HIS343.ND1(A)",
+            "comp": "HIS",
+            "seq": "343",
+            "atom": "ND1",
+            "partner": "His343.ND1",
             "dist_A": 2.79
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG286.NH1(A)",
+            "comp": "ARG",
+            "seq": "286",
+            "atom": "NH1",
+            "partner": "Arg286.NH1",
             "dist_A": 2.87
           },
           {
             "heme_atom": "O2D",
-            "partner": "HIS343.ND1(A)",
+            "comp": "HIS",
+            "seq": "343",
+            "atom": "ND1",
+            "partner": "His343.ND1",
             "dist_A": 3.26
           },
           {
             "heme_atom": "O2D",
-            "partner": "MET62.SD(A)",
+            "comp": "MET",
+            "seq": "62",
+            "atom": "SD",
+            "partner": "Met62.SD",
             "dist_A": 3.35
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O3",
+            "dist_A": 2.53
+          },
+          {
+            "protein_atom": "Thr333.N",
+            "so4_atom": "SO4 402(A).O3",
+            "dist_A": 3.02
+          },
+          {
+            "protein_atom": "His343.NE2",
+            "so4_atom": "SO4 404(A).O4",
+            "dist_A": 3.05
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O1",
+            "dist_A": 3.2
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).S",
+            "dist_A": 3.21
+          },
+          {
+            "protein_atom": "Pro330.O",
+            "so4_atom": "SO4 402(A).O4",
+            "dist_A": 3.22
+          },
+          {
+            "protein_atom": "Thr333.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.26
+          },
+          {
+            "protein_atom": "Ser334.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.27
+          },
+          {
+            "protein_atom": "Asn331.O",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.29
+          },
+          {
+            "protein_atom": "Pro332.N",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.37
+          },
+          {
+            "protein_atom": "His343.NE2",
+            "so4_atom": "SO4 404(A).O3",
+            "dist_A": 3.48
+          },
+          {
+            "protein_atom": "Thr333.OG1",
+            "so4_atom": "SO4 402(A).O2",
+            "dist_A": 3.51
+          }
+        ],
+        "proximal_arg_to_propionate": [],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 0.395,
+          "fe_displacement_A": 0.22,
+          "heme_normal_tilt_deg": 3.6
+        }
       }
     ],
     "chain_A_vs_B": null
   },
   {
     "pdb_id": "5YLW",
-    "resolution_A": "1.70",
+    "resolution_A": 1.7,
+    "r_free": 0.16817,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:MN502"
@@ -243,15 +487,22 @@
         "chain": "A",
         "hem_seq": "501",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 6.55,
         "med_hem_b": 6.23,
-        "med_chain_ca_b": 12.07,
-        "fe_out_of_n4_plane_A": 0.238,
+        "med_chain_ca_b": 12.06,
+        "fe_out_of_n4_plane_signed_A": 0.238,
+        "fe_sg_tilt_deg": 5.7,
+        "heme_loop_angle_deg": 86.2,
+        "heme_lhelix_angle_deg": 75.3,
         "proximal_cys": {
           "chain": "A",
           "res_id": "437",
           "fe_sg_dist_A": 2.343,
-          "sg_b": 6.71
+          "sg_occ": 1.0,
+          "sg_b": 6.71,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -267,87 +518,147 @@
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG369.NH2(A)",
+            "comp": "ARG",
+            "seq": "369",
+            "atom": "NH2",
+            "partner": "Arg369.NH2",
             "dist_A": 2.81
           },
           {
             "heme_atom": "O1A",
-            "partner": "SER432.N(A)",
+            "comp": "SER",
+            "seq": "432",
+            "atom": "N",
+            "partner": "Ser432.N",
             "dist_A": 3.39
           },
           {
             "heme_atom": "O1A",
-            "partner": "SER432.O(A)",
+            "comp": "SER",
+            "seq": "432",
+            "atom": "O",
+            "partner": "Ser432.O",
             "dist_A": 3.48
           },
           {
             "heme_atom": "O1D",
-            "partner": "ARG124.NH1(A)",
+            "comp": "ARG",
+            "seq": "124",
+            "atom": "NH1",
+            "partner": "Arg124.NH1",
             "dist_A": 2.86
           },
           {
             "heme_atom": "O1D",
-            "partner": "TRP120.NE1(A)",
+            "comp": "TRP",
+            "seq": "120",
+            "atom": "NE1",
+            "partner": "Trp120.NE1",
             "dist_A": 2.95
           },
           {
             "heme_atom": "O1D",
-            "partner": "MET111.O(A)",
+            "comp": "MET",
+            "seq": "111",
+            "atom": "O",
+            "partner": "Met111.O",
             "dist_A": 3.47
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG369.NE(A)",
+            "comp": "ARG",
+            "seq": "369",
+            "atom": "NE",
+            "partner": "Arg369.NE",
             "dist_A": 2.88
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG95.NH2(A)",
+            "comp": "ARG",
+            "seq": "95",
+            "atom": "NH2",
+            "partner": "Arg95.NH2",
             "dist_A": 2.89
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG95.NH1(A)",
+            "comp": "ARG",
+            "seq": "95",
+            "atom": "NH1",
+            "partner": "Arg95.NH1",
             "dist_A": 2.98
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG369.NH2(A)",
+            "comp": "ARG",
+            "seq": "369",
+            "atom": "NH2",
+            "partner": "Arg369.NH2",
             "dist_A": 3.49
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG435.NE(A)",
+            "comp": "ARG",
+            "seq": "435",
+            "atom": "NE",
+            "partner": "Arg435.NE",
             "dist_A": 2.83
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG95.NH2(A)",
+            "comp": "ARG",
+            "seq": "95",
+            "atom": "NH2",
+            "partner": "Arg95.NH2",
             "dist_A": 2.86
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG435.NH2(A)",
+            "comp": "ARG",
+            "seq": "435",
+            "atom": "NH2",
+            "partner": "Arg435.NH2",
             "dist_A": 3.44
           },
           {
             "heme_atom": "O2D",
-            "partner": "ARG95.NE(A)",
+            "comp": "ARG",
+            "seq": "95",
+            "atom": "NE",
+            "partner": "Arg95.NE",
             "dist_A": 3.45
           },
           {
             "heme_atom": "O2D",
-            "partner": "MET111.O(A)",
+            "comp": "MET",
+            "seq": "111",
+            "atom": "O",
+            "partner": "Met111.O",
             "dist_A": 3.49
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [],
+        "proximal_arg_to_propionate": [
+          {
+            "residue": "Arg435",
+            "arg_atom": "NE",
+            "heme_atom": "O2D",
+            "min_dist_A": 2.83
+          }
+        ],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 0.0,
+          "fe_displacement_A": 0.0,
+          "heme_normal_tilt_deg": 0.0
+        }
       }
     ],
     "chain_A_vs_B": null
   },
   {
     "pdb_id": "7TEF",
-    "resolution_A": "1.9800",
+    "resolution_A": 1.98,
+    "r_free": 0.2134,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:BTB502",
@@ -362,15 +673,22 @@
         "chain": "A",
         "hem_seq": "501",
         "fe_occ": 1.0,
+        "fe_has_altloc": true,
         "fe_b": 17.56,
         "med_hem_b": 18.56,
         "med_chain_ca_b": 21.21,
-        "fe_out_of_n4_plane_A": 0.083,
+        "fe_out_of_n4_plane_signed_A": 0.083,
+        "fe_sg_tilt_deg": 4.2,
+        "heme_loop_angle_deg": 89.9,
+        "heme_lhelix_angle_deg": 85.0,
         "proximal_cys": {
           "chain": "A",
           "res_id": "394",
           "fe_sg_dist_A": 2.394,
-          "sg_b": 18.16
+          "sg_occ": 1.0,
+          "sg_b": 18.16,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -404,42 +722,129 @@
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG326.NH2(A)",
+            "comp": "ARG",
+            "seq": "326",
+            "atom": "NH2",
+            "partner": "Arg326.NH2",
             "dist_A": 2.59
           },
           {
             "heme_atom": "O1A",
-            "partner": "GLN72.NE2(A)",
+            "comp": "GLN",
+            "seq": "72",
+            "atom": "NE2",
+            "partner": "Gln72.NE2",
             "dist_A": 3.5
           },
           {
             "heme_atom": "O1D",
-            "partner": "GLN72.NE2(A)",
+            "comp": "GLN",
+            "seq": "72",
+            "atom": "NE2",
+            "partner": "Gln72.NE2",
             "dist_A": 3.08
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG326.NH1(A)",
+            "comp": "ARG",
+            "seq": "326",
+            "atom": "NH1",
+            "partner": "Arg326.NH1",
             "dist_A": 2.76
           },
           {
             "heme_atom": "O2A",
-            "partner": "GLN72.NE2(A)",
+            "comp": "GLN",
+            "seq": "72",
+            "atom": "NE2",
+            "partner": "Gln72.NE2",
             "dist_A": 3.14
           },
           {
             "heme_atom": "O2A",
-            "partner": "ARG326.NH2(A)",
+            "comp": "ARG",
+            "seq": "326",
+            "atom": "NH2",
+            "partner": "Arg326.NH2",
             "dist_A": 3.33
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Gly390.N",
+            "so4_atom": "SO4 503(A).O2",
+            "dist_A": 2.69
+          },
+          {
+            "protein_atom": "Arg381.NH2",
+            "so4_atom": "SO4 503(A).O2",
+            "dist_A": 2.77
+          },
+          {
+            "protein_atom": "Trp382.NE1",
+            "so4_atom": "SO4 504(A).O2",
+            "dist_A": 2.79
+          },
+          {
+            "protein_atom": "Arg393.NE",
+            "so4_atom": "SO4 503(A).O1",
+            "dist_A": 2.95
+          },
+          {
+            "protein_atom": "Arg381.NE",
+            "so4_atom": "SO4 503(A).O3",
+            "dist_A": 3.3
+          },
+          {
+            "protein_atom": "Arg381.NE",
+            "so4_atom": "SO4 503(A).O2",
+            "dist_A": 3.41
+          },
+          {
+            "protein_atom": "Arg381.NH2",
+            "so4_atom": "SO4 503(A).S",
+            "dist_A": 3.68
+          },
+          {
+            "protein_atom": "Arg381.NH2",
+            "so4_atom": "SO4 503(A).O3",
+            "dist_A": 3.69
+          },
+          {
+            "protein_atom": "Gly388.O",
+            "so4_atom": "SO4 503(A).O1",
+            "dist_A": 3.7
+          },
+          {
+            "protein_atom": "Arg393.NE",
+            "so4_atom": "SO4 503(A).O4",
+            "dist_A": 3.78
+          },
+          {
+            "protein_atom": "Trp382.NE1",
+            "so4_atom": "SO4 504(A).S",
+            "dist_A": 3.81
+          },
+          {
+            "protein_atom": "Gly390.N",
+            "so4_atom": "SO4 503(A).S",
+            "dist_A": 3.83
+          }
+        ],
+        "proximal_arg_to_propionate": [],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 0.616,
+          "fe_displacement_A": 0.21,
+          "heme_normal_tilt_deg": 6.9
+        }
       }
     ],
     "chain_A_vs_B": null
   },
   {
     "pdb_id": "8E83",
-    "resolution_A": "2.0",
+    "resolution_A": 2.0,
+    "r_free": 0.2277,
     "method": "X-RAY DIFFRACTION",
     "non_hem_ligands": [
       "A:SO4601",
@@ -454,15 +859,22 @@
         "chain": "A",
         "hem_seq": "600",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 22.8,
         "med_hem_b": 21.25,
         "med_chain_ca_b": 28.69,
-        "fe_out_of_n4_plane_A": 0.087,
+        "fe_out_of_n4_plane_signed_A": -0.087,
+        "fe_sg_tilt_deg": 2.8,
+        "heme_loop_angle_deg": 52.9,
+        "heme_lhelix_angle_deg": 50.4,
         "proximal_cys": {
           "chain": "A",
           "res_id": "449",
           "fe_sg_dist_A": 2.561,
-          "sg_b": 19.2618
+          "sg_occ": 1.0,
+          "sg_b": 19.26,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -472,35 +884,129 @@
             "atom": "O",
             "dist_A": 2.507,
             "occ": 1.0,
-            "b": 27.65409
+            "b": 27.65
           }
         ],
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG433.NH1(A)",
+            "comp": "ARG",
+            "seq": "433",
+            "atom": "NH1",
+            "partner": "Arg433.NH1",
             "dist_A": 2.75
           },
           {
             "heme_atom": "O1D",
-            "partner": "ARG446.NH1(A)",
+            "comp": "ARG",
+            "seq": "446",
+            "atom": "NH1",
+            "partner": "Arg446.NH1",
             "dist_A": 2.65
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Arg447.NE",
+            "so4_atom": "SO4 601(A).O4",
+            "dist_A": 2.72
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(A).O3",
+            "dist_A": 2.76
+          },
+          {
+            "protein_atom": "Gly445.N",
+            "so4_atom": "SO4 601(A).O2",
+            "dist_A": 2.83
+          },
+          {
+            "protein_atom": "Arg446.N",
+            "so4_atom": "SO4 601(A).O1",
+            "dist_A": 2.97
+          },
+          {
+            "protein_atom": "Arg447.N",
+            "so4_atom": "SO4 601(A).O4",
+            "dist_A": 3.01
+          },
+          {
+            "protein_atom": "Arg447.NH2",
+            "so4_atom": "SO4 601(A).O3",
+            "dist_A": 3.12
+          },
+          {
+            "protein_atom": "Arg447.NH2",
+            "so4_atom": "SO4 601(A).O2",
+            "dist_A": 3.23
+          },
+          {
+            "protein_atom": "Gly445.N",
+            "so4_atom": "SO4 601(A).O1",
+            "dist_A": 3.28
+          },
+          {
+            "protein_atom": "Ser444.N",
+            "so4_atom": "SO4 601(A).O2",
+            "dist_A": 3.32
+          },
+          {
+            "protein_atom": "Arg446.N",
+            "so4_atom": "SO4 601(A).O4",
+            "dist_A": 3.38
+          },
+          {
+            "protein_atom": "Ser444.N",
+            "so4_atom": "SO4 601(A).O1",
+            "dist_A": 3.39
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(A).O2",
+            "dist_A": 3.42
+          }
+        ],
+        "proximal_arg_to_propionate": [
+          {
+            "residue": "Arg433",
+            "arg_atom": "NH1",
+            "heme_atom": "O1A",
+            "min_dist_A": 2.75
+          },
+          {
+            "residue": "Arg446",
+            "arg_atom": "NH1",
+            "heme_atom": "O1D",
+            "min_dist_A": 2.65
+          }
+        ],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 3.738,
+          "fe_displacement_A": 3.56,
+          "heme_normal_tilt_deg": 41.6
+        }
       },
       {
         "chain": "B",
         "hem_seq": "600",
         "fe_occ": 1.0,
+        "fe_has_altloc": false,
         "fe_b": 34.58,
         "med_hem_b": 31.78,
         "med_chain_ca_b": 44.62,
-        "fe_out_of_n4_plane_A": 0.08,
+        "fe_out_of_n4_plane_signed_A": -0.08,
+        "fe_sg_tilt_deg": 2.5,
+        "heme_loop_angle_deg": 54.2,
+        "heme_lhelix_angle_deg": 49.9,
         "proximal_cys": {
           "chain": "B",
           "res_id": "449",
           "fe_sg_dist_A": 2.622,
-          "sg_b": 33.12941
+          "sg_occ": 1.0,
+          "sg_b": 33.13,
+          "has_altloc": false,
+          "has_fe_sg_struct_conn": true
         },
         "distal_contacts_lt_4_5A": [
           {
@@ -510,31 +1016,124 @@
             "atom": "O",
             "dist_A": 2.468,
             "occ": 1.0,
-            "b": 32.99039
+            "b": 32.99
           }
         ],
         "propionate_contacts_le_3_5A": [
           {
             "heme_atom": "O1A",
-            "partner": "ARG433.NH1(B)",
+            "comp": "ARG",
+            "seq": "433",
+            "atom": "NH1",
+            "partner": "Arg433.NH1",
             "dist_A": 2.47
           },
           {
             "heme_atom": "O1D",
-            "partner": "LEU440.N(B)",
+            "comp": "LEU",
+            "seq": "440",
+            "atom": "N",
+            "partner": "Leu440.N",
             "dist_A": 3.18
           },
           {
             "heme_atom": "O1D",
-            "partner": "LEU439.N(B)",
+            "comp": "LEU",
+            "seq": "439",
+            "atom": "N",
+            "partner": "Leu439.N",
             "dist_A": 3.25
           },
           {
             "heme_atom": "O2D",
-            "partner": "LEU439.N(B)",
+            "comp": "LEU",
+            "seq": "439",
+            "atom": "N",
+            "partner": "Leu439.N",
             "dist_A": 2.93
           }
-        ]
+        ],
+        "proximal_so4_contacts_le_4_0A": [
+          {
+            "protein_atom": "Arg447.NE",
+            "so4_atom": "SO4 601(B).O2",
+            "dist_A": 2.63
+          },
+          {
+            "protein_atom": "Arg447.NH2",
+            "so4_atom": "SO4 601(B).O1",
+            "dist_A": 2.9
+          },
+          {
+            "protein_atom": "Arg446.NH1",
+            "so4_atom": "SO4 601(B).O3",
+            "dist_A": 3.08
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(B).O3",
+            "dist_A": 3.1
+          },
+          {
+            "protein_atom": "Arg447.N",
+            "so4_atom": "SO4 601(B).O2",
+            "dist_A": 3.11
+          },
+          {
+            "protein_atom": "Gly445.N",
+            "so4_atom": "SO4 601(B).O4",
+            "dist_A": 3.22
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(B).O1",
+            "dist_A": 3.26
+          },
+          {
+            "protein_atom": "Arg446.N",
+            "so4_atom": "SO4 601(B).O3",
+            "dist_A": 3.35
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(B).O4",
+            "dist_A": 3.43
+          },
+          {
+            "protein_atom": "Gly443.N",
+            "so4_atom": "SO4 601(B).S",
+            "dist_A": 3.44
+          },
+          {
+            "protein_atom": "Arg447.NH2",
+            "so4_atom": "SO4 601(B).O2",
+            "dist_A": 3.45
+          },
+          {
+            "protein_atom": "Arg447.NE",
+            "so4_atom": "SO4 601(B).O1",
+            "dist_A": 3.54
+          }
+        ],
+        "proximal_arg_to_propionate": [
+          {
+            "residue": "Arg433",
+            "arg_atom": "NH1",
+            "heme_atom": "O1A",
+            "min_dist_A": 2.47
+          },
+          {
+            "residue": "Arg446",
+            "arg_atom": "NH1",
+            "heme_atom": "O1D",
+            "min_dist_A": 5.49
+          }
+        ],
+        "vs_5ylw_core": {
+          "core_16ca_rmsd_A": 3.735,
+          "fe_displacement_A": 3.46,
+          "heme_normal_tilt_deg": 41.3
+        }
       }
     ],
     "chain_A_vs_B": {

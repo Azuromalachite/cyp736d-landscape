@@ -1,17 +1,12 @@
-[*] Reading sequence from file: C:\Users\user\Documents\antigravity\intelligent-mendel\cyp_atlas\MIN-R02\bcifs_wyv92565.fasta
-[*] Sequence is in FASTA format
-[*] Search method: MMseqs2 (ColabFold API)
-[*] Submitting sequence (531 residues) to ColabFold MMseqs2 API...
-[*] Ticket ID generated: 5mT_57YyTyX_cHfFCdRk8XxVnMehI8ekZK3KUg
-[*] Polling server for completion...
-.................
-[*] Job finished successfully!
-[*] Downloading and extracting MSA files...
-[*] Parsed 6947 hits from uniref.a3m
-[*] JSON results successfully saved to: C:\Users\user\Documents\antigravity\intelligent-mendel\cyp_atlas\MIN-R02\bcifs_mmseqs2.json
+# BcIFS (WYV92565.1) UniRef100 MMseqs2 Homology Search
 
-### Top 300 Sequence Homologues (MMseqs2)
-| Target ID | Q-Cov | E-value | Seq Identity(%) | Aln Length |
+- **Query:** WYV92565.1 (*Iris domestica* BcIFS / CYP736D, 531 aa)
+- **Method:** ColabFold MMseqs2 API against UniRef100 (uniref.a3m)
+- **Total hits parsed:** 6,947 (top 300 ranked by E-value shown below; note that WYV92565.1 itself post-dates this UniRef100 snapshot)
+
+## Top 300 Sequence Homologs (MMseqs2, Ranked by E-value)
+
+| Target ID | Q-Cov | E-value | Seq Identity (%) | Aln Length |
 |---|---|---|---|---|
 | UniRef100_A0A0G7ZNY2 | 94.7% | 5.79e-146 | 42.8% | 489 |
 | UniRef100_UPI0012F4C175 | 96.2% | 1.45e-142 | 43.5% | 497 |
