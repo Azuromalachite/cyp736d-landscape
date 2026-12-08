@@ -1,0 +1,13 @@
+atom_label	ccd_nar_atom_name	ring_or_group	chemical_role	catalytic_relevance	present_in_liquiritigenin
+O1	O1	C-ring (chromanone ether)	ring ether oxygen	H-bond acceptor; defines C2/O1 stereochemical orientation	yes
+C2	C2	C-ring (2S stereocenter)	chiral benzylic methine carbon	B-ring migration origin; (2S) configuration sets distal orientation	yes
+H2	H2	C-ring (attached to C2)	C2-H hydrogen	alternative oxidation/desaturation site (flavone formation)	yes
+C3	C3	C-ring methylene	prochiral methylene carbon	primary proposed H-abstraction site for 1,2-aryl migration	yes
+H3_proR	H31	C-ring (attached to C3)	pro-R hydrogen at C3	track distance/angle to ferryl oxo in hypothetical Compound I models	yes
+H3_proS	H32	C-ring (attached to C3)	pro-S hydrogen at C3	track distance/angle to ferryl oxo in hypothetical Compound I models	yes
+C4	C4	C-ring carbonyl carbon	ketone carbonyl	conjugated with A-ring; intramolecular H-bond acceptor with O5-H	yes
+O4	O4	C-ring carbonyl oxygen	H-bond acceptor	candidate polar anchor (H1)	yes
+O5	O5	A-ring 5-hydroxyl	H-bond donor/acceptor	discriminates naringenin vs. liquiritigenin (H1)	no
+O7	O7	A-ring 7-hydroxyl	H-bond donor/acceptor	A-ring polar anchor	yes
+C1_prime	C1'	B-ring ipso carbon	aryl carbon attached to C2	migrating bond center during 2 -> 3 aryl shift	yes
+O4_prime	O4'	B-ring 4'-hydroxyl	phenolic H-bond donor/acceptor	B-ring orientation anchor and electronic activator for aryl migration	yes

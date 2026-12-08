@@ -1,13 +1,13 @@
 id	priority	dependency	deliverable	status
-ACT-R01	P0	none	Published docking and mutagenesis evidence register	proposed
-ACT-R02	P0	R01	Accession construct residue crosswalk	proposed
-ACT-R03	P0	R02	Heme-state-qualified receptor ensemble and QC	proposed
+ACT-R01	P0	none	Published docking and mutagenesis evidence register (OP413819/2CPP verified; Suppl Fig 72 pending publisher access)	partial_pending_supplement
+ACT-R02	P0	none	Accession crosswalk (OP413819 <-> WYV92565.1) and (2S)-naringenin atom map (ACT/act_r01_r02_crosswalk.md, naringenin_atom_map.tsv); construct numbering deferred to ACT-R01	completed_accession_and_atom_map
+ACT-R03	P0	R01,R02	Heme-state-qualified receptor ensemble and QC	proposed
 ACT-R04	P0	R03	Pocket and SRS architecture inventory	proposed
 ACT-R05	P0	R03,R04	Benchmark and pose ensemble including alternatives	proposed
 ACT-R06	P0	R05	Atom-resolved contact atlas and robustness	proposed
 ACT-R07	P0	R05,R06	Competing reaction geometry audit	proposed
 ACT-R08	P1	R05,R07	Matched substrate comparison versus product data	proposed
 ACT-R09	P1	R04	Channel bottleneck sensitivity	proposed
-ACT-R10	P1	R06,PR2,PR3	Comparative active site and contact conservation	proposed
+ACT-R10	P1	R06	Comparative active site and contact conservation (consuming PROFILE-R01 and LANDSCAPE/B2-D outputs)	proposed
 ACT-R11	P1	R07,R10	Mutagenesis interpretation and discriminating hypotheses	proposed
 ACT-R12	P2	R07,R08	Replicated ensemble dynamics if justified	proposed
