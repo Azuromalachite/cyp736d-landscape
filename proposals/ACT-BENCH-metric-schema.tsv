@@ -1,0 +1,23 @@
+field	type	definition
+case_id	string	Frozen benchmark target and chain
+arm	string	Holo redock apo crossdock blind cofold predicted receptor dock or stress
+method_version	string	Pinned release and weights
+run_id	string	Receptor ligand parameters hardware seed manifest
+pose_rank	integer_or_null	Method-native rank or null for failure
+run_status	enum	completed failed ineligible not_run
+failure_reason	string_or_null	Preparation sampling ranking validity or other; multiple flags allowed
+ligand_heavy_rmsd_A	float_or_null	Symmetry-aware RMSD after receptor fit only
+contact_precision	float_or_null	Matched contacts / predicted contacts
+contact_recall	float_or_null	Matched contacts / reference contacts
+contact_f1	float_or_null	Harmonic mean when defined
+native_anchor_contact_recovered	boolean_or_null	Predeclared contact e.g. Tyr96 carbonyl
+pb_physical_valid	boolean_or_null	Applicable chemical and physical checks excluding RMSD
+heme_integrity_pass	boolean_or_null	Independent heme-specific QC
+fe_s_A	float_or_null	Axial cysteine sulfur to iron
+delta_fe_s_A	float_or_null	Change from pre-preparation or experimental reference declared
+heme_rmsd_A	float_or_null	Porphyrin heavy atom RMSD in receptor frame
+reactive_atom_fe_A	float_or_null	Predeclared substrate atom to Fe
+distal_side_valid	boolean_or_null	Signed position relative to heme and axial cysteine
+near_native_and_valid	boolean_or_null	RMSD <=2 A and physical and heme checks pass
+walltime_s	float_or_null	Elapsed time per run not per pose unless declared
+notes	string	Missing fields and exceptions with reasons

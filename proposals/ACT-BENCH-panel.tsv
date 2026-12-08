@@ -1,0 +1,7 @@
+pdb_id	enzyme	ligand_description	role	chemistry_or_reason	status	source
+2CPP	CYP101A1 P450cam	camphor	development_control	classical substrate anchoring Tyr96	entry_verified_coordinate_QC_pending	https://www.rcsb.org/structure/2CPP
+6A15	Arabidopsis CYP90B1	cholesterol	heldout_candidate	plant steroid oxidation	entry_verified_coordinate_QC_pending	https://www.rcsb.org/structure/6A15
+8X3E	Taxus CYP725A4	taxa-4,11-diene	heldout_candidate	plant alternative oxidation chemistry	entry_verified_coordinate_QC_pending	https://www.rcsb.org/structure/8X3E
+2VE3	cyanobacterial CYP120A1	retinoic acid	heldout_candidate	extended hydrophobic substrate with polar terminus	entry_verified_coordinate_QC_pending	https://www.rcsb.org/structure/2VE3
+3G5H	CYP121A1	cyclo(L-Tyr-L-Tyr)	heldout_candidate	aromatic oxygenated substrate C-C coupling	entry_verified_coordinate_QC_pending	https://www.rcsb.org/structure/3G5H
+8E83	plant CYP93C	no validated native substrate pose for benchmark	stress_test_only	controversial heme configuration	review_prior_STR_R01_audit	https://www.rcsb.org/structure/8E83
