@@ -5,201 +5,293 @@
       "accession": "A0A068Q6L2",
       "id": "C7317_PRUMU",
       "organism": "Prunus mume",
+      "genes": [
+        "CYP736A117"
+      ],
       "length": 518,
       "reviewed": true,
-      "name": "Cytochrome P450 736A117"
+      "name": "Cytochrome P450 736A117",
+      "has_heme_motif": true
     },
     {
       "accession": "H2DH18",
       "id": "C7A12_PANGI",
       "organism": "Panax ginseng",
+      "genes": [],
       "length": 500,
       "reviewed": true,
-      "name": "Cytochrome P450 CYP736A12"
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A3S9H6G7",
       "id": "A0A3S9H6G7_PANGI",
       "organism": "Panax ginseng",
+      "genes": [
+        "CYP736A225"
+      ],
       "length": 505,
       "reviewed": false,
-      "name": "Cytochrome P450 CYP736A225"
+      "name": "Cytochrome P450 CYP736A225",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A3S9H6H7",
       "id": "A0A3S9H6H7_PANGI",
       "organism": "Panax ginseng",
+      "genes": [
+        "CYP736A226"
+      ],
       "length": 504,
       "reviewed": false,
-      "name": "Cytochrome P450 CYP736A226"
-    },
-    {
-      "accession": "A0A022Q7W7",
-      "id": "A0A022Q7W7_ERYGU",
-      "organism": "Erythranthe guttata",
-      "length": 505,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A022QUV2",
-      "id": "A0A022QUV2_ERYGU",
-      "organism": "Erythranthe guttata",
-      "length": 502,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A0E3SY51",
-      "id": "A0A0E3SY51_MALDO",
-      "organism": "Malus domestica",
-      "length": 499,
-      "reviewed": false,
-      "name": "Cytochrome P450 736A163"
-    },
-    {
-      "accession": "A0A0E3X4Z4",
-      "id": "A0A0E3X4Z4_MALDO",
-      "organism": "Malus domestica",
-      "length": 499,
-      "reviewed": false,
-      "name": "Cytochrome P450 736A163"
-    },
-    {
-      "accession": "A0A0N9XF29",
-      "id": "A0A0N9XF29_LOTJA",
-      "organism": "Lotus japonicus",
-      "length": 507,
-      "reviewed": false,
-      "name": "Cytochrome P450"
-    },
-    {
-      "accession": "A0A0R0IG49",
-      "id": "A0A0R0IG49_SOYBN",
-      "organism": "Glycine max",
-      "length": 511,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1J6HXN5",
-      "id": "A0A1J6HXN5_NICAT",
-      "organism": "Nicotiana attenuata",
-      "length": 477,
-      "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
-    },
-    {
-      "accession": "A0A1J6IDQ3",
-      "id": "A0A1J6IDQ3_NICAT",
-      "organism": "Nicotiana attenuata",
-      "length": 496,
-      "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
+      "name": "Cytochrome P450 CYP736A226",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1J6ITF3",
       "id": "A0A1J6ITF3_NICAT",
       "organism": "Nicotiana attenuata",
+      "genes": [
+        "C7A12_7"
+      ],
       "length": 499,
       "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
-    },
-    {
-      "accession": "A0A1J6IUP6",
-      "id": "A0A1J6IUP6_NICAT",
-      "organism": "Nicotiana attenuata",
-      "length": 476,
-      "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
+      "name": "Cytochrome p450 cyp736a12",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1J6KAK4",
       "id": "A0A1J6KAK4_NICAT",
       "organism": "Nicotiana attenuata",
+      "genes": [
+        "C7A12_8"
+      ],
       "length": 495,
       "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
-    },
-    {
-      "accession": "A0A1J6KD66",
-      "id": "A0A1J6KD66_NICAT",
-      "organism": "Nicotiana attenuata",
-      "length": 501,
-      "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
+      "name": "Cytochrome p450 cyp736a12",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1J6KDV4",
       "id": "A0A1J6KDV4_NICAT",
       "organism": "Nicotiana attenuata",
+      "genes": [
+        "C7A12_10"
+      ],
       "length": 318,
       "reviewed": false,
-      "name": "Cytochrome p450 cyp736a12"
-    },
-    {
-      "accession": "A0A1S2Z0Q4",
-      "id": "A0A1S2Z0Q4_CICAR",
-      "organism": "Cicer arietinum",
-      "length": 504,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1S3DZ03",
-      "id": "A0A1S3DZ03_CICAR",
-      "organism": "Cicer arietinum",
-      "length": 514,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1S3DZ68",
-      "id": "A0A1S3DZ68_CICAR",
-      "organism": "Cicer arietinum",
-      "length": 510,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1S3E013",
-      "id": "A0A1S3E013_CICAR",
-      "organism": "Cicer arietinum",
-      "length": 512,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1S3UUS6",
-      "id": "A0A1S3UUS6_VIGRR",
-      "organism": "Vigna radiata var. radiata",
-      "length": 509,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
-    },
-    {
-      "accession": "A0A1S3UY03",
-      "id": "A0A1S3UY03_VIGRR",
-      "organism": "Vigna radiata var. radiata",
-      "length": 512,
-      "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
+      "name": "Cytochrome p450 cyp736a12",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1S3UY27",
       "id": "A0A1S3UY27_VIGRR",
       "organism": "Vigna radiata var. radiata",
+      "genes": [
+        "LOC106769744"
+      ],
       "length": 511,
       "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12"
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
     },
     {
-      "accession": "A0A1S3VF41",
-      "id": "A0A1S3VF41_VIGRR",
+      "accession": "A0A1S3VRJ4",
+      "id": "A0A1S3VRJ4_VIGRR",
       "organism": "Vigna radiata var. radiata",
-      "length": 513,
+      "genes": [
+        "LOC106777258"
+      ],
+      "length": 497,
       "reviewed": false,
-      "name": "Cytochrome P450 CYP736A12-like"
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A1S4DLV9",
+      "id": "A0A1S4DLV9_TOBAC",
+      "organism": "Nicotiana tabacum",
+      "genes": [
+        "LOC107830972"
+      ],
+      "length": 488,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A1U8I8C8",
+      "id": "A0A1U8I8C8_GOSHI",
+      "organism": "Gossypium hirsutum",
+      "genes": [
+        "LOC107892022"
+      ],
+      "length": 493,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A1U8K4U2",
+      "id": "A0A1U8K4U2_GOSHI",
+      "organism": "Gossypium hirsutum",
+      "genes": [
+        "LOC107913468"
+      ],
+      "length": 507,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A1U8KHK9",
+      "id": "A0A1U8KHK9_GOSHI",
+      "organism": "Gossypium hirsutum",
+      "genes": [
+        "LOC107917048"
+      ],
+      "length": 519,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A1U8KHP8",
+      "id": "A0A1U8KHP8_GOSHI",
+      "organism": "Gossypium hirsutum",
+      "genes": [
+        "LOC107917095"
+      ],
+      "length": 519,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2G2YQG8",
+      "id": "A0A2G2YQG8_CAPAN",
+      "organism": "Capsicum annuum",
+      "genes": [],
+      "length": 366,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like",
+      "has_heme_motif": false
+    },
+    {
+      "accession": "A0A2G2YQP6",
+      "id": "A0A2G2YQP6_CAPAN",
+      "organism": "Capsicum annuum",
+      "genes": [],
+      "length": 507,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2I0H1D9",
+      "id": "A0A2I0H1D9_PUNGR",
+      "organism": "Punica granatum",
+      "genes": [],
+      "length": 281,
+      "reviewed": false,
+      "name": "Cytochrome P450 CYP736A12-like",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYS8",
+      "id": "A0A2S1XYS8_9FABA",
+      "organism": "Trifolium isthmocarpum",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYU1",
+      "id": "A0A2S1XYU1_9FABA",
+      "organism": "Trifolium montanum subsp. montanum",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYU2",
+      "id": "A0A2S1XYU2_9FABA",
+      "organism": "Trifolium nigrescens subsp. petrisavii",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYV5",
+      "id": "A0A2S1XYV5_9FABA",
+      "organism": "Trifolium nigrescens subsp. nigrescens",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 501,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYW4",
+      "id": "A0A2S1XYW4_TRIRP",
+      "organism": "Trifolium repens",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYX5",
+      "id": "A0A2S1XYX5_TRIRP",
+      "organism": "Trifolium repens",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYY5",
+      "id": "A0A2S1XYY5_TRIRP",
+      "organism": "Trifolium repens",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
+    },
+    {
+      "accession": "A0A2S1XYY8",
+      "id": "A0A2S1XYY8_TRIRP",
+      "organism": "Trifolium repens",
+      "genes": [
+        "CYP736A187"
+      ],
+      "length": 500,
+      "reviewed": false,
+      "name": "Cytochrome P450 736A187",
+      "has_heme_motif": true
     }
   ],
   "CYP93C_family": [
@@ -207,220 +299,304 @@
       "accession": "Q9SWR5",
       "id": "C93C1_SOYBN",
       "organism": "Glycine max",
+      "genes": [
+        "IFS2"
+      ],
       "length": 521,
       "reviewed": true,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "Q9SXS3",
       "id": "C93C2_GLYEC",
       "organism": "Glycyrrhiza echinata",
+      "genes": [
+        "CYP93C2"
+      ],
       "length": 523,
       "reviewed": true,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "G4XV71",
       "id": "C93C2_GLYUR",
       "organism": "Glycyrrhiza uralensis",
+      "genes": [
+        "CYP93C2"
+      ],
       "length": 523,
       "reviewed": true,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "Q49BZ0",
       "id": "Q49BZ0_MEDTR",
       "organism": "Medicago truncatula",
+      "genes": [],
       "length": 522,
       "reviewed": false,
-      "name": "Isoflavone synthase 1"
+      "name": "Isoflavone synthase 1",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A371EB20",
       "id": "A0A371EB20_MUCPR",
       "organism": "Mucuna pruriens",
+      "genes": [
+        "CYP93C2"
+      ],
       "length": 526,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1S3UCA3",
       "id": "A0A1S3UCA3_VIGRR",
       "organism": "Vigna radiata var. radiata",
+      "genes": [
+        "LOC106763981"
+      ],
       "length": 522,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1S3W0M8",
       "id": "A0A1S3W0M8_VIGRR",
       "organism": "Vigna radiata var. radiata",
+      "genes": [
+        "LOC106780381"
+      ],
       "length": 521,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A444ZWH8",
       "id": "A0A444ZWH8_ARAHY",
       "organism": "Arachis hypogaea",
+      "genes": [],
       "length": 524,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A977SPV5",
       "id": "A0A977SPV5_9FABA",
       "organism": "Neustanthus phaseoloides",
+      "genes": [
+        "2-HIS/IFS"
+      ],
       "length": 521,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0ABU6S9F6",
       "id": "A0ABU6S9F6_9FABA",
       "organism": "Stylosanthes scabra",
+      "genes": [],
       "length": 520,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A5LGW8",
       "id": "A5LGW8_LOTJA",
       "organism": "Lotus japonicus",
+      "genes": [
+        "IFS2"
+      ],
       "length": 522,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A8B8KN96",
       "id": "A0A8B8KN96_ABRPR",
       "organism": "Abrus precatorius",
+      "genes": [
+        "LOC113857513"
+      ],
       "length": 524,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0ABU6QUS9",
       "id": "A0ABU6QUS9_9FABA",
       "organism": "Stylosanthes scabra",
+      "genes": [],
       "length": 525,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A977SPV3",
       "id": "A0A977SPV3_PUEML",
       "organism": "Pueraria montana var. lobata",
+      "genes": [
+        "2-HIS/IFS"
+      ],
       "length": 521,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase"
+      "name": "2-hydroxyisoflavanone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A1S3VUW3",
       "id": "A0A1S3VUW3_VIGRR",
       "organism": "Vigna radiata var. radiata",
+      "genes": [
+        "LOC106778701"
+      ],
       "length": 324,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase-like"
+      "name": "2-hydroxyisoflavanone synthase-like",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A8B8KWU5",
       "id": "A0A8B8KWU5_ABRPR",
       "organism": "Abrus precatorius",
+      "genes": [
+        "LOC113859872"
+      ],
       "length": 524,
       "reviewed": false,
-      "name": "2-hydroxyisoflavanone synthase-like"
+      "name": "2-hydroxyisoflavanone synthase-like",
+      "has_heme_motif": true
     },
     {
       "accession": "Q7XAU5",
       "id": "Q7XAU5_PEA",
       "organism": "Pisum sativum",
+      "genes": [
+        "CYP93C18"
+      ],
       "length": 524,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A3Q7K757",
       "id": "A0A3Q7K757_CICAR",
       "organism": "Cicer arietinum",
+      "genes": [
+        "CYP93C3"
+      ],
       "length": 524,
       "reviewed": false,
-      "name": "Isoflavone synthase precursor"
+      "name": "Isoflavone synthase precursor",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A445DQV2",
       "id": "A0A445DQV2_ARAHY",
       "organism": "Arachis hypogaea",
+      "genes": [],
       "length": 454,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0A9D4VN24",
       "id": "A0A9D4VN24_PEA",
       "organism": "Pisum sativum",
+      "genes": [],
       "length": 524,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0AAN9MC90",
       "id": "A0AAN9MC90_PHACN",
       "organism": "Phaseolus coccineus",
+      "genes": [],
       "length": 521,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0AAN9MXZ1",
       "id": "A0AAN9MXZ1_CANGL",
       "organism": "Canavalia gladiata",
+      "genes": [],
       "length": 523,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0AAN9XPD7",
       "id": "A0AAN9XPD7_PSOTE",
       "organism": "Psophocarpus tetragonolobus",
+      "genes": [],
       "length": 521,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0AAV1B9X2",
       "id": "A0AAV1B9X2_VICFA",
       "organism": "Vicia faba",
+      "genes": [],
       "length": 524,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     },
     {
       "accession": "A0AAV1WST2",
       "id": "A0AAV1WST2_LUPLU",
       "organism": "Lupinus luteus",
+      "genes": [],
       "length": 520,
       "reviewed": false,
-      "name": "Isoflavone synthase"
+      "name": "Isoflavone synthase",
+      "has_heme_motif": true
     }
   ],
-  "CYP71F53_Beta": [
+  "Triticum_CYP71F": [],
+  "Carthamus_P450": [
     {
-      "accession": "A0A0J8BE80",
-      "id": "A0A0J8BE80_BETVV",
-      "organism": "Beta vulgaris subsp. vulgaris",
-      "length": 637,
+      "accession": "A0A2H4UXV9",
+      "id": "A0A2H4UXV9_CARTI",
+      "organism": "Carthamus tinctorius",
+      "genes": [],
+      "length": 275,
       "reviewed": false,
-      "name": "Lon N-terminal domain-containing protein"
+      "name": "C4H1",
+      "has_heme_motif": false
     },
     {
-      "accession": "A0A0J8BC00",
-      "id": "A0A0J8BC00_BETVV",
-      "organism": "Beta vulgaris subsp. vulgaris",
-      "length": 358,
+      "accession": "I3RMR5",
+      "id": "I3RMR5_CARTI",
+      "organism": "Carthamus tinctorius",
+      "genes": [
+        "C4H"
+      ],
+      "length": 100,
       "reviewed": false,
-      "name": "NmrA-like domain-containing protein"
+      "name": "Cinnamate 4-hydroxylase",
+      "has_heme_motif": false
     }
-  ],
-  "CtF6H": []
+  ]
 }

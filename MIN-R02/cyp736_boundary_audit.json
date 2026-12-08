@@ -1,0 +1,108 @@
+{
+  "bcifs_accession": "WYV92565.1",
+  "bcifs_length": 531,
+  "bcifs_heme_motif": "SFGSGRRICIG",
+  "bcifs_i_helix": {
+    "motif": "EVFMDTLRT",
+    "start_pos": 325
+  },
+  "bcifs_plppg_start_1based": 43,
+  "bcifs_n_terminal_leader_len": 42,
+  "uniprot_cyp736_total": 250,
+  "uniprot_cyp736_motif_matched": 236,
+  "pre_heme_residue_counts": {
+    "P": 232,
+    "L": 2,
+    "S": 1,
+    "A": 1
+  },
+  "non_pro_outliers": [
+    {
+      "accession": "A0A0G7ZNT2",
+      "pre_heme_res": "L",
+      "heme_motif": "LFGGGRRRCPG",
+      "length": 496,
+      "blosum62_col_id_pct": 40.1,
+      "blosum62_global_id_pct": 34.0,
+      "organism": "Picea glauca",
+      "name": "Cytochrome P450 CYP736B16"
+    },
+    {
+      "accession": "A0A0G7ZNZ2",
+      "pre_heme_res": "L",
+      "heme_motif": "LFGGGRRRCPG",
+      "length": 483,
+      "blosum62_col_id_pct": 41.0,
+      "blosum62_global_id_pct": 34.9,
+      "organism": "Picea glauca",
+      "name": "Cytochrome P450 CYP736B18"
+    },
+    {
+      "accession": "A0A0G7ZP13",
+      "pre_heme_res": "S",
+      "heme_motif": "SFGAGRRRCPG",
+      "length": 512,
+      "blosum62_col_id_pct": 42.0,
+      "blosum62_global_id_pct": 38.7,
+      "organism": "Picea glauca",
+      "name": "Cytochrome P450 CYP736B6"
+    },
+    {
+      "accession": "A0A6P6G882",
+      "pre_heme_res": "A",
+      "heme_motif": "AFGSGRRMCPG",
+      "length": 502,
+      "blosum62_col_id_pct": 44.8,
+      "blosum62_global_id_pct": 41.3,
+      "organism": "Ziziphus jujuba",
+      "name": "Cytochrome P450 CYP736A12"
+    }
+  ],
+  "vs_cyp736a12_A0A371G8U6": {
+    "target_length": 497,
+    "target_i_helix": {
+      "motif": "AGSMDTSAT",
+      "start_pos": 293
+    },
+    "blosum62_score": 1093,
+    "blosum62_col_id_pct": 46.8,
+    "blosum62_global_id_pct": 43.6,
+    "bcifs_insertions_ge_4aa": [
+      {
+        "seq1_start": 2,
+        "seq1_end": 5,
+        "length": 4,
+        "after_seq2_pos": 1,
+        "sequence": "AAAA"
+      },
+      {
+        "seq1_start": 12,
+        "seq1_end": 20,
+        "length": 9,
+        "after_seq2_pos": 7,
+        "sequence": "ALLLGAGGG"
+      },
+      {
+        "seq1_start": 39,
+        "seq1_end": 43,
+        "length": 5,
+        "after_seq2_pos": 25,
+        "sequence": "SRQLP"
+      },
+      {
+        "seq1_start": 271,
+        "seq1_end": 278,
+        "length": 8,
+        "after_seq2_pos": 252,
+        "sequence": "KQQQQHDR"
+      },
+      {
+        "seq1_start": 285,
+        "seq1_end": 288,
+        "length": 4,
+        "after_seq2_pos": 258,
+        "sequence": "GSVV"
+      }
+    ]
+  }
+}

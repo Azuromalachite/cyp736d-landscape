@@ -1,0 +1,112 @@
+[
+  {
+    "accession": "UPI00155A06C3",
+    "resolved_accession": "UPI00155A06C3",
+    "dataset": "uniparc",
+    "mmseqs2_evalue_rank": 12,
+    "mmseqs2_evalue": "6.80e-139",
+    "mmseqs2_local_id_pct": 49.7,
+    "length": 498,
+    "blosum62_col_id_pct": 50.9,
+    "blosum62_global_id_pct": 47.6,
+    "organisms": [
+      "Vitis riparia",
+      "Vitis piasezkii"
+    ],
+    "genes": [
+      "AAG906_024280",
+      "LOC117917896"
+    ],
+    "xrefs_sample": [
+      "RefSeq:XP_034690251(True)",
+      "EMBLWGS:KAL6339129(True)"
+    ],
+    "heme_motif": "PFGSGRRGCPG",
+    "pre_heme_res": "P",
+    "i_helix_motif": "AGSMDTSAT",
+    "i_helix_start_pos": 298,
+    "has_Q_E_insert_271_288": false
+  },
+  {
+    "accession": "UPI00155A9E82",
+    "resolved_accession": "UPI00155A9E82",
+    "dataset": "uniparc",
+    "mmseqs2_evalue_rank": 18,
+    "mmseqs2_evalue": "1.74e-138",
+    "mmseqs2_local_id_pct": 47.4,
+    "length": 494,
+    "blosum62_col_id_pct": 50.9,
+    "blosum62_global_id_pct": 47.2,
+    "organisms": [
+      "Vitis riparia"
+    ],
+    "genes": [
+      "LOC117918575"
+    ],
+    "xrefs_sample": [
+      "RefSeq:XP_034691214(True)"
+    ],
+    "heme_motif": "PFGSGRRGCPG",
+    "pre_heme_res": "P",
+    "i_helix_motif": "AASMDTSAT",
+    "i_helix_start_pos": 294,
+    "has_Q_E_insert_271_288": false
+  },
+  {
+    "accession": "A0A5B7AFN4",
+    "resolved_accession": "UPI0011B2A827",
+    "dataset": "uniparc_resolved_from_deleted_uniprotkb",
+    "mmseqs2_evalue_rank": 121,
+    "mmseqs2_evalue": "4.34e-135",
+    "mmseqs2_local_id_pct": 47.4,
+    "length": 498,
+    "blosum62_col_id_pct": 49.2,
+    "blosum62_global_id_pct": 45.1,
+    "organisms": [
+      "Davidia involucrata"
+    ],
+    "genes": [
+      "Din_024087"
+    ],
+    "xrefs_sample": [
+      "UniProtKB/TrEMBL:A0A5B7AFN4(False)",
+      "EMBL_TSA:MPA54646(True)"
+    ],
+    "heme_motif": "PFGSGRRGCPG",
+    "pre_heme_res": "P",
+    "i_helix_motif": "AASMDTSAT",
+    "i_helix_start_pos": 298,
+    "has_Q_E_insert_271_288": false
+  },
+  {
+    "accession": "A0A4S4E4Q8",
+    "resolved_accession": "A0A4S4E4Q8",
+    "dataset": "uniprotkb",
+    "mmseqs2_evalue_rank": 15,
+    "mmseqs2_evalue": "1.27e-138",
+    "mmseqs2_local_id_pct": 46.5,
+    "length": 503,
+    "blosum62_col_id_pct": 48.2,
+    "blosum62_global_id_pct": 45.5,
+    "organisms": [
+      "Camellia sinensis var. sinensis",
+      "Lineage: Embryophyta > Tracheophyta > Spermatophyta > Magnoliopsida > eudicotyledons"
+    ],
+    "genes": [],
+    "xrefs_sample": [
+      "EMBL:SDRB02007868",
+      "AlphaFoldDB:A0A4S4E4Q8",
+      "STRING:542762.A0A4S4E4Q8",
+      "Proteomes:UP000306102",
+      "GO:GO:0016020",
+      "GO:GO:0020037",
+      "GO:GO:0005506",
+      "GO:GO:0004497"
+    ],
+    "heme_motif": "PFGAGRRGCPG",
+    "pre_heme_res": "P",
+    "i_helix_motif": "AASMDTSST",
+    "i_helix_start_pos": 303,
+    "has_Q_E_insert_271_288": false
+  }
+]
