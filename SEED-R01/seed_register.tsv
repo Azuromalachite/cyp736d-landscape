@@ -1,0 +1,6 @@
+seed_id	organism	gene_or_alias	accession	accession_kind	evidence	observed_product	sequence_status	profile_status	notes	source
+BcIFS	Iris domestica (Belamcanda chinensis)	Bch12G003021	WYV92565.1	protein	biochemical	genistein	verified_exact_match	provisional_anchor	531 aa; L222/T330/S456; sha256=584ee5aa4dda	https://doi.org/10.1038/s41467-026-74916-x
+BcIFS_CDS	Iris domestica (Belamcanda chinensis)	Bch12G003021	OP413819	nucleotide	paper_data_availability	genistein	verified_exact_match	alias_not_independent	CDS 1..1596 translates identically to WYV92565.1 (sha256=584ee5aa4dda)	https://doi.org/10.1038/s41467-026-74916-x
+IgIFS	Iris germanica	IFS	none	unresolved	paper_Fig2c_Suppl70	isoflavone formation	sequence_pending_external_supplement	blocked	awaiting publisher supplement sequence extraction	https://doi.org/10.1038/s41467-026-74916-x
+ItIFS	Iris tectorum	IFS	none	unresolved	paper_Fig2c_Suppl70	isoflavone formation	sequence_pending_external_supplement	blocked	awaiting publisher supplement sequence extraction	https://doi.org/10.1038/s41467-026-74916-x
+IgCYP736D1	Iris germanica	CYP736D1	none	unresolved	independent_functional_screen	2-hydroxyisoflavanone	sequence_pending_external_supplement	blocked_check_IgIFS_alias	do not equate with BcIFS or IgIFS until sequence is recovered	https://doi.org/10.1093/pcp/pcag151

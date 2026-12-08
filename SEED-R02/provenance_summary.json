@@ -1,0 +1,276 @@
+{
+  "records": [
+    {
+      "accession": "WYV92565.1_local",
+      "resolved_accession": "WYV92565.1",
+      "record_type": "local_anchor",
+      "length": 531,
+      "sequence_sha256": "584ee5aa4dda68e047fb34805748368e44b150b39beb17c1b5bbeead64d90e25",
+      "pos222": "L",
+      "pos330": "T",
+      "pos456": "S"
+    },
+    {
+      "url": "https://rest.uniprot.org/uniparc/UPI00155A06C3?format=json",
+      "retrieved_utc": "2026-12-08T03:36:06.348991+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniparc/UPI00155A06C3?format=json",
+      "raw_sha256": "f9879f16f0e2767e209652d9f0fcf15558295c4fe1b9b011ca22ab5a5f648c2a",
+      "accession": "UPI00155A06C3",
+      "record_type": "uniparc",
+      "resolved_accession": "UPI00155A06C3",
+      "resolved_record_type": "uniparc",
+      "entry_type": "UniParc",
+      "protein_name": "uncharacterized/UniParc",
+      "length": 498,
+      "sequence_sha256": "57fee1aa0ccb03661708d9ce5ad5243513d52efeecc3639105c0ae00553d0270",
+      "primary_accession": null,
+      "uniParcId": "UPI00155A06C3",
+      "organisms": [
+        "Vitis riparia",
+        "Vitis piasezkii"
+      ],
+      "cross_reference_count": 2
+    },
+    {
+      "url": "https://rest.uniprot.org/uniparc/UPI00155A9E82?format=json",
+      "retrieved_utc": "2026-12-08T03:36:08.005652+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniparc/UPI00155A9E82?format=json",
+      "raw_sha256": "822952ad6054ac4bcfddb9929df6486763997e532bbb369dd4d49dec7238c117",
+      "accession": "UPI00155A9E82",
+      "record_type": "uniparc",
+      "resolved_accession": "UPI00155A9E82",
+      "resolved_record_type": "uniparc",
+      "entry_type": "UniParc",
+      "protein_name": "uncharacterized/UniParc",
+      "length": 494,
+      "sequence_sha256": "b23aac29d4ccf475e1c02c53de8064494ec2c14f0d3a4c7ad5473a9a7ab4418c",
+      "primary_accession": null,
+      "uniParcId": "UPI00155A9E82",
+      "organisms": [
+        "Vitis riparia"
+      ],
+      "cross_reference_count": 1
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A5B7AFN4?format=json",
+      "retrieved_utc": "2026-12-08T03:36:09.403866+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A5B7AFN4?format=json",
+      "raw_sha256": "3f28c01b4ef8bfa1cc5ce0a439e02cabbe499266c86169364db7f41ddbf7d1c4",
+      "accession": "A0A5B7AFN4",
+      "record_type": "uniprotkb",
+      "resolved_accession": "UPI0011B2A827",
+      "resolved_record_type": "uniparc_resolved_from_deleted_uniprotkb",
+      "uniparc_url": "https://rest.uniprot.org/uniparc/UPI0011B2A827?format=json",
+      "uniparc_raw_sha256": "3edfff5d74a5ea783ecdbc6a9567e35663d22e372eb2afeb97b1b09402984c88",
+      "entry_type": "UniParc (from deleted UniProtKB)",
+      "protein_name": "uncharacterized/UniParc",
+      "length": 498,
+      "sequence_sha256": "6b8581e82f768e0ac7dbbc595d3f364ee94aa8a8692abda258a1d66e1babf6d5",
+      "primary_accession": null,
+      "uniParcId": "UPI0011B2A827",
+      "organisms": [
+        "Davidia involucrata"
+      ],
+      "cross_reference_count": 2
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A2G5CBM9?format=json",
+      "retrieved_utc": "2026-12-08T03:36:12.141672+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A2G5CBM9?format=json",
+      "raw_sha256": "cb234b5a93112e2647a787593484abf7a1260cd8f9519634f8cc12880346bf76",
+      "accession": "A0A2G5CBM9",
+      "record_type": "uniprotkb",
+      "resolved_accession": "A0A2G5CBM9",
+      "resolved_record_type": "uniprotkb",
+      "entry_type": "UniProtKB unreviewed (TrEMBL)",
+      "protein_name": "Cytochrome P450",
+      "length": 479,
+      "sequence_sha256": "2f447bec1c6d17af9070b90cdf3918fb69f49a2a9f34513fb3cec7e551477d52",
+      "primary_accession": "A0A2G5CBM9",
+      "uniParcId": "UPI000C4564CD",
+      "organisms": [
+        "Aquilegia coerulea"
+      ],
+      "cross_reference_count": 26
+    },
+    {
+      "url": "https://rest.uniprot.org/uniparc/UPI0011D1893F?format=json",
+      "retrieved_utc": "2026-12-08T03:36:13.602484+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniparc/UPI0011D1893F?format=json",
+      "raw_sha256": "4480baad8da7f9f65f96a38bcd3db75362b02d391efff9937d22b2f92dac4b36",
+      "accession": "UPI0011D1893F",
+      "record_type": "uniparc",
+      "resolved_accession": "UPI0011D1893F",
+      "resolved_record_type": "uniparc",
+      "entry_type": "UniParc",
+      "protein_name": "uncharacterized/UniParc",
+      "length": 520,
+      "sequence_sha256": "b88cd1333b336bd3a8dcb4b6b2c63f3db8074c09b4732b68ec6b0f5d29bd14b8",
+      "primary_accession": null,
+      "uniParcId": "UPI0011D1893F",
+      "organisms": [
+        "Syzygium oleosum"
+      ],
+      "cross_reference_count": 1
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A2P5AAL5?format=json",
+      "retrieved_utc": "2026-12-08T03:36:15.006027+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A2P5AAL5?format=json",
+      "raw_sha256": "be203eb97c514201c70ea1b71e76ae6dfdeb4cde8480babbe4a4b3d3e3c636d5",
+      "accession": "A0A2P5AAL5",
+      "record_type": "uniprotkb",
+      "resolved_accession": "A0A2P5AAL5",
+      "resolved_record_type": "uniprotkb",
+      "entry_type": "UniProtKB unreviewed (TrEMBL)",
+      "protein_name": "Cytochrome P450, E-class, group I",
+      "length": 506,
+      "sequence_sha256": "d65ca15379f57a13dbe10ea5b8cb82f1ea8643980a369b1b5daa4cb61b724610",
+      "primary_accession": "A0A2P5AAL5",
+      "uniParcId": "UPI000D2A06CA",
+      "organisms": [
+        "Parasponia andersonii"
+      ],
+      "cross_reference_count": 24
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A4S4E4Q8?format=json",
+      "retrieved_utc": "2026-12-08T03:36:16.442537+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A4S4E4Q8?format=json",
+      "raw_sha256": "9cd501fcaf6ef7986594fc54dfc54b65945cdf3a6715961e4beb5aab6426937c",
+      "accession": "A0A4S4E4Q8",
+      "record_type": "uniprotkb",
+      "resolved_accession": "A0A4S4E4Q8",
+      "resolved_record_type": "uniprotkb",
+      "entry_type": "UniProtKB unreviewed (TrEMBL)",
+      "protein_name": "Cytochrome P450",
+      "length": 503,
+      "sequence_sha256": "2e600e1934478f7123c9c9fa3a01cebbd8aeffe312fdf36e863c2db9695e9b65",
+      "primary_accession": "A0A4S4E4Q8",
+      "uniParcId": "UPI001035B5BF",
+      "organisms": [
+        "Camellia sinensis var. sinensis"
+      ],
+      "cross_reference_count": 23
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A5J5C087?format=json",
+      "retrieved_utc": "2026-12-08T03:36:19.495872+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A5J5C087?format=json",
+      "raw_sha256": "dd043810bb391dbce2c7d883771af0b50ea175c15bd575926008ef6275a15171",
+      "accession": "A0A5J5C087",
+      "record_type": "uniprotkb",
+      "resolved_accession": "A0A5J5C087",
+      "resolved_record_type": "uniprotkb",
+      "entry_type": "UniProtKB unreviewed (TrEMBL)",
+      "protein_name": "Uncharacterized protein",
+      "length": 499,
+      "sequence_sha256": "9da070ba31470132f1f97640e82b03267fd602022995c2f693ee502d19654b86",
+      "primary_accession": "A0A5J5C087",
+      "uniParcId": "UPI0012A03044",
+      "organisms": [
+        "Nyssa sinensis"
+      ],
+      "cross_reference_count": 23
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/A0A0G7ZNY2?format=json",
+      "retrieved_utc": "2026-12-08T03:36:20.921140+00:00",
+      "http_status": 200,
+      "final_url": "https://rest.uniprot.org/uniprotkb/A0A0G7ZNY2?format=json",
+      "raw_sha256": "2181cdaeff6464331ccab1de6ece175c68e23ec3a2a0e76f05036c310036adac",
+      "accession": "A0A0G7ZNY2",
+      "record_type": "uniprotkb",
+      "resolved_accession": "A0A0G7ZNY2",
+      "resolved_record_type": "uniprotkb",
+      "entry_type": "UniProtKB unreviewed (TrEMBL)",
+      "protein_name": "Cytochrome P450 CYP736C4",
+      "length": 505,
+      "sequence_sha256": "c431236f237aded9263d560abb3fe20d4df9462fdac95e22aabb586a0517d5ce",
+      "primary_accession": "A0A0G7ZNY2",
+      "uniParcId": "UPI00066FB228",
+      "organisms": [
+        "Picea glauca"
+      ],
+      "cross_reference_count": 21
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WYV92565.1&rettype=fasta&retmode=text",
+      "retrieved_utc": "2026-12-08T03:36:22.376398+00:00",
+      "http_status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WYV92565.1&rettype=fasta&retmode=text",
+      "raw_sha256": "dcc0240a61acdbd0649acf1d0f2687fd7645adc922adc1359f532059978059ee",
+      "accession": "WYV92565.1",
+      "resolved_accession": "WYV92565.1",
+      "record_type": "ncbi_protein",
+      "length": 531,
+      "sequence_sha256": "584ee5aa4dda68e047fb34805748368e44b150b39beb17c1b5bbeead64d90e25",
+      "matches_local": true
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=OP413819&rettype=gb&retmode=text",
+      "retrieved_utc": "2026-12-08T03:36:23.591581+00:00",
+      "http_status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=OP413819&rettype=gb&retmode=text",
+      "raw_sha256": "6ff09114ef5162d93a53eece6190e7c1c423f97aab5106bf181ff1a76bf03506",
+      "accession": "OP413819",
+      "resolved_accession": "OP413819",
+      "record_type": "ncbi_nuccore",
+      "cds_count": 1,
+      "cds_location": "1..1596",
+      "cds_protein_id": "WYV92565.1",
+      "cds_product": "isoflavone synthase",
+      "length": 531,
+      "sequence_sha256": "584ee5aa4dda68e047fb34805748368e44b150b39beb17c1b5bbeead64d90e25",
+      "matches_local": true,
+      "pos222": "L",
+      "pos330": "T",
+      "pos456": "S",
+      "cds_crosswalk_status": "verified_exact_match"
+    }
+  ],
+  "exact_sequence_groups": {
+    "584ee5aa4dda68e047fb34805748368e44b150b39beb17c1b5bbeead64d90e25": [
+      "WYV92565.1_local",
+      "WYV92565.1",
+      "OP413819"
+    ],
+    "57fee1aa0ccb03661708d9ce5ad5243513d52efeecc3639105c0ae00553d0270": [
+      "UPI00155A06C3"
+    ],
+    "b23aac29d4ccf475e1c02c53de8064494ec2c14f0d3a4c7ad5473a9a7ab4418c": [
+      "UPI00155A9E82"
+    ],
+    "6b8581e82f768e0ac7dbbc595d3f364ee94aa8a8692abda258a1d66e1babf6d5": [
+      "A0A5B7AFN4"
+    ],
+    "2f447bec1c6d17af9070b90cdf3918fb69f49a2a9f34513fb3cec7e551477d52": [
+      "A0A2G5CBM9"
+    ],
+    "b88cd1333b336bd3a8dcb4b6b2c63f3db8074c09b4732b68ec6b0f5d29bd14b8": [
+      "UPI0011D1893F"
+    ],
+    "d65ca15379f57a13dbe10ea5b8cb82f1ea8643980a369b1b5daa4cb61b724610": [
+      "A0A2P5AAL5"
+    ],
+    "2e600e1934478f7123c9c9fa3a01cebbd8aeffe312fdf36e863c2db9695e9b65": [
+      "A0A4S4E4Q8"
+    ],
+    "9da070ba31470132f1f97640e82b03267fd602022995c2f693ee502d19654b86": [
+      "A0A5J5C087"
+    ],
+    "c431236f237aded9263d560abb3fe20d4df9462fdac95e22aabb586a0517d5ce": [
+      "A0A0G7ZNY2"
+    ]
+  },
+  "unresolved": [],
+  "note": "Exact sequence groups do not imply identical taxa or experimentally verified function."
+}
