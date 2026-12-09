@@ -1,0 +1,16 @@
+file	task	file_status	task_status	description
+MECH/README.md	Package VII	present	completed	Package VII curation summary, live INSDC verification, limitations, glossary, and reproduction commands
+MECH/manifest.tsv	Package VII	present	completed	Complete file inventory for Package VII (MECH/)
+MECH/PACKAGE-VIII-request.md	Package VII->VIII	present	executed_in_CYP71F	Historical same-PR Package VIII scope request (executed in ../CYP71F/ on PR #11)
+MECH/accession_register.tsv	MECH-R01	present	partial	Akashi 2026 accession register with live 2026-12-09 UTC ENA/NCBI verification statuses
+MECH/fetch_accessions.py	MECH-R01	present	partial	PEP 723 INSDC accession retrieval and CDS-translation verification script
+MECH/retrieval_manifest.json	MECH-R01	present	partial	Live 2026-12-09 UTC ENA/NCBI verification log (LjCPR1 verified; 4 Iris accessions ENA 404 / NCBI 400)
+MECH/substrate_assays.tsv	MECH-R02	present	completed	Flavanone substrate acceptance, stereoselectivity, and product outcomes (Figs 3-4)
+MECH/product_distribution.tsv	MECH-R02	present	completed	Racemic naringenin product distribution fractions (Fig 3a)
+MECH/kinetics.tsv	MECH-R02	present	completed	Table 3 apparent kinetics (Km, Vmax per mol total P450) and 30 C activity half-life
+MECH/calculate_rates.py	MECH-R02	present	completed	PEP 723 script computing apparent Michaelis-Menten rates from kinetics.tsv
+MECH/calculated_rates.tsv	MECH-R02	present	completed	Programmatically calculated IgCYP736D1 vs GeCYP93C2 apparent rates (0.3-80 uM)
+MECH/native_activity.tsv	MECH-R02	present	completed	Native Iris microsomal fractionation and P450 inhibitor/CO-photoreversal assays (Tables 1-2)
+MECH/bioconversion.tsv	MECH-R02	present	completed	Yeast, E. coli, and transgenic Arabidopsis bioconversion yields and flavonol readouts (Figs 5-6)
+MECH/residue_correspondence.tsv	MECH-R03	present	partial	Published GeCYP93C2-to-IgCYP736D1 sequence alignment correspondence (Fig 2a, pp14-15)
+MECH/task_register.tsv	MECH-R01..R08	present	partial	Package VII task register and downstream modeling links

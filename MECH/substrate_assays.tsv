@@ -1,0 +1,9 @@
+id	substrate	stereochemistry	assay_context	relative_total_specific_activity_pct	value_type	observed_outcome	isoflavonoid_detection	source_location	caveat
+AK-S01	naringenin	RS	standard microsome	100	reference	2-hydroxyisoflavanone major; 3-hydroxyflavanone; genistein; apigenin	detected	Fig3a pp7-8	product fractions separate
+AK-S02	naringenin	2S	chiral depletion of RS; pure 2S kinetics			selectively consumed	detected	Fig3b p8; Table3	not separate pure 2S product fractions
+AK-S03	naringenin	2R	chiral depletion of RS			not detectably consumed	not separately quantified	Fig3b p8	not zero binding or isolated 2R rate
+AK-S04	liquiritigenin	2S	standard microsome	100	approximate	7,4'-dihydroxyflavone major; trace 3,7,4'-trihydroxyflavanone	not detected	Fig4 p9	licodione not detected; FNSII inferred
+AK-S05	hesperetin	RS	standard microsome	70	approximate	3,5,7,3'-tetrahydroxy-4'-methoxyflavanone	not detected	Fig4 p9	only 3HF reported
+AK-S06	pinocembrin	RS	standard microsome	20	approximate	3,5,7-trihydroxyflavanone	not detected	Fig4 p9	only 3HF reported
+AK-S07	eriodictyol	RS	standard microsome		ND	not accepted under assay	not detected	Fig4 p9	detection limit unknown
+AK-S08	sakuranetin	RS	standard microsome		ND	not accepted under assay	not detected	Fig4 p9	detection limit unknown

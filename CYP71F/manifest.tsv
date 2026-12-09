@@ -1,0 +1,29 @@
+file	task	file_status	task_status	description
+CYP71F/README.md	Package VIII	present	partial	Package VIII summary, verified findings, recorded blockers, glossary, and reproduction guide
+CYP71F/manifest.tsv	Package VIII	present	partial	Complete file inventory for Package VIII (CYP71F/)
+CYP71F/scripts/fetch_cyp71f_r01.py	CYP71F-R01	present	completed	PEP 723 script verifying ON108661 (TaCYP71F53) and ON108660 (TaCYP71C164) CDS translation, SHA-256, and UniProt SPARQL exact matches
+CYP71F/results/cyp71f_r01_crosswalk.tsv	CYP71F-R01	present	completed	Verified nucleotide/protein/UniProt crosswalk, heme/EXXR+8 motifs, and SHA-256 hashes
+CYP71F/results/cyp71f_r01_verified.fasta	CYP71F-R01	present	completed	Verified protein FASTA for TaCYP71F53 (UPL51477.1, 503 aa) and TaCYP71C164 (UPL51476.1, 521 aa)
+CYP71F/scripts/audit_cyp71f_inventory_and_taxa.py	CYP71F-R02/R03	present	partial	PEP 723 script auditing named CYP71F vs two-letter CYP71FX records in UniProtKB, Plant P450 DB, and NCBI Protein
+CYP71F/results/cyp71f_r02_r03_inventory_summary.json	CYP71F-R02/R03	present	partial	Named CYP71F vs two-letter CYP71FX inventory counts across UniProtKB, Plant P450 DB, and NCBI Protein plus p450atlas blocker
+CYP71F/scripts/build_package_viii_all.py	CYP71F-R04..06;ORTH-R03	present	partial	Self-healing PEP 723 script for exhaustive R05 screening, 12-landmark Iris pallida crosswalk, 6 HMMER3 profiles + LOOCV, and 27-tip Kimura-NJ tree
+CYP71F/results/cyp71f_r04_r06_msa.fasta	CYP71F-R04/R06	present	partial	27-sequence pyfamsa MSA (744 columns) spanning TaCYP71F53, Aegilops tauschii, Triticeae/grass paralogs, Iridaceae, and CYP93C/CYP736 outgroups
+CYP71F/results/cyp71f_r04_r06_nj_boot100.nwk	CYP71F-R04/R06	present	partial	27-tip 100-bootstrap Kimura-distance Neighbor-Joining tree rooted on legume CYP93C (exploratory, numeric bootstrap labels)
+CYP71F/results/cyp71f_r04_r06_clade_support.tsv	CYP71F-R04/R06	present	partial	Rooted bootstrap clade supports around TaCYP71F53 and BcIFS
+CYP71F/results/cyp71f_r05_taxon_completeness.tsv	CYP71F-R05	present	partial	Exhaustive BLOSUM62 screening completeness and >60% hit counts across 7 grass and Iridaceae taxon sets
+CYP71F/results/cyp71f_r05_top_hits.tsv	CYP71F-R05	present	partial	Top TaCYP71F53 and BcIFS hits per taxon set including Iris pallida A0AAX6DNM9/A0AAX6DNI0 (H-tier)
+CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv	CYP71F-R05	present	partial	Programmatic 12-landmark alignment crosswalk verifying 12/12 BcIFS landmarks and exact T314/L375/I379 coordinates in Iris pallida A0AAX6DNM9 and A0AAX6DNI0
+CYP71F/scripts/compute_mmseqs2_discovery_curves.py	ORTH-R01/R02	present	partial	PEP 723 script computing 90/70/60/55/50/40/30%/unfiltered curves from UniRef100 MMseqs2 JSONs
+CYP71F/results/ta_cyp71f53_mmseqs2.json	ORTH-R01/R02	present	partial	Top-300 E-value-exported ColabFold MMseqs2 UniRef100 hits for TaCYP71F53 (clean-checkout input parallel to MIN-R02/bcifs_mmseqs2.json)
+CYP71F/results/orth_r01_r02_uniref100_curves.tsv	ORTH-R01/R02	present	partial	Threshold discovery curves (qcov >= 50% and >= 80%, hitlist_saturated flag) for BcIFS vs TaCYP71F53
+CYP71F/results/orth_r01_r02_uniref100_summary.json	ORTH-R01/R02	present	partial	Discovery curve summary metadata, top-5 hits, and E-value cap caveats
+CYP71F/scripts/run_orth_discovery_curves.py	ORTH-R01/R02	present	helper_unexecuted	Reusable live NCBI QBLAST nr discovery-curve helper (live QBLAST queued >7 h on 2026-12-09 UTC; intended for WS2/offline nr)
+CYP71F/hmms/CYP93C.hmm	ORTH-R03	present	partial	HMMER3 profile built from 4 E2 legume CYP93C IFS seeds (including MtCYP93C Q49BZ0)
+CYP71F/hmms/CYP71F53_clade.hmm	ORTH-R03	present	partial	HMMER3 profile built from 8 balanced grass CYP71F53-clade seeds (4 wheat, 2 barley, 2 Brachypodium)
+CYP71F/hmms/CYP736D_singleton.hmm	ORTH-R03	present	partial	HMMER3 singleton profile for BcIFS (WYV92565.1; Akashi 4 Iris accessions unreleased on INSDC)
+CYP71F/hmms/CYP736_nonD_control.hmm	ORTH-R03	present	partial	HMMER3 balanced control profile from 9 CYP736A/B/C/E seeds
+CYP71F/hmms/CYP736_family.hmm	ORTH-R03	present	partial	HMMER3 broad CYP736 family profile (10 seeds: CYP736D + non-D controls)
+CYP71F/hmms/CYP71_clan_decoy.hmm	ORTH-R03	present	partial	HMMER3 non-target CYP71-clan decoy profile (TaCYP71C164 + 7 grass CYP71-clan controls)
+CYP71F/results/orth_r03_hmm_seed_manifest.tsv	ORTH-R03	present	partial	Seed provenance, evidence_tier (E2 vs H), lengths, and SHA-256 hashes for all 6 HMMER3 profiles
+CYP71F/results/orth_r03_hmm_loocv.tsv	ORTH-R03	present	partial	Leave-one-out cross-validation (LOOCV) accuracy table across all 29 multi-seed HMM training sequences (29/29 = 100.0%)
+CYP71F/results/orth_r03_hmm_benchmark_scores.tsv	ORTH-R03	present	partial	SHA-256-deduplicated HMMER3 bit scores and D_minus_nonD_bits across 2,299 unique sequences (30 training + 2,269 held-out)

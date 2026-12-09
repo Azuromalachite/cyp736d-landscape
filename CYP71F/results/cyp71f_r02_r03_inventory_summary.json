@@ -1,0 +1,47 @@
+{
+  "analysis_date_utc": "2026-12-09",
+  "scope": "CYP71F-R02 and CYP71F-R03 named-database inventory (single-letter CYP71F vs two-letter CYP71F[A-Z] subfamilies)",
+  "uniprotkb_pf00067": {
+    "strict_cyp71f_named_records": 0,
+    "strict_cyp71f_exact_unique": 0,
+    "two_letter_cyp71fx_named_records": 0,
+    "two_letter_cyp71fx_exact_unique": 0,
+    "clades": {},
+    "records": []
+  },
+  "plant_p450_db": {
+    "status": "retrieved",
+    "url": "https://erda.dk/public/vgrid/PlantP450/table.html",
+    "n_strict_cyp71f_rows": 0,
+    "strict_cyp71f_rows": [],
+    "n_two_letter_cyp71fx_rows": 1,
+    "two_letter_cyp71fx_rows": [
+      [
+        "71",
+        "71",
+        "CYP71FB1",
+        "",
+        "Gloriosa superba",
+        "Angiosperm, monocots"
+      ]
+    ]
+  },
+  "ncbi_protein_named": {
+    "status": "retrieved",
+    "query": "(\"CYP71F*\"[All Fields] OR \"CYP71F\"[Title]) AND (\"cytochrome P450\"[All Fields] OR \"CYP71F\"[All Fields])",
+    "n_strict_cyp71f_records": 0,
+    "strict_cyp71f_records": [],
+    "n_two_letter_cyp71fx_records": 1,
+    "two_letter_cyp71fx_records": [
+      {
+        "accession": "XUP38413.1",
+        "organism": "Cyperus difformis",
+        "length": 520,
+        "header": "XUP38413.1 cytochrome P450 CYP71FL1 [Cyperus difformis]",
+        "sha256_12": "5898187b8966",
+        "matched_name": "CYP71FL1"
+      }
+    ]
+  },
+  "p450atlas_blocker": "p450atlas.org bulk CYP71F sequence dump is not exposed via an open public REST API; sequence-based proteome mining (CYP71F-R05 / ORTH-R03) is used instead."
+}

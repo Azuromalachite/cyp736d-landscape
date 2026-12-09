@@ -1,0 +1,8 @@
+taxon_set	completeness_provenance	alignment_scope	total_records	full_450_600_heme_unique	hits_Ta71F53_gt60pct	top_Ta71F53_acc	top_Ta71F53_id_pct	hits_BcIFS_gt60pct	top_BcIFS_acc	top_BcIFS_id_pct
+Triticum_aestivum_UP000019116	UniProt reference proteome UP000019116	exhaustive_all_unique_full_length	1665	1139	42	A0A3B6N0J1	100.0	0	A0A1D5UP99	43.85
+Brachypodium_distachyon_UP000008810	UniProt reference proteome UP000008810	exhaustive_all_unique_full_length	318	209	10	A0A0Q3EFA0	66.87	0	I1IX87	43.96
+Hordeum_vulgare_tax4513	UniProtKB taxonomy_id:4513 (UP000011116 incomplete: only 12 PF00067)	exhaustive_all_unique_full_length	259	189	4	F2EK19	70.04	0	F2EDW6	43.05
+Oryza_sativa_UP000059680	UniProt reference proteome UP000059680	exhaustive_all_unique_full_length	385	204	0	Q0E225	53.19	0	A0A5S6R7H5	43.94
+Zea_mays_UP000007305	UniProt reference proteome UP000007305	exhaustive_all_unique_full_length	423	247	0	A0A804M0E0	49.09	0	A0A804LKQ0	45.81
+Iridaceae_UniProtKB_tax26339	UniProtKB taxonomy_id:26339 (no reference proteome; Crocus/Iris TrEMBL)	exhaustive_all_unique_full_length	444	290	0	A0AAX6FWH3	42.68	2	A0AAX6DNM9	92.61
+Iridaceae_NCBI_Protein_P450	NCBI Protein Iridaceae[Organism] P450 query (includes Iris domestica/germanica/pallida deposits)	exhaustive_all_unique_full_length	541	283	0	KAJ6820734.1	42.68	3	WYV92565.1	100.0

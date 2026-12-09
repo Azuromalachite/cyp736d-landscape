@@ -1,0 +1,17 @@
+query	database	db_build_date	analysis_date_utc	evalue_cutoff	exported_hit_cap	hitlist_saturated	comparator	hits_all_cov	hits_qcov_ge50	hits_qcov_ge80	max_identity_in_bin	top3_targets_qcov80
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_90pct	0	0	0	0.0	
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_70pct	0	0	0	0.0	
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_60pct	0	0	0	0.0	
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_55pct	0	0	0	0.0	
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_50pct	0	0	0	0.0	
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_40pct	223	223	223	49.7	UniRef100_UPI00155A06C3; UniRef100_UPI00155A9E82; UniRef100_A0A5B7AFN4
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_30pct	300	300	300	49.7	UniRef100_UPI00155A06C3; UniRef100_UPI00155A9E82; UniRef100_A0A5B7AFN4
+BcIFS_WYV92565	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	no_id_filter	300	300	300	49.7	UniRef100_UPI00155A06C3; UniRef100_UPI00155A9E82; UniRef100_A0A5B7AFN4
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_90pct	1	1	1	99.8	UniRef100_A0A453M9E2
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_70pct	7	7	7	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_60pct	61	61	61	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_55pct	65	65	65	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_50pct	66	66	66	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_40pct	252	252	252	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	gt_30pct	300	300	300	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8
+TaCYP71F53_ON108661	MMseqs2_ColabFold_UniRef100_top300_by_evalue	unexposed_by_colabfold_api	2026-12-09	1e-5	300	1	no_id_filter	300	300	300	99.8	UniRef100_A0A453M9E2; UniRef100_UPI000E7C81B1; UniRef100_A0A8R7TJS8

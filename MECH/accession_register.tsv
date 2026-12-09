@@ -1,0 +1,6 @@
+seed_id	species	nucleotide_accession	reported_aa_length	reported_cdna_bp	evidence	evidence_scope	source_location	alias_caveat	sequence_status
+IgCYP736D1	Iris germanica	AB538229	517	1834	E2	recombinant assay; NMR and stereoselectivity	pp7-9,22	compare Zhao IgIFS; no assumed alias	unreleased_ENA_404_NCBI_400_2026-12-09_UTC
+IdIFS1_Akashi	Iris domestica	LC177363			E2_in_vivo	bioconversion explicitly confirmed	pp10,22; Suppl S5-6	compare BcIFS OP413819/WYV92565.1 and Su IdIFS	unreleased_ENA_404_NCBI_400_2026-12-09_UTC
+It736_Akashi	Iris tectorum	LC942400			H_function	ORF reported; individual assay not explicit in Results	pp10,22	abstract broader; recover supplements; compare Zhao ItIFS	unreleased_ENA_404_NCBI_400_2026-12-09_UTC
+Ip736_Akashi	Iris pseudacorus	LC942401			H_function	ORF reported; individual assay not explicit in Results	pp10,22	recover supplements	unreleased_ENA_404_NCBI_400_2026-12-09_UTC
+LjCPR1	Lotus japonicus	AB433810	706		E2_partner	electron donor in assays; 706 aa confirmed from retrieved AB433810.1/BAG68945.1	pp7,22	not a CYP seed	retrieved_non_cyp_redox_partner_verified_AB433810.1

@@ -1,0 +1,10 @@
+host	enzyme	condition	metric	value	unit	source_location	caveat
+yeast	IgCYP736D1 vs GeCYP93C2	LjCPR1; 1.5 mM RS-NAR; 72 h	total isoflavonoid yield ratio	~100	fold	p10 Fig5	paper comparison
+yeast	IgCYP736D1	LjCPR1; 24 h	reported yield	49.7	mg/L	p10	as printed; verify product basis in supplement
+E. coli	IgCYP736D1	MBR-truncated; LjCPR1; 1.5 mM RS-NAR; 24 h; acid	genistein	30.6	mg/L	p10 p20	113 umol/L; ~50x earlier GeCYP93C2 study (not matched contemporary comparison)
+Arabidopsis	IgCYP736D1	35S T3 acid hydrolysate aerial tissue	genistein	167-303	nmol/g FW	p11 Fig6	3 lines range
+Arabidopsis	GeCYP93C2	35S T3 acid hydrolysate aerial tissue	genistein	1.1-33	nmol/g FW	p11 Fig6	3 lines range
+Arabidopsis	empty vector	acid hydrolysate aerial tissue	genistein	ND	nmol/g FW	p11 Fig6	study control
+Arabidopsis	IgCYP736D1	35S T3	total flavonols	356-973	nmol/g FW	p11 Fig6	kaempferol + quercetin
+Arabidopsis	GeCYP93C2	35S T3	total flavonols	1026-2896	nmol/g FW	p11 Fig6	kaempferol + quercetin
+Arabidopsis	empty vector	control	total flavonols	2091	nmol/g FW	p11 Fig6	kaempferol + quercetin

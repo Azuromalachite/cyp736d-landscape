@@ -1,0 +1,71 @@
+taxon_set	accession	organism	genes	length	id_TaCYP71F53_pct	id_BcIFS_pct	heme_pos1	exxr_p8	protein_name
+Triticum_aestivum_UP000019116	A0A3B6N0J1	Triticum aestivum (Wheat)	LOC123123467	503	100.0	36.25	P	G	Cytochrome P450
+Triticum_aestivum_UP000019116	A0A3B6CB59	Triticum aestivum (Wheat)	LOC123045788	506	80.88	36.89	P	A	Cytochrome P450
+Triticum_aestivum_UP000019116	A0A3B6DGE8	Triticum aestivum (Wheat)	LOC123053676	508	79.48	37.14	P	A	Cytochrome P450
+Triticum_aestivum_UP000019116	A0A1D5V062	Triticum aestivum (Wheat)	LOC123048252	506	73.51	33.27	P	G	Uncharacterized protein
+Triticum_aestivum_UP000019116	A0A3B6AQN9	Triticum aestivum (Wheat)	LOC123184296	506	73.31	33.67	P	G	Cytochrome P450
+Triticum_aestivum_UP000019116	A0A1D5UP99	Triticum aestivum (Wheat)	LOC123054595	534	42.62	43.85	P	V	Uncharacterized protein
+Triticum_aestivum_UP000019116	A0A3B6CD07	Triticum aestivum (Wheat)		521	43.01	43.76	P	V	P450
+Triticum_aestivum_UP000019116	A0A3B6LM35	Triticum aestivum (Wheat)	LOC123111939	531	35.71	43.47	P	A	Uncharacterized protein
+Triticum_aestivum_UP000019116	A0A3B6LM36	Triticum aestivum (Wheat)	LOC123111960	516	36.48	42.97	P	A	Uncharacterized protein
+Triticum_aestivum_UP000019116	A0A3B5ZNI5	Triticum aestivum (Wheat)	LOC123164162	543	38.48	42.63	P	F	Cytochrome P450
+Brachypodium_distachyon_UP000008810	A0A0Q3EFA0	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC100826470	577	66.87	34.77	P	A	Cytochrome P450
+Brachypodium_distachyon_UP000008810	A0A0Q3L1Q3	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC100826470	534	66.87	34.31	P	A	Cytochrome P450
+Brachypodium_distachyon_UP000008810	A0A0Q3E9I2	Brachypodium distachyon (Purple false brome) (Trachynia distachya)		474	66.24	35.37	P	N	Cytochrome P450
+Brachypodium_distachyon_UP000008810	I1J1P6	Brachypodium distachyon (Purple false brome) (Trachynia distachya)		512	65.41	34.88	P	T	Cytochrome P450
+Brachypodium_distachyon_UP000008810	A0A0Q3E9H1	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC104585427	485	65.09	35.37	P	N	Cytochrome P450
+Brachypodium_distachyon_UP000008810	I1IX87	Brachypodium distachyon (Purple false brome) (Trachynia distachya)		546	39.51	43.96	P	G	Uncharacterized protein
+Brachypodium_distachyon_UP000008810	I1GXA8	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC100823528	523	38.19	43.36	P	G	Uncharacterized protein
+Brachypodium_distachyon_UP000008810	A0A0Q3FH21	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC100833404	540	35.71	42.28	P	I	Ferulate-5-hydroxylase
+Brachypodium_distachyon_UP000008810	I1IQH3	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC104585106	522	36.05	41.24	P	S	Flavonoid 3'-monooxygenase
+Brachypodium_distachyon_UP000008810	I1IQH4	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	LOC100832500	521	36.53	40.86	P	A	Flavonoid 3'-monooxygenase
+Hordeum_vulgare_tax4513	F2EK19	Hordeum vulgare subsp. vulgare (Domesticated barley)		505	70.04	33.8	P	A	Predicted protein
+Hordeum_vulgare_tax4513	F2EB99	Hordeum vulgare subsp. vulgare (Domesticated barley)		511	67.0	35.98	P	I	Predicted protein
+Hordeum_vulgare_tax4513	F2DGC4	Hordeum vulgare subsp. vulgare (Domesticated barley)		515	64.81	33.33	P	G	Predicted protein
+Hordeum_vulgare_tax4513	F2CU49	Hordeum vulgare subsp. vulgare (Domesticated barley)		514	62.8	35.56	P	G	Predicted protein
+Hordeum_vulgare_tax4513	F2DZ29	Hordeum vulgare subsp. vulgare (Domesticated barley)		471	52.47	35.27	P	G	Predicted protein
+Hordeum_vulgare_tax4513	F2EDW6	Hordeum vulgare subsp. vulgare (Domesticated barley)		522	37.5	43.05	P	G	Predicted protein
+Hordeum_vulgare_tax4513	F2DJP1	Hordeum vulgare subsp. vulgare (Domesticated barley)		534	36.65	41.55	P	I	Predicted protein
+Hordeum_vulgare_tax4513	F2DAH0	Hordeum vulgare subsp. vulgare (Domesticated barley)		512	33.4	40.98	P	A	Predicted protein
+Hordeum_vulgare_tax4513	A0A8I6YA44	Hordeum vulgare subsp. vulgare (Domesticated barley)	LOC123412694	518	36.97	40.76	P	T	Flavonoid 3',5'-hydroxylase
+Hordeum_vulgare_tax4513	M0V2A3	Hordeum vulgare subsp. vulgare (Domesticated barley)	LOC123421981	538	38.0	40.67	P	T	Flavonoid 3'-monooxygenase
+Oryza_sativa_UP000059680	Q0E225	Oryza sativa subsp. japonica	Os02g0278400 OSNPB_020278400	526	53.19	35.39	P	D	Os02g0278400 protein
+Oryza_sativa_UP000059680	Q6ATT7	Oryza sativa subsp. japonica	Os03g0593600 OSNPB_030593600	511	50.1	37.9	P	A	Os03g0593600 protein
+Oryza_sativa_UP000059680	Q6ZIH2	Oryza sativa subsp. japonica	Os02g0185200 OSNPB_020185200	514	47.83	38.38	P	V	Os02g0185200 protein
+Oryza_sativa_UP000059680	Q6ZIH6	Oryza sativa subsp. japonica	Os02g0184900 OSNPB_020184900	514	47.2	37.98	P	V	Os02g0184900 protein
+Oryza_sativa_UP000059680	A0A0P0V315	Oryza sativa subsp. japonica	Os01g0377000 OSNPB_010377000	538	46.54	36.68	P	D	Os01g0377000 protein
+Oryza_sativa_UP000059680	A0A5S6R7H5	Oryza sativa subsp. japonica	Os08g0456200 OSNPB_080456200	520	36.59	43.94	P	V	Os08g0456200 protein
+Oryza_sativa_UP000059680	Q69P77	Oryza sativa subsp. japonica	Os09g0441100 OSNPB_090441100	525	38.19	43.4	P	A	Os09g0441100 protein
+Oryza_sativa_UP000059680	Q109F2	Oryza sativa subsp. japonica	Os10g0512400 OSNPB_100512400	530	35.97	42.89	P	I	Os10g0512400 protein
+Oryza_sativa_UP000059680	Q69P73	Oryza sativa subsp. japonica	Os09g0441400 OSNPB_090441400	514	36.48	42.54	P	A	Os09g0441400 protein
+Oryza_sativa_UP000059680	Q69WX6	Oryza sativa subsp. japonica	Os06g0613600 OSNPB_060613600	528	36.23	42.25	P	G	Os06g0613600 protein
+Zea_mays_UP000007305	A0A804M0E0	Zea mays (Maize)	LOC103643661	521	49.09	36.51	P	D	Uncharacterized protein
+Zea_mays_UP000007305	A0A804U6I5	Zea mays (Maize)		576	47.89	39.17	P	D	Uncharacterized protein
+Zea_mays_UP000007305	A0A1D6KWJ3	Zea mays (Maize)		509	47.08	37.78	P	D	Uncharacterized protein
+Zea_mays_UP000007305	K7VF63	Zea mays (Maize)	LOC103638736	509	45.29	38.92	P	Y	Uncharacterized protein
+Zea_mays_UP000007305	A0A1D6LQZ4	Zea mays (Maize)	LOC103629711	519	45.11	37.35	P	D	Uncharacterized protein
+Zea_mays_UP000007305	A0A804LKQ0	Zea mays (Maize)	LOC100281654	482	39.2	45.81	P	A	trimethyltridecatetraene synthase (EC 1.14.14.58)
+Zea_mays_UP000007305	A0A804LKP9	Zea mays (Maize)	LOC100281654	525	37.55	45.08	P	A	Uncharacterized protein
+Zea_mays_UP000007305	A0A804MNL3	Zea mays (Maize)	LOC100273153	510	38.28	44.56	P	A	Uncharacterized protein
+Zea_mays_UP000007305	A0A1D6ENZ1	Zea mays (Maize)	LOC103647360	473	37.69	42.86	P	G	Uncharacterized protein
+Zea_mays_UP000007305	A0A804MNL5	Zea mays (Maize)	LOC100284686	517	37.58	42.77	P	A	Uncharacterized protein
+Iridaceae_UniProtKB_tax26339	A0AAX6FWH3	Iris pallida (Sweet iris)	M6B38_395730	513	42.68	38.87	P	A	Cytochrome P450 71A9-like
+Iridaceae_UniProtKB_tax26339	A0AAX6EHB5	Iris pallida (Sweet iris)	M6B38_108330	511	42.36	40.48	P	L	Cytochrome P450 71A1-like
+Iridaceae_UniProtKB_tax26339	A0AAX6GYD5	Iris pallida (Sweet iris)	M6B38_340110	524	42.33	40.24	P	A	Premnaspirodiene oxygenase-like
+Iridaceae_UniProtKB_tax26339	A0AAX6FZN5	Iris pallida (Sweet iris)	M6B38_392025	511	42.15	40.48	P	L	Cytochrome P450 71A1-like
+Iridaceae_UniProtKB_tax26339	A0AAX6EYW1	Iris pallida (Sweet iris)	M6B38_164310 M6B38_167570	513	42.05	38.46	P	A	Cytochrome P450 71A9-like
+Iridaceae_UniProtKB_tax26339	A0AAX6DNM9	Iris pallida (Sweet iris)	M6B38_144540 M6B38_235910	514	34.9	92.61	S	L	Cytochrome P450 CYP736A12-like
+Iridaceae_UniProtKB_tax26339	A0AAX6DNI0	Iris pallida (Sweet iris)	M6B38_235905	518	34.76	92.23	S	L	Cytochrome P450 CYP736A12-like
+Iridaceae_UniProtKB_tax26339	A0AAX6HVP8	Iris pallida (Sweet iris)	M6B38_288100	509	36.78	43.86	P	I	Cytochrome P450 84A1-like
+Iridaceae_UniProtKB_tax26339	A0AAX6HN77	Iris pallida (Sweet iris)	M6B38_303350	509	36.57	43.74	P	I	Cytochrome P450 84A1-like
+Iridaceae_UniProtKB_tax26339	A0AAX6GE03	Iris pallida (Sweet iris)	M6B38_369915	519	36.2	43.43	P	A	Flavonoid 3-monooxygenase
+Iridaceae_NCBI_Protein_P450	KAJ6820734.1	Iris pallida		513	42.68	38.87	P	A	KAJ6820734.1 cytochrome P450 71A9-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6803406.1	Iris pallida		511	42.36	40.48	P	L	KAJ6803406.1 cytochrome P450 71A1-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6833514.1	Iris pallida		524	42.33	40.24	P	A	KAJ6833514.1 premnaspirodiene oxygenase-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6821673.1	Iris pallida		511	42.15	40.48	P	L	KAJ6821673.1 cytochrome P450 71A1-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6809111.1	Iris pallida		513	42.05	38.46	P	A	KAJ6809111.1 cytochrome P450 71A9-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	WYV92565.1	Iris domestica		531	36.25	100.0	S	L	WYV92565.1 isoflavone synthase [Iris domestica]
+Iridaceae_NCBI_Protein_P450	KAJ6813203.1	Iris pallida		514	34.9	92.61	S	L	KAJ6813203.1 cytochrome P450 CYP736A12-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6793392.1	Iris pallida		518	34.76	92.23	S	L	KAJ6793392.1 cytochrome P450 CYP736A12-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6844982.1	Iris pallida		509	36.78	43.86	P	I	KAJ6844982.1 cytochrome P450 84A1-like [Iris pallida]
+Iridaceae_NCBI_Protein_P450	KAJ6842091.1	Iris pallida		509	36.57	43.74	P	I	KAJ6842091.1 cytochrome P450 84A1-like [Iris pallida]
