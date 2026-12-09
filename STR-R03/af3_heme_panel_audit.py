@@ -6,7 +6,8 @@
 #     "pandas",
 # ]
 # ///
-"""STR-R03: Audit 55 AF3 Server heme-bound CYP models (11 unique jobs x 5 samples) with matched STR-R02 5YLW/8E83 alignments."""
+"""STR-R03: Audit 55 AF3 Server heme-bound CYP models (11 unique jobs x 5 samples)
+with matched STR-R02 5YLW/8E83 alignments and all-pairs WT vs. mutant RMSD analysis."""
 
 import argparse
 import glob
@@ -57,7 +58,6 @@ def parse_heme_and_chain(structure, chain_id="A"):
     for ch in structure[0]:
         for r in ch:
             if r.resname == "HEM":
-                # Prefer HEM closest to chain_id if multiple chains exist (e.g. 8E83 has A and B)
                 if he is None or ch.id == chain_id:
                     he = r
     if he is None:
@@ -75,12 +75,12 @@ def parse_heme_and_chain(structure, chain_id="A"):
     cys_res = rr[cidx]
     assert cys_res.resname == "CYS", f"Expected CYS at motif+8, got {cys_res.resname}"
     sg = cys_res["SG"].coord.astype(float)
-    # Orient normal toward distal face (same sign as Fe - SG)
-    norm_distal = norm_distal * np.sign(np.dot(norm_distal, fe - sg))
+    dot_sign = float(np.dot(norm_distal, fe - sg))
+    if dot_sign < 0.0:
+        norm_distal = -norm_distal
     ca = np.array([r["CA"].coord for r in rr], float)
     conf = np.array([r["CA"].bfactor for r in rr], float)
     heconf = np.array([a.bfactor for a in he], float)
-    # STR-R02 16-residue proximal core: Cys-2 .. Cys+13
     core16 = ca[cidx - 2 : cidx + 14]
     prox11 = ca[cidx - 8 : cidx + 3]
     assert len(core16) == 16 and len(prox11) == 11
@@ -107,19 +107,50 @@ def parse_heme_and_chain(structure, chain_id="A"):
 
 
 def extract_templates(zf: zipfile.ZipFile):
-    """Extract ordered template PDB IDs from _entry.id in templates/*.cif."""
+    """Extract ordered uppercase template PDB IDs from _entry.id in templates/*.cif."""
     t_names = sorted(n for n in zf.namelist() if n.startswith("templates/") and n.endswith(".cif"))
     ids = []
     for tn in t_names:
         txt = zf.read(tn).decode("utf-8", errors="replace")
         m = re.search(r"^_entry\.id\s+(\S+)", txt, flags=re.M)
-        ids.append(m.group(1) if m else Path(tn).stem)
+        ids.append((m.group(1) if m else Path(tn).stem).upper())
     return ids
+
+
+def all_pairs_531_stats(models, job_a, job_b):
+    """Compute non-self all-pairs core, I-helix (326-335), proximal (456-466) RMSD and heme tilt for 531-aa BcIFS jobs."""
+    same_job = (job_a == job_b)
+    core_vals, ih_vals, px_vals, tilt_vals = [], [], [], []
+    for ka in range(5):
+        ma = models[(job_a, ka)]
+        for kb in range(ka + 1 if same_job else 0, 5):
+            mb = models[(job_b, kb)]
+            idx = [
+                i for i in range(59, 520)
+                if not any(lo <= i + 1 <= hi for lo, hi in ((260, 300), (320, 340), (448, 470)))
+                and min(ma["conf"][i], mb["conf"][i]) >= 70.0
+            ]
+            r, t = kabsch_fit(ma["ca"][idx], mb["ca"][idx])
+            core_vals.append(float(np.sqrt(np.mean(np.sum((mb["ca"][idx] @ r + t - ma["ca"][idx]) ** 2, axis=1)))))
+            ih_vals.append(float(np.sqrt(np.mean(np.sum((mb["ca"][325:335] @ r + t - ma["ca"][325:335]) ** 2, axis=1)))))
+            px_vals.append(float(np.sqrt(np.mean(np.sum((mb["ca"][455:466] @ r + t - ma["ca"][455:466]) ** 2, axis=1)))))
+            tilt_vals.append(float(np.degrees(np.arccos(np.clip(np.dot(mb["norm_distal"] @ r, ma["norm_distal"]), -1.0, 1.0)))))
+    return {
+        "n_pairs": len(core_vals),
+        "core_median": float(np.median(core_vals)),
+        "core_range": (float(np.min(core_vals)), float(np.max(core_vals))),
+        "ihelix_median": float(np.median(ih_vals)),
+        "ihelix_range": (float(np.min(ih_vals)), float(np.max(ih_vals))),
+        "prox_median": float(np.median(px_vals)),
+        "prox_range": (float(np.min(px_vals)), float(np.max(px_vals))),
+        "tilt_median": float(np.median(tilt_vals)),
+        "tilt_range": (float(np.min(tilt_vals)), float(np.max(tilt_vals))),
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description="Audit AF3 Server heme-bound CYP models with STR-R02 experimental alignments.")
-    parser.add_argument("--zip-dir", required=True, help="Directory containing fold_*.zip AF3 Server archives.")
+    parser.add_argument("--zip-dir", required=True, help="Directory containing fold*.zip AF3 Server archives.")
     parser.add_argument("--out-csv", required=True, help="Output CSV path for per-model metrics.")
     parser.add_argument("--ref-5ylw", default=None, help="Optional path to experimental pdb_00005ylw.cif.")
     parser.add_argument("--ref-8e83", default=None, help="Optional path to experimental pdb_00008e83.cif.")
@@ -127,18 +158,18 @@ def main():
     parser.add_argument("--out-templates", default=None, help="Optional path to write template_manifest.tsv.")
     args = parser.parse_args()
 
-    all_zips = sorted(glob.glob(os.path.join(args.zip_dir, "fold*.zip")))
+    # Sort non-' (1)' names first, then deduplicate strictly by SHA-256
+    all_zips = sorted(glob.glob(os.path.join(args.zip_dir, "fold*.zip")), key=lambda x: ("(1)" in os.path.basename(x), os.path.basename(x)))
     if not all_zips:
         raise FileNotFoundError(f"No fold*.zip archives found in {args.zip_dir}")
 
-    # Deduplicate by SHA-256 (excluding '(1)' copies explicitly if present)
     manifest_rows = []
     seen_hashes = set()
     files = []
     for fpath in all_zips:
         fname = os.path.basename(fpath)
         h = sha256_file(fpath)
-        if "(1)" in fname or h in seen_hashes:
+        if h in seen_hashes:
             manifest_rows.append((fname, h, "exact_duplicate_excluded"))
         else:
             seen_hashes.add(h)
@@ -147,9 +178,13 @@ def main():
 
     p = MMCIFParser(QUIET=True)
     ref_exp = {}
-    if args.ref_5ylw and os.path.isfile(args.ref_5ylw):
+    if args.ref_5ylw:
+        if not os.path.isfile(args.ref_5ylw):
+            raise FileNotFoundError(f"--ref-5ylw file not found: {args.ref_5ylw}")
         ref_exp["5YLW"] = parse_heme_and_chain(p.get_structure("5YLW", args.ref_5ylw), "A")
-    if args.ref_8e83 and os.path.isfile(args.ref_8e83):
+    if args.ref_8e83:
+        if not os.path.isfile(args.ref_8e83):
+            raise FileNotFoundError(f"--ref-8e83 file not found: {args.ref_8e83}")
         ref_exp["8E83"] = parse_heme_and_chain(p.get_structure("8E83", args.ref_8e83), "A")
 
     al = PairwiseAligner(mode="global")
@@ -216,7 +251,6 @@ def main():
                     loop_plddt=float(parsed["conf"][parsed["motif_start"] : parsed["motif_end"]].mean()),
                 )
 
-                # STR-R02 matched experimental alignments (16-residue Cys-2..Cys+13 core + 11-residue proximal loop)
                 for ref_tag, rdata in ref_exp.items():
                     r_mat, t_vec = kabsch_fit(rdata["core16"], parsed["core16"])
                     c16_rmsd = float(np.sqrt(np.mean(np.sum((parsed["core16"] @ r_mat + t_vec - rdata["core16"]) ** 2, axis=1))))
@@ -230,16 +264,10 @@ def main():
 
                 rows.append(row)
 
-    # Sequence-aligned global-core comparison vs BcIFS_43_525_HEM model 0 (preserving original STR-R03 metrics)
     wt = "BcIFS_43_525_HEM"
     ref_seq = jobs[wt]
     ref_m = models[(wt, 0)]
     x0, cf0, he0, n0, fe0 = ref_m["ca"], ref_m["conf"], ref_m["centroid"], ref_m["norm_distal"], ref_m["fe"]
-
-    # Also compute matched full-length 531aa WT vs full-length 531aa S456P_I465P if both present
-    has_full_wt = "BcIFS_WYV92565_HEM" in jobs
-    if has_full_wt:
-        fw_m = models[("BcIFS_WYV92565_HEM", 0)]
 
     for row in rows:
         name, k = row["job"], row["model"]
@@ -266,54 +294,51 @@ def main():
             row[f"{tag}_mapped_n"] = len(ids)
             row[f"{tag}_plddt"] = float(conf[jds].mean()) if ids else np.nan
             row[f"{tag}_rmsd_A"] = float(np.sqrt(np.mean(np.sum((ca[jds] @ r + t - x0[ids]) ** 2, axis=1)))) if ids else np.nan
-        row["mapped_cys_full464"] = m.get(464 - 43, -1) + 1
-
-        # Matched 531aa WT comparison (core 60..520 excluding loops, both pLDDT >= 70)
-        if has_full_wt and name in ("BcIFS_WYV92565_HEM", "BcIFS_S456P_I465P_HEM"):
-            idx_531 = [
-                i for i in range(59, 520)
-                if not any(lo <= i + 1 <= hi for lo, hi in ((260, 300), (320, 340), (448, 470)))
-                and min(fw_m["conf"][i], conf[i]) >= 70.0
-            ]
-            rf, tf = kabsch_fit(fw_m["ca"][idx_531], ca[idx_531])
-            row["vs_full_wt_core_rmsd_A"] = float(np.sqrt(np.mean(np.sum((ca[idx_531] @ rf + tf - fw_m["ca"][idx_531]) ** 2, axis=1))))
-            row["vs_full_wt_ihelix_rmsd_A"] = float(np.sqrt(np.mean(np.sum((ca[325:335] @ rf + tf - fw_m["ca"][325:335]) ** 2, axis=1))))
-            row["vs_full_wt_proximal_rmsd_A"] = float(np.sqrt(np.mean(np.sum((ca[455:466] @ rf + tf - fw_m["ca"][455:466]) ** 2, axis=1))))
-            row["vs_full_wt_heme_tilt_deg"] = float(np.degrees(np.arccos(np.clip(np.dot(norm @ rf, fw_m["norm_distal"]), -1.0, 1.0))))
-        else:
-            row["vs_full_wt_core_rmsd_A"] = np.nan
-            row["vs_full_wt_ihelix_rmsd_A"] = np.nan
-            row["vs_full_wt_proximal_rmsd_A"] = np.nan
-            row["vs_full_wt_heme_tilt_deg"] = np.nan
+        row["mapped_cys_construct_idx"] = m.get(464 - 43, -1) + 1
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out_csv)), exist_ok=True)
     out = pd.DataFrame(rows).sort_values(["job", "model"]).reset_index(drop=True)
     out.to_csv(args.out_csv, index=False, float_format="%.5f")
 
     if args.out_manifest:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out_manifest)), exist_ok=True)
         with open(args.out_manifest, "w", encoding="utf-8", newline="\n") as f:
             f.write("archive\tsha256\tstatus\n")
             for a, h, st in sorted(manifest_rows):
                 f.write(f"{a}\t{h}\t{st}\n")
 
     if args.out_templates:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out_templates)), exist_ok=True)
         with open(args.out_templates, "w", encoding="utf-8", newline="\n") as f:
             f.write("job\ttemplate_1\ttemplate_2\ttemplate_3\ttemplate_4\n")
             for tr in sorted(template_rows):
                 f.write("\t".join(tr) + "\n")
 
+    # Summary printouts including non-self all-pairs F04 stats & per-unique-WT-enzyme Fe-S count
     print(f"Audited {len(out)} models across {out['job'].nunique()} unique jobs -> {args.out_csv}")
-    cols = ["ptm", "iptm", "mean_ca_plddt", "heme_mean_plddt", "fe_s_A", "heme_tilt_deg", "core_rmsd_A"]
-    if "str02_heme_tilt_5YLW_deg" in out.columns:
-        cols += ["str02_heme_tilt_5YLW_deg", "str02_fe_shift_5YLW_A", "str02_heme_tilt_8E83_deg", "str02_prox11_rmsd_8E83_A"]
-    print("\n=== MEDIANS ACROSS 5 MODELS PER JOB ===")
-    print(out.groupby("job")[cols].median().round(3).to_string())
-    print("\n=== OVERALL Fe-S (55 models) ===")
-    print(f"median={out['fe_s_A'].median():.5f}  below_p05(2.215)={(out['fe_s_A'] < 2.215).sum()}/{len(out)}  above_p95(2.511)={(out['fe_s_A'] > 2.511).sum()}/{len(out)}")
-    if has_full_wt:
-        print("\n=== MATCHED FULL-LENGTH 531-AA WT vs S456P/I465P (5-model medians) ===")
-        sub = out[out["job"].isin(["BcIFS_WYV92565_HEM", "BcIFS_S456P_I465P_HEM"])]
-        print(sub.groupby("job")[["fe_s_A", "ihelix_plddt", "proximal_plddt", "vs_full_wt_core_rmsd_A", "vs_full_wt_ihelix_rmsd_A", "vs_full_wt_proximal_rmsd_A", "vs_full_wt_heme_tilt_deg"]].median().round(3).to_string())
+    wt_jobs = [j for j in sorted(jobs) if j not in ("BcIFS_43_525_HEM", "BcIFS_43_525_deltaLoop279_289_HEM", "BcIFS_S456P_I465P_HEM")]
+    wt_meds = out[out["job"].isin(wt_jobs)].groupby("job")["fe_s_A"].median()
+    print(f"Pooled Fe-S (n=55): median={out['fe_s_A'].median():.5f} (<p05: {(out['fe_s_A']<2.215).sum()}/55, >p95: {(out['fe_s_A']>2.511).sum()}/55)")
+    print(f"Unique WT enzymes (n={len(wt_meds)}): <p05(2.215)={(wt_meds<2.215).sum()}/{len(wt_meds)} -> {wt_meds[wt_meds<2.215].round(4).to_dict()}")
+
+    # Non-self 4-model median for BcIFS_43_525_HEM vs model_0
+    b43_nonself = out[(out["job"] == wt) & (out["model"] > 0)]
+    print(f"BcIFS_43_525 non-self (models 1-4 vs m0): tilt median={b43_nonself['heme_tilt_deg'].median():.3f}, core_rmsd median={b43_nonself['core_rmsd_A'].median():.3f}")
+
+    if "BcIFS_WYV92565_HEM" in jobs and "BcIFS_S456P_I465P_HEM" in jobs:
+        print("\n=== ALL-PAIRS 531-AA F04 ANALYSIS (STRICTLY EXCLUDING SELF-PAIRS) ===")
+        for lbl, ja, jb in [
+            ("WT vs WT (10 pairs)", "BcIFS_WYV92565_HEM", "BcIFS_WYV92565_HEM"),
+            ("Mut vs Mut (10 pairs)", "BcIFS_S456P_I465P_HEM", "BcIFS_S456P_I465P_HEM"),
+            ("WT vs Mut (25 cross-pairs)", "BcIFS_WYV92565_HEM", "BcIFS_S456P_I465P_HEM"),
+        ]:
+            st = all_pairs_531_stats(models, ja, jb)
+            print(
+                f"{lbl:<28} | core={st['core_median']:.3f} ({st['core_range'][0]:.3f}-{st['core_range'][1]:.3f}) | "
+                f"ihelix={st['ihelix_median']:.3f} ({st['ihelix_range'][0]:.3f}-{st['ihelix_range'][1]:.3f}) | "
+                f"prox={st['prox_median']:.3f} ({st['prox_range'][0]:.3f}-{st['prox_range'][1]:.3f}) | "
+                f"tilt={st['tilt_median']:.2f} ({st['tilt_range'][0]:.2f}-{st['tilt_range'][1]:.2f})"
+            )
 
 
 if __name__ == "__main__":

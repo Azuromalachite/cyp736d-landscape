@@ -6,32 +6,34 @@
 # ///
 """Compute exact sequence/construct crosswalk between submitted MtCYP93C20 (A0A072UMR6, 522 aa) and deposited PDB 8E83."""
 
+import argparse
 import json
 import os
 import zipfile
+
 from Bio.Align import PairwiseAligner
 from Bio.PDB import MMCIFParser
+from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 from Bio.SeqUtils import seq1
-
-ZIP_MT = r"C:\Users\user\Documents\antigravity\intelligent-mendel\cyp_atlas\COFOLD\af3_panel_zips\fold_mtcyp93c20_a0a072umr6_hem.zip"
-CIF_8E83 = r"C:\Users\user\Documents\antigravity\intelligent-mendel\cyp_atlas\STR-R01\structures\pdb_00008e83.cif"
-OUT_TSV = r"C:\Users\user\Documents\antigravity\intelligent-mendel\cyp_atlas\STR-R03\cyp93c20_8e83_crosswalk.tsv"
 
 
 def main():
-    with zipfile.ZipFile(ZIP_MT) as z:
+    parser = argparse.ArgumentParser(description="Compute sequence and construct crosswalk between submitted MtCYP93C20 AF3 archive and PDB 8E83.")
+    parser.add_argument("--zip-mt", required=True, help="Path to fold_mtcyp93c20_a0a072umr6_hem.zip.")
+    parser.add_argument("--cif-8e83", required=True, help="Path to experimental pdb_00008e83.cif.")
+    parser.add_argument("--out-tsv", required=True, help="Output UTF-8 TSV path for crosswalk.")
+    args = parser.parse_args()
+
+    with zipfile.ZipFile(args.zip_mt) as z:
         j = json.loads(z.read(next(n for n in z.namelist() if n.endswith("job_request.json"))))[0]
         sub_seq = j["sequences"][0]["proteinChain"]["sequence"]
 
-    # Read entity_poly_seq (full deposited construct) & resolved residues in Chains A and B from 8E83 mmCIF
-    from Bio.PDB.MMCIF2Dict import MMCIF2Dict
-    d = MMCIF2Dict(CIF_8E83)
-    # _entity_poly.pdbx_seq_one_letter_code_can
+    d = MMCIF2Dict(args.cif_8e83)
     can_seqs = d.get("_entity_poly.pdbx_seq_one_letter_code_can", [])
     dep_seq = (can_seqs[0] if isinstance(can_seqs, list) else can_seqs).replace("\n", "").replace(" ", "")
 
     p = MMCIFParser(QUIET=True)
-    st = p.get_structure("8E83", CIF_8E83)
+    st = p.get_structure("8E83", args.cif_8e83)
     chain_info = {}
     for ch_id in ("A", "B"):
         res_list = [r for r in st[0][ch_id] if r.id[0] == " " and "CA" in r]
@@ -45,18 +47,16 @@ def main():
             "res_map": {r.id[1]: seq1(r.resname) for r in res_list},
         }
 
-    # Global alignment between submitted A0A072UMR6 (522 aa) and 8E83 deposited construct
     al = PairwiseAligner(mode="global")
     al.match_score = 2
     al.mismatch_score = -1
     al.open_gap_score = -5
     al.extend_gap_score = -0.5
     aln = al.align(sub_seq, dep_seq)[0]
-    aligned_pairs = [(i, j) for (s, t), (u, v) in zip(*aln.aligned) for i, j in zip(range(s, t), range(u, v))]
-    matches = sum(1 for i, j in aligned_pairs if sub_seq[i] == dep_seq[j])
-    diffs = [(i + 1, sub_seq[i], j + 1, dep_seq[j]) for i, j in aligned_pairs if sub_seq[i] != dep_seq[j]]
+    aligned_pairs = [(i, j_idx) for (s, t), (u, v) in zip(*aln.aligned) for i, j_idx in zip(range(s, t), range(u, v))]
+    matches = sum(1 for i, j_idx in aligned_pairs if sub_seq[i] == dep_seq[j_idx])
+    diffs = [(i + 1, sub_seq[i], j_idx + 1, dep_seq[j_idx]) for i, j_idx in aligned_pairs if sub_seq[i] != dep_seq[j_idx]]
 
-    # Also check direct residue-number comparison against 8E83 Chain A auth numbering
     auth_diffs = []
     for num, aa_8e83 in sorted(chain_info["A"]["res_map"].items()):
         if 1 <= num <= len(sub_seq):
@@ -73,12 +73,12 @@ def main():
         ("auth_numbering_check", "A0A072UMR6(pos) vs 8E83 Chain A(auth_seq_id)", f"diffs={len(auth_diffs)}", f"auth_diffs(pos,A0A072UMR6,8E83_A)={auth_diffs}"),
     ]
 
-    with open(OUT_TSV, "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(os.path.dirname(os.path.abspath(args.out_tsv)), exist_ok=True)
+    with open(args.out_tsv, "w", encoding="utf-8", newline="\n") as f:
         f.write("field\tsource\tmetric\tdetail\n")
         for r in rows:
             f.write("\t".join(r) + "\n")
-    for r in rows:
-        print(f"{r[0]:<24} | {r[2]:<22} | {r[3]}")
+    print(f"Wrote crosswalk -> {args.out_tsv}")
 
 
 if __name__ == "__main__":
