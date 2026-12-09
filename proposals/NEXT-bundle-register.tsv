@@ -1,0 +1,11 @@
+bundle	execution_priority	title	dependencies	milestone
+NEXT-A	P0	Literature, nomenclature and reaction evidence foundation	none	Freeze source register, named-family aliases and experimentally supported reaction events; mark unverified annotations.
+NEXT-B	P0	Metabolite-guided taxonomic atlas	NEXT-A	Evidence-graded species/metabolite records and sequence resource manifest; separate detection from endogenous synthesis.
+NEXT-C	P0	Clan-scale evolutionary backbone	NEXT-A	AA maximum-likelihood tree with support, representative panel, family occurrence and CYP92/93/736/981 zoom; compare historic names with clades.
+NEXT-D	P0	Rice same-substrate specificity pilot	NEXT-A	Rice CYPome inventory, metabolite audit, CYP93G1/G2 versus established IFS comparisons, sequence search; no inference of IFS from expansion (RICE-R05 waits for NEXT-E/G).
+NEXT-E	P0	Static SRS and 3Di falsification pilot	NEXT-A,RICE-R01..R03	Structure-mapped SRS and EXXR-relative hotspot, AA/3Di/geometry baselines and blind F6H/5OHXS recovery; pass gate requires outperforming AA/global-structure baselines on blind determinant rank.
+NEXT-F	P0	Algal, gymnosperm and other unexplained isoflavonoid lineages	NEXT-B,NEXT-C	Rank source-resolved candidates across algae, conifers, Moraceae, mosses and Brassicaceae/Amaranthaceae with taxon-specific evidence and competing hypotheses.
+NEXT-G	P1	Phylogenetically controlled catalytic convergence	NEXT-C,NEXT-E	Reconstruct ancestral states, count independent events and fit distance-conditioned AA/3Di nulls; distinguish conservation from convergence.
+NEXT-H	P1	Dynamic pocket/channel method qualification	NEXT-E	BioEmu2 heme physicality gate (Fe-S_gamma geometry, porphyrin planarity, clash & acceptance-rate QC), P450cam benchmark, CAVER and binding-site-vector baseline; stop before scaling if controls fail.
+NEXT-I	P2	Ensemble structural convergence	NEXT-G,NEXT-H	Dynamic 3Di and channel-conditioned distributions compared to independent MD; no kinetics from equilibrium frequencies.
+NEXT-J	P2	Held-out functional discovery and prioritization	NEXT-F,NEXT-G	Hold out complete evolutionary origins, calibrate against experimentally assayed alternatives, prioritize uncharacterized candidates; dynamics optional after NEXT-I.

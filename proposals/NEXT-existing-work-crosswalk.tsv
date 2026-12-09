@@ -1,0 +1,16 @@
+existing	repo_status	reuse_in	remaining
+MIN-R01	merged_main	NEXT-A/C/F	Full taxonomic expansion beyond 250-record UniProt CYP736 snapshot
+MIN-R02	merged_main	NEXT-C/F	Experimental verification of top-4 uncharacterized hits and pre-heme Ser456/insertion leads
+STR-R01/R02	merged_main_E1_E2	NEXT-E/H	Benchmark panel freeze; 8E83 wwPDB E1 density audit merged (STR-R01/wwpdb_density_summary.md)
+SEED-R01/R02	partial_executed_main	NEXT-A/C/F	Iris independent seeds, source construct, full target sequences
+PROFILE-R01 HMM-R01-04	implemented_search_pending	NEXT-C/D/F	Full target mining, balanced profile seeds
+LANDSCAPE B2/C/D	partial_executed_main	NEXT-C/E/F	Targeted sequence searches, robust structure correspondence
+ACT-R01/R02	partial_R01_R02_executed_main	NEXT-A/E	Source figure/clone discrepancy (BcIFS L222 vs K222)
+ACT-R03-07	partial_M2_merged_main	NEXT-D/E	Matched HEM-only ensembles, multi-sample contacts QC, benchmark qualification (COFOLD supplies n=1 Boltz-2.1 and 11-job AF3)
+ACT-BENCH-R01-05	R01_pre_audit_main_rest_pending	NEXT-E/H	Final panel freeze and execution
+ACT-R08/R09/R10/R12	proposed_main	NEXT-E/G/H/I	Reuse substrate comparison, channels, conservation, ensemble work
+STR-R03-FU01-12	merged_main_FU04_partial_FU06_done	NEXT-D/E/H	Reconcile STR-R03 5-model STR-R02 vs COFOLD model_0 global-core frames, matched HEM-only controls; do not close open FU items automatically
+COFOLD	merged_main_M2_summary	NEXT-E	Raw AF3/Boltz archives remain local per policy; multi-sample provenance and benchmark qualification pending
+ACT-ENS-R01	proposed_extension	STR-R03-FU08/10/NEXT-E	Independent model comparisons and ensemble agreement
+ACT-ESP-R01	proposed_extension	ACT-R08	Optional organic ligand ESP only (no heme electronic-state inference)
+ACT-EVO-R01	proposed_extension	ACT-R10/NEXT-G	Evolutionary conservation of robust contacts
