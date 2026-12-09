@@ -1,0 +1,4 @@
+GeCYP93C2	IgCYP736D1	region	chemistry	scope	source_location
+S310	T314	I-helix/SRS4	hydroxyl conserved; steric change	GeCYP93C2 mutagenesis cited; IgCYP736D1 causal role untested	Fig2a pp14-15
+L371	L375	SRS5 vicinity	conserved hydrophobic	GeCYP93C2 accommodation; IgCYP736D1 causal role untested	Fig2a pp14-15
+K375	I379	SRS5 vicinity	positive to hydrophobic	GeCYP93C2 aryl migration determinant; IgCYP736D1 causal role untested	Fig2a pp14-15

@@ -1,0 +1,81 @@
+[
+  {
+    "seed_id": "IgCYP736D1",
+    "accession": "AB538229",
+    "retrieved_at_utc": "2026-12-09T17:30:01Z",
+    "status": "unresolved",
+    "attempts": [
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/api/embl/AB538229",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=AB538229&rettype=gb&retmode=text",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    ]
+  },
+  {
+    "seed_id": "IdIFS1_Akashi",
+    "accession": "LC177363",
+    "retrieved_at_utc": "2026-12-09T17:30:03Z",
+    "status": "unresolved",
+    "attempts": [
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC177363",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=LC177363&rettype=gb&retmode=text",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    ]
+  },
+  {
+    "seed_id": "It736_Akashi",
+    "accession": "LC942400",
+    "retrieved_at_utc": "2026-12-09T17:30:05Z",
+    "status": "unresolved",
+    "attempts": [
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC942400",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=LC942400&rettype=gb&retmode=text",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    ]
+  },
+  {
+    "seed_id": "Ip736_Akashi",
+    "accession": "LC942401",
+    "retrieved_at_utc": "2026-12-09T17:30:07Z",
+    "status": "unresolved",
+    "attempts": [
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC942401",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=LC942401&rettype=gb&retmode=text",
+        "error": "HTTP Error 400: Bad Request"
+      }
+    ]
+  },
+  {
+    "seed_id": "LjCPR1",
+    "accession": "AB433810",
+    "retrieved_at_utc": "2026-12-09T17:30:08Z",
+    "status": "retrieved_non_cyp_redox_partner_verified",
+    "attempts": [],
+    "record_id": "AB433810.1",
+    "protein_id": [
+      "BAG68945.1"
+    ],
+    "length": 706,
+    "sequence_sha256": "03d6ff10a9523030923a3dc52d3b455e6429f2748b5ed7ed2eecb29c2b323012",
+    "raw_sha256": "70759c375c3516db4b5e91386d45e33f8b24891789410787e6e2e7ed22b4e504",
+    "source_url": "https://www.ebi.ac.uk/ena/browser/api/embl/AB433810"
+  }
+]

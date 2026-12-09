@@ -1,0 +1,9 @@
+id	priority	existing_task_link	status	deliverable
+MECH-R01	P0	SEED-R01/R02;CLAN-R03	partial	accessions audited live (2026-12-09 UTC); LjCPR1 AB433810.1/BAG68945.1 verified; 4 Iris accessions ENA 404 / NCBI 400 (bytes and alias checks pending INSDC release)
+MECH-R02	P0	CLAN-R03;CONV-R01	completed	substrate, product, kinetic, native-activity, and bioconversion evidence tables curated from main text and Tables 1-3 (supplements pending)
+MECH-R03	P0	SRS-R01;CONV-R03	partial	published GeCYP93C2-to-IgCYP736D1 sequence correspondence curated; 3D correspondence pending IgCYP736D1 sequence release
+MECH-R04	P0	ACT-BENCH;STR-R03-FU07	proposed	matched substrate modeling after ACT-BENCH qualification
+MECH-R05	P0	ACT-R06;CONV-R03	proposed	alternative anchoring network comparison
+MECH-R06	P1	CONV-3D-R01-03	proposed	substrate-conditioned geometry
+MECH-R07	P1	DYN-R01-04	proposed	activity stability correlates
+MECH-R08	P1	ACT-R07	proposed	competing chemistry modeling after qualification

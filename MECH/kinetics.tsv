@@ -1,0 +1,3 @@
+enzyme	total_p450_nmol_per_g_microsomal_protein	p450_plus_minus	Km_uM	Km_plus_minus	Vmax_mol_per_min_per_mol_total_P450	Vmax_plus_minus	relative_Vmax_Km_pct_reported	activity_half_life_h_30C	decay_note	source_location
+IgCYP736D1	52.6	3.3	2.5	0.2	18.7	0.4	100	21.4	retained up to 9 h	Table3 Fig3c p8
+GeCYP93C2	56.5	2.7	11.1	1.9	4.8	0.3	5.7	8.0	immediate decay	Table3 Fig3c p8

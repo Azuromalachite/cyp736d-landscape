@@ -17,16 +17,25 @@ The `2.00 Å` crystal structure of *Medicago truncatula* `CYP93C` (`8E83`) spark
 ```text
 STR-R01/   Reproducible structural audit of 8E83 vs. 5YLW, 4G46, 4G47, 7TEF, 1DT6
 STR-R02/   Global PDB P450 heme geometry atlas (511 chains / 279 PDBs / 159 non-redundant background CYPs)
-MIN-R01/   PF00067-validated functional seed panel across CYP736, CYP93C, and tracked external targets
-MIN-R02/   UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser456 & BLOSUM62 insertion scan
-STR-R03/   55-model AF3 Server heme-bound CYP panel, template manifest, propionate contacts & 8E83 crosswalk
-COFOLD/    Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
-proposals/ Consolidated NEXT convergence & metabolite-guided discovery roadmap (10 bundles, 60 tasks)
+MIN-R01/    PF00067-validated functional seed panel across CYP736, CYP93C, and tracked external targets
+MIN-R02/    UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser456 & BLOSUM62 insertion scan
+SEED-R01/   CYP736D seed register tracking verified anchors, supplement-pending targets, and Akashi INSDC status
+STR-R03/    55-model AF3 Server heme-bound CYP panel, template manifest, propionate contacts & 8E83 crosswalk
+COFOLD/     Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
+proposals/  Consolidated NEXT convergence & metabolite-guided discovery roadmap (10 bundles, 60 tasks)
 NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic atlas & CYP736 snapshot audit
-NEXT-E/    Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPome/pocket audit & Boltz-2.1 M2 comparison
+NEXT-E/     Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPome/pocket audit & Boltz-2.1 M2 comparison
+MECH/       Package VII: Akashi et al. 2026 IgCYP736D1 biochemical/kinetic curation & live INSDC accession audit
+CYP71F/     Package VIII: TaCYP71F53/TaCYP71C164 verification, exhaustive grass/Iridaceae screens, Kimura-NJ tree, UniRef100 curves & 6 HMMER3 profiles + LOOCV
 ```
 
 *(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
+
+### Evidence Tier Legend
+- **`E1`:** Experimental 3D structure / real-space electron density (e.g., PDB `8E83`, `5YLW`).
+- **`E2`:** Literature-curated direct biochemical/recombinant enzymatic assay (`E2_in_vivo` = whole-cell/plant bioconversion; `E2_partner` = required redox partner such as `LjCPR1`).
+- **`M2`:** Computational structural model (AF3 Server, AlphaFold DB v6, or Boltz-2.1 co-folding; hypothesis-generating, not catalytic proof).
+- **`H` / `H_function`:** Sequence homology / phylogenetic assignment without direct individual enzymatic assay proof.
 
 ---
 
@@ -50,7 +59,7 @@ NEXT-E/    Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPo
 - See [`STR-R02/str_r02_summary.md`](STR-R02/str_r02_summary.md) and [`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv).
 
 ### 3. `MIN-R01` & `MIN-R02` — Validated Seed Panel & `CYP736D` (`BcIFS`) Sequence Boundary
-- **Validated seed library (`MIN-R01`):** 8 verified full-length P450 seeds passing automated `FxxGxRxCxG`, `ExxR`, Pro-rich hinge, length (`450–560 aa`), and 100%-identity deduplication gates (including `WYV92565.1` `BcIFS` and `8E83`'s *M. truncatula* `A0A072UMR6` / `Q49BZ0`), plus 4 tracked external-deposit targets (`IgCYP736D1`/`AB538229`, `LjCYP736A2`, `TaCYP71F53`, `CtF6H`/`CtCYP296`) in [`MIN-R01/min_r01_seed_manifest.csv`](MIN-R01/min_r01_seed_manifest.csv).
+- **Validated seed library (`MIN-R01`):** `15` tracked entries in [`MIN-R01/min_r01_seed_manifest.csv`](MIN-R01/min_r01_seed_manifest.csv): `8` `MIN-R01`-verified full-length P450 seeds passing automated `FxxGxRxCxG`, `ExxR`, Pro-rich hinge, length (`450–560 aa`), and 100%-identity deduplication gates (including `WYV92565.1` `BcIFS` and `8E83`'s *M. truncatula* `A0A072UMR6` / `Q49BZ0`), `1` `CYP71F-R01`-verified seed (`TaCYP71F53`, `ON108661.1` / `UPL51477.1` / `A0A3B6N0J1`), `4` Akashi 2026 *Iris* accessions confirmed unreleased on INSDC (`AB538229`, `LC177363`, `LC942400`, `LC942401`, live ENA 404 / NCBI 400 on `2026-12-09 UTC`), and `2` external genome-locus targets (`LjCYP736A2`, `CtF6H`/`CtCYP296`).
 - **UniRef100 MMseqs2 (`6,947` hits) & Top-4 P0 audit:** Highest-identity hit to `WYV92565.1` (`BcIFS`, 531 aa) is `UPI00155A06C3` at **49.7% MMseqs2 identity** (rank #12 by E-value, `6.80e-139`; rank #1 by E-value is `A0A0G7ZNY2` at `5.79e-146`, `42.8%`). Recomputed with Needleman–Wunsch `BLOSUM62` affine-gap alignment, all four highest-identity hits (`UPI00155A06C3`, `UPI00155A9E82`, obsolete `A0A5B7AFN4` → UniParc `UPI0011B2A827`, and `A0A4S4E4Q8`) are **eudicots** (*Vitis riparia*, *Davidia involucrata*, *Camellia sinensis*) at `48.2–50.9%` aligned-column identity with canonical pre-heme `Pro` (`PFGSGRRGCPG` / `PFGAGRRGCPG`), Ala/Gly-rich I-helices (`AGSMDTSAT` / `AASMDTSAT` / `AASMDTSST`), and no `Gln/Glu` insertion. This `43–50%` gap matches the P450 Nomenclature Committee's family/subfamily boundary (`> 40%` family, `< 55%` subfamily).
 - **Rare pre-heme `Ser456` variant:** `WYV92565.1` carries **`SFGSGRRICIG`** (`Ser456`). Across `236` motif-matching entries in the 250-entry UniProt `CYP736` set, **232 / 236 (98.3%) carry `Pro`** (`2 Leu`, `1 Ser` in *Picea glauca* `A0A0G7ZP13` at `42.0%` BLOSUM62 aligned-column identity, `1 Ala` in *Ziziphus jujuba* `A0A6P6G882` at `44.8%`).
 - **Sequence-length differences (`BcIFS` vs. `CYP736A12` `A0A371G8U6`, `46.8%` BLOSUM62 aligned-column identity):** `WYV92565.1` has a **42-aa N-terminal leader** before `PLPPG` (residues `43–47`) and a polar/acidic `Gln/Glu`-rich internal region (`271–288`, containing `8-aa` `KQQQQHDR` and `4-aa` `GSVV` insertions).
@@ -64,6 +73,10 @@ NEXT-E/    Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPo
 ### 5. Phase IV — `NEXT-E` Blind `3Di`/`SRS` Falsification Pilot & `NEXT-D` (`RICE-R02..R04`, `M2`)
 - **Blind `3Di` stop-go verdict:** Across `25` CYP structures (`17` newly fetched AlphaFold DB v6 + `8` local `PDB`/`AF3`, `97.5%` 3D-vs-MSA correspondence on `Distal_10A`), exact-state raw Foldseek `3Di` fails blind `5OHXS` (`EXXR+8`, `n = 8`, Fisher `p = 0.071`) determinant recovery (`#30–42/434`; matched `AFDB` `Distal_10A` residual `+0.005`) and faces a `12.5–25.0%` `AF3`-vs-`AFDB` `Distal_10A` source-noise floor, whereas 3D heme-centered `Distal_10A` masking paired with site-level `AA` and steric volume hits unique `#1/14`. See [`NEXT-E/README.md`](NEXT-E/README.md).
 - **`NEXT-D` (`RICE-R02..R04`) & matched Boltz-2.1 comparison (`M2`, `n = 1`):** Legume `CYP93C` and monocot `BcIFS` share a 2-lineage `SRS5`/`SRS6` `L–V–T` motif (`H`) absent in same-substrate rice `OsCYP93G1`/`OsCYP93G2` (`A–A–V`; `1/204` full-length rice `UP000059680` CYPs carries `L–V–T`, `A0A0N7KM29`). In unconstrained Boltz-2.1 (`+HEM +(2S)-NAR`, `0` clashes), `OsCYP93G1`/`OsCYP93G2` shift `C2` closer to Fe than `C3` (`Δ = −0.68/−0.69 Å`), opposite to `BcIFS` (`+0.73 Å`) and `GeCYP93C2` (`+0.09 Å`), while **7/7** Boltz-2.1 models (including `BcIFS + HEM`-only `STR-R03-FU04`) exhibit systematic axial `Fe–Sγ` elongation (`3.006–3.059 Å`), keeping `STR-R03-FU04/06` and `RICE-R03` `partial`.
+
+### 6. Phase V — Packages VII & VIII (`MECH/` & `CYP71F/`): Akashi `IgCYP736D1` Kinetics, `TaCYP71F53` Clade & *Iris pallida* `CYP736D` Homologs
+- **Akashi et al. 2026 biochemical curation & live INSDC audit (`MECH/`):** Curated `IgCYP736D1` substrate specificity, stereoselectivity (`(2S)`-naringenin selective), apparent kinetics (`Km = 2.5 µM`, `Vmax = 18.7 mol/min/mol total P450`, `17.3–17.5×` `Vmax/Km` and `21.4 h` vs. `8.0 h` `30 °C` activity half-life over `GeCYP93C2`), and published `Ge→Ig` sequence correspondence (`S310→T314`, `L371→L375`, `K375→I379`). Live `MECH/fetch_accessions.py` (`2026-12-09 UTC`) verified `LjCPR1` (`AB433810.1` / `BAG68945.1`, `706 aa`) and confirmed all `4` *Iris* accessions (`AB538229`, `LC177363`, `LC942400`, `LC942401`) are unreleased on INSDC (ENA `404` / NCBI `400`). See [`MECH/README.md`](MECH/README.md).
+- **Wheat `TaCYP71F53` verification, exhaustive proteome screens, `6`-profile HMMER3 LOOCV & *Iris pallida* `CYP736D` discovery (`CYP71F/`):** Verified `TaCYP71F53` (`ON108661.1`/`UPL51477.1`/`A0A3B6N0J1`, `503 aa`) and `TaCYP71C164` (`ON108660.1`/`UPL51476.1`/`A0A3B6MZH3;A0A453M8T6`, `521 aa`). Exhaustive `BLOSUM62` screening across `2,561` unique full-length CYPs in `7` grass/Iridaceae taxon sets yields `42` wheat, `10` *Brachypodium*, `4` barley, and `0` rice/maize `>60%` `TaCYP71F53` hits (supported by a `27`-tip `100`-bootstrap rooted Kimura-NJ tree with *Aegilops tauschii* `A0A453M9E2` at `99.8%`), while discovering `2` public *Iris pallida* `CYP736D` homologs (`A0AAX6DNM9`/`KAJ6813203.1`, `92.61%`; `A0AAX6DNI0`/`KAJ6793392.1`, `92.23%`, **`H`-tier**) conserving all `12/12` `BcIFS` landmarks and exact `T314`/`L375`/`I379` coordinates. Across `6` `pyhmmer` profiles (`29/29 = 100.0%` multi-seed LOOCV), the two-stage `D_minus_nonD_bits > 0` criterion isolates exclusively those `2` *I. pallida* proteins (`+522.9` / `+521.9` bits; `0 / 2,267` held-out false positives). See [`CYP71F/README.md`](CYP71F/README.md).
 
 ---
 
@@ -94,6 +107,14 @@ uv run STR-R03/af3_heme_panel_audit.py --zip-dir /path/to/af3_zips --out-csv STR
 # 6. Phase IV: NEXT-E blind 3Di/SRS pilot, RICE-R02..R04 screen & Boltz-2.1 audit (see NEXT-E/README.md)
 uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
 uv run NEXT-E/scripts/plot_next_e_summary.py --results-dir NEXT-E/results
+
+# 7. Phase V: Package VII (MECH/) & Package VIII (CYP71F/) verification, exhaustive screening, HMMs & NJ tree
+uv run MECH/calculate_rates.py
+uv run MECH/fetch_accessions.py --out results/mech-accessions
+uv run CYP71F/scripts/fetch_cyp71f_r01.py
+uv run CYP71F/scripts/audit_cyp71f_inventory_and_taxa.py --base-dir .
+uv run CYP71F/scripts/build_package_viii_all.py --base-dir .
+uv run CYP71F/scripts/compute_mmseqs2_discovery_curves.py --base-dir .
 ```
 
 *(On Windows PowerShell, set `$env:PYTHONIOENCODING="utf-8"` before running.)*

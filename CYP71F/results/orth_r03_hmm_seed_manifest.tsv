@@ -1,0 +1,41 @@
+profile	seed_id	organism	evidence_tier	length	sha256_12	provenance
+CYP93C	CYP93C_Q9SXS3	Glycyrrhiza echinata (Licorice)	E2	523	88b62a23bd82	UniProt_reviewed_CYP93C
+CYP93C	CYP93C_Q9SWR5	Glycine max (Soybean) (Glycine hispida)	E2	521	62752e4fdfb4	UniProt_reviewed_CYP93C
+CYP93C	CYP93C_G4XV71	Glycyrrhiza uralensis (Chinese licorice) (Glycyrrhiza shiheziensis)	E2	523	6c48357ff580	UniProt_reviewed_CYP93C
+CYP93C	CYP93C_Q49BZ0	Medicago truncatula	E2	522	9f31d0078595	MIN-R01_MtCYP93C_Q49BZ0
+CYP71F53_clade	TaCYP71F53_UPL51477	Triticum aestivum	E2	503	c3fc47a6f520	CYP71F-R01_verified_anchor
+CYP71F53_clade	CYP71F_A0A3B6CB59	Triticum aestivum (Wheat)	H	506	1a2694a77c67	Triticum_aestivum_UP000019116_idTa=80.88%
+CYP71F53_clade	CYP71F_A0A3B6DGE8	Triticum aestivum (Wheat)	H	508	972a472b2506	Triticum_aestivum_UP000019116_idTa=79.48%
+CYP71F53_clade	CYP71F_A0A1D5V062	Triticum aestivum (Wheat)	H	506	db404cc19451	Triticum_aestivum_UP000019116_idTa=73.51%
+CYP71F53_clade	CYP71F_F2EK19	Hordeum vulgare subsp. vulgare (Domesticated barley)	H	505	095511c211c0	Hordeum_vulgare_tax4513_idTa=70.04%
+CYP71F53_clade	CYP71F_F2EB99	Hordeum vulgare subsp. vulgare (Domesticated barley)	H	511	7fcd866644ea	Hordeum_vulgare_tax4513_idTa=67.0%
+CYP71F53_clade	CYP71F_A0A0Q3EFA0	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	H	577	02b69f7bcf1a	Brachypodium_distachyon_UP000008810_idTa=66.87%
+CYP71F53_clade	CYP71F_A0A0Q3E9I2	Brachypodium distachyon (Purple false brome) (Trachynia distachya)	H	474	b284220b2fe2	Brachypodium_distachyon_UP000008810_idTa=66.24%
+CYP736D_singleton	CYP736D_WYV92565	Iris domestica	E2	531	584ee5aa4dda	MIN-R01_BcIFS_singleton
+CYP736_nonD_control	CYP736A_AHN09742	Sorbus aucuparia	E2	499	5c07e771e029	MIN-R01_CYP736A107
+CYP736_nonD_control	CYP736A_A0A0E3SY51	Malus domestica	E2	499	b948bcb05242	MIN-R01_CYP736A163
+CYP736_nonD_control	CYP736A_A0A142I6X1	Santalum album	E2	500	35a2f68fa1ef	MIN-R01_CYP736A167
+CYP736_nonD_control	CYP736A_XOD31304	Solanum lycopersicum	H	494	9f42190b8d90	MIN-R01_CYP736A61
+CYP736_nonD_control	CYP736B_A0A0G7ZP13	Picea glauca	H	512	7394c98cced9	MIN-R01_CYP736B6_conifer
+CYP736_nonD_control	CYP736B_A0A0G7ZNR6	Picea glauca	H	503	a7fba0f78277	MIN-R01_CYP736B4_conifer
+CYP736_nonD_control	CYP736C_A0A0G7ZNT1	Picea glauca	H	527	2449d1865fd1	MIN-R01_CYP736C2_conifer
+CYP736_nonD_control	CYP736C_A0A291FAZ4	Taxus chinensis	H	509	3aec89182fbd	MIN-R01_CYP736C8_conifer
+CYP736_nonD_control	CYP736E_A0A291FAV4	Taxus chinensis	H	503	e786dbf5be0d	MIN-R01_CYP736E22_conifer
+CYP736_family	CYP736D_WYV92565	Iris domestica	E2	531	584ee5aa4dda	MIN-R01_BcIFS_singleton
+CYP736_family	CYP736A_AHN09742	Sorbus aucuparia	E2	499	5c07e771e029	MIN-R01_CYP736A107
+CYP736_family	CYP736A_A0A0E3SY51	Malus domestica	E2	499	b948bcb05242	MIN-R01_CYP736A163
+CYP736_family	CYP736A_A0A142I6X1	Santalum album	E2	500	35a2f68fa1ef	MIN-R01_CYP736A167
+CYP736_family	CYP736A_XOD31304	Solanum lycopersicum	H	494	9f42190b8d90	MIN-R01_CYP736A61
+CYP736_family	CYP736B_A0A0G7ZP13	Picea glauca	H	512	7394c98cced9	MIN-R01_CYP736B6_conifer
+CYP736_family	CYP736B_A0A0G7ZNR6	Picea glauca	H	503	a7fba0f78277	MIN-R01_CYP736B4_conifer
+CYP736_family	CYP736C_A0A0G7ZNT1	Picea glauca	H	527	2449d1865fd1	MIN-R01_CYP736C2_conifer
+CYP736_family	CYP736C_A0A291FAZ4	Taxus chinensis	H	509	3aec89182fbd	MIN-R01_CYP736C8_conifer
+CYP736_family	CYP736E_A0A291FAV4	Taxus chinensis	H	503	e786dbf5be0d	MIN-R01_CYP736E22_conifer
+CYP71_clan_decoy	Decoy_TaCYP71C164	Triticum aestivum	E2	521	878a3208aeec	CYP71F-R01_TaCYP71C164_pathway_partner
+CYP71_clan_decoy	Decoy_A0A0P0Y2C2	Oryza sativa subsp. japonica	H	476	f7f836894cc5	Oryza_sativa_UP000059680_nonTarget_CYP71clan_id71C=58.09%
+CYP71_clan_decoy	Decoy_Q6ZD83	Oryza sativa subsp. japonica	H	549	c24d1b6b3579	Oryza_sativa_UP000059680_nonTarget_CYP71clan_id71C=54.44%
+CYP71_clan_decoy	Decoy_Q69T84	Oryza sativa subsp. japonica	H	544	22e39acebbf3	Oryza_sativa_UP000059680_nonTarget_CYP71clan_id71C=53.95%
+CYP71_clan_decoy	Decoy_A0A1D6E6Z0	Zea mays (Maize)	H	508	54224ca82f33	Zea_mays_UP000007305_nonTarget_CYP71clan_id71C=61.65%
+CYP71_clan_decoy	Decoy_A0A804MDZ3	Zea mays (Maize)	H	541	fcd1109f0f68	Zea_mays_UP000007305_nonTarget_CYP71clan_id71C=60.7%
+CYP71_clan_decoy	Decoy_A0A9R1FF43	Triticum aestivum (Wheat)	H	514	1eff9dbcf7e1	Triticum_aestivum_UP000019116_nonTarget_CYP71clan_id71C=79.73%
+CYP71_clan_decoy	Decoy_A0A9R1FFB0	Triticum aestivum (Wheat)	H	515	ad7d710268bb	Triticum_aestivum_UP000019116_nonTarget_CYP71clan_id71C=78.4%

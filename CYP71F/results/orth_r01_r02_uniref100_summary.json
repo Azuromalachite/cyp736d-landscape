@@ -1,0 +1,104 @@
+{
+  "analysis_date_utc": "2026-12-09",
+  "db_build_date": "unexposed_by_colabfold_api",
+  "evalue_cutoff": 1e-05,
+  "caveat": "Exported JSONs contain the top-300 MMseqs2 hits ranked by E-value (e.g. BcIFS had 6,947 total UniRef100 hits in MIN-R02). Counts at lower identity thresholds are lower bounds due to E-value rank truncation; per-taxon organism counts are reported in cyp71f_r05_taxon_completeness.tsv.",
+  "queries": {
+    "BcIFS_WYV92565": {
+      "database": "MMseqs2_ColabFold_UniRef100_top300_by_evalue",
+      "exported_hit_cap": 300,
+      "hitlist_saturated": true,
+      "raw_uniref100_total_if_known": 6947,
+      "total_exported_hits_e_le_1e5": 300,
+      "max_pct_identity": 49.7,
+      "hits_gt_60pct_all_cov": 0,
+      "hits_gt_60pct_qcov80": 0,
+      "hits_gt_50pct_qcov80": 0,
+      "top5_by_identity": [
+        {
+          "target_id": "UniRef100_UPI00155A06C3",
+          "evalue": 6.8e-139,
+          "pct_identity": 49.7,
+          "query_cov_pct": 91.34,
+          "aln_len": 472
+        },
+        {
+          "target_id": "UniRef100_UPI00155A9E82",
+          "evalue": 1.739e-138,
+          "pct_identity": 47.4,
+          "query_cov_pct": 93.79,
+          "aln_len": 485
+        },
+        {
+          "target_id": "UniRef100_A0A5B7AFN4",
+          "evalue": 4.338e-135,
+          "pct_identity": 47.4,
+          "query_cov_pct": 91.53,
+          "aln_len": 472
+        },
+        {
+          "target_id": "UniRef100_A0A2G5CBM9",
+          "evalue": 2.834e-134,
+          "pct_identity": 47.2,
+          "query_cov_pct": 91.9,
+          "aln_len": 473
+        },
+        {
+          "target_id": "UniRef100_UPI0011D1893F",
+          "evalue": 6.079e-138,
+          "pct_identity": 47.0,
+          "query_cov_pct": 91.15,
+          "aln_len": 473
+        }
+      ]
+    },
+    "TaCYP71F53_ON108661": {
+      "database": "MMseqs2_ColabFold_UniRef100_top300_by_evalue",
+      "exported_hit_cap": 300,
+      "hitlist_saturated": true,
+      "raw_uniref100_total_if_known": null,
+      "total_exported_hits_e_le_1e5": 300,
+      "max_pct_identity": 99.8,
+      "hits_gt_60pct_all_cov": 61,
+      "hits_gt_60pct_qcov80": 61,
+      "hits_gt_50pct_qcov80": 66,
+      "top5_by_identity": [
+        {
+          "target_id": "UniRef100_A0A453M9E2",
+          "evalue": 3.706e-161,
+          "pct_identity": 99.8,
+          "query_cov_pct": 100.0,
+          "aln_len": 503
+        },
+        {
+          "target_id": "UniRef100_UPI000E7C81B1",
+          "evalue": 5.532e-153,
+          "pct_identity": 80.6,
+          "query_cov_pct": 99.2,
+          "aln_len": 499
+        },
+        {
+          "target_id": "UniRef100_A0A8R7TJS8",
+          "evalue": 6.733e-149,
+          "pct_identity": 78.4,
+          "query_cov_pct": 99.2,
+          "aln_len": 501
+        },
+        {
+          "target_id": "UniRef100_UPI000B46B1C8",
+          "evalue": 3.631e-152,
+          "pct_identity": 78.3,
+          "query_cov_pct": 99.2,
+          "aln_len": 498
+        },
+        {
+          "target_id": "UniRef100_A0A1D5V062",
+          "evalue": 1.548e-147,
+          "pct_identity": 73.4,
+          "query_cov_pct": 99.2,
+          "aln_len": 499
+        }
+      ]
+    }
+  }
+}
