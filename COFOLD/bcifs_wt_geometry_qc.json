@@ -1,0 +1,357 @@
+{
+  "cif_path": "bcifs_hem_naringenin_boltz_api_model.cif",
+  "heme_qc": {
+    "hem_chain": "B",
+    "axial_cys": "CYS464",
+    "axial_cys_num": 464,
+    "fe_sg_dist": 3.046,
+    "fe_oop_distal_signed": 0.217,
+    "hem_plddt_mean": 94.56,
+    "hem_plddt_min": 83.86,
+    "propionate_contacts_3p5A": [
+      {
+        "heme_atom": "O1D",
+        "residue": "ARG140",
+        "atom": "NH1",
+        "dist": 2.484
+      },
+      {
+        "heme_atom": "O1D",
+        "residue": "TRP136",
+        "atom": "NE1",
+        "dist": 2.691
+      },
+      {
+        "heme_atom": "O2D",
+        "residue": "ARG462",
+        "atom": "NH1",
+        "dist": 2.691
+      },
+      {
+        "heme_atom": "O2A",
+        "residue": "ARG111",
+        "atom": "NH1",
+        "dist": 2.711
+      },
+      {
+        "heme_atom": "O2A",
+        "residue": "ARG111",
+        "atom": "NH2",
+        "dist": 2.893
+      },
+      {
+        "heme_atom": "O2D",
+        "residue": "ARG111",
+        "atom": "NH2",
+        "dist": 3.107
+      },
+      {
+        "heme_atom": "O1A",
+        "residue": "HIS396",
+        "atom": "NE2",
+        "dist": 3.12
+      },
+      {
+        "heme_atom": "O2A",
+        "residue": "HIS396",
+        "atom": "NE2",
+        "dist": 3.126
+      },
+      {
+        "heme_atom": "O1A",
+        "residue": "ARG462",
+        "atom": "O",
+        "dist": 3.245
+      },
+      {
+        "heme_atom": "O2D",
+        "residue": "SER128",
+        "atom": "O",
+        "dist": 3.487
+      }
+    ]
+  },
+  "alignment_vs_5YLW": {
+    "ref_file": "pdb_00005ylw.cif",
+    "core_ca_rmsd": 1.781,
+    "core_ca_count": 153,
+    "heme_tilt_deg": 5.76,
+    "heme_normal_angle_deg": 5.76,
+    "fe_shift_A": 1.584,
+    "prox_loop_11res_ca_rmsd_A": 1.407,
+    "ref_fe_sg_dist": 2.343,
+    "ref_axial_cys": "CYS437"
+  },
+  "alignment_vs_8E83": {
+    "ref_file": "pdb_00008e83.cif",
+    "core_ca_rmsd": 1.784,
+    "core_ca_count": 120,
+    "heme_tilt_deg": 52.96,
+    "heme_normal_angle_deg": 52.96,
+    "fe_shift_A": 7.055,
+    "prox_loop_11res_ca_rmsd_A": 11.485,
+    "ref_fe_sg_dist": 2.561,
+    "ref_axial_cys": "CYS449"
+  },
+  "naringenin_analysis": {
+    "chiral_centers_3D": [
+      [
+        3,
+        "S"
+      ]
+    ],
+    "isomeric_smiles_from_3D": "O=C1C[C@@H](c2ccc(O)cc2)Oc2cc(O)cc(O)c21",
+    "lig_plddt_mean": 85.07,
+    "lig_plddt_min": 78.77,
+    "lig_centroid_height_distal_A": 5.149,
+    "closest_lig_atom_to_Fe": {
+      "atom": "C31",
+      "dist_A": 4.333
+    },
+    "ring_centroids": {
+      "A_ring_to_Fe_A": 6.391,
+      "A_ring_height_distal_A": 5.771,
+      "B_ring_to_Fe_A": 7.784,
+      "B_ring_height_distal_A": 4.75
+    },
+    "reactive_atom_distances": {
+      "C2 (chiral)": {
+        "dist_to_Fe_A": 5.059,
+        "height_above_heme_distal_A": 3.374
+      },
+      "C3 (CH2, H-abstraction site)": {
+        "dist_to_Fe_A": 4.333,
+        "height_above_heme_distal_A": 3.56
+      },
+      "C4 (carbonyl C)": {
+        "dist_to_Fe_A": 4.729,
+        "height_above_heme_distal_A": 4.603
+      },
+      "O4 (carbonyl O)": {
+        "dist_to_Fe_A": 4.914,
+        "height_above_heme_distal_A": 4.958
+      },
+      "O1 (C-ring ether)": {
+        "dist_to_Fe_A": 5.469,
+        "height_above_heme_distal_A": 3.792
+      },
+      "C5 (A-ring)": {
+        "dist_to_Fe_A": 6.261,
+        "height_above_heme_distal_A": 6.189
+      },
+      "O5 (5-OH)": {
+        "dist_to_Fe_A": 6.441,
+        "height_above_heme_distal_A": 6.608
+      },
+      "C7 (A-ring)": {
+        "dist_to_Fe_A": 7.478,
+        "height_above_heme_distal_A": 6.356
+      },
+      "O7 (7-OH)": {
+        "dist_to_Fe_A": 8.613,
+        "height_above_heme_distal_A": 6.93
+      },
+      "C1' (B-ring ipso, migrating C)": {
+        "dist_to_Fe_A": 6.445,
+        "height_above_heme_distal_A": 4.077
+      },
+      "C4' (B-ring para)": {
+        "dist_to_Fe_A": 9.121,
+        "height_above_heme_distal_A": 5.401
+      },
+      "O4' (4'-OH, B-ring)": {
+        "dist_to_Fe_A": 10.438,
+        "height_above_heme_distal_A": 6.039
+      }
+    },
+    "protein_plddt_summary": {
+      "all_531aa_mean": 89.48,
+      "leader_1_42_mean": 69.11,
+      "catalytic_domain_43_531_mean": 91.23
+    },
+    "pocket_residues_4p0A": [
+      {
+        "residue": "ASP322",
+        "resnum": 322,
+        "min_dist_A": 2.425,
+        "closest_atoms": "OD1--O15",
+        "plddt": 94.19
+      },
+      {
+        "residue": "VAL326",
+        "resnum": 326,
+        "min_dist_A": 3.168,
+        "closest_atoms": "CG2--C26",
+        "plddt": 92.26
+      },
+      {
+        "residue": "THR330",
+        "resnum": 330,
+        "min_dist_A": 3.296,
+        "closest_atoms": "CG2--O13",
+        "plddt": 93.2
+      },
+      {
+        "residue": "PHE129",
+        "resnum": 129,
+        "min_dist_A": 3.387,
+        "closest_atoms": "CE1--C19",
+        "plddt": 92.94
+      },
+      {
+        "residue": "LEU391",
+        "resnum": 391,
+        "min_dist_A": 3.429,
+        "closest_atoms": "CD1--C24",
+        "plddt": 96.04
+      },
+      {
+        "residue": "ARG111",
+        "resnum": 111,
+        "min_dist_A": 3.546,
+        "closest_atoms": "CZ--C19",
+        "plddt": 95.32
+      },
+      {
+        "residue": "SER128",
+        "resnum": 128,
+        "min_dist_A": 3.665,
+        "closest_atoms": "CB--C22",
+        "plddt": 93.51
+      },
+      {
+        "residue": "LEU506",
+        "resnum": 506,
+        "min_dist_A": 3.696,
+        "closest_atoms": "CD1--C20",
+        "plddt": 93.91
+      },
+      {
+        "residue": "PHE117",
+        "resnum": 117,
+        "min_dist_A": 3.913,
+        "closest_atoms": "CZ--O14",
+        "plddt": 94.75
+      },
+      {
+        "residue": "GLU325",
+        "resnum": 325,
+        "min_dist_A": 3.969,
+        "closest_atoms": "CB--O15",
+        "plddt": 92.2
+      }
+    ],
+    "key_landmarks": {
+      "PRO43": {
+        "plddt": 85.43,
+        "min_dist_to_lig_A": 25.004,
+        "min_dist_to_Fe_A": 32.007
+      },
+      "LEU222": {
+        "plddt": 94.89,
+        "min_dist_to_lig_A": 4.343,
+        "min_dist_to_Fe_A": 10.683
+      },
+      "GLU325": {
+        "plddt": 92.2,
+        "min_dist_to_lig_A": 3.969,
+        "min_dist_to_Fe_A": 9.055
+      },
+      "VAL326": {
+        "plddt": 92.26,
+        "min_dist_to_lig_A": 3.168,
+        "min_dist_to_Fe_A": 4.813
+      },
+      "PHE327": {
+        "plddt": 90.64,
+        "min_dist_to_lig_A": 6.373,
+        "min_dist_to_Fe_A": 8.185
+      },
+      "MET328": {
+        "plddt": 90.21,
+        "min_dist_to_lig_A": 7.206,
+        "min_dist_to_Fe_A": 10.17
+      },
+      "ASP329": {
+        "plddt": 91.72,
+        "min_dist_to_lig_A": 4.37,
+        "min_dist_to_Fe_A": 8.476
+      },
+      "THR330": {
+        "plddt": 93.2,
+        "min_dist_to_lig_A": 3.296,
+        "min_dist_to_Fe_A": 4.652
+      },
+      "LEU331": {
+        "plddt": 94.96,
+        "min_dist_to_lig_A": 7.544,
+        "min_dist_to_Fe_A": 7.901
+      },
+      "ARG332": {
+        "plddt": 95.56,
+        "min_dist_to_lig_A": 9.327,
+        "min_dist_to_Fe_A": 10.573
+      },
+      "THR333": {
+        "plddt": 96.5,
+        "min_dist_to_lig_A": 8.096,
+        "min_dist_to_Fe_A": 10.748
+      },
+      "SER456": {
+        "plddt": 94.78,
+        "min_dist_to_lig_A": 7.904,
+        "min_dist_to_Fe_A": 6.538
+      },
+      "PHE457": {
+        "plddt": 96.57,
+        "min_dist_to_lig_A": 8.19,
+        "min_dist_to_Fe_A": 5.506
+      },
+      "GLY458": {
+        "plddt": 96.41,
+        "min_dist_to_lig_A": 8.87,
+        "min_dist_to_Fe_A": 7.7
+      },
+      "SER459": {
+        "plddt": 95.34,
+        "min_dist_to_lig_A": 10.743,
+        "min_dist_to_Fe_A": 9.957
+      },
+      "GLY460": {
+        "plddt": 95.42,
+        "min_dist_to_lig_A": 12.26,
+        "min_dist_to_Fe_A": 11.652
+      },
+      "ARG461": {
+        "plddt": 95.24,
+        "min_dist_to_lig_A": 10.594,
+        "min_dist_to_Fe_A": 11.08
+      },
+      "ARG462": {
+        "plddt": 96.31,
+        "min_dist_to_lig_A": 6.183,
+        "min_dist_to_Fe_A": 7.264
+      },
+      "ILE463": {
+        "plddt": 95.8,
+        "min_dist_to_lig_A": 8.202,
+        "min_dist_to_Fe_A": 6.608
+      },
+      "CYS464": {
+        "plddt": 96.57,
+        "min_dist_to_lig_A": 6.85,
+        "min_dist_to_Fe_A": 3.046
+      },
+      "ILE465": {
+        "plddt": 94.04,
+        "min_dist_to_lig_A": 8.175,
+        "min_dist_to_Fe_A": 5.39
+      },
+      "GLY466": {
+        "plddt": 94.87,
+        "min_dist_to_lig_A": 9.007,
+        "min_dist_to_Fe_A": 5.211
+      }
+    }
+  }
+}
