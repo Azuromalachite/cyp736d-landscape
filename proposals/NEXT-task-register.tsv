@@ -1,0 +1,61 @@
+task_id	bundle	original_priority	deliverable	status
+CLAN-R01	NEXT-A	P0	Recover published trees, alignments and supplement sequence data	proposed
+CLAN-R09	NEXT-A	P0	Historical family merger/split crosswalk (CYP83/99/726, CYP723, CYP705, CYP90B)	proposed
+CLAN-R03	NEXT-A	P0	Integrate experimentally characterized enzyme sequence and assay records	proposed
+CONV-R01	NEXT-A	P0	Curate independently recruited reaction classes and atom-mapped chemistry	proposed
+CHEM-R01	NEXT-B	P0	Taxonomic atlas of reported isoflavonoids	proposed
+CHEM-R02	NEXT-B	P0	Grade metabolite identification, abundance, tissue and source	proposed
+CHEM-R03	NEXT-B	P0	Map producing species to available genome/transcriptome resources	proposed
+CLAN-R06	NEXT-B	P1	Map metabolite evidence onto plant species tree; later join gene phylogeny	proposed
+CLAN-R02	NEXT-C	P0	Representative sequences from named CYP71-clan families	proposed
+CLAN-R04	NEXT-C	P0	Supported AA maximum-likelihood phylogeny with rooting sensitivity	proposed
+CLAN-R05	NEXT-C	P0	Taxonomic occurrence and assembly completeness	proposed
+EVO-R01	NEXT-C	P0	Broad CYP71-clan phylogeny; alias/consumer of CLAN-R04	alias_CLAN-R04
+CONV-R02	NEXT-C	P0	Convergence reference gene tree; alias/consumer of CLAN-R04	alias_CLAN-R04
+CLAN-R10	NEXT-C	P0	CYP92/93/736/981 neighborhood phylogeny	proposed
+CLAN-R07	NEXT-C	P1	Multi-threshold sequence similarity networks	proposed
+CLAN-R08	NEXT-C	P1	Map atom-mapped substrate and reaction chemistry onto gene tree	proposed
+RICE-R01	NEXT-D	P0	Audit genistein/daidzein evidence and isomer discrimination	proposed
+RICE-R02	NEXT-D	P0	Recover full rice CYPome and functional annotations	proposed
+RICE-R03	NEXT-D	P0	Compare CYP93G1/G2 with characterized IFSs on matched naringenin	proposed
+RICE-R04	NEXT-D	P0	Search rice CYPome with BcIFS and CYP71F53 anchors	proposed
+RICE-R05	NEXT-D	P1	Screen rice local SRS signatures after NEXT-E/G qualification	proposed
+RICE-R06	NEXT-D	P1	Audit metabolite GWAS features and candidate associations	proposed
+SRS-R01	NEXT-E	P0	Structure-based SRS1–6 definitions and mapping	proposed
+SRS-R02	NEXT-E	P0	EXXR-relative SRS5 hotspot and side-chain descriptors	proposed
+CONV-R03	NEXT-E	P0	Structural residue correspondence and substrate recognition sites	proposed
+CONV-3D-R01	NEXT-E	P0	Extract full-chain 3Di from available structures	proposed
+CONV-3D-R02	NEXT-E	P0	Parallel AA and 3Di alignments on fixed correspondence	proposed
+CONV-3D-R03	NEXT-E	P0	Global, SRS-specific, proximal and distal similarity	proposed
+SRS-R03	NEXT-E	P0	Inter-SRS contact network representations	proposed
+SRS-R04	NEXT-E	P0	Reproduce CYP79 substrate-specificity comparison	proposed
+CONV-3D-R06	NEXT-E	P1	Compare 3Di, 3Dn and explicit geometry/binding-site vector baselines	proposed
+ALG-R01	NEXT-F	P0	Curate algal isoflavonoid detections and culture evidence	proposed
+ALG-R02	NEXT-F	P0	Recover Del Mondo putative IFS sequences and source records	proposed
+ALG-R03	NEXT-F	P0	Reclassify algal CYPs with broad reference tree	proposed
+EVO-R02	NEXT-F	P0	Gymnosperm CYP736B/C landscape	proposed
+EVO-R03	NEXT-F	P0	Moraceae CYP736 mining and alternate CYP families	proposed
+EVO-R04	NEXT-F	P1	Moss isoflavone biosynthesis candidates	proposed
+EVO-R05	NEXT-F	P1	Unresolved Brassicaceae and Amaranthaceae pathways	proposed
+CONV-R04	NEXT-G	P0	Ancestral amino acid states and uncertainty	proposed
+CONV-R05	NEXT-G	P0	Identify independent recurrent substitutions	proposed
+CONV-R06	NEXT-G	P0	Phylogenetically controlled null models	proposed
+CONV-3D-R04	NEXT-G	P0	Evolutionary-distance-conditioned local structural nulls	proposed
+CONV-3D-R05	NEXT-G	P0	Excess structural similarity among independent origins	proposed
+CONV-R07	NEXT-G	P1	Physicochemical and spatial convergence	proposed
+CONV-R08	NEXT-G	P1	Combinatorial residue signatures	proposed
+CONV-3D-R07	NEXT-G	P1	Ancestral structural state reconstruction with uncertainty	proposed
+DYN-R01	NEXT-H	P0	Validate BioEmu2 HEM/ligand ensembles and feasibility	proposed
+DYN-R02	NEXT-H	P0	Benchmark channel accessibility against P450cam literature	proposed
+DYN-R03	NEXT-H	P0	Reproduce published binding-site vector method	proposed
+DYN-R04	NEXT-H	P0	BioEmu2 + CAVER pipeline with reproducibility/QC	proposed
+SRS-R05	NEXT-H	P1	Evaluate 2024 dynamic pocket/channel workflow	proposed
+SRS-R06	NEXT-H	P1	Compare IFS channel architecture after qualification	proposed
+DYN-R05	NEXT-I	P1	Ensemble-based 3Di distributions and entropy	proposed
+DYN-R06	NEXT-I	P1	Channel-conditioned structural signatures	proposed
+DYN-R07	NEXT-I	P1	Selected predictions benchmarked against conventional MD	proposed
+DYN-R08	NEXT-I	P1	Compare dynamic convergence across CYP families	proposed
+CONV-R09	NEXT-J	P1	Predict functional convergence in uncharacterized CYPs	proposed
+CONV-R10	NEXT-J	P1	Held-out independent-origin evaluation	proposed
+CONV-3D-R08	NEXT-J	P1	Screen uncharacterized CYPs using qualified structural signatures	proposed
+EVO-R06	NEXT-J	P1	Integrate structure, phylogeny and chemotaxonomy	proposed

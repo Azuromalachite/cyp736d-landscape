@@ -1,0 +1,35 @@
+topic	source	reference	intended_use	status
+clan	Hansen et al. 2021	https://doi.org/10.1016/j.molp.2021.06.028	Box 1 family aliases; Fig 2 and supplements	discussion_lead
+clan	Nelson and Werck-Reichhart 2011	https://doi.org/10.1111/j.1365-313X.2011.04529.x	historic plant CYP trees	discussion_lead
+clan	Plant P450 Database	https://erda.dk/public/vgrid/PlantP450/	assay seed inventory	discussion_lead
+clan	green CYP SSN 2024	https://doi.org/10.1111/ppl.14244	network comparison	discussion_lead
+chem	Lapcik 2007	https://pubmed.ncbi.nlm.nih.gov/17904596/	nonleguminous isoflavonoid inventory	discussion_lead
+chem	Reynaud et al. 2005	https://pubmed.ncbi.nlm.nih.gov/16047048/	primary report leads	discussion_lead
+IFS	Zhao et al. 2026	https://doi.org/10.1038/s41467-026-74916-x	Iridaceae pathway and sequence	existing_repo_source
+IFS	Akashi et al. 2026	https://doi.org/10.1093/pcp/pcag151	CYP736D1 characterization	existing_repo_source
+IFS	Polturak et al. 2023	https://doi.org/10.1038/s41467-023-42464-3	wheat triticein and related aryl migration	discussion_lead
+CONV	flavone 6-hydroxylase 2022	https://doi.org/10.1111/tpj.15634	blind determinant recovery	discussion_lead
+CONV	Moraceae furanocoumarin P450 2025	https://doi.org/10.1111/nph.20381	multiple independent origins	discussion_lead
+SRS	Gotoh 1992	https://pubmed.ncbi.nlm.nih.gov/1730627/	original SRS definitions	discussion_lead
+SRS	Seifert and Pleiss 2009	https://doi.org/10.1002/prot.22242	EXXR-relative hotspot	discussion_lead
+SRS	CYP71AJ 2015	https://doi.org/10.1186/s12862-015-0396-z	regional evolutionary variation	discussion_lead
+SRS	CYP79 2024	https://doi.org/10.1111/tpj.17044	SRS and inter-region coupling baseline	discussion_lead
+3Di	Foldseek	https://doi.org/10.1038/s41587-023-01773-0	3Di encoding and structural search	discussion_lead
+3Di	structural substitution matrix	https://doi.org/10.1093/molbev/msaf124	structural phylogeny sensitivity	discussion_lead
+3Di	3Dn alphabet	https://doi.org/10.1093/bioinformatics/btaf458	broader structural neighborhood baseline	discussion_lead
+rice	rice phenolic profiling 2022	https://doi.org/10.3390/antiox11050839	standard, retention-time and isomer audit	discussion_lead
+rice	rice CYPome 2018	https://doi.org/10.1186/s12864-017-4425-8	CYP annotation and expression	discussion_lead
+rice	rice metabolite GWAS 2016	https://doi.org/10.1038/ncomms12767	feature inventory and associations	discussion_lead
+algae	Klejdus et al. 2010	https://doi.org/10.1016/j.chroma.2010.07.020	trace isoflavone analytical evidence	discussion_lead
+algae	Goiris et al. 2014	https://doi.org/10.1111/jpy.12180	comparative flavonoid detection	discussion_lead
+algae	Del Mondo et al. 2022	https://doi.org/10.1016/j.csbj.2022.04.019	recover putative algal IFS sequences	discussion_lead
+algae	Perez Rojo et al. 2023	https://doi.org/10.3389/fbioe.2023.1154779	compiled metabolite and enzyme records	discussion_lead
+dynamics	P450BM3 cooperative dynamics	https://doi.org/10.1038/s41467-021-21833-w	long-range mutation effects	discussion_lead
+dynamics	comparative access channels 2002	https://pmc.ncbi.nlm.nih.gov/articles/PMC122774/	channel-opening reference	discussion_lead
+dynamics	P450cam substrate recognition	https://doi.org/10.1021/jacs.8b10840	substrate transport MD reference	discussion_lead
+dynamics	plant P450 binding site pipeline	https://doi.org/10.3390/ijms252111381	reuse dynamic pocket workflow	discussion_lead
+dynamics	pipeline data archive	https://doi.org/10.5281/zenodo.13870508	reuse inputs and scripts	discussion_lead
+dynamics	binding site vectors 2026	https://doi.org/10.1021/acs.jcim.5c02705	competing functional landscape baseline	discussion_lead
+dynamics	BioEmu2	https://arxiv.org/abs/2611.27924	learned ensemble sampling	discussion_lead
+dynamics	ColabFold-JAX	https://github.com/sokrypton/colabfold-jax	implementation pin and heme support audit	discussion_lead
+dynamics	CAVER 3	https://doi.org/10.1371/journal.pcbi.1002708	ensemble channel geometry	discussion_lead
