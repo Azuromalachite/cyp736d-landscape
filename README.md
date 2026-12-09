@@ -27,6 +27,7 @@ NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic 
 NEXT-E/     Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPome/pocket audit & Boltz-2.1 M2 comparison
 MECH/       Package VII: Akashi et al. 2026 IgCYP736D1 biochemical/kinetic curation & live INSDC accession audit
 CYP71F/     Package VIII: TaCYP71F53/TaCYP71C164 verification, exhaustive grass/Iridaceae screens, Kimura-NJ tree, UniRef100 curves & 6 HMMER3 profiles + LOOCV
+PHASE-V/    Packages X, XIII, XVI: wwPDB density/mmCIF Fe–Sγ audit, 27-entry plant screen, CYP736 panel, 26/26 verified references & rice CYP84A placement
 ```
 
 *(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
@@ -71,18 +72,23 @@ CYP71F/     Package VIII: TaCYP71F53/TaCYP71C164 verification, exhaustive grass/
 - **Boltz-2.1 8-complex ternary co-folding (`M2`, `n = 1` per complex):** Monocot `BcIFS` (`C3 → Fe = 4.33 Å`, `Asp322–O7 2.42 Å`, `Leu391 3.43 Å`) and legume IFSs (`GeCYP93C2 C3 = 4.18 Å`, `Ser310.OG 3.10 Å` from `C4=O`; `MtCYP93C20 C2/C3 = 4.67/4.99 Å`, canonical `1.98°` tilt) present `C3/C2`, whereas within-family biphenyl-4-hydroxylase `SaCYP736A107` flips `(2S)`-naringenin to A-ring `C6` (`4.15 Å`, `C3 = 7.91 Å`). Static resting-state co-folding still places `(2R)`-naringenin in the distal pocket (`C3 = 3.95 Å`), establishing an explicit `M2` stereoselectivity boundary. See [`COFOLD/boltz21_8panel_report.md`](COFOLD/boltz21_8panel_report.md) and [`COFOLD/README.md`](COFOLD/README.md).
 
 ### 5. Phase IV — `NEXT-E` Blind `3Di`/`SRS` Falsification Pilot & `NEXT-D` (`RICE-R02..R04`, `M2`)
-- **Blind `3Di` stop-go verdict:** Across `25` CYP structures (`17` newly fetched AlphaFold DB v6 + `8` local `PDB`/`AF3`, `97.5%` 3D-vs-MSA correspondence on `Distal_10A`), exact-state raw Foldseek `3Di` fails blind `5OHXS` (`EXXR+8`, `n = 8`, Fisher `p = 0.071`) determinant recovery (`#30–42/434`; matched `AFDB` `Distal_10A` residual `+0.005`) and faces a `12.5–25.0%` `AF3`-vs-`AFDB` `Distal_10A` source-noise floor, whereas 3D heme-centered `Distal_10A` masking paired with site-level `AA` and steric volume hits unique `#1/14`. See [`NEXT-E/README.md`](NEXT-E/README.md).
-- **`NEXT-D` (`RICE-R02..R04`) & matched Boltz-2.1 comparison (`M2`, `n = 1`):** Legume `CYP93C` and monocot `BcIFS` share a 2-lineage `SRS5`/`SRS6` `L–V–T` motif (`H`) absent in same-substrate rice `OsCYP93G1`/`OsCYP93G2` (`A–A–V`; `1/204` full-length rice `UP000059680` CYPs carries `L–V–T`, `A0A0N7KM29`). In unconstrained Boltz-2.1 (`+HEM +(2S)-NAR`, `0` clashes), `OsCYP93G1`/`OsCYP93G2` shift `C2` closer to Fe than `C3` (`Δ = −0.68/−0.69 Å`), opposite to `BcIFS` (`+0.73 Å`) and `GeCYP93C2` (`+0.09 Å`), while **7/7** Boltz-2.1 models (including `BcIFS + HEM`-only `STR-R03-FU04`) exhibit systematic axial `Fe–Sγ` elongation (`3.006–3.059 Å`), keeping `STR-R03-FU04/06` and `RICE-R03` `partial`.
+- **Blind `3Di` stop-go verdict:** Across `25` CYP structures (`17` newly fetched AlphaFold DB v6 + `8` local `PDB`/`AF3`, `97.5%` 3D-vs-MSA correspondence on `Distal_10A`), exact-state raw Foldseek `3Di` fails blind `5OHXS` (`EXXR+8`, `n = 8`, exact `3Di` `J = 0.3333`, Fisher `p = 0.214` vs. `AA` `J = 0.8333`, Fisher `p = 0.071`) determinant recovery (`#30–42/434`; matched `AFDB` `Distal_10A` residual `+0.005`) and faces a `12.5–25.0%` `AF3`-vs-`AFDB` `Distal_10A` source-noise floor, whereas 3D heme-centered `Distal_10A` masking paired with site-level `AA` and steric volume hits unique `#1/14`. See [`NEXT-E/README.md`](NEXT-E/README.md) and [`PHASE-V/structural-alphabet.md`](PHASE-V/structural-alphabet.md).
+- **`NEXT-D` (`RICE-R02..R04`) & matched Boltz-2.1 comparison (`M2`, `n = 1`):** Legume `CYP93C` and monocot `BcIFS` share a 2-lineage `SRS5`/`SRS6` `L–V–T` motif (`H`) absent in same-substrate rice `OsCYP93G1`/`OsCYP93G2` (`A–A–V`). Subsequent MSA K-helix verification in `PHASE-V/` revealed that `NEXT-E`'s sole regex `L–V–T` hit (`A0A0N7KM29` / `OsF5HL`) carries a `37`-aa internal K-helix/`SRS5` deletion (falsely matching upstream J-helix `ELKR`), establishing **`0/204` true `SRS5`/`SRS6` `L–V–T` triads** in the rice `UP000059680` CYPome. In unconstrained Boltz-2.1 (`+HEM +(2S)-NAR`, `0` clashes), `OsCYP93G1`/`OsCYP93G2` shift `C2` closer to Fe than `C3` (`Δ = −0.68/−0.69 Å`), opposite to `BcIFS` (`+0.73 Å`) and `GeCYP93C2` (`+0.09 Å`), while **7/7** Boltz-2.1 models (including `BcIFS + HEM`-only `STR-R03-FU04`) exhibit systematic axial `Fe–Sγ` elongation (`3.006–3.059 Å`), keeping `STR-R03-FU04/06` and `RICE-R03` `partial`.
 
-### 6. Phase V — Packages VII & VIII (`MECH/` & `CYP71F/`): Akashi `IgCYP736D1` Kinetics, `TaCYP71F53` Clade & *Iris pallida* `CYP736D` Homologs
+### 6. Phase V-A (`MECH/` & `CYP71F/`) — Packages VII & VIII: Akashi `IgCYP736D1` Kinetics, `TaCYP71F53` Clade & *Iris pallida* `CYP736D` Homologs
 - **Akashi et al. 2026 biochemical curation & live INSDC audit (`MECH/`):** Curated `IgCYP736D1` substrate specificity, stereoselectivity (`(2S)`-naringenin selective), apparent kinetics (`Km = 2.5 µM`, `Vmax = 18.7 mol/min/mol total P450`, `17.3–17.5×` `Vmax/Km` and `21.4 h` vs. `8.0 h` `30 °C` activity half-life over `GeCYP93C2`), and published `Ge→Ig` sequence correspondence (`S310→T314`, `L371→L375`, `K375→I379`). Live `MECH/fetch_accessions.py` (`2026-12-09 UTC`) verified `LjCPR1` (`AB433810.1` / `BAG68945.1`, `706 aa`) and confirmed all `4` *Iris* accessions (`AB538229`, `LC177363`, `LC942400`, `LC942401`) are unreleased on INSDC (ENA `404` / NCBI `400`). See [`MECH/README.md`](MECH/README.md).
 - **Wheat `TaCYP71F53` verification, exhaustive proteome screens, `6`-profile HMMER3 LOOCV & *Iris pallida* `CYP736D` discovery (`CYP71F/`):** Verified `TaCYP71F53` (`ON108661.1`/`UPL51477.1`/`A0A3B6N0J1`, `503 aa`) and `TaCYP71C164` (`ON108660.1`/`UPL51476.1`/`A0A3B6MZH3;A0A453M8T6`, `521 aa`). Exhaustive `BLOSUM62` screening across `2,561` unique full-length CYPs in `7` grass/Iridaceae taxon sets yields `42` wheat, `10` *Brachypodium*, `4` barley, and `0` rice/maize `>60%` `TaCYP71F53` hits (supported by a `27`-tip `100`-bootstrap rooted Kimura-NJ tree with *Aegilops tauschii* `A0A453M9E2` at `99.8%`), while discovering `2` public *Iris pallida* `CYP736D` homologs (`A0AAX6DNM9`/`KAJ6813203.1`, `92.61%`; `A0AAX6DNI0`/`KAJ6793392.1`, `92.23%`, **`H`-tier**) conserving all `12/12` `BcIFS` landmarks and exact `T314`/`L375`/`I379` coordinates. Across `6` `pyhmmer` profiles (`29/29 = 100.0%` multi-seed LOOCV), the two-stage `D_minus_nonD_bits > 0` criterion isolates exclusively those `2` *I. pallida* proteins (`+522.9` / `+521.9` bits; `0 / 2,267` held-out false positives). See [`CYP71F/README.md`](CYP71F/README.md).
+
+### 7. Phase V-B (`PHASE-V/`) — Packages X, XIII & XVI: Docking Density Gate, `CYP736` Panel & Rice `CYP84A` Reassessment
+- **Docking ligand-density qualification & `8X3E` replacement screen (Package X, `E1`):** Live wwPDB validation XML and mmCIF `Fe–Sγ` audit confirms `8X3E` (`A1L3H`, `RSCC = 0.485`, `RSR = 0.234`, `DCC_Rfree = 0.3166`, `3` clashes, `Fe–Sγ = 2.694 Å`) fails primary holdout qualification (stress-only), whereas `6A15` (`0.973`, `2.382 Å`), `3G5H` (`0.987`, `2.351 Å`), and `2VE3` Chain B (`0.989`, `2.313 Å` vs. Chain A `0.987`, `2.559 Å`) pass. Reproducible RCSB screening of all `27` Viridiplantae `PF00067`/`IPR001128` entries (`≤ 2.8 Å`) rejects `7CB9` (`CYP76AH1` + miltiradiene `J6C`, `RSCC = 0.574`, `6` clashes) and identifies `6J95` (*Arabidopsis* `CYP97A3` + retinal analog `RET`, `RSCC = 0.927`, `0` clashes, caveat: `Fe–Sγ = 2.581 Å`) as the sole WT plant monooxygenase candidate passing `RSCC ≥ 0.90`.
+- **`CYP736` neighborhood & `26/26` verified reference panel (Package XIII, `H`):** Reproducibly deduplicated `219`-sequence `CYP736`-heavy neighborhood (`216` UniProt + `8` curated seeds, `5` aliases retained in manifest, `66` retained species strings) plus live verification of `26/26` UniProt/NCBI reference targets (`25` exact organism matches + `1` accepted NCBI synonym `AAG44132.1` *Lathyrus oleraceus* = *Pisum sativum*, including `CYP92A6`, *I. pallida* `CYP736D` homologs, rice `CYP84A`/`CYP93G`, and Swiss-Prot non-`CYP71` outgroups `SlCYP85A1`/`CrCYP72A1`); `AB538229` and fern `CYP981F5` remain `manual_pending`.
+- **Rice `A0A0N7KM29` (`Os06g0349700` / `OsF5HL`) reassessment & exploratory placement (Package XVI, `H`):** Exact SHA-256 crosswalks and `pyfamsa` MSA show `A0A0N7KM29` (`529 aa`) matches Kim et al. (2006) cDNA `A1IGU8` and carries a `37`-aa internal K-helix/`SRS5` deletion (confirming `0/204` true rice `L–V–T` triads and `8/204` accessions / `7` loci with genuine `EXXR+8 = L`), while RefSeq `XP_015642625.2` (`514 aa`, `1 X`) restores `L–R–T`, `Q8GZY1` matches `A1IGU9` (`OsF5HL2`), and `Q109F2` matches `XP_015614553.1`. An exploratory `30`-tip `100`-bootstrap rooted Kimura-NJ tree groups `A0A0N7KM29` inside `CYP84A` (`100%` bootstrap; deep inter-family splits `17–58%`, `14` Kimura-saturated pairs, pending WS2 `IQ-TREE2` ML). See [`PHASE-V/README.md`](PHASE-V/README.md) and [`PHASE-V/structural-alphabet.md`](PHASE-V/structural-alphabet.md).
 
 ---
 
 ## Reproduction
 
-Phase I–II scripts (`STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`) require **Python 3.10+ (standard library only)**; Phase III and `NEXT-E` scripts run via `uv run` with PEP 723 inline dependencies.
+Phase I–II scripts (`STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`) require **Python 3.10+ (standard library only)**; Phase III–V scripts (`STR-R01` density audit, `STR-R03`, `NEXT-E`, `MECH`, `CYP71F`, `PHASE-V`) run via `uv run` with PEP 723 inline dependencies.
 
 ```bash
 # 1. STR-R01: Download 6 reference mmCIFs and run structural audit
@@ -108,13 +114,19 @@ uv run STR-R03/af3_heme_panel_audit.py --zip-dir /path/to/af3_zips --out-csv STR
 uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
 uv run NEXT-E/scripts/plot_next_e_summary.py --results-dir NEXT-E/results
 
-# 7. Phase V: Package VII (MECH/) & Package VIII (CYP71F/) verification, exhaustive screening, HMMs & NJ tree
+# 7. Phase V-A (Packages VII & VIII): MECH/ & CYP71F/ verification, exhaustive screening, HMMs & NJ tree
 uv run MECH/calculate_rates.py
 uv run MECH/fetch_accessions.py --out results/mech-accessions
 uv run CYP71F/scripts/fetch_cyp71f_r01.py
 uv run CYP71F/scripts/audit_cyp71f_inventory_and_taxa.py --base-dir .
 uv run CYP71F/scripts/build_package_viii_all.py --base-dir .
 uv run CYP71F/scripts/compute_mmseqs2_discovery_curves.py --base-dir .
+
+# 8. Phase V-B (Packages X, XIII & XVI): PHASE-V/ panels, reference retrieval, wwPDB/mmCIF audit & rice CYP84A placement
+uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
+uv run PHASE-V/fetch_reference.py --out results/phase-v/references --manifest-out PHASE-V/reference_retrieval_manifest.json
+uv run PHASE-V/audit_density_wwpdb.py --out-dir PHASE-V --cache-dir results/phase-v/wwpdb_cache
+uv run PHASE-V/rice_cyp84_placement_nj.py --ref-dir results/phase-v/references --out-dir PHASE-V
 ```
 
 *(On Windows PowerShell, set `$env:PYTHONIOENCODING="utf-8"` before running.)*

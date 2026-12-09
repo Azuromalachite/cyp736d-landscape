@@ -1,0 +1,29 @@
+accession	database	source_label	expected_organism	status	notes
+WYV92565.1	NCBI	CYP736D	Iris domestica	existing_seed	Verified BcIFS anchor (MIN-R01; E2)
+A0AAX6DNM9	UniProt	CYP736D_homolog_H	Iris pallida	verified_in_cyp71f	CYP71F-R05 H-tier discovery (12/12 BcIFS landmarks; CYP71F/)
+A0AAX6DNI0	UniProt	CYP736D_homolog_H	Iris pallida	verified_in_cyp71f	CYP71F-R05 H-tier discovery (12/12 BcIFS landmarks; CYP71F/)
+Q9SXS3	UniProt	CYP93C2	Glycyrrhiza echinata	existing_seed	Swiss-Prot reviewed legume IFS (MIN-R01; E2)
+A0A072UMR6	UniProt	CYP93C20	Medicago truncatula	existing_seed	PDB 8E83 SIFTS UniProt mapping (MIN-R01; E1/E2)
+A0A3B6N0J1	UniProt	CYP71F53	Triticum aestivum	verified_in_cyp71f	Verified in CYP71F-R01 (ON108661.1 / UPL51477.1; E2)
+Q0JFI2	UniProt	CYP93G1	Oryza sativa	verified_in_next_e	AK100972 flavone synthase II (E2)
+Q5VRI5	UniProt	CYP93G2	Oryza sativa	verified_in_next_e	AK099468 flavanone 2-hydroxylase (E2)
+A0A0N7KM29	UniProt	CYP84A_OsF5HL	Oryza sativa	cyp84_crosswalk	Os06g0349700 / NCBI Gene 9266682; 37-aa K-helix/SRS5 deletion (identical to A1IGU8)
+A1IGU8	UniProt	CYP84A_OsF5HL_cDNA	Oryza sativa	cyp84_crosswalk	Kim et al. 2006 OsF5HL cDNA (exact SHA-256 match to A0A0N7KM29)
+Q8GZY1	UniProt	CYP84A_OsF5HL2	Oryza sativa	cyp84_crosswalk	Os03g0112900 / NCBI Gene 9270922 (exact SHA-256 match to A1IGU9 OsF5HL2)
+Q109F2	UniProt	CYP84A_Os10g0512400	Oryza sativa	cyp84_crosswalk	Os10g0512400 (exact SHA-256 match to XP_015614553.1; OsCAld5H1/CYP84A5 locus crosswalk pending direct paper sequence check)
+Q42600	UniProt	CYP84A1	Arabidopsis thaliana	reviewed_reference	Swiss-Prot reviewed ferulate-5-hydroxylase reference (E2)
+Q0E225	UniProt	rice_anchor_unassigned	Oryza sativa	next_e_anchor	Nearest TaCYP71F53 anchor in NEXT-E (53.19%)
+A0A5S6R7H5	UniProt	rice_anchor_unassigned	Oryza sativa	next_e_anchor	Nearest BcIFS anchor in NEXT-E (43.94%)
+Q69WX6	UniProt	rice_anchor_unassigned	Oryza sativa	next_e_anchor	Nearest GeCYP93C2 anchor in NEXT-E (42.86%)
+Q69P73	UniProt	rice_anchor_unassigned	Oryza sativa	next_e_anchor	Second GeCYP93C2 anchor in NEXT-E (42.38%)
+AAG44132.1	NCBI	CYP92A6	Pisum sativum|Lathyrus oleraceus	literature_lead	NCBI Taxonomy uses accepted synonym Lathyrus oleraceus for Pisum sativum
+D2CGS0	UniProt	CYP71AZ1	Ammi majus	verified_in_next_e	NEXT-E 5OHXS reference (E2)
+A0A2Z5D852	UniProt	CYP71AZ6	Pastinaca sativa	verified_in_next_e	NEXT-E 5OHXS reference (E2)
+O49394	UniProt	CYP82C2	Arabidopsis thaliana	verified_in_next_e	NEXT-E 5OHXS reference (E2)
+Q9SZ46	UniProt	CYP82C4	Arabidopsis thaliana	verified_in_next_e	NEXT-E 5OHXS reference (E2)
+A0A286RS91	UniProt	CYP82D1.1	Scutellaria baicalensis	verified_in_next_e	NEXT-E F6H reference (E2)
+ANC70233.1	NCBI	CYP706X_or_F6H	Erigeron breviscapus	verified_in_next_e	NEXT-E F6H reference (KU237241.1; groups near CYP82D1 in exploratory NJ, verify family in ML)
+Q43147	UniProt	CYP85A1_outgroup	Solanum lycopersicum	reviewed_outgroup	Swiss-Prot reviewed non-CYP71-clan (CYP85 clan) outgroup
+Q05047	UniProt	CYP72A1_outgroup	Catharanthus roseus	reviewed_outgroup	Swiss-Prot reviewed non-CYP71-clan (CYP72 clan) outgroup
+AB538229	NCBI_nucleotide	CYP736D1	Iris germanica	manual_pending	Live-confirmed ENA 404 / NCBI 400 on 2026-12-09 UTC (MECH/retrieval_manifest.json; other 3 Akashi Iris accessions LC177363/LC942400/LC942401 tracked in MECH/)
+CYP981F5	external_supplement	CYP981	Phlebodium aureum	manual_pending	Confirmed absent from UniProtKB and NCBI Protein (0 fern hits); recover from Hansen et al. 2021 / Thodberg et al. 2020 supplements

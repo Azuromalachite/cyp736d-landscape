@@ -1,0 +1,225 @@
+accession	organism	source_label	length	source	qc	representative	status
+WYV92565.1	Iris domestica	CYP736D	531	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	WYV92565.1	retained
+AHN09742.1	Sorbus aucuparia	CYP736A107	499	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	AHN09742.1	retained
+A0A0E3SY51	Malus domestica	CYP736A163	499	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	A0A0E3SY51	retained
+A0A142I6X1	Santalum album	CYP736A167	500	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	A0A142I6X1	retained
+XOD31304.1	Solanum lycopersicum	CYP736A61	494	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	XOD31304.1	retained
+Q9SXS3	Glycyrrhiza echinata	CYP93C2	523	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	Q9SXS3	retained
+A0A072UMR6	Medicago truncatula	CYP93C20	522	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	A0A072UMR6	retained
+Q49BZ0	Medicago truncatula	CYP93C	522	MIN-R01/min_r01_curated_seeds.fasta	curated_seed	Q49BZ0	retained
+A0A068Q6L2	Prunus mume	CYP736A	518	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A068Q6L2	retained
+H2DH18	Panax ginseng	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	H2DH18	retained
+A0A0G7ZNR6	Picea glauca	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNR6	retained
+A0A0G7ZNT1	Picea glauca	CYP736A	527	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNT1	retained
+A0A0G7ZNT2	Picea glauca	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNT2	retained
+A0A0G7ZNT5	Picea glauca	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNT5	retained
+A0A0G7ZNV1	Picea glauca	CYP736A	539	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNV1	retained
+A0A0G7ZNY2	Picea glauca	CYP736A	505	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNY2	retained
+A0A0G7ZNY3	Picea glauca	CYP736A	526	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNY3	retained
+A0A0G7ZNY8	Picea glauca	CYP736A	472	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNY8	retained
+A0A0G7ZNZ2	Picea glauca	CYP736A	483	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZNZ2	retained
+A0A0G7ZP09	Picea glauca	CYP736A	528	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZP09	retained
+A0A0G7ZP13	Picea glauca	CYP736A	512	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0G7ZP13	retained
+A0A3S9H6G7	Panax ginseng	CYP736A	505	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A3S9H6G7	retained
+A0A3S9H6H7	Panax ginseng	CYP736A	504	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A3S9H6H7	retained
+A0A022Q7W7	Erythranthe guttata	CYP736A	505	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A022Q7W7	retained
+A0A022QUV2	Erythranthe guttata	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A022QUV2	retained
+A0A0E3SY51	Malus domestica	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0E3SY51	exact_alias
+A0A0E3X4Z4	Malus domestica	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0E3X4Z4	retained
+A0A0N9XF29	Lotus japonicus	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0N9XF29	retained
+A0A0R0IG49	Glycine max	CYP736A	511	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A0R0IG49	retained
+A0A1J6HXN5	Nicotiana attenuata	CYP736A	477	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6HXN5	retained
+A0A1J6IDQ3	Nicotiana attenuata	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6IDQ3	retained
+A0A1J6ITF3	Nicotiana attenuata	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6ITF3	retained
+A0A1J6IUP6	Nicotiana attenuata	CYP736A	476	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6IUP6	retained
+A0A1J6KAK4	Nicotiana attenuata	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6KAK4	retained
+A0A1J6KD66	Nicotiana attenuata	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1J6KD66	retained
+A0A1S2Z0Q4	Cicer arietinum	CYP736A	504	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S2Z0Q4	retained
+A0A1S3DZ03	Cicer arietinum	CYP736A	514	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3DZ03	retained
+A0A1S3DZ68	Cicer arietinum	CYP736A	510	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3DZ68	retained
+A0A1S3E013	Cicer arietinum	CYP736A	512	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3E013	retained
+A0A1S3UUS6	Vigna radiata var. radiata	CYP736A	509	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3UUS6	retained
+A0A1S3UY03	Vigna radiata var. radiata	CYP736A	512	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3UY03	retained
+A0A1S3UY27	Vigna radiata var. radiata	CYP736A	511	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3UY27	retained
+A0A1S3VF41	Vigna radiata var. radiata	CYP736A	513	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3VF41	retained
+A0A1S3VMW7	Vigna radiata var. radiata	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3VMW7	retained
+A0A1S3VRJ4	Vigna radiata var. radiata	CYP736A	497	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3VRJ4	retained
+A0A1S3ZV96	Nicotiana tabacum	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S3ZV96	retained
+A0A1S4BEX9	Nicotiana tabacum	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S4BEX9	retained
+A0A1S4DLV9	Nicotiana tabacum	CYP736A	488	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1S4DLV9	retained
+A0A1U8EXQ0	Capsicum annuum	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8EXQ0	retained
+A0A1U8I2K8	Gossypium hirsutum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8I2K8	retained
+A0A1U8I2L9	Gossypium hirsutum	CYP736A	513	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8I2L9	retained
+A0A1U8I8C8	Gossypium hirsutum	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8I8C8	retained
+A0A1U8JB76	Gossypium hirsutum	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8JB76	retained
+A0A1U8K4U2	Gossypium hirsutum	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8K4U2	retained
+A0A1U8KA74	Gossypium hirsutum	CYP736A	535	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8KA74	retained
+A0A1U8KH49	Gossypium hirsutum	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8KH49	retained
+A0A1U8KHK9	Gossypium hirsutum	CYP736A	519	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8KHK9	retained
+A0A1U8KHP8	Gossypium hirsutum	CYP736A	519	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8KHP8	retained
+A0A1U8MK39	Gossypium hirsutum	CYP736A	497	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8MK39	retained
+A0A1U8PBB6	Gossypium hirsutum	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8PBB6	retained
+A0A1U8PSI8	Gossypium hirsutum	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8PSI8	retained
+A0A291FAV4	Taxus chinensis	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FAV4	retained
+A0A291FAV6	Taxus chinensis	CYP736A	514	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FAV6	retained
+A0A291FAZ4	Taxus chinensis	CYP736A	509	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FAZ4	retained
+A0A291FB03	Taxus chinensis	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FB03	retained
+A0A291FB04	Taxus chinensis	CYP736A	514	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FB04	retained
+A0A291FB32	Taxus chinensis	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A291FB32	retained
+A0A2G2YQP6	Capsicum annuum	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2G2YQP6	retained
+A0A2G2ZGK8	Capsicum annuum	CYP736A	504	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2G2ZGK8	retained
+A0A2I0L863	Punica granatum	CYP736A	478	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2I0L863	retained
+A0A2S1XYR5	Trifolium ambiguum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYR5	retained
+A0A2S1XYS2	Trifolium isthmocarpum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS2	retained
+A0A2S1XYS3	Trifolium isthmocarpum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS3	retained
+A0A2S1XYS4	Trifolium ambiguum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS4	retained
+A0A2S1XYS5	Trifolium isthmocarpum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS5	retained
+A0A2S1XYS8	Trifolium isthmocarpum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS8	retained
+A0A2S1XYS9	Trifolium isthmocarpum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYS9	retained
+A0A2S1XYT0	Trifolium ambiguum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYT0	retained
+A0A2S1XYT1	Trifolium montanum subsp. montanum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYT1	retained
+A0A2S1XYT2	Trifolium ambiguum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYT2	retained
+A0A2S1XYT4	Trifolium nigrescens subsp. nigrescens	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYT4	retained
+A0A2S1XYT9	Trifolium nigrescens subsp. nigrescens	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYT9	retained
+A0A2S1XYU0	Trifolium montanum subsp. montanum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU0	retained
+A0A2S1XYU1	Trifolium montanum subsp. montanum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU1	retained
+A0A2S1XYU2	Trifolium nigrescens subsp. petrisavii	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU2	retained
+A0A2S1XYU3	Trifolium nigrescens subsp. petrisavii	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU3	retained
+A0A2S1XYU4	Trifolium nigrescens subsp. petrisavii	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU4	retained
+A0A2S1XYU5	Trifolium nigrescens subsp. nigrescens	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU5	retained
+A0A2S1XYU6	Trifolium nigrescens subsp. petrisavii	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU6	retained
+A0A2S1XYU8	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU8	retained
+A0A2S1XYU9	Trifolium nigrescens subsp. petrisavii	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYU9	retained
+A0A2S1XYV0	Trifolium nigrescens subsp. petrisavii	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV0	retained
+A0A2S1XYV2	Trifolium nigrescens subsp. nigrescens	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV2	retained
+A0A2S1XYV3	Trifolium occidentale	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV3	retained
+A0A2S1XYV4	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV4	retained
+A0A2S1XYV5	Trifolium nigrescens subsp. nigrescens	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV5	retained
+A0A2S1XYV8	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV8	retained
+A0A2S1XYV9	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV9	retained
+A0A2S1XYW2	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYW2	retained
+A0A2S1XYW3	Trifolium uniflorum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV3	exact_alias
+A0A2S1XYW4	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYW4	retained
+A0A2S1XYW9	Trifolium nigrescens subsp. meneghinianum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYW9	retained
+A0A2S1XYX1	Trifolium suffocatum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYX1	retained
+A0A2S1XYX2	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYX2	retained
+A0A2S1XYX3	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYX3	retained
+A0A2S1XYX5	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYX5	retained
+A0A2S1XYX9	Trifolium occidentale	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYX9	retained
+A0A2S1XYY0	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYY0	retained
+A0A2S1XYY5	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYV3	exact_alias
+A0A2S1XYY6	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYY6	retained
+A0A2S1XYY8	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYY8	retained
+A0A2S1XYY9	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XYY9	retained
+A0A2S1XZ06	Trifolium repens	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2S1XZ06	retained
+A0A2Z7AHA8	Dorcoceras hygrometricum	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2Z7AHA8	retained
+A0A2Z7AV77	Dorcoceras hygrometricum	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2Z7AV77	retained
+A0A2Z7C194	Dorcoceras hygrometricum	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A2Z7C194	retained
+A0A314KWG9	Nicotiana attenuata	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A314KWG9	retained
+A0A314L0D4	Nicotiana attenuata	CYP736A	468	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A314L0D4	retained
+A0A314L130	Nicotiana attenuata	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A314L130	retained
+A0A314L8Y7	Nicotiana attenuata	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A314L8Y7	retained
+A0A371G8U6	Mucuna pruriens	CYP736A	497	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A371G8U6	retained
+A0A371I1T5	Mucuna pruriens	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A371I1T5	retained
+A0A3Q0F8K5	Vigna radiata var. radiata	CYP736A	509	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A3Q0F8K5	retained
+A0A3Q7G3P6	Solanum lycopersicum	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	XOD31304.1	exact_alias
+A0A3Q7H4E9	Solanum lycopersicum	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A3Q7H4E9	retained
+A0A445J2W5	Glycine soja	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A445J2W5	retained
+A0A445JUE4	Glycine soja	CYP736A	510	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A445JUE4	retained
+A0A445KSL9	Glycine soja	CYP736A	516	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A445KSL9	retained
+A0A4Y7J3C1	Papaver somniferum	CYP736A	505	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A4Y7J3C1	retained
+A0A5B6UGW6	Gossypium australe	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5B6UGW6	retained
+A0A5D2DVL6	Gossypium darwinii	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A1U8K4U2	exact_alias
+A0A5J5BJ72	Nyssa sinensis	CYP736A	463	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5J5BJ72	retained
+A0A5J5BNF2	Nyssa sinensis	CYP736A	518	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5J5BNF2	retained
+A0A5J5SUG3	Gossypium barbadense	CYP736A	504	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5J5SUG3	retained
+A0A5N5FRS3	Pyrus ussuriensis x Pyrus communis	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5N5FRS3	retained
+A0A5N5FWG3	Pyrus ussuriensis x Pyrus communis	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5N5FWG3	retained
+A0A5N5G0A4	Pyrus ussuriensis x Pyrus communis	CYP736A	457	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5N5G0A4	retained
+A0A5N5GJ30	Pyrus ussuriensis x Pyrus communis	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A5N5GJ30	retained
+A0A6A1VD08	Morella rubra	CYP736A	473	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6A1VD08	retained
+A0A6A1VEZ3	Morella rubra	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6A1VEZ3	retained
+A0A6A1VF13	Morella rubra	CYP736A	455	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6A1VF13	retained
+A0A6A2ZL85	Hibiscus syriacus	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6A2ZL85	retained
+A0A6H2TXB6	Phaseolus lunatus	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6H2TXB6	retained
+A0A6I9T663	Sesamum indicum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6I9T663	retained
+A0A6I9TWQ5	Sesamum indicum	CYP736A	497	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6I9TWQ5	retained
+A0A6I9UQE6	Sesamum indicum	CYP736A	520	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6I9UQE6	retained
+A0A6I9V049	Sesamum indicum	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6I9V049	retained
+A0A6J0ZJG6	Herrania umbratica	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J0ZJG6	retained
+A0A6J1AZ87	Herrania umbratica	CYP736A	511	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1AZ87	retained
+A0A6J1AZA1	Herrania umbratica	CYP736A	512	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1AZA1	retained
+A0A6J1BF96	Herrania umbratica	CYP736A	514	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BF96	retained
+A0A6J1BSH3	Momordica charantia	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BSH3	retained
+A0A6J1BSN9	Momordica charantia	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BSN9	retained
+A0A6J1BTE3	Momordica charantia	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BTE3	retained
+A0A6J1BU49	Momordica charantia	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BU49	retained
+A0A6J1BU79	Momordica charantia	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BU79	retained
+A0A6J1BVB2	Momordica charantia	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BVB2	retained
+A0A6J1BWD4	Momordica charantia	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BWD4	retained
+A0A6J1BWX1	Momordica charantia	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BWX1	retained
+A0A6J1BYU0	Momordica charantia	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1BYU0	retained
+A0A6J1F1R2	Cucurbita moschata	CYP736A	483	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1F1R2	retained
+A0A6J1GET0	Cucurbita moschata	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GET0	retained
+A0A6J1GET5	Cucurbita moschata	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GET5	retained
+A0A6J1GEV3	Cucurbita moschata	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GEV3	retained
+A0A6J1GEV6	Cucurbita moschata	CYP736A	490	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GEV6	retained
+A0A6J1GEW7	Cucurbita moschata	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GEW7	retained
+A0A6J1GFP8	Cucurbita moschata	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GFP8	retained
+A0A6J1GFR1	Cucurbita moschata	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1GFR1	retained
+A0A6J1IL79	Cucurbita maxima	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1IL79	retained
+A0A6J1IMS2	Cucurbita maxima	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1IMS2	retained
+A0A6J1IT84	Cucurbita maxima	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1IT84	retained
+A0A6J1IU54	Cucurbita maxima	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1IU54	retained
+A0A6J1KZP5	Cucurbita maxima	CYP736A	483	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6J1KZP5	retained
+A0A6P3ZQB7	Ziziphus jujuba	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P3ZQB7	retained
+A0A6P3ZSX8	Ziziphus jujuba	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P3ZSX8	retained
+A0A6P4A4L3	Ziziphus jujuba	CYP736A	534	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P4A4L3	retained
+A0A6P4A4L8	Ziziphus jujuba	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P4A4L8	retained
+A0A6P4ABG6	Ziziphus jujuba	CYP736A	504	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P4ABG6	retained
+A0A6P4DGG4	Arachis duranensis	CYP736A	510	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P4DGG4	retained
+A0A6P4DIN7	Arachis duranensis	CYP736A	513	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P4DIN7	retained
+A0A6P5RHP5	Prunus avium	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5RHP5	retained
+A0A6P5RL81	Prunus avium	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5RL81	retained
+A0A6P5RNS1	Prunus avium	CYP736A	495	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5RNS1	retained
+A0A6P5TIJ4	Prunus avium	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5TIJ4	retained
+A0A6P5TIJ9	Prunus avium	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5TIJ9	retained
+A0A6P5TJJ1	Prunus avium	CYP736A	494	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5TJJ1	retained
+A0A6P5TR57	Prunus avium	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5TR57	retained
+A0A6P5U243	Prunus avium	CYP736A	496	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5U243	retained
+A0A6P5YAF3	Durio zibethinus	CYP736A	514	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5YAF3	retained
+A0A6P5YM61	Durio zibethinus	CYP736A	515	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5YM61	retained
+A0A6P5YMB8	Durio zibethinus	CYP736A	515	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P5YMB8	retained
+A0A6P6BCS6	Durio zibethinus	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P6BCS6	retained
+A0A6P6BCT8	Durio zibethinus	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P6BCT8	retained
+A0A6P6G882	Ziziphus jujuba	CYP736A	502	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P6G882	retained
+A0A6P8BN90	Punica granatum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P8BN90	retained
+A0A6P8BR82	Punica granatum	CYP736A	500	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P8BR82	retained
+A0A6P8DEG0	Punica granatum	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P8DEG0	retained
+A0A6P8DQL3	Punica granatum	CYP736A	506	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P8DQL3	retained
+A0A6P8DZY7	Punica granatum	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A6P8DZY7	retained
+A0A7D5Q440	Nigella sativa	CYP736A	503	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7D5Q440	retained
+A0A7J7BZ51	Tripterygium wilfordii	CYP736A	507	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J7BZ51	retained
+A0A7J7G0H0	Camellia sinensis	CYP736A	522	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J7G0H0	retained
+A0A7J8RQW8	Gossypium davidsonii	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J8RQW8	retained
+A0A7J8ULY6	Gossypium klotzschianum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J8ULY6	retained
+A0A7J8UMP1	Gossypium klotzschianum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J8UMP1	retained
+A0A7J8XCM8	Gossypium aridum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J8XCM8	retained
+A0A7J9BWE5	Gossypium gossypioides	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9BWE5	retained
+A0A7J9E667	Gossypium trilobum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9E667	retained
+A0A7J9GS79	Gossypium harknessii	CYP736A	513	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9GS79	retained
+A0A7J9GVQ5	Gossypium harknessii	CYP736A	534	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9GVQ5	retained
+A0A7J9J5G9	Gossypium armourianum	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9J5G9	retained
+A0A7J9J5L8	Gossypium armourianum	CYP736A	493	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9J5L8	retained
+A0A7J9J678	Gossypium armourianum	CYP736A	461	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9J678	retained
+A0A7J9JTY2	Gossypium armourianum	CYP736A	497	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9JTY2	retained
+A0A7J9LEX3	Gossypium schwendimanii	CYP736A	499	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7J9LEX3	retained
+A0A7L7RB33	Nothapodytes nimmoniana	CYP736A	462	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7L7RB33	retained
+A0A7L7RB51	Nothapodytes nimmoniana	CYP736A	521	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7L7RB51	retained
+A0A7L7RB57	Nothapodytes nimmoniana	CYP736A	498	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7L7RB57	retained
+A0A7L7RB81	Nothapodytes nimmoniana	CYP736A	501	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7L7RB81	retained
+A0A7N2KMG6	Quercus lobata	CYP736A	513	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A7N2KMG6	retained
+A0A830BB74	Phtheirospermum japonicum	CYP736A	463	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A830BB74	retained
+A0A834TQX2	Senna tora	CYP736A	524	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A834TQX2	retained
+A0A8B8K9K4	Abrus precatorius	CYP736A	509	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A8B8K9K4	retained
+A0A8B8L6I6	Abrus precatorius	CYP736A	509	MIN-R01/uniprot_cyp736_250.json	operational_full_length_single_motif	A0A8B8L6I6	retained
