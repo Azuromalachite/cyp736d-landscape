@@ -16,17 +16,17 @@ CLAN-R10	NEXT-C	P0	CYP92/93/736/981 neighborhood phylogeny	proposed
 CLAN-R07	NEXT-C	P1	Multi-threshold sequence similarity networks	proposed
 CLAN-R08	NEXT-C	P1	Map atom-mapped substrate and reaction chemistry onto gene tree	proposed
 RICE-R01	NEXT-D	P0	Audit genistein/daidzein evidence and isomer discrimination	partial
-RICE-R02	NEXT-D	P0	Recover full rice CYPome and functional annotations	proposed
-RICE-R03	NEXT-D	P0	Compare CYP93G1/G2 with characterized IFSs on matched naringenin	proposed
-RICE-R04	NEXT-D	P0	Search rice CYPome with BcIFS and CYP71F53 anchors	proposed
+RICE-R02	NEXT-D	P0	Recover full rice CYPome and functional annotations	partial
+RICE-R03	NEXT-D	P0	Compare CYP93G1/G2 with characterized IFSs on matched naringenin	partial
+RICE-R04	NEXT-D	P0	Search rice CYPome with BcIFS and CYP71F53 anchors	partial
 RICE-R05	NEXT-D	P1	Screen rice local SRS signatures after NEXT-E/G qualification	proposed
 RICE-R06	NEXT-D	P1	Audit metabolite GWAS features and candidate associations	proposed
-SRS-R01	NEXT-E	P0	Structure-based SRS1–6 definitions and mapping	proposed
-SRS-R02	NEXT-E	P0	EXXR-relative SRS5 hotspot and side-chain descriptors	proposed
-CONV-R03	NEXT-E	P0	Structural residue correspondence and substrate recognition sites	proposed
-CONV-3D-R01	NEXT-E	P0	Extract full-chain 3Di from available structures	proposed
-CONV-3D-R02	NEXT-E	P0	Parallel AA and 3Di alignments on fixed correspondence	proposed
-CONV-3D-R03	NEXT-E	P0	Global, SRS-specific, proximal and distal similarity	proposed
+SRS-R01	NEXT-E	P0	Structure-based SRS1-6 definitions and mapping	partial
+SRS-R02	NEXT-E	P0	EXXR-relative SRS5 hotspot and side-chain descriptors	partial
+CONV-R03	NEXT-E	P0	Structural residue correspondence and substrate recognition sites	partial
+CONV-3D-R01	NEXT-E	P0	Extract full-chain 3Di from available structures	partial
+CONV-3D-R02	NEXT-E	P0	Parallel AA and 3Di alignments on fixed correspondence	partial
+CONV-3D-R03	NEXT-E	P0	Global, SRS-specific, proximal and distal similarity	partial
 SRS-R03	NEXT-E	P0	Inter-SRS contact network representations	proposed
 SRS-R04	NEXT-E	P0	Reproduce CYP79 substrate-specificity comparison	proposed
 CONV-3D-R06	NEXT-E	P1	Compare 3Di, 3Dn and explicit geometry/binding-site vector baselines	proposed
@@ -40,11 +40,11 @@ EVO-R05	NEXT-F	P1	Unresolved Brassicaceae and Amaranthaceae pathways	proposed
 CONV-R04	NEXT-G	P0	Ancestral amino acid states and uncertainty	proposed
 CONV-R05	NEXT-G	P0	Identify independent recurrent substitutions	proposed
 CONV-R06	NEXT-G	P0	Phylogenetically controlled null models	proposed
-CONV-3D-R04	NEXT-G	P0	Evolutionary-distance-conditioned local structural nulls	proposed
-CONV-3D-R05	NEXT-G	P0	Excess structural similarity among independent origins	proposed
+CONV-3D-R04	NEXT-G	P0	Evolutionary-distance-conditioned local structural nulls [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
+CONV-3D-R05	NEXT-G	P0	Excess structural similarity among independent origins [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
 CONV-R07	NEXT-G	P1	Physicochemical and spatial convergence	proposed
 CONV-R08	NEXT-G	P1	Combinatorial residue signatures	proposed
-CONV-3D-R07	NEXT-G	P1	Ancestral structural state reconstruction with uncertainty	proposed
+CONV-3D-R07	NEXT-G	P1	Ancestral structural state reconstruction with uncertainty [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
 DYN-R01	NEXT-H	P0	Validate BioEmu2 HEM/ligand ensembles and feasibility	proposed
 DYN-R02	NEXT-H	P0	Benchmark channel accessibility against P450cam literature	proposed
 DYN-R03	NEXT-H	P0	Reproduce published binding-site vector method	proposed
@@ -57,5 +57,5 @@ DYN-R07	NEXT-I	P1	Selected predictions benchmarked against conventional MD	propo
 DYN-R08	NEXT-I	P1	Compare dynamic convergence across CYP families	proposed
 CONV-R09	NEXT-J	P1	Predict functional convergence in uncharacterized CYPs	proposed
 CONV-R10	NEXT-J	P1	Held-out independent-origin evaluation	proposed
-CONV-3D-R08	NEXT-J	P1	Screen uncharacterized CYPs using qualified structural signatures	proposed
+CONV-3D-R08	NEXT-J	P1	Screen uncharacterized CYPs using qualified structural signatures [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
 EVO-R06	NEXT-J	P1	Integrate structure, phylogeny and chemotaxonomy	proposed
