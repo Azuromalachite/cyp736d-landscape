@@ -1,0 +1,7 @@
+field	source	metric	detail
+submitted_AF3_seq	MtCYP93C20 (UniProt A0A072UMR6)	len=522	1..522
+8E83_deposited_entity1	PDB 8E83 entity 1 canonical seq	len=503	N-term prefix: MAKKTSSKGKLPPSP... | C-term: ...DKLLSSHHHH
+8E83_chainA_resolved	PDB 8E83 Chain A modeled CA	n=463	S30..L520 (missing internal: [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 284, 285, 286, 287, 288, 422, 423, 424, 425, 426, 427, 428, 429, 430, 435, 436, 437])
+8E83_chainB_resolved	PDB 8E83 Chain B modeled CA	n=460	K31..L520 (missing internal: [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 227, 228, 229, 284, 285, 286, 287, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430])
+aligned_identity	A0A072UMR6 vs 8E83 entity 1	491/499 (98.40%)	substitutions(sub_pos,sub_aa,dep_pos,dep_aa)=[(28, 'A', 5, 'T'), (29, 'L', 6, 'S'), (30, 'R', 7, 'S'), (31, 'H', 8, 'K'), (32, 'L', 9, 'G'), (33, 'P', 10, 'K'), (34, 'N', 11, 'L'), (265, 'D', 242, 'E')]
+auth_numbering_check	A0A072UMR6(pos) vs 8E83 Chain A(auth_seq_id)	diffs=6	auth_diffs(pos,A0A072UMR6,8E83_A)=[(30, 'R', 'S'), (31, 'H', 'K'), (32, 'L', 'G'), (33, 'P', 'K'), (34, 'N', 'L'), (265, 'D', 'E')]
