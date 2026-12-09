@@ -1,0 +1,9 @@
+enzyme	substitution	structural_region	assay	observed_outcome	source
+CYP82D1	A319D	I-helix_SRS4_Ala_site	F6H	decreased	https://doi.org/10.1111/tpj.15634
+CYP706X	R130A	reported_F6H_pocket_site	F6H	decreased	https://doi.org/10.1111/tpj.15634
+CYP706X	F312D	reported_F6H_pocket_site	F6H	decreased	https://doi.org/10.1111/tpj.15634
+CYP706X	A318D	I-helix_SRS4_Ala_site	F6H	decreased	https://doi.org/10.1111/tpj.15634
+CYP71B131a	G373A	SRS5_EXXR_relative_373	5OHXS	retained; reduced apparent affinity; acquired UMBH	https://doi.org/10.1111/nph.20381
+CYP71B131a	G373S	SRS5_EXXR_relative_373	5OHXS	low residual activity; UMBH	https://doi.org/10.1111/nph.20381
+CYP71B131a	G373V	SRS5_EXXR_relative_373	5OHXS	not detected; UMBH retained	https://doi.org/10.1111/nph.20381
+CYP71B129	A373G	SRS5_EXXR_relative_373	5OHXS	not acquired; trace UMBH	https://doi.org/10.1111/nph.20381

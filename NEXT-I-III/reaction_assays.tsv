@@ -1,0 +1,19 @@
+id	enzyme	organism	accession_or_locus	substrate	observed_product	chemistry	comparison_group	evidence_tier	evidence	source
+RX01	CYP93C2	Glycyrrhiza echinata	Q9SXS3	naringenin	2-hydroxyisoflavanone	aryl migration + hydroxylation	IFS	E2	repository_seed; Akashi et al. 1999 primary IFS characterization	https://www.uniprot.org/uniprotkb/Q9SXS3/entry
+RX02	BcIFS CYP736D	Iris domestica	WYV92565.1	naringenin	genistein observed	aryl migration; immediate intermediate not resolved here; L222 verified in WYV92565.1 (published K222 unresolved)	IFS	E2	repository_seed; primary recombinant assay	https://doi.org/10.1038/s41467-026-74916-x
+RX03	IgCYP736D1	Iris germanica	pending	naringenin	2-hydroxyisoflavanone	aryl migration + hydroxylation	IFS	E2_sequence_pending	repository_literature_sequence_pending	https://doi.org/10.1093/pcp/pcag151
+RX04	TaCYP71F53	Triticum aestivum	pending	artocarpanone A	2'-O-demethyl-triticein	aryl migration + desaturation	related_aryl_migration	E2	primary article	https://doi.org/10.1038/s41467-023-42464-3
+RX05	CYP82D1	Scutellaria baicalensis	pending	apigenin	scutellarein	flavone C6 hydroxylation	F6H	E2	primary article	https://doi.org/10.1111/tpj.15634
+RX06	CYP706X	Erigeron breviscapus	pending	apigenin	scutellarein	flavone C6 hydroxylation	F6H	E2	primary article	https://doi.org/10.1111/tpj.15634
+RX07	OsCYP93G1	Oryza sativa	AK100972 (CDS record)	naringenin	apigenin	desaturation	same_substrate_control	E2	primary recombinant assay	https://pubmed.ncbi.nlm.nih.gov/24843076/
+RX08	OsCYP93G2	Oryza sativa	AK099468 (CDS record)	naringenin	2-hydroxynaringenin	C2 hydroxylation	same_substrate_control	E2	primary recombinant assay	https://pubmed.ncbi.nlm.nih.gov/20647377/
+RX09	CYP71B130	Ficus carica	pending	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study	https://doi.org/10.1111/nph.20381
+RX10	CYP71B131a	Ficus carica	pending	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study	https://doi.org/10.1111/nph.20381
+RX11	CYP71AZ1	pending	EF127863.1	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX12	CYP71AZ6	pending	MH000221.1	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX13	CYP82D64v1	pending	clementine0.9_007296m	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX14	CYP82D64v2	pending	Cs_ont_1g009220.1	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX15	CYP82C2	pending	NM_119348.2	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX16	CYP82C4	pending	NM_119345.3	xanthotoxin	5-hydroxyxanthotoxin	C5 hydroxylation	5OHXS	E2	primary comparative study; individual species audit pending	https://doi.org/10.1111/nph.20381
+RX17	MtCYP93C20	Medicago truncatula	A0A072UMR6 (PDB 8E83 construct D265E)	naringenin	2-hydroxyisoflavanone	aryl migration + hydroxylation	IFS	E1_E2	repository_seed; experimental structure PDB 8E83 and IFS biochemical characterization	https://www.rcsb.org/structure/8E83
+RX18	SaCYP736A107	Sorbus aucuparia	AHN09742.1	3-hydroxy-5-methoxybiphenyl	3,4',5-trihydroxy-5-methoxybiphenyl (biphenyl 4-hydroxylation)	aromatic C4 hydroxylation; untested as naringenin-negative here	within_family_control	E2	repository_seed; characterized CYP736A biphenyl-4-hydroxylase control	https://www.ncbi.nlm.nih.gov/protein/AHN09742.1

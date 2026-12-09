@@ -1,0 +1,10 @@
+cultivar	retention_min	mz	ug_per_g_reported	qc	isomer_caveat
+01741	17.97	269.046	0.294	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+01715	1.34	269.046	0.576	flagged_RT_and_amount_duplicate_gallic_acid	RT 1.34 min and 0.576 duplicate gallic-acid row; m/z 269.046 [M-H]- overlaps apigenin isomer
+01708	17.97	269.046	0.292	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+DM6	17.97	269.046	0.700	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+DM29	17.97	269.046	0.248	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+DM25	17.99	269.046	0.845	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+DM21	17.98	269.046	0.128	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+DM33	17.98	269.046	0.100	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
+GR	17.97	269.046	0.257	reported_not_independently_confirmed	m/z 269.046 [M-H]- overlaps apigenin isomer; MS/MS and raw chromatogram audit pending
