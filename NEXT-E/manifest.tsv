@@ -1,0 +1,19 @@
+file	roadmap_bundles	roadmap_task_ids	artifact_status	description
+README.md	NEXT-A/D/E	RICE-R02..R04;SRS-R01..R02;CONV-R03;CONV-3D-R01..R03;STR-R03-FU04	completed	Pilot report, NEXT-E stop-go verdict, RICE-R03 crosswalk, and Boltz-2.1 co-folding comparison (all linked tasks partial)
+manifest.tsv	NEXT-A/D/E	all	completed	File-to-roadmap-task manifest for NEXT-E/
+scripts/run_next_e_pilot.py	NEXT-D/E	SRS-R01..R02;CONV-R03;CONV-3D-R01..R03;RICE-R03	completed	PEP 723 CLI script for full-chain 3Di, 5YLW SRS1-6/Distal_10A, tetrahedral vCbeta/CA, blind 5OHXS/F6H, and AFDB-matched OLS
+scripts/screen_rice_cypome.py	NEXT-D	RICE-R02;RICE-R04	completed	PEP 723 CLI script aligning all 204 full-length rice UP000059680 CYPs via BLOSUM62 vs. BcIFS, GeCYP93C2, TaCYP71F53 + SRS6
+scripts/analyze_boltz21_rice_fu04.py	NEXT-D/E	RICE-R03;STR-R03-FU04	completed	PEP 723 CLI script for Boltz-2.1 CIP, Fe-Sg/Fe-oop/clashes, C2/C3-to-Fe geometry, polar contacts, and BcIFS HEM-only QC
+scripts/plot_next_e_summary.py	NEXT-D/E	RICE-R03;CONV-3D-R03	completed	PEP 723 data-driven 4-panel summary figure renderer reading NEXT-E/results/*.tsv and *.json (PNG versioned; SVG opt-in)
+results/panel_manifest.tsv	NEXT-A/D/E	CLAN-R03;CONV-R01;CONV-3D-R01	completed	Provenance, family/subfamily, source type, pLDDT/B-factor, and 5YLW core RMSD across all 26 panel entries
+results/full_chain_3di.fasta	NEXT-E	CONV-3D-R01	completed	Complete unmasked full-chain Foldseek 3Di sequences (mini3di 0.2.1) for all 25 structured panel entries
+results/blind_5ohxs_columns.tsv	NEXT-E	SRS-R02;CONV-3D-R03	completed	Blind per-column 5OHXS scores (AA J, exact 3Di J, steric volume, tetrahedral vCB-Fe, CA-Fe) across 434 aligned columns
+results/f6h_ihelix_alignment.tsv	NEXT-E	CONV-R01;SRS-R01	completed	I-helix / SRS4 alignment window around SbCYP82D1.1 A319 across SbCYP82D1.1, GmCYP71D9, EbF6H (ANC70233.1), and SbCYP82D2
+results/pairwise_similarity_matrix.tsv	NEXT-E	CONV-3D-R02;CONV-3D-R03	completed	210 non-redundant pairs with global, SRS1-6, Proximal_Cys, and Distal_10A AA/3Di/volume metrics and AFDB-only OLS residuals
+results/rice_vs_ifs_pocket_crosswalk.tsv	NEXT-D/E	RICE-R03;SRS-R01..R02	completed	Distal_10A + landmark AA/3Di/vCB-Fe crosswalk for OsCYP93G1/G2 vs. legume/monocot IFS, SaCYP736A107, and TaCYP71F53
+results/rice_cypome_anchor_screen.tsv	NEXT-D	RICE-R02;RICE-R04	completed	Exhaustive BLOSUM62 screen of all 204 full-length rice UP000059680 CYPs vs. BcIFS, GeCYP93C2, TaCYP71F53 with EXXR+8/+11 & SRS6
+results/rice_cypome_summary.json	NEXT-D	RICE-R02;RICE-R04	completed	Exclusion breakdown (385 -> 204), EXXR+8/heme_pos1 counts, top-5 anchor hits, and sole L-V-T hit (A0A0N7KM29)
+results/boltz21_rice_vs_ifs_ternary.tsv	NEXT-D/E	RICE-R03	completed	Matched Boltz-2.1 (+HEM +(2S)-NAR, n=1) Fe-Sg/Fe-oop/clashes, C2/C3-to-Fe distances, polar contacts, and 4 A pocket (6 enzymes)
+results/boltz21_rice_fu04_summary.json	NEXT-D/E	RICE-R03;STR-R03-FU04	completed	Machine-readable summary of 6 ternary poses and BcIFS HEM-only QC (sab_pred_ZtbiNQOijnUnZKIE4MIu; Fe-Sg=3.059 A)
+results/next_e_pilot_summary.json	NEXT-E	CONV-3D-R01..R03	completed	Complete pilot summary (3D-vs-MSA 97.5%, CYP71AZ5 QC, named apo/holo sensitivity, blind ranks, AFDB OLS, matched rice metrics)
+results/next_e_falsification_summary.png	NEXT-D/E	RICE-R03;CONV-3D-R03	completed	300-DPI data-driven 4-panel figure summarizing NEXT-E falsification, RICE-R03 L-V-T hypothesis, and Boltz-2.1 C2-vs-C3 poses

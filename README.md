@@ -23,13 +23,14 @@ STR-R03/   55-model AF3 Server heme-bound CYP panel, template manifest, propiona
 COFOLD/    Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
 proposals/ Consolidated NEXT convergence & metabolite-guided discovery roadmap (10 bundles, 60 tasks)
 NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic atlas & CYP736 snapshot audit
+NEXT-E/    Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPome/pocket audit & Boltz-2.1 M2 comparison
 ```
 
 *(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
 
 ---
 
-## Key Empirical Findings (Phases I & II)
+## Key Empirical Findings
 
 ### 1. `STR-R01` — `8E83` vs. Canonical & Rebuttal References
 - **Extreme heme tilt and iron displacement relative to `5YLW`:** Superposing the conserved 16-residue proximal Cys-loop + L-helix `Cα` core (`Cys-2 .. Cys+13`) onto canonical plant P450 `5YLW` Chain A yields Fe shifts of `0.21–0.35 Å` and heme normal tilts of `3.3°–6.9°` across all reference structures (`4G46`, `4G47`, `7TEF`, and `3.00 Å` historical reference `1DT6`). In contrast, **`8E83` is shifted by `3.56 Å` (Chain A) / `3.46 Å` (Chain B) and tilted by `41.6°` (Chain A) / `41.3°` (Chain B)**, with its heme–L-helix angle dropping to `50.4° / 49.9°` (vs. `71.3°–85.0°` in references).
@@ -60,11 +61,15 @@ NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic 
 - **Holo-AF3 55-model comparative panel (`M2`, template-guided):** All 11 AF3 Server jobs (`55` models) align closely to canonical `5YLW` under the `STR-R02` 16-residue core (`2.13°–9.09°` 5-model median tilt; `Fe–Sγ` median `2.218 Å`) and diverge from `8E83` (`35.19°–45.73°`), including full-length `MtCYP93C20` (`A0A072UMR6`, `99.80%` catalytic-core identity to `8E83` [`D265E`]; [`STR-R03/cyp93c20_8e83_crosswalk.tsv`](STR-R03/cyp93c20_8e83_crosswalk.tsv)). All 11 jobs retrieved `5YLW`/`6VBY`/`6B82` templates and zero retrieved `8E83` ([`STR-R03/template_manifest.tsv`](STR-R03/template_manifest.tsv)). See [`STR-R03/README.md`](STR-R03/README.md) (5-model medians) and [`COFOLD/af3_11panel_report.md`](COFOLD/af3_11panel_report.md) (`model_0` global-core & pocket motifs).
 - **Boltz-2.1 8-complex ternary co-folding (`M2`, `n = 1` per complex):** Monocot `BcIFS` (`C3 → Fe = 4.33 Å`, `Asp322–O7 2.42 Å`, `Leu391 3.43 Å`) and legume IFSs (`GeCYP93C2 C3 = 4.18 Å`, `Ser310.OG 3.10 Å` from `C4=O`; `MtCYP93C20 C2/C3 = 4.67/4.99 Å`, canonical `1.98°` tilt) present `C3/C2`, whereas within-family biphenyl-4-hydroxylase `SaCYP736A107` flips `(2S)`-naringenin to A-ring `C6` (`4.15 Å`, `C3 = 7.91 Å`). Static resting-state co-folding still places `(2R)`-naringenin in the distal pocket (`C3 = 3.95 Å`), establishing an explicit `M2` stereoselectivity boundary. See [`COFOLD/boltz21_8panel_report.md`](COFOLD/boltz21_8panel_report.md) and [`COFOLD/README.md`](COFOLD/README.md).
 
+### 5. Phase IV — `NEXT-E` Blind `3Di`/`SRS` Falsification Pilot & `NEXT-D` (`RICE-R02..R04`, `M2`)
+- **Blind `3Di` stop-go verdict:** Across `25` CYP structures (`17` newly fetched AlphaFold DB v6 + `8` local `PDB`/`AF3`, `97.5%` 3D-vs-MSA correspondence on `Distal_10A`), exact-state raw Foldseek `3Di` fails blind `5OHXS` (`EXXR+8`, `n = 8`, Fisher `p = 0.071`) determinant recovery (`#30–42/434`; matched `AFDB` `Distal_10A` residual `+0.005`) and faces a `12.5–25.0%` `AF3`-vs-`AFDB` `Distal_10A` source-noise floor, whereas 3D heme-centered `Distal_10A` masking paired with site-level `AA` and steric volume hits unique `#1/14`. See [`NEXT-E/README.md`](NEXT-E/README.md).
+- **`NEXT-D` (`RICE-R02..R04`) & matched Boltz-2.1 comparison (`M2`, `n = 1`):** Legume `CYP93C` and monocot `BcIFS` share a 2-lineage `SRS5`/`SRS6` `L–V–T` motif (`H`) absent in same-substrate rice `OsCYP93G1`/`OsCYP93G2` (`A–A–V`; `1/204` full-length rice `UP000059680` CYPs carries `L–V–T`, `A0A0N7KM29`). In unconstrained Boltz-2.1 (`+HEM +(2S)-NAR`, `0` clashes), `OsCYP93G1`/`OsCYP93G2` shift `C2` closer to Fe than `C3` (`Δ = −0.68/−0.69 Å`), opposite to `BcIFS` (`+0.73 Å`) and `GeCYP93C2` (`+0.09 Å`), while **7/7** Boltz-2.1 models (including `BcIFS + HEM`-only `STR-R03-FU04`) exhibit systematic axial `Fe–Sγ` elongation (`3.006–3.059 Å`), keeping `STR-R03-FU04/06` and `RICE-R03` `partial`.
+
 ---
 
 ## Reproduction
 
-All scripts require **Python 3.10+ (standard library only; no third-party packages required)**.
+Phase I–II scripts (`STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`) require **Python 3.10+ (standard library only)**; Phase III and `NEXT-E` scripts run via `uv run` with PEP 723 inline dependencies.
 
 ```bash
 # 1. STR-R01: Download 6 reference mmCIFs and run structural audit
@@ -85,6 +90,10 @@ python MIN-R02/investigate_top4_hits.py
 # 5. Phase III: wwPDB density audit (8E83 vs. 5YLW) & STR-R03 55-model AF3 panel (requires uv + PEP 723)
 uv run STR-R01/audit_8e83_wwpdb_density.py --cache-dir STR-R01/wwpdb_validation --out-json STR-R01/wwpdb_density_audit_8e83_vs_5ylw.json
 uv run STR-R03/af3_heme_panel_audit.py --zip-dir /path/to/af3_zips --out-csv STR-R03/af3_heme_panel_metrics.csv --ref-5ylw STR-R01/structures/pdb_00005ylw.cif --ref-8e83 STR-R01/structures/pdb_00008e83.cif
+
+# 6. Phase IV: NEXT-E blind 3Di/SRS pilot, RICE-R02..R04 screen & Boltz-2.1 audit (see NEXT-E/README.md)
+uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
+uv run NEXT-E/scripts/plot_next_e_summary.py --results-dir NEXT-E/results
 ```
 
 *(On Windows PowerShell, set `$env:PYTHONIOENCODING="utf-8"` before running.)*
