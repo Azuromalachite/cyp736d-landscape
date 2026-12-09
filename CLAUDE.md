@@ -90,7 +90,7 @@ add a directory, add it there in the same commit.
    `FxxGxRxCxG`) are defined relative to structural landmarks, and an
    internal deletion moves every downstream index. Verify at the true K-helix
    `EXXR` by MSA (`pyfamsa`), not by offset from a regex match.
-3. **One sequence, one accession, one record.** Today 23 sequences appear in
+3. **One record per accession/version; deduplicate sequence bytes separately and preserve aliases.** Today 23 sequences appear in
    more than one FASTA, under three incompatible header conventions
    (`BcIFS_CYP736D_Iris`, `BcIFS_CYP736D|WYV92565.1|CYP736D`,
    `CYP736D_E2_BcIFS_WYV92565`), and seven accession registers exist with
@@ -101,14 +101,15 @@ add a directory, add it there in the same commit.
    Do not add an eighth. When a run needs a sequence, take it from an
    existing register and record the SHA-256, as `CYP71F/` and `PHASE-V/`
    already do. SHA-256 crosswalks are what caught the `A0A0N7KM29` defect.
-4. **Alignment identities are only comparable at equal gap parameters.**
+4. **Alignment identities require matched alignment policies, not just gap parameters.**
    Three settings are live: `−10 / −0.5` (`CYP71F`, `NEXT-E`, `PHASE-V`,
    `STR-R03/af3_heme_panel_audit.py`), `−11 / −1` (`MIN-R02`), and
    `−5 / −0.5` (`STR-R03/crosswalk_8e83.py`); across two stacks (hand-rolled
    stdlib Gotoh in Phases I–II, Biopython `PairwiseAligner` in III–V). State
    the parameters with any identity percentage, as `MIN-R02` does. Do not
    place a `−11/−1` identity and a `−10/−0.5` identity in the same table
-   without saying so.
+   without saying so. Also record algorithm/backend, substitution matrix,
+   denominator, terminal-gap policy and coverage.
 5. **Aligned-column identity and aligned-residue identity are different
    numbers.** `LANDSCAPE/B2` reports both and they differ by 3–5 points on
    the same pair (`identity_aligned 45.8–51.7%` vs `identity_columns
@@ -130,10 +131,9 @@ add a directory, add it there in the same commit.
    benchmark panel, not after.
 8. **Template independence is what makes the AF3 panel evidence.** All 11 AF3
    Server jobs retrieved `5YLW`/`6VBY`/`6B82` and **zero retrieved `8E83`**
-   (`STR-R03/template_manifest.tsv`). That is the reason the panel's
-   divergence from `8E83` means anything. If a future panel retrieves `8E83`
-   as a template, its agreement with `8E83` is circular and must be reported
-   as such.
+   (`STR-R03/template_manifest.tsv`). This excludes direct use of `8E83` as a retrieved template, not dependence
+   on canonical templates or other training exposure. If a future panel retrieves
+   `8E83`, agreement cannot count as independent corroboration.
 9. **One geometry, one chain, one record.** `8E83` chains A and B differ
    materially (`Arg446.NH1`–propionate `O1D`: `2.65 Å` in A, `5.49 Å` in B).
    Per-chain numbers stay per-chain; do not average them into an entry-level
@@ -141,17 +141,18 @@ add a directory, add it there in the same commit.
 
 ## Known model artefacts — do not read these as findings
 
-- **Boltz-2.1 elongates `Fe–Sγ` in every run.** 7/7 models in the panel sit
+- **Boltz-2.1 elongates `Fe–Sγ` in every run of this panel.** 7/7 models in the panel sit
   at `3.006–3.059 Å`, about `0.7 Å` above AF3's `2.218 Å` and the PDB median
   `2.342 Å`, with Fe displaced `+0.217` to `+0.269 Å` distally — consistent
-  with no explicit `Fe–Sγ` covalent restraint. This is a property of the
-  method, not of the enzymes. `STR-R03-FU04/06` and `RICE-R03` are `partial`
+  with no explicit `Fe–Sγ` covalent restraint. This is a panel-specific modeling artifact consistent with a method issue,
+  not evidence of an enzyme-specific structural property. `STR-R03-FU04/06` and `RICE-R03` are `partial`
   for this reason. **Never initialize MD from these coordinates.**
 - **Boltz-2.1 ternary runs are `n = 1`.** Every substrate-distance comparison
   from them is a single sample. Multi-seed verification is outstanding.
 - **AF3 and AFDB disagree with each other.** `NEXT-E` measured a
-  `12.5–25.0%` `AF3`-vs-`AFDB` source-noise floor on `Distal_10A`. A
-  difference smaller than that is not a result.
+  `12.5–25.0%` `AF3`-vs-`AFDB` discrepancy on `Distal_10A` in the paired
+  controls. Treat this as an observed sensitivity range, not a calibrated
+  universal noise floor or significance threshold.
 
 ## Deliberately absent
 
@@ -217,34 +218,48 @@ in the relevant directory `README.md`, and often in a second directory that
 cited them. The README is 21 KB and holds most of the findings inline:
 search it for the number before assuming it lives in one place.
 
-## Reorganization in progress
+## Operating scope and maintenance
 
-A four-PR reorganization is proposed and not yet started. Until it lands,
-prefer adding to an existing directory over creating a nineteenth top-level
-one.
+- Make the smallest sufficient change for the authorized objective. State the
+  minimum evidence, stopping condition and budget for nontrivial work. Finding a
+  limitation does not authorize a successor implementation or PR.
+- Prefer existing software and existing repository code; one maintained owner per
+  responsibility. Retire duplicates after dependency and parity checks. Keep
+  unique scientific findings and provenance recoverable.
+- Keep this file concise. One authoritative home per durable artifact; PR-local
+  rationale stays in the PR, temporary outputs outside Git. Record consequential
+  failures and unresolved results with their limitations.
+- Do not weaken QC, tests or evidence standards to make a change pass. Use
+  explicit, reviewed policy changes; demonstrate that new guards can fail.
+  For nontrivial scientific review, work from committed artifacts, independently
+  re-derive a claim, state verification boundaries, and distinguish author
+  checks from independent reproduction.
+- Only authorized public inputs, methods, fixtures and references belong in
+  this repository or its PRs/CI. Review tracked files and diffs before pushing.
 
-1. `registry/` — one `sequences.fasta` + `sequences.tsv` keyed by accession,
-   one header convention, plus `structures.tsv` and `references.tsv`;
-   schemas under `schemas/*.schema.json`.
-2. `src/cyp736d/` — the shared library. Current duplication: 7 BLOSUM62 call
-   sites, 7 mmCIF `loop_` parsers, 4 Kabsch superpositions, 2 Kimura-NJ
-   builders, 17 scripts with their own HTTP fetch, across 9,496 lines with
-   78 lines of tests.
-3. `analyses/<question>/` — directories named by question rather than phase,
-   each `README.md` + `scripts/` + `results/`, with the five vocabularies
-   crosswalked once in `docs/history.md`.
-4. README split into `docs/findings/`.
+## Reorganization
 
-This would be a retrofit of an existing layout, so each PR is `git mv` only,
-to keep blame readable.
+The implementation roadmap is [PR #14](https://github.com/Azuromalachite/cyp736d-landscape/pull/14)
+until it is merged; thereafter use `proposals/MOD-modularization-roadmap.md`.
+It owns package naming (`src/cyp_landscape/`), registry and migration order.
+The README/claim audit (#16) owns its dated findings, not another implementation
+queue. Keep legacy paths until parity is established. Any eventual path-only
+move should preserve bytes, references and reproduction commands and be reviewed
+separately. Do not create empty scaffold directories or duplicate reports.
 
-## Good first tasks
+The existing audit found 7 BLOSUM62 call sites, 7 mmCIF loop parsers,
+4 Kabsch superpositions, 2 Kimura-NJ builders and 17 scripts with their own
+HTTP retrieval across roughly 9,496 lines; tests are sparse. These are
+inventory observations, not instructions to build a new abstraction for every
+call site. See the MOD roadmap for actual migration gates.
+
+## Existing follow-up candidates (not automatic authorization)
 
 - Fix the broken `chemotaxonomy_atlas.tsv` link and add the five missing
   directories to the README structure block.
 - Add `results/` to `.gitignore`.
 - Give `STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`, `SEED-R01`, `SEED-R02`,
   `ACT` and `ACT-BENCH` a `README.md` saying what question each answers.
-- Multi-seed Boltz-2.1 for `STR-R03-FU04/06` and `RICE-R03`, with an explicit
-  `Fe–Sγ` restraint, to move them off `partial`.
+- Qualify heme-aware modeling before any multi-seed Boltz-2.1 follow-up;
+  an explicit restraint is a proposal requiring validation, not a demonstrated fix.
 - Run the pending `IQ-TREE2` ML placement for rice `CYP84A` on WS2.
