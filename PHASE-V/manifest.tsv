@@ -1,0 +1,25 @@
+file	package	file_status	deliverable_status	package_status	description
+PHASE-V/README.md	X;XIII;XVI	present	completed	partial	Phase V overview covering wwPDB density audit, 27-entry plant screen, CYP736 panel, 26/26 verified references, rice CYP84A reassessment, 3Di synthesis, and glossary
+PHASE-V/manifest.tsv	X;XIII;XVI	present	completed	partial	Complete file inventory for PHASE-V/ separating deliverable_status from package_status
+PHASE-V/audit_density_wwpdb.py	X	present	completed	partial	PEP 723 script executing live RCSB Viridiplantae P450 search, official wwPDB validation XML parsing (altcode/avgoccu), and mmCIF Fe-SG computation
+PHASE-V/density.tsv	X	present	completed	partial	Official wwPDB XML density (RSCC, RSR, occupancy, clashes) and mmCIF Fe-SG metrics for 2CPP, 2H7Q, 6A15, 8X3E, 2VE3 (A/B), 3G5H, and 8E83 (A/B)
+PHASE-V/plant_p450_replacement_screen.tsv	X	present	completed	partial	Live RCSB Viridiplantae PF00067|IPR001128 <=2.8 A screen (27 entries) auditing 8X3E replacements (6J95 RSCC 0.927 top caveat candidate; 7CB9 RSCC 0.574 rejected)
+PHASE-V/docking-run.md	X	present	pending_execution	partial	WS2 AnyoneCanDock (ACD) installation, CLI help capture, redocking QC gates, holdout freeze criteria, and MD/BioEmu2 run protocol
+PHASE-V/build_phase_v_panels.py	XIII;XVI	present	completed	partial	PEP 723 script reproducibly generating CYP736 neighborhood FASTA/manifests and MSA-verified rice competition/EXXR tables from MIN-R01 and NEXT-E inputs
+PHASE-V/cyp736_neighborhood.fasta	XIII	present	completed	partial	219 exact-deduplicated CYP736-heavy sequences (216 archived UniProt + 8 MIN-R01 curated seeds; 5 exact aliases removed from FASTA)
+PHASE-V/neighborhood_manifest.tsv	XIII	present	completed	partial	Full 224-row sequence manifest retaining all 219 representatives and 5 exact aliases across 66 retained species strings (68 across all manifest rows)
+PHASE-V/panel_counts.tsv	XIII	present	completed	partial	Subfamily/label breakdown of unique sequences and species strings in cyp736_neighborhood.fasta
+PHASE-V/reference-targets.tsv	XIII;XVI	present	partial	partial	28 curated reference targets (26 live UniProt/NCBI accessions with controlled status/notes + 2 manual_pending: AB538229 and CYP981F5)
+PHASE-V/fetch_reference.py	XIII;XVI	present	completed	partial	PEP 723 script retrieving, validating before caching, and motif/organism-checking reference-targets.tsv into verified_reference.fasta and manifest JSON
+PHASE-V/reference_retrieval_manifest.json	XIII;XVI	present	completed	partial	Live 2026-12-09 UTC retrieval log with SHA-256 hashes, heme motifs, and organism checks (26/26 live targets verified; 2 manual_pending)
+PHASE-V/evolution-run.md	XIII	present	pending_execution	partial	WS2 MAFFT + IQ-TREE2 ML phylogeny, clustering sensitivity, and ancestral reconstruction execution guide
+PHASE-V/rice-audit.md	XVI	present	completed	partial	Sequence-crosswalk and literature reassessment of rice A0A0N7KM29 (37-aa K-helix/SRS5 deletion; 0/204 true LVT) and CYP84A paralogs
+PHASE-V/rice-anchor-ranks.tsv	XVI	present	completed	partial	Recomputed competition ranks (1 + strictly higher) of A0A0N7KM29 among 204 full-length rice CYPs vs. BcIFS, GeCYP93C2, and TaCYP71F53
+PHASE-V/rice-candidates.tsv	XVI	present	completed	partial	Key rice candidate accessions (including Q8GZY1 OsF5HL2), regex vs. MSA-verified triads, and anchor identities
+PHASE-V/rice-lvt-audit.tsv	XVI	present	completed	partial	MSA-verified K-helix EXXR audit of all 9 regex EXXR+8=L rice hits (confirming 0/204 true LVT, A0A0N7KM29 J-helix ELKR artifact, and Os04g0180400 locus duplicate)
+PHASE-V/rice_cyp84_crosswalk.tsv	XVI	present	completed	partial	Exact SHA-256, BLOSUM62, and indel crosswalk for OsF5HL (A0A0N7KM29 vs. A1IGU8 & XP_015642625.2), OsF5HL2 (Q8GZY1 vs. A1IGU9), and Os10g0512400 (Q109F2 vs. XP_015614553.1)
+PHASE-V/rice_cyp84_placement_nj.py	XIII;XVI	present	completed	partial	PEP 723 script generating rice_cyp84_crosswalk.tsv and exploratory 30-tip 100-bootstrap rooted Kimura-NJ placement tree from verified_reference.fasta
+PHASE-V/rice_cyp84_placement_msa.fasta	XIII;XVI	present	completed	partial	30-sequence pyfamsa MSA (726 columns) spanning CYP736, CYP93, CYP71F53, CYP84A, CYP92A6, NEXT-E controls, rice anchors, and CYP85/CYP72 outgroups
+PHASE-V/rice_cyp84_placement_nj_boot100.nwk	XIII;XVI	present	completed	partial	Exploratory 30-tip 100-bootstrap Kimura-distance NJ tree rooted on SlCYP85A1 + CrCYP72A1 (numeric bootstrap labels; 14 saturated deep/outgroup pairs)
+PHASE-V/rice_cyp84_placement_clades.tsv	XIII;XVI	present	completed	partial	Exploratory bootstrap clade supports (100% CYP84A grouping for A0A0N7KM29; 17-58% deep inter-family splits; pending IQ-TREE2 ML)
+PHASE-V/structural-alphabet.md	NEXT-E	present	completed	partial	Literature synthesis explaining NEXT-E exact-3Di failure, Fisher exact p distinction (AA 0.07143 vs. 3Di 0.21429), and EnzyMM/functional-atom path forward
