@@ -1,0 +1,6 @@
+subfamily	taxon_partition	records	exact_unique_sequences	single_motif	no_motif_fragment_lt450aa	no_motif_full_length_regex_miss	tandem_fusion_candidate	raw_single_P	raw_single_S	raw_single_L	raw_single_A	raw_single_other	dedup_full_450_600_single	dedup_full_P	dedup_full_S	dedup_full_L	dedup_full_A	dedup_full_other
+A	angiosperm_other	233	230	214	9	5	5	213	0	0	1	0	200	199	0	0	1	0
+B	conifer_Picea_glauca	7	7	7	0	0	0	4	1	2	0	0	7	4	1	2	0	0
+C	conifer_Picea_glauca	4	4	4	0	0	0	4	0	0	0	0	4	4	0	0	0	0
+C	conifer_Taxus_chinensis	1	1	1	0	0	0	1	0	0	0	0	1	1	0	0	0	0
+E	conifer_Taxus_chinensis	5	5	5	0	0	0	5	0	0	0	0	5	5	0	0	0	0

@@ -1,0 +1,20 @@
+accession	organism	role	length	completeness_qc	source	exact_sequence_representative	status
+WYV92565.1	Iris domestica	existing_seed	531	full_length	MIN-R01/min_r01_curated_seeds.fasta	WYV92565.1	retained
+AHN09742.1	Sorbus aucuparia	existing_seed	499	full_length	MIN-R01/min_r01_curated_seeds.fasta	AHN09742.1	retained
+A0A0E3SY51	Malus domestica	existing_seed	499	full_length	MIN-R01/min_r01_curated_seeds.fasta	A0A0E3SY51	retained
+A0A142I6X1	Santalum album	existing_seed	500	full_length	MIN-R01/min_r01_curated_seeds.fasta	A0A142I6X1	retained
+XOD31304.1	Solanum lycopersicum	existing_seed	494	full_length	MIN-R01/min_r01_curated_seeds.fasta	XOD31304.1	retained
+Q9SXS3	Glycyrrhiza echinata	existing_seed	523	full_length	MIN-R01/min_r01_curated_seeds.fasta	Q9SXS3	retained
+A0A072UMR6	Medicago truncatula	existing_seed	522	full_length	MIN-R01/min_r01_curated_seeds.fasta	A0A072UMR6	retained
+Q49BZ0	Medicago truncatula	existing_seed	522	full_length	MIN-R01/min_r01_curated_seeds.fasta	Q49BZ0	retained
+A0A0G7ZNR6	Picea glauca	spruce_snapshot	503	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNR6	retained
+A0A0G7ZNT1	Picea glauca	spruce_snapshot	527	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNT1	retained
+A0A0G7ZNT2	Picea glauca	spruce_snapshot	496	c_terminal_short_tail_33aa	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNT2	retained
+A0A0G7ZNT5	Picea glauca	spruce_snapshot	503	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNT5	retained
+A0A0G7ZNV1	Picea glauca	spruce_snapshot	539	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNV1	retained
+A0A0G7ZNY2	Picea glauca	spruce_snapshot	505	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNY2	retained
+A0A0G7ZNY3	Picea glauca	spruce_snapshot	526	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNY3	retained
+A0A0G7ZNY8	Picea glauca	spruce_snapshot	472	c_terminal_short_tail_30aa	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNY8	retained
+A0A0G7ZNZ2	Picea glauca	spruce_snapshot	483	c_terminal_short_tail_33aa	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZNZ2	retained
+A0A0G7ZP09	Picea glauca	spruce_snapshot	528	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZP09	retained
+A0A0G7ZP13	Picea glauca	spruce_snapshot	512	full_length	MIN-R01/uniprot_cyp736_250.json	A0A0G7ZP13	retained

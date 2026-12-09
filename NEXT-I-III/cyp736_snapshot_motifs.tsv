@@ -1,0 +1,251 @@
+accession	organism	taxon_partition	named_subfamily	length	motif_count	qc_class	motifs_with_1based_start
+A0A068Q6L2	Prunus mume	angiosperm_other	A	518	1	single_motif_full_length	452:PFGAGRRVCPG
+H2DH18	Panax ginseng	angiosperm_other	A	500	1	single_motif_full_length	434:PFGSGRRGCPG
+A0A0G7ZNR6	Picea glauca	conifer_Picea_glauca	B	503	1	single_motif_full_length	433:PFGAGRRGCPG
+A0A0G7ZNT1	Picea glauca	conifer_Picea_glauca	C	527	1	single_motif_full_length	447:PFGSGRRGCPG
+A0A0G7ZNT2	Picea glauca	conifer_Picea_glauca	B	496	1	single_motif_full_length	463:LFGGGRRRCPG
+A0A0G7ZNT5	Picea glauca	conifer_Picea_glauca	B	503	1	single_motif_full_length	435:PFGAGRRRCPG
+A0A0G7ZNV1	Picea glauca	conifer_Picea_glauca	B	539	1	single_motif_full_length	469:PFGAGRRGCPG
+A0A0G7ZNY2	Picea glauca	conifer_Picea_glauca	C	505	1	single_motif_full_length	437:PFGAGRRGCPG
+A0A0G7ZNY3	Picea glauca	conifer_Picea_glauca	C	526	1	single_motif_full_length	450:PFGSGRRGCPG
+A0A0G7ZNY8	Picea glauca	conifer_Picea_glauca	B	472	1	single_motif_full_length	442:PFGAGRRGCPG
+A0A0G7ZNZ2	Picea glauca	conifer_Picea_glauca	B	483	1	single_motif_full_length	450:LFGGGRRRCPG
+A0A0G7ZP09	Picea glauca	conifer_Picea_glauca	C	528	1	single_motif_full_length	448:PFGSGRRGCPG
+A0A0G7ZP13	Picea glauca	conifer_Picea_glauca	B	512	1	single_motif_full_length	435:SFGAGRRRCPG
+A0A3S9H6G7	Panax ginseng	angiosperm_other	A	505	1	single_motif_full_length	439:PFGSGRRGCPG
+A0A3S9H6H7	Panax ginseng	angiosperm_other	A	504	1	single_motif_full_length	438:PFGSGRRICPG
+A0A022Q7W7	Erythranthe guttata	angiosperm_other	A	505	1	single_motif_full_length	437:PFGSGRRGCPG
+A0A022QUV2	Erythranthe guttata	angiosperm_other	A	502	1	single_motif_full_length	434:PFGTGRRGCPG
+A0A0E3SY51	Malus domestica	angiosperm_other	A	499	1	single_motif_full_length	431:PFGSGRRRCAG
+A0A0E3X4Z4	Malus domestica	angiosperm_other	A	499	1	single_motif_full_length	431:PFGSGRRRCAG
+A0A0N9XF29	Lotus japonicus	angiosperm_other	A	507	1	single_motif_full_length	436:PFGSGRRRCPG
+A0A0R0IG49	Glycine max	angiosperm_other	A	511	1	single_motif_full_length	441:PFGSGRRGCPG
+A0A1J6HXN5	Nicotiana attenuata	angiosperm_other	A	477	1	single_motif_full_length	409:PFGSGRRSCPG
+A0A1J6IDQ3	Nicotiana attenuata	angiosperm_other	A	496	1	single_motif_full_length	427:PFGSGRRGCPG
+A0A1J6ITF3	Nicotiana attenuata	angiosperm_other	A	499	1	single_motif_full_length	430:PFGSGRRGCPG
+A0A1J6IUP6	Nicotiana attenuata	angiosperm_other	A	476	1	single_motif_full_length	407:PFGSGRRSCPG
+A0A1J6KAK4	Nicotiana attenuata	angiosperm_other	A	495	1	single_motif_full_length	427:PFSSGRRSCPG
+A0A1J6KD66	Nicotiana attenuata	angiosperm_other	A	501	1	single_motif_full_length	433:PFGYGRRSCPG
+A0A1J6KDV4	Nicotiana attenuata	angiosperm_other	A	318	1	single_motif_fragment_lt450aa	249:PFGSGRRGCPG
+A0A1S2Z0Q4	Cicer arietinum	angiosperm_other	A	504	1	single_motif_full_length	436:PFGSGRRGCSG
+A0A1S3DZ03	Cicer arietinum	angiosperm_other	A	514	1	single_motif_full_length	441:PFGSGRRRCPG
+A0A1S3DZ68	Cicer arietinum	angiosperm_other	A	510	1	single_motif_full_length	437:PFGSGRRRCPG
+A0A1S3E013	Cicer arietinum	angiosperm_other	A	512	1	single_motif_full_length	439:PFGSGRRRCPG
+A0A1S3UUS6	Vigna radiata var. radiata	angiosperm_other	A	509	1	single_motif_full_length	436:PFGFGRRGCPG
+A0A1S3UY03	Vigna radiata var. radiata	angiosperm_other	A	512	1	single_motif_full_length	439:PFGSGRRGCPG
+A0A1S3UY27	Vigna radiata var. radiata	angiosperm_other	A	511	1	single_motif_full_length	438:PFGSGRRGCPG
+A0A1S3VF41	Vigna radiata var. radiata	angiosperm_other	A	513	1	single_motif_full_length	441:PFGSGRRRCPG
+A0A1S3VMW7	Vigna radiata var. radiata	angiosperm_other	A	498	1	single_motif_full_length	427:PFGSGRRSCPG
+A0A1S3VRJ4	Vigna radiata var. radiata	angiosperm_other	A	497	1	single_motif_full_length	425:PFGSGRRGCPG
+A0A1S3VZK2	Vigna radiata var. radiata	angiosperm_other	A	157	1	single_motif_fragment_lt450aa	84:PFGSGRRGCPG
+A0A1S3ZV96	Nicotiana tabacum	angiosperm_other	A	501	1	single_motif_full_length	433:PFGYGRRSCPG
+A0A1S4BEX9	Nicotiana tabacum	angiosperm_other	A	501	1	single_motif_full_length	433:PFGYGRRSCPG
+A0A1S4DLV9	Nicotiana tabacum	angiosperm_other	A	488	1	single_motif_full_length	420:PFGYGRRSCPG
+A0A1U8EXQ0	Capsicum annuum	angiosperm_other	A	498	1	single_motif_full_length	429:PFGSGRRSCPG
+A0A1U8I2K8	Gossypium hirsutum	angiosperm_other	A	499	1	single_motif_full_length	433:PFGAGRRLCPG
+A0A1U8I2L9	Gossypium hirsutum	angiosperm_other	A	513	1	single_motif_full_length	442:PFGSGRRGCPG
+A0A1U8I8C8	Gossypium hirsutum	angiosperm_other	A	493	1	single_motif_full_length	427:PFGSGRRVCPG
+A0A1U8JB76	Gossypium hirsutum	angiosperm_other	A	502	1	single_motif_full_length	431:PFGAGRRLCPG
+A0A1U8K4U2	Gossypium hirsutum	angiosperm_other	A	507	1	single_motif_full_length	439:PFGSGRRGCPG
+A0A1U8KA74	Gossypium hirsutum	angiosperm_other	A	535	1	single_motif_full_length	467:PFGSGRRGCPG
+A0A1U8KH49	Gossypium hirsutum	angiosperm_other	A	507	1	single_motif_full_length	439:PFGTGRRGCPG
+A0A1U8KHK9	Gossypium hirsutum	angiosperm_other	A	519	1	single_motif_full_length	451:PFGTGRRGCPG
+A0A1U8KHP8	Gossypium hirsutum	angiosperm_other	A	519	1	single_motif_full_length	451:PFGTGRRGCPG
+A0A1U8MK39	Gossypium hirsutum	angiosperm_other	A	497	1	single_motif_full_length	431:PFGAGRRLCPG
+A0A1U8PBB6	Gossypium hirsutum	angiosperm_other	A	502	1	single_motif_full_length	431:PFGAGRRLCPG
+A0A1U8PSI8	Gossypium hirsutum	angiosperm_other	A	493	1	single_motif_full_length	427:PFGSGRRVCPG
+A0A1U8Q2L2	Nelumbo nucifera	angiosperm_other	A	523	0	no_motif_full_length_regex_miss	
+A0A291FAV4	Taxus chinensis	conifer_Taxus_chinensis	E	503	1	single_motif_full_length	432:PFGSGRRGCPG
+A0A291FAV6	Taxus chinensis	conifer_Taxus_chinensis	E	514	1	single_motif_full_length	437:PFGSGRRGCPG
+A0A291FAZ4	Taxus chinensis	conifer_Taxus_chinensis	C	509	1	single_motif_full_length	440:PFGSGRRGCPG
+A0A291FB03	Taxus chinensis	conifer_Taxus_chinensis	E	502	1	single_motif_full_length	431:PFGSGRRVCPG
+A0A291FB04	Taxus chinensis	conifer_Taxus_chinensis	E	514	1	single_motif_full_length	432:PFGSGRRGCPG
+A0A291FB32	Taxus chinensis	conifer_Taxus_chinensis	E	503	1	single_motif_full_length	432:PFGSGRRGCPG
+A0A2G2YQG8	Capsicum annuum	angiosperm_other	A	366	0	no_motif_fragment_lt450aa	
+A0A2G2YQP6	Capsicum annuum	angiosperm_other	A	507	1	single_motif_full_length	439:PFGSGRRSCPG
+A0A2G2ZGK8	Capsicum annuum	angiosperm_other	A	504	1	single_motif_full_length	435:PFGSGRRSCPG
+A0A2I0H1D9	Punica granatum	angiosperm_other	A	281	1	single_motif_fragment_lt450aa	213:PFGSGRRICPG
+A0A2I0HG03	Punica granatum	angiosperm_other	A	80	0	no_motif_fragment_lt450aa	
+A0A2I0KPI2	Punica granatum	angiosperm_other	A	375	0	no_motif_fragment_lt450aa	
+A0A2I0L6Q0	Punica granatum	angiosperm_other	A	421	0	no_motif_fragment_lt450aa	
+A0A2I0L863	Punica granatum	angiosperm_other	A	478	1	single_motif_full_length	409:PFGSGRRSCPG
+A0A2S1XYR5	Trifolium ambiguum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS2	Trifolium isthmocarpum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS3	Trifolium isthmocarpum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS4	Trifolium ambiguum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS5	Trifolium isthmocarpum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS8	Trifolium isthmocarpum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYS9	Trifolium isthmocarpum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYT0	Trifolium ambiguum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYT1	Trifolium montanum subsp. montanum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYT2	Trifolium ambiguum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYT4	Trifolium nigrescens subsp. nigrescens	angiosperm_other	A	502	1	single_motif_full_length	432:PFGSGRRRCPG
+A0A2S1XYT9	Trifolium nigrescens subsp. nigrescens	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYU0	Trifolium montanum subsp. montanum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYU1	Trifolium montanum subsp. montanum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYU2	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYU3	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYU4	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYU5	Trifolium nigrescens subsp. nigrescens	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYU6	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYU8	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYU9	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYV0	Trifolium nigrescens subsp. petrisavii	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYV2	Trifolium nigrescens subsp. nigrescens	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYV3	Trifolium occidentale	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYV4	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYV5	Trifolium nigrescens subsp. nigrescens	angiosperm_other	A	501	1	single_motif_full_length	431:PFGSGRRRCPG
+A0A2S1XYV8	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYV9	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYW2	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYW3	Trifolium uniflorum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYW4	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYW9	Trifolium nigrescens subsp. meneghinianum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYX1	Trifolium suffocatum	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYX2	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYX3	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYX5	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYX9	Trifolium occidentale	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYY0	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYY5	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYY6	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYY8	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XYY9	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2S1XZ06	Trifolium repens	angiosperm_other	A	500	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A2Z7AHA8	Dorcoceras hygrometricum	angiosperm_other	A	495	1	single_motif_full_length	427:PFGSGRRSCPG
+A0A2Z7AV77	Dorcoceras hygrometricum	angiosperm_other	A	496	1	single_motif_full_length	428:PFGAGRRGCPG
+A0A2Z7C194	Dorcoceras hygrometricum	angiosperm_other	A	503	1	single_motif_full_length	428:PFGSGRRGCPG
+A0A2Z7DEC0	Dorcoceras hygrometricum	angiosperm_other	A	435	1	single_motif_fragment_lt450aa	366:PFGSGRRGCPG
+A0A314KWG9	Nicotiana attenuata	angiosperm_other	A	495	1	single_motif_full_length	426:PFGSGRRSCPG
+A0A314L0D4	Nicotiana attenuata	angiosperm_other	A	468	1	single_motif_full_length	400:PFGFGRRSCPG
+A0A314L130	Nicotiana attenuata	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRSCPG
+A0A314L8Y7	Nicotiana attenuata	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRSCPG
+A0A314XMA0	Prunus yedoensis var. nudiflora	angiosperm_other	A	242	0	no_motif_fragment_lt450aa	
+A0A314YZ31	Prunus yedoensis var. nudiflora	angiosperm_other	A	411	1	single_motif_fragment_lt450aa	115:PFGSGRRRCPG
+A0A371EDT7	Mucuna pruriens	angiosperm_other	A	1025	2	tandem_fusion_candidate	431:PFGFGRRGCPG;957:PFSFGRRGCPG
+A0A371G8S7	Mucuna pruriens	angiosperm_other	A	846	2	tandem_fusion_candidate	285:PFGSGRRACPG;774:PFGSGRRGCPG
+A0A371G8U6	Mucuna pruriens	angiosperm_other	A	497	1	single_motif_full_length	425:PFGSGRRGCPG
+A0A371GTV7	Mucuna pruriens	angiosperm_other	A	1507	3	tandem_fusion_candidate	441:PFGSGRRGCPG;927:PFGSGRRGCPG;1434:PFGSGRRSCPG
+A0A371I1T5	Mucuna pruriens	angiosperm_other	A	499	1	single_motif_full_length	445:PFGSGRRGCPG
+A0A371I1T6	Mucuna pruriens	angiosperm_other	A	820	2	tandem_fusion_candidate	215:PFGSGRRGCPG;679:PFGSGRRGCPG
+A0A371IF55	Mucuna pruriens	angiosperm_other	A	177	0	no_motif_fragment_lt450aa	
+A0A3Q0F8K5	Vigna radiata var. radiata	angiosperm_other	A	509	1	single_motif_full_length	436:PFGSGRRSCPG
+A0A3Q7G3P6	Solanum lycopersicum	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRSCPG
+A0A3Q7H4E9	Solanum lycopersicum	angiosperm_other	A	502	1	single_motif_full_length	434:PFGYGRRSCPG
+A0A3S3MWQ1	Cinnamomum micranthum f. kanehirae	angiosperm_other	A	507	0	no_motif_full_length_regex_miss	
+A0A445GG46	Glycine soja	angiosperm_other	A	384	0	no_motif_fragment_lt450aa	
+A0A445J2W5	Glycine soja	angiosperm_other	A	506	1	single_motif_full_length	436:PFGSGRRGCPG
+A0A445JUE4	Glycine soja	angiosperm_other	A	510	1	single_motif_full_length	437:PFGSGRRGCPG
+A0A445KSL9	Glycine soja	angiosperm_other	A	516	1	single_motif_full_length	441:PFGFGRRGCPG
+A0A4Y7J3C1	Papaver somniferum	angiosperm_other	A	505	1	single_motif_full_length	437:PFGSGRRGCPG
+A0A5B6UGW6	Gossypium australe	angiosperm_other	A	493	1	single_motif_full_length	427:PFGSGRRVCPG
+A0A5D2DVL6	Gossypium darwinii	angiosperm_other	A	507	1	single_motif_full_length	439:PFGSGRRGCPG
+A0A5J5BJ72	Nyssa sinensis	angiosperm_other	A	463	1	single_motif_full_length	392:PFGSGRRGCPG
+A0A5J5BNF2	Nyssa sinensis	angiosperm_other	A	518	1	single_motif_full_length	442:PFGSGRRGCPG
+A0A5J5SUG3	Gossypium barbadense	angiosperm_other	A	504	1	single_motif_full_length	439:PFGSGRRGCPG
+A0A5N5FRS3	Pyrus ussuriensis x Pyrus communis	angiosperm_other	A	496	1	single_motif_full_length	428:PFGSGRRRCVG
+A0A5N5FWG3	Pyrus ussuriensis x Pyrus communis	angiosperm_other	A	498	1	single_motif_full_length	430:PFGSGRRRCVG
+A0A5N5G0A4	Pyrus ussuriensis x Pyrus communis	angiosperm_other	A	457	1	single_motif_full_length	389:PFGSGRRRCVG
+A0A5N5GJ30	Pyrus ussuriensis x Pyrus communis	angiosperm_other	A	498	1	single_motif_full_length	430:PFGSGRRRCPG
+A0A6A1VD08	Morella rubra	angiosperm_other	A	473	1	single_motif_full_length	430:PFGSGRRGCPG
+A0A6A1VE12	Morella rubra	angiosperm_other	A	370	1	single_motif_fragment_lt450aa	302:PFGSGRRGCPG
+A0A6A1VEZ3	Morella rubra	angiosperm_other	A	499	1	single_motif_full_length	430:PFGSGRRGCPG
+A0A6A1VF13	Morella rubra	angiosperm_other	A	455	1	single_motif_full_length	387:PFGSGRRGCPG
+A0A6A2ZL85	Hibiscus syriacus	angiosperm_other	A	506	1	single_motif_full_length	438:PFGAGRRGCPG
+A0A6H2TXB6	Phaseolus lunatus	angiosperm_other	A	501	1	single_motif_full_length	433:PFGSGRRGCPG
+A0A6I9T663	Sesamum indicum	angiosperm_other	A	500	1	single_motif_full_length	432:PFGSGRRGCPG
+A0A6I9TWQ5	Sesamum indicum	angiosperm_other	A	497	1	single_motif_full_length	429:PFGTGRRGCPG
+A0A6I9TZJ4	Sesamum indicum	angiosperm_other	A	495	1	single_motif_full_length	427:PFGSGRRGCPG
+A0A6I9UQE6	Sesamum indicum	angiosperm_other	A	520	1	single_motif_full_length	452:PFGSGRRSCPG
+A0A6I9V049	Sesamum indicum	angiosperm_other	A	496	1	single_motif_full_length	428:PFGSGRRGCPG
+A0A6J0ZJG6	Herrania umbratica	angiosperm_other	A	502	1	single_motif_full_length	429:PFGSGRRGCPG
+A0A6J1AZ87	Herrania umbratica	angiosperm_other	A	511	1	single_motif_full_length	440:PFGAGRRICPG
+A0A6J1AZA1	Herrania umbratica	angiosperm_other	A	512	1	single_motif_full_length	441:PFGSGRRGCPG
+A0A6J1BF96	Herrania umbratica	angiosperm_other	A	514	1	single_motif_full_length	443:PFGSGRRGCPG
+A0A6J1BSH3	Momordica charantia	angiosperm_other	A	498	1	single_motif_full_length	430:PFGVGRRSCPG
+A0A6J1BSN9	Momordica charantia	angiosperm_other	A	498	1	single_motif_full_length	430:PFGAGRRGCPG
+A0A6J1BTE3	Momordica charantia	angiosperm_other	A	495	1	single_motif_full_length	428:PFGSGRRGCPG
+A0A6J1BU49	Momordica charantia	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1BU79	Momordica charantia	angiosperm_other	A	500	1	single_motif_full_length	432:PFGSGRRGCPG
+A0A6J1BVB2	Momordica charantia	angiosperm_other	A	498	1	single_motif_full_length	430:PFGAGRRSCPG
+A0A6J1BWD4	Momordica charantia	angiosperm_other	A	503	1	single_motif_full_length	427:PFGAGRRSCPG
+A0A6J1BWX1	Momordica charantia	angiosperm_other	A	501	1	single_motif_full_length	428:PFGAGRRGCPG
+A0A6J1BYU0	Momordica charantia	angiosperm_other	A	495	1	single_motif_full_length	427:PFGSGRRGCPG
+A0A6J1F1R2	Cucurbita moschata	angiosperm_other	A	483	1	single_motif_full_length	415:PFGYGRRSCPG
+A0A6J1GET0	Cucurbita moschata	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1GET5	Cucurbita moschata	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1GEV3	Cucurbita moschata	angiosperm_other	A	495	1	single_motif_full_length	427:PFGSGRRGCPG
+A0A6J1GEV6	Cucurbita moschata	angiosperm_other	A	490	1	single_motif_full_length	422:PFGSGRRGCPG
+A0A6J1GEW7	Cucurbita moschata	angiosperm_other	A	498	1	single_motif_full_length	430:PFGAGRRSCPG
+A0A6J1GFP8	Cucurbita moschata	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1GFR1	Cucurbita moschata	angiosperm_other	A	500	1	single_motif_full_length	432:PFGAGRRGCPG
+A0A6J1IL79	Cucurbita maxima	angiosperm_other	A	493	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1IMS2	Cucurbita maxima	angiosperm_other	A	500	1	single_motif_full_length	432:PFGAGRRGCPG
+A0A6J1IT84	Cucurbita maxima	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1IU54	Cucurbita maxima	angiosperm_other	A	494	1	single_motif_full_length	426:PFGSGRRGCPG
+A0A6J1KZP5	Cucurbita maxima	angiosperm_other	A	483	1	single_motif_full_length	415:PFGYGCRNCPG
+A0A6P3ZQB7	Ziziphus jujuba	angiosperm_other	A	507	1	single_motif_full_length	436:PFGSGRRMCPG
+A0A6P3ZSX8	Ziziphus jujuba	angiosperm_other	A	506	1	single_motif_full_length	435:PFGSGRRKCPG
+A0A6P4A4L3	Ziziphus jujuba	angiosperm_other	A	534	1	single_motif_full_length	463:PFGSGRRMCPG
+A0A6P4A4L8	Ziziphus jujuba	angiosperm_other	A	506	1	single_motif_full_length	435:PFGSGRRKCPG
+A0A6P4ABG6	Ziziphus jujuba	angiosperm_other	A	504	1	single_motif_full_length	436:PFGSGRRMCPG
+A0A6P4CN83	Arachis duranensis	angiosperm_other	A	383	1	single_motif_fragment_lt450aa	313:PFGSGSRGCPG
+A0A6P4DGG4	Arachis duranensis	angiosperm_other	A	510	1	single_motif_full_length	440:PFGSGRRGCPG
+A0A6P4DIN7	Arachis duranensis	angiosperm_other	A	513	1	single_motif_full_length	436:PFGSGRRGCPG
+A0A6P5RHP5	Prunus avium	angiosperm_other	A	498	1	single_motif_full_length	429:PFGSGRRGCPG
+A0A6P5RL81	Prunus avium	angiosperm_other	A	493	1	single_motif_full_length	425:PFGSGRRRCPG
+A0A6P5RNS1	Prunus avium	angiosperm_other	A	495	1	single_motif_full_length	427:PFGSGRRRCPG
+A0A6P5S1F7	Prunus avium	angiosperm_other	A	501	0	no_motif_full_length_regex_miss	
+A0A6P5S8C5	Prunus avium	angiosperm_other	A	522	0	no_motif_full_length_regex_miss	
+A0A6P5TIJ4	Prunus avium	angiosperm_other	A	493	1	single_motif_full_length	425:PFSSGRRRCPG
+A0A6P5TIJ9	Prunus avium	angiosperm_other	A	496	1	single_motif_full_length	428:PFGSGRRRCPG
+A0A6P5TJJ1	Prunus avium	angiosperm_other	A	494	1	single_motif_full_length	425:PFGSGRRRCPG
+A0A6P5TR57	Prunus avium	angiosperm_other	A	498	1	single_motif_full_length	429:PFGSGRRGCPG
+A0A6P5U243	Prunus avium	angiosperm_other	A	496	1	single_motif_full_length	428:PFGSGRRRCPG
+A0A6P5YAF3	Durio zibethinus	angiosperm_other	A	514	1	single_motif_full_length	443:PFGSGRRGCPG
+A0A6P5YM61	Durio zibethinus	angiosperm_other	A	515	1	single_motif_full_length	444:PFGSGRRGCPG
+A0A6P5YMB8	Durio zibethinus	angiosperm_other	A	515	1	single_motif_full_length	444:PFGSGRRGCPG
+A0A6P6BCS6	Durio zibethinus	angiosperm_other	A	498	1	single_motif_full_length	430:PFGSGRRGCPG
+A0A6P6BCT8	Durio zibethinus	angiosperm_other	A	498	1	single_motif_full_length	430:PFGSGRRGCPG
+A0A6P6G882	Ziziphus jujuba	angiosperm_other	A	502	1	single_motif_full_length	431:AFGSGRRMCPG
+A0A6P8BN90	Punica granatum	angiosperm_other	A	500	1	single_motif_full_length	432:PFGSGRRICPG
+A0A6P8BR82	Punica granatum	angiosperm_other	A	500	1	single_motif_full_length	432:PFGSGRRICPG
+A0A6P8DEG0	Punica granatum	angiosperm_other	A	506	1	single_motif_full_length	435:PFGSGRRGCPG
+A0A6P8DQL3	Punica granatum	angiosperm_other	A	506	1	single_motif_full_length	435:PFGSGRRGCPG
+A0A6P8DZY7	Punica granatum	angiosperm_other	A	503	1	single_motif_full_length	434:PFGSGRRSCPG
+A0A7D5Q440	Nigella sativa	angiosperm_other	A	503	1	single_motif_full_length	433:PFGSGRRKCPG
+A0A7J7BZ51	Tripterygium wilfordii	angiosperm_other	A	507	1	single_motif_full_length	438:PFGSGQRRCAG
+A0A7J7C8A7	Tripterygium wilfordii	angiosperm_other	A	517	0	no_motif_full_length_regex_miss	
+A0A7J7G0H0	Camellia sinensis	angiosperm_other	A	522	1	single_motif_full_length	440:PFGSGRRGCPG
+A0A7J8RQW8	Gossypium davidsonii	angiosperm_other	A	498	1	single_motif_full_length	430:PFGAGRRGCPG
+A0A7J8ULY6	Gossypium klotzschianum	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J8UMP1	Gossypium klotzschianum	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J8XCM8	Gossypium aridum	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J8ZR58	Gossypium laxum	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J9B427	Gossypium laxum	angiosperm_other	A	493	1	single_motif_full_length	427:PFGSGRRVCPG
+A0A7J9BWE5	Gossypium gossypioides	angiosperm_other	A	498	1	single_motif_full_length	430:PFGAGRRGCPG
+A0A7J9E667	Gossypium trilobum	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J9GS79	Gossypium harknessii	angiosperm_other	A	513	1	single_motif_full_length	442:PFGSGRRGCPG
+A0A7J9GVQ5	Gossypium harknessii	angiosperm_other	A	534	1	single_motif_full_length	466:PFGAGRRGCPG
+A0A7J9J5G9	Gossypium armourianum	angiosperm_other	A	499	1	single_motif_full_length	433:PFGAGRRLCPG
+A0A7J9J5L8	Gossypium armourianum	angiosperm_other	A	493	1	single_motif_full_length	427:PFGSGRRVCPG
+A0A7J9J678	Gossypium armourianum	angiosperm_other	A	461	1	single_motif_full_length	390:PFGSGRRGCPG
+A0A7J9J8H8	Gossypium armourianum	angiosperm_other	A	373	1	single_motif_fragment_lt450aa	305:PFGAGRRGCPG
+A0A7J9J9E1	Gossypium armourianum	angiosperm_other	A	373	1	single_motif_fragment_lt450aa	305:PFGAGRRGCPG
+A0A7J9JTY2	Gossypium armourianum	angiosperm_other	A	497	1	single_motif_full_length	431:PFGAGRRICPG
+A0A7J9LEX3	Gossypium schwendimanii	angiosperm_other	A	499	1	single_motif_full_length	431:PFGAGRRGCPG
+A0A7J9LI82	Gossypium schwendimanii	angiosperm_other	A	498	1	single_motif_full_length	432:PFGAGRRICPG
+A0A7L7RB33	Nothapodytes nimmoniana	angiosperm_other	A	462	1	single_motif_full_length	394:PFGSGRRGCPG
+A0A7L7RB51	Nothapodytes nimmoniana	angiosperm_other	A	521	1	single_motif_full_length	450:PFGAGRRSCPG
+A0A7L7RB57	Nothapodytes nimmoniana	angiosperm_other	A	498	1	single_motif_full_length	430:PFGSGRRSCPG
+A0A7L7RB81	Nothapodytes nimmoniana	angiosperm_other	A	501	1	single_motif_full_length	433:PFGVGRRGCPG
+A0A7N2KMG6	Quercus lobata	angiosperm_other	A	513	1	single_motif_full_length	445:PFGSGRRSCPG
+A0A822YMA5	Nelumbo nucifera	angiosperm_other	A	233	0	no_motif_fragment_lt450aa	
+A0A822YRP5	Nelumbo nucifera	angiosperm_other	A	141	0	no_motif_fragment_lt450aa	
+A0A822YT83	Nelumbo nucifera	angiosperm_other	A	209	1	single_motif_fragment_lt450aa	43:PFGSGRRSCPG
+A0A830BB74	Phtheirospermum japonicum	angiosperm_other	A	463	1	single_motif_full_length	432:PFGSGTRGCPG
+A0A834TQX2	Senna tora	angiosperm_other	A	524	1	single_motif_full_length	444:PFGSGRRRCVG
+A0A834WGD2	Senna tora	angiosperm_other	A	401	1	single_motif_fragment_lt450aa	335:PFGSGRRGCPG
+A0A8B8K9K4	Abrus precatorius	angiosperm_other	A	509	1	single_motif_full_length	438:PFGSGRRGCPG
+A0A8B8L6I6	Abrus precatorius	angiosperm_other	A	509	1	single_motif_full_length	438:PFGSGRRGCPG
+A0A8B8LN61	Abrus precatorius	angiosperm_other	A	954	2	tandem_fusion_candidate	415:PFGSGRRGCPG;886:PFGSGRRSCPG

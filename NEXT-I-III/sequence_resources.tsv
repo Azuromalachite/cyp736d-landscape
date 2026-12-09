@@ -1,0 +1,18 @@
+taxon	record	kind	source	status
+Araucaria angustifolia	PRJNA308171	leaf/pollen/stem transcriptomes	https://www.ncbi.nlm.nih.gov/bioproject/308171	metadata_verified; stem highest tissue relevance
+Araucaria angustifolia	PRJNA646578	genome sequencing	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA646578	metadata_verified; assembly status pending
+Araucaria angustifolia	PRJEB82557	whole genome reads	https://www.ncbi.nlm.nih.gov/bioproject/PRJEB82557	metadata_verified; assembly status pending
+Ficus spp.	PRJNA694366	genome projects	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA694366	genus only; exact producer match pending
+Ficus spp.	PRJNA1045068	13 species leaf transcriptomes	https://www.ncbi.nlm.nih.gov/bioproject/1045068	genus only; verify species membership
+Haematococcus pluvialis (H. lacustris, TaxID 44745)	PRJNA964479	chromosome assembly	https://doi.org/10.1038/s41597-023-02427-1	publication_verified; strain crosswalk pending
+Haematococcus lacustris (H. pluvialis, TaxID 44745)	UP000485058	UniProt proteome	https://www.uniprot.org/proteomes/UP000485058/	metadata_verified; same strain not assumed
+Maclura pomifera	pending	exact producer proteome/transcriptome	https://pubmed.ncbi.nlm.nih.gov/14558760/	not recovered; no genome absence claim
+Bryum capillare	pending	exact producer resource	https://doi.org/10.1016/S0031-9422(00)82611-4	not recovered; taxonomy check pending
+Scenedesmus sp.	pending	strain-specific resource	https://pubmed.ncbi.nlm.nih.gov/20701916/	strain unknown
+Spongiochloris spongiosa	pending	strain-specific resource	https://pubmed.ncbi.nlm.nih.gov/20701916/	strain unknown
+Oryza sativa	AK100972; AK099468	CYP93G1/G2 CDS records	https://academic.oup.com/jxb/article/71/16/4715/5835061	publication_accession_verified; sequence bytes pending
+Phlebodium aureum	CYP981F5; CYP981P7	fern preprint candidates	https://doi.org/10.1101/2021.03.23.436569	preprint accession placeholders; recover supplement/transcript IDs
+Polypodiopsida (ferns)	PRJNA422112	fern WGD transcriptome study	https://doi.org/10.1038/s42003-020-01224-5	publication reference; CYP981 exact records pending
+Chlorophyta (multiple taxa)	Q9SXS3.1 query; Fig A.6; supplementary data 6	Del Mondo homolog screen	https://doi.org/10.1016/j.csbj.2022.04.019	source query verified; supplement cookie-blocked; no sequences recovered
+Pisum sativum	AAG44132	CYP92A6 protein	https://www.genome.jp/kegg/annotation/br01810.html	accession lead; sequence bytes pending
+Picea glauca; Taxus chinensis	MIN-R01/uniprot_cyp736_250.json	existing conifer CYP736B/C/E snapshot (11 Picea + 6 Taxus)	repository	local records reused; not fresh database retrieval

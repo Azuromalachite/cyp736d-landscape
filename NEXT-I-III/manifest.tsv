@@ -1,0 +1,15 @@
+file	package	roadmap_bundles	roadmap_task_ids	status	description
+README.md	I-III	NEXT-A/B/C/D/F	CLAN-R01;CLAN-R03;CLAN-R09;CONV-R01;CHEM-R01..03;RICE-R01;ALG-R01..02	partial	Package I-III narrative summary, column dictionary, and reproduction instructions
+manifest.tsv	I-III	NEXT-A/B/C/D/F	all	complete	File-to-roadmap-bundle crosswalk for NEXT-I-III/
+reaction_assays.tsv	I	NEXT-A/D	CLAN-R03;CONV-R01	partial	18 curated enzyme reaction assay entries across IFS, related aryl migration, F6H, 5OHXS, and controls
+mutation_assays.tsv	I	NEXT-A	CLAN-R03;CONV-R01	partial	8 experimentally reported mutagenesis outcomes (F6H I-helix/pocket and 5OHXS SRS5 position 373)
+xanthotoxin_srs5.tsv	I	NEXT-A	CONV-R01	complete_for_panel	15-enzyme xanthotoxin 5OHXS SRS5 position-373 benchmark across 4 subfamilies
+nomenclature.tsv	I	NEXT-A	CLAN-R09	partial	8 historical CYP family merger/split aliases from Hansen et al. 2021 Box 1
+metabolites.tsv	II	NEXT-B/F	CHEM-R01;CHEM-R02;ALG-R01	partial	14 evidence-graded (M-T1..M-T3) non-legume isoflavonoid reports separating detection from synthesis
+rice_genistein.tsv	II	NEXT-B/D	CHEM-R02;RICE-R01	partial	9 rice grain genistein cultivar rows (8 unflagged + 1 copy-paste flagged row 01715) with apigenin isomer caveat
+sequence_resources.tsv	II-III	NEXT-B/C/F	CHEM-R03;CLAN-R01;ALG-R02	partial	17 genome, transcriptome, proteome, and accession leads mapped to candidate isoflavonoid taxa
+audit_snapshot.py	III	NEXT-C/F	CLAN-R01;EVO-R02	complete_for_snapshot	Zero-dependency Python script regenerating CYP736 snapshot motif and QC tables from MIN-R01
+cyp736_snapshot_motifs.tsv	III	NEXT-C/F	CLAN-R01;EVO-R02	complete_for_snapshot	Per-accession motif count, QC class, subfamily, and taxon partition across all 250 MIN-R01 CYP736 records
+cyp736_snapshot_summary.tsv	III	NEXT-C/F	CLAN-R01;EVO-R02	complete_for_snapshot	Grouped raw and exact-deduplicated full-length (450-600 aa) motif summary separating Picea glauca, Taxus chinensis, and angiosperms
+neighborhood_seed.fasta	III	NEXT-C/F	CLAN-R02;EVO-R02	partial	19 exact-unique seed sequences (8 MIN-R01 curated seeds + 11 Picea glauca snapshot sequences)
+neighborhood_seed_manifest.tsv	III	NEXT-C/F	CLAN-R02;EVO-R02	partial	Provenance and C-terminal completeness QC manifest for the 19 neighborhood_seed.fasta entries

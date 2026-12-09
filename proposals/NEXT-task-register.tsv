@@ -1,11 +1,11 @@
 task_id	bundle	original_priority	deliverable	status
-CLAN-R01	NEXT-A	P0	Recover published trees, alignments and supplement sequence data	proposed
-CLAN-R09	NEXT-A	P0	Historical family merger/split crosswalk (CYP83/99/726, CYP723, CYP705, CYP90B)	proposed
-CLAN-R03	NEXT-A	P0	Integrate experimentally characterized enzyme sequence and assay records	proposed
-CONV-R01	NEXT-A	P0	Curate independently recruited reaction classes and atom-mapped chemistry	proposed
-CHEM-R01	NEXT-B	P0	Taxonomic atlas of reported isoflavonoids	proposed
-CHEM-R02	NEXT-B	P0	Grade metabolite identification, abundance, tissue and source	proposed
-CHEM-R03	NEXT-B	P0	Map producing species to available genome/transcriptome resources	proposed
+CLAN-R01	NEXT-A	P0	Recover published trees, alignments and supplement sequence data	partial
+CLAN-R09	NEXT-A	P0	Historical family merger/split crosswalk (CYP83/99/726, CYP723, CYP705, CYP90B)	partial
+CLAN-R03	NEXT-A	P0	Integrate experimentally characterized enzyme sequence and assay records	partial
+CONV-R01	NEXT-A	P0	Curate independently recruited reaction classes and atom-mapped chemistry	partial
+CHEM-R01	NEXT-B	P0	Taxonomic atlas of reported isoflavonoids	partial
+CHEM-R02	NEXT-B	P0	Grade metabolite identification, abundance, tissue and source	partial
+CHEM-R03	NEXT-B	P0	Map producing species to available genome/transcriptome resources	partial
 CLAN-R06	NEXT-B	P1	Map metabolite evidence onto plant species tree; later join gene phylogeny	proposed
 CLAN-R02	NEXT-C	P0	Representative sequences from named CYP71-clan families	proposed
 CLAN-R04	NEXT-C	P0	Supported AA maximum-likelihood phylogeny with rooting sensitivity	proposed
@@ -15,7 +15,7 @@ CONV-R02	NEXT-C	P0	Convergence reference gene tree; alias/consumer of CLAN-R04	a
 CLAN-R10	NEXT-C	P0	CYP92/93/736/981 neighborhood phylogeny	proposed
 CLAN-R07	NEXT-C	P1	Multi-threshold sequence similarity networks	proposed
 CLAN-R08	NEXT-C	P1	Map atom-mapped substrate and reaction chemistry onto gene tree	proposed
-RICE-R01	NEXT-D	P0	Audit genistein/daidzein evidence and isomer discrimination	proposed
+RICE-R01	NEXT-D	P0	Audit genistein/daidzein evidence and isomer discrimination	partial
 RICE-R02	NEXT-D	P0	Recover full rice CYPome and functional annotations	proposed
 RICE-R03	NEXT-D	P0	Compare CYP93G1/G2 with characterized IFSs on matched naringenin	proposed
 RICE-R04	NEXT-D	P0	Search rice CYPome with BcIFS and CYP71F53 anchors	proposed
@@ -30,8 +30,8 @@ CONV-3D-R03	NEXT-E	P0	Global, SRS-specific, proximal and distal similarity	propo
 SRS-R03	NEXT-E	P0	Inter-SRS contact network representations	proposed
 SRS-R04	NEXT-E	P0	Reproduce CYP79 substrate-specificity comparison	proposed
 CONV-3D-R06	NEXT-E	P1	Compare 3Di, 3Dn and explicit geometry/binding-site vector baselines	proposed
-ALG-R01	NEXT-F	P0	Curate algal isoflavonoid detections and culture evidence	proposed
-ALG-R02	NEXT-F	P0	Recover Del Mondo putative IFS sequences and source records	proposed
+ALG-R01	NEXT-F	P0	Curate algal isoflavonoid detections and culture evidence	partial
+ALG-R02	NEXT-F	P0	Recover Del Mondo putative IFS sequences and source records	partial
 ALG-R03	NEXT-F	P0	Reclassify algal CYPs with broad reference tree	proposed
 EVO-R02	NEXT-F	P0	Gymnosperm CYP736B/C landscape	proposed
 EVO-R03	NEXT-F	P0	Moraceae CYP736 mining and alternate CYP families	proposed

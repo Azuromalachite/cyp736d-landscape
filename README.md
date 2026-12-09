@@ -21,6 +21,8 @@ MIN-R01/   PF00067-validated functional seed panel across CYP736, CYP93C, and tr
 MIN-R02/   UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser456 & BLOSUM62 insertion scan
 STR-R03/   55-model AF3 Server heme-bound CYP panel, template manifest, propionate contacts & 8E83 crosswalk
 COFOLD/    Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
+proposals/ Consolidated NEXT convergence & metabolite-guided discovery roadmap (10 bundles, 60 tasks)
+NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic atlas & CYP736 snapshot audit
 ```
 
 *(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
