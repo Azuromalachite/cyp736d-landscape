@@ -19,6 +19,8 @@ STR-R01/   Reproducible structural audit of 8E83 vs. 5YLW, 4G46, 4G47, 7TEF, 1DT
 STR-R02/   Global PDB P450 heme geometry atlas (511 chains / 279 PDBs / 159 non-redundant background CYPs)
 MIN-R01/   PF00067-validated functional seed panel across CYP736, CYP93C, and tracked external targets
 MIN-R02/   UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser456 & BLOSUM62 insertion scan
+STR-R03/   55-model AF3 Server heme-bound CYP panel, template manifest, propionate contacts & 8E83 crosswalk
+COFOLD/    Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
 ```
 
 *(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
@@ -51,6 +53,11 @@ MIN-R02/   UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser45
 - **Sequence-length differences (`BcIFS` vs. `CYP736A12` `A0A371G8U6`, `46.8%` BLOSUM62 aligned-column identity):** `WYV92565.1` has a **42-aa N-terminal leader** before `PLPPG` (residues `43–47`) and a polar/acidic `Gln/Glu`-rich internal region (`271–288`, containing `8-aa` `KQQQQHDR` and `4-aa` `GSVV` insertions).
 - See [`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md), [`MIN-R02/bcifs_mmseqs2.md`](MIN-R02/bcifs_mmseqs2.md), and [`MIN-R02/top4_hits_summary.json`](MIN-R02/top4_hits_summary.json).
 
+### 4. Phase III — `8E83` wwPDB Density (`E1`), Holo-AF3 55-Model Panel & Boltz-2.1 Ternary Co-Folding (`M2`)
+- **Official wwPDB real-space density (`E1`):** `8E83`'s displaced heme (`RSCC 0.975 / 0.972`, `B 24.1 / 33.8 Å²`), `Cys449` (`0.969 / 0.931`), proximal Cys-loop (`mean RSCC 0.947`, 0 Chain A RSRZ outliers), and `A:SO4 601` (`RSCC 0.980`) are well-resolved in `2.00 Å` density, alongside `11.16%` global RSRZ outliers, 12 unmodeled meander residues (`422–430`, `435–437`), and mobile Chain B `Arg446/447` (`B 58.6 / 69.7 Å²`) where `Arg446–O1D` lengthens to `5.49 Å`. See [`STR-R01/wwpdb_density_summary.md`](STR-R01/wwpdb_density_summary.md).
+- **Holo-AF3 55-model comparative panel (`M2`, template-guided):** All 11 AF3 Server jobs (`55` models) align closely to canonical `5YLW` under the `STR-R02` 16-residue core (`2.13°–9.09°` 5-model median tilt; `Fe–Sγ` median `2.218 Å`) and diverge from `8E83` (`35.19°–45.73°`), including full-length `MtCYP93C20` (`A0A072UMR6`, `99.80%` catalytic-core identity to `8E83` [`D265E`]; [`STR-R03/cyp93c20_8e83_crosswalk.tsv`](STR-R03/cyp93c20_8e83_crosswalk.tsv)). All 11 jobs retrieved `5YLW`/`6VBY`/`6B82` templates and zero retrieved `8E83` ([`STR-R03/template_manifest.tsv`](STR-R03/template_manifest.tsv)). See [`STR-R03/README.md`](STR-R03/README.md) (5-model medians) and [`COFOLD/af3_11panel_report.md`](COFOLD/af3_11panel_report.md) (`model_0` global-core & pocket motifs).
+- **Boltz-2.1 8-complex ternary co-folding (`M2`, `n = 1` per complex):** Monocot `BcIFS` (`C3 → Fe = 4.33 Å`, `Asp322–O7 2.42 Å`, `Leu391 3.43 Å`) and legume IFSs (`GeCYP93C2 C3 = 4.18 Å`, `Ser310.OG 3.10 Å` from `C4=O`; `MtCYP93C20 C2/C3 = 4.67/4.99 Å`, canonical `1.98°` tilt) present `C3/C2`, whereas within-family biphenyl-4-hydroxylase `SaCYP736A107` flips `(2S)`-naringenin to A-ring `C6` (`4.15 Å`, `C3 = 7.91 Å`). Static resting-state co-folding still places `(2R)`-naringenin in the distal pocket (`C3 = 3.95 Å`), establishing an explicit `M2` stereoselectivity boundary. See [`COFOLD/boltz21_8panel_report.md`](COFOLD/boltz21_8panel_report.md) and [`COFOLD/README.md`](COFOLD/README.md).
+
 ---
 
 ## Reproduction
@@ -72,6 +79,10 @@ python MIN-R01/fetch_seed_fastas.py
 # 4. MIN-R02: Run BLOSUM62 pre-heme/insertion audit and top-4 hit resolution
 python MIN-R02/analyze_cyp736_boundary.py
 python MIN-R02/investigate_top4_hits.py
+
+# 5. Phase III: wwPDB density audit (8E83 vs. 5YLW) & STR-R03 55-model AF3 panel (requires uv + PEP 723)
+uv run STR-R01/audit_8e83_wwpdb_density.py --cache-dir STR-R01/wwpdb_validation --out-json STR-R01/wwpdb_density_audit_8e83_vs_5ylw.json
+uv run STR-R03/af3_heme_panel_audit.py --zip-dir /path/to/af3_zips --out-csv STR-R03/af3_heme_panel_metrics.csv --ref-5ylw STR-R01/structures/pdb_00005ylw.cif --ref-8e83 STR-R01/structures/pdb_00008e83.cif
 ```
 
 *(On Windows PowerShell, set `$env:PYTHONIOENCODING="utf-8"` before running.)*

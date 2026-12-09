@@ -1,0 +1,1669 @@
+[
+  {
+    "job": "bcifs_wyv92565_hem",
+    "len": 531,
+    "iptm_m0": 0.93,
+    "ptm_m0": 0.85,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.95,
+      0.96
+    ],
+    "fraction_disordered": 0.11,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 87.36,
+    "hem_plddt": 84.47,
+    "axial_cys": "CYS464",
+    "fe_sg_A": 2.175,
+    "fe_oop_A": -0.115,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.454,
+      "core_ca_count": 149,
+      "heme_tilt_deg": 4.55,
+      "fe_shift_A": 1.501,
+      "prox_loop_rmsd_A": 1.183
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.69,
+      "core_ca_count": 120,
+      "heme_tilt_deg": 52.68,
+      "fe_shift_A": 7.453,
+      "prox_loop_rmsd_A": 11.838
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.827,
+      "core_ca_count": 457,
+      "heme_tilt_deg": 2.53,
+      "fe_shift_A": 0.302,
+      "prox_loop_rmsd_A": 0.555
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.0,
+      "core_ca_count": 531,
+      "heme_tilt_deg": 0.0,
+      "fe_shift_A": 0.0,
+      "prox_loop_rmsd_A": 0.0
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R111",
+        "aa": "R",
+        "num": 111,
+        "ca_dist_A": 0.32,
+        "plddt": 93.9
+      },
+      "128": {
+        "equiv": "S128",
+        "aa": "S",
+        "num": 128,
+        "ca_dist_A": 0.3,
+        "plddt": 91.4
+      },
+      "129": {
+        "equiv": "F129",
+        "aa": "F",
+        "num": 129,
+        "ca_dist_A": 0.48,
+        "plddt": 91.4
+      },
+      "222": {
+        "equiv": "L222",
+        "aa": "L",
+        "num": 222,
+        "ca_dist_A": 1.78,
+        "plddt": 83.4
+      },
+      "322": {
+        "equiv": "D322",
+        "aa": "D",
+        "num": 322,
+        "ca_dist_A": 0.74,
+        "plddt": 90.8
+      },
+      "326": {
+        "equiv": "V326",
+        "aa": "V",
+        "num": 326,
+        "ca_dist_A": 1.0,
+        "plddt": 86.3
+      },
+      "329": {
+        "equiv": "D329",
+        "aa": "D",
+        "num": 329,
+        "ca_dist_A": 0.77,
+        "plddt": 80.5
+      },
+      "330": {
+        "equiv": "T330",
+        "aa": "T",
+        "num": 330,
+        "ca_dist_A": 0.73,
+        "plddt": 81.6
+      },
+      "391": {
+        "equiv": "L391",
+        "aa": "L",
+        "num": 391,
+        "ca_dist_A": 0.54,
+        "plddt": 91.7
+      },
+      "456": {
+        "equiv": "S456",
+        "aa": "S",
+        "num": 456,
+        "ca_dist_A": 0.56,
+        "plddt": 96.9
+      },
+      "464": {
+        "equiv": "C464",
+        "aa": "C",
+        "num": 464,
+        "ca_dist_A": 0.65,
+        "plddt": 95.7
+      },
+      "465": {
+        "equiv": "I465",
+        "aa": "I",
+        "num": 465,
+        "ca_dist_A": 0.9,
+        "plddt": 93.4
+      },
+      "506": {
+        "equiv": "L506",
+        "aa": "L",
+        "num": 506,
+        "ca_dist_A": 1.04,
+        "plddt": 78.0
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 1.81,
+      "transferred_nar_closest_atom": "ASP322.OD1",
+      "clashing_residues_lt2p2A": [
+        "ASP322",
+        "VAL326"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ASP322",
+        "VAL326"
+      ]
+    }
+  },
+  {
+    "job": "bcifs_43_525_hem",
+    "len": 483,
+    "iptm_m0": 0.92,
+    "ptm_m0": 0.91,
+    "ranking_m0": 0.92,
+    "ranking_5mod_range": [
+      0.91,
+      0.92
+    ],
+    "fraction_disordered": 0.01,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 93.16,
+    "hem_plddt": 85.9,
+    "axial_cys": "CYS422",
+    "fe_sg_A": 2.229,
+    "fe_oop_A": -0.103,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.874,
+      "core_ca_count": 159,
+      "heme_tilt_deg": 5.65,
+      "fe_shift_A": 1.757,
+      "prox_loop_rmsd_A": 1.438
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.637,
+      "core_ca_count": 117,
+      "heme_tilt_deg": 53.72,
+      "fe_shift_A": 7.593,
+      "prox_loop_rmsd_A": 11.906
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.502,
+      "core_ca_count": 442,
+      "heme_tilt_deg": 0.94,
+      "fe_shift_A": 0.407,
+      "prox_loop_rmsd_A": 0.529
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.501,
+      "core_ca_count": 417,
+      "heme_tilt_deg": 1.48,
+      "fe_shift_A": 0.219,
+      "prox_loop_rmsd_A": 0.231
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R69",
+        "aa": "R",
+        "num": 69,
+        "ca_dist_A": 0.23,
+        "plddt": 95.3
+      },
+      "128": {
+        "equiv": "S86",
+        "aa": "S",
+        "num": 86,
+        "ca_dist_A": 0.39,
+        "plddt": 94.0
+      },
+      "129": {
+        "equiv": "F87",
+        "aa": "F",
+        "num": 87,
+        "ca_dist_A": 0.53,
+        "plddt": 94.1
+      },
+      "222": {
+        "equiv": "L180",
+        "aa": "L",
+        "num": 180,
+        "ca_dist_A": 0.46,
+        "plddt": 93.7
+      },
+      "322": {
+        "equiv": "D280",
+        "aa": "D",
+        "num": 280,
+        "ca_dist_A": 0.33,
+        "plddt": 94.0
+      },
+      "326": {
+        "equiv": "V284",
+        "aa": "V",
+        "num": 284,
+        "ca_dist_A": 0.28,
+        "plddt": 93.1
+      },
+      "329": {
+        "equiv": "D287",
+        "aa": "D",
+        "num": 287,
+        "ca_dist_A": 0.36,
+        "plddt": 92.1
+      },
+      "330": {
+        "equiv": "T288",
+        "aa": "T",
+        "num": 288,
+        "ca_dist_A": 0.33,
+        "plddt": 88.1
+      },
+      "391": {
+        "equiv": "L349",
+        "aa": "L",
+        "num": 349,
+        "ca_dist_A": 0.45,
+        "plddt": 93.9
+      },
+      "456": {
+        "equiv": "S414",
+        "aa": "S",
+        "num": 414,
+        "ca_dist_A": 0.62,
+        "plddt": 96.9
+      },
+      "464": {
+        "equiv": "C422",
+        "aa": "C",
+        "num": 422,
+        "ca_dist_A": 0.53,
+        "plddt": 96.3
+      },
+      "465": {
+        "equiv": "I423",
+        "aa": "I",
+        "num": 423,
+        "ca_dist_A": 0.63,
+        "plddt": 95.6
+      },
+      "506": {
+        "equiv": "L464",
+        "aa": "L",
+        "num": 464,
+        "ca_dist_A": 0.48,
+        "plddt": 88.1
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 2.22,
+      "transferred_nar_closest_atom": "ASP280.OD1",
+      "clashing_residues_lt2p2A": [],
+      "clashing_residues_lt2p5A": [
+        "ASP280"
+      ]
+    }
+  },
+  {
+    "job": "bcifs_43_525_deltaloop279_289_hem",
+    "len": 472,
+    "iptm_m0": 0.92,
+    "ptm_m0": 0.93,
+    "ranking_m0": 0.92,
+    "ranking_5mod_range": [
+      0.92,
+      0.92
+    ],
+    "fraction_disordered": 0.0,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 94.87,
+    "hem_plddt": 88.01,
+    "axial_cys": "CYS411",
+    "fe_sg_A": 2.331,
+    "fe_oop_A": -0.137,
+    "vs_5YLW": {
+      "core_ca_rmsd": 2.118,
+      "core_ca_count": 164,
+      "heme_tilt_deg": 5.34,
+      "fe_shift_A": 1.86,
+      "prox_loop_rmsd_A": 1.48
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.734,
+      "core_ca_count": 118,
+      "heme_tilt_deg": 54.53,
+      "fe_shift_A": 7.727,
+      "prox_loop_rmsd_A": 11.918
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.613,
+      "core_ca_count": 443,
+      "heme_tilt_deg": 2.52,
+      "fe_shift_A": 0.516,
+      "prox_loop_rmsd_A": 0.559
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.747,
+      "core_ca_count": 426,
+      "heme_tilt_deg": 0.86,
+      "fe_shift_A": 0.306,
+      "prox_loop_rmsd_A": 0.299
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R69",
+        "aa": "R",
+        "num": 69,
+        "ca_dist_A": 0.37,
+        "plddt": 96.1
+      },
+      "128": {
+        "equiv": "S86",
+        "aa": "S",
+        "num": 86,
+        "ca_dist_A": 0.32,
+        "plddt": 95.1
+      },
+      "129": {
+        "equiv": "F87",
+        "aa": "F",
+        "num": 87,
+        "ca_dist_A": 0.48,
+        "plddt": 95.0
+      },
+      "222": {
+        "equiv": "L180",
+        "aa": "L",
+        "num": 180,
+        "ca_dist_A": 0.7,
+        "plddt": 96.0
+      },
+      "322": {
+        "equiv": "D269",
+        "aa": "D",
+        "num": 269,
+        "ca_dist_A": 0.41,
+        "plddt": 96.3
+      },
+      "326": {
+        "equiv": "V273",
+        "aa": "V",
+        "num": 273,
+        "ca_dist_A": 0.05,
+        "plddt": 95.6
+      },
+      "329": {
+        "equiv": "D276",
+        "aa": "D",
+        "num": 276,
+        "ca_dist_A": 0.51,
+        "plddt": 95.3
+      },
+      "330": {
+        "equiv": "T277",
+        "aa": "T",
+        "num": 277,
+        "ca_dist_A": 0.46,
+        "plddt": 92.5
+      },
+      "391": {
+        "equiv": "L338",
+        "aa": "L",
+        "num": 338,
+        "ca_dist_A": 0.42,
+        "plddt": 95.8
+      },
+      "456": {
+        "equiv": "S403",
+        "aa": "S",
+        "num": 403,
+        "ca_dist_A": 0.66,
+        "plddt": 97.8
+      },
+      "464": {
+        "equiv": "C411",
+        "aa": "C",
+        "num": 411,
+        "ca_dist_A": 0.53,
+        "plddt": 97.1
+      },
+      "465": {
+        "equiv": "I412",
+        "aa": "I",
+        "num": 412,
+        "ca_dist_A": 0.65,
+        "plddt": 96.6
+      },
+      "506": {
+        "equiv": "L453",
+        "aa": "L",
+        "num": 453,
+        "ca_dist_A": 0.65,
+        "plddt": 92.2
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 2.05,
+      "transferred_nar_closest_atom": "ASP269.OD1",
+      "clashing_residues_lt2p2A": [
+        "ASP269"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ASP269"
+      ]
+    }
+  },
+  {
+    "job": "bcifs_s456p_i465p_hem",
+    "len": 531,
+    "iptm_m0": 0.93,
+    "ptm_m0": 0.85,
+    "ranking_m0": 0.97,
+    "ranking_5mod_range": [
+      0.96,
+      0.97
+    ],
+    "fraction_disordered": 0.11,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 88.19,
+    "hem_plddt": 85.74,
+    "axial_cys": "CYS464",
+    "fe_sg_A": 2.167,
+    "fe_oop_A": -0.085,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.562,
+      "core_ca_count": 154,
+      "heme_tilt_deg": 4.97,
+      "fe_shift_A": 1.339,
+      "prox_loop_rmsd_A": 1.164
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.849,
+      "core_ca_count": 122,
+      "heme_tilt_deg": 51.02,
+      "fe_shift_A": 6.884,
+      "prox_loop_rmsd_A": 11.572
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 1.079,
+      "core_ca_count": 449,
+      "heme_tilt_deg": 0.97,
+      "fe_shift_A": 0.207,
+      "prox_loop_rmsd_A": 0.436
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.499,
+      "core_ca_count": 448,
+      "heme_tilt_deg": 3.05,
+      "fe_shift_A": 0.433,
+      "prox_loop_rmsd_A": 0.326
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R111",
+        "aa": "R",
+        "num": 111,
+        "ca_dist_A": 0.21,
+        "plddt": 94.5
+      },
+      "128": {
+        "equiv": "S128",
+        "aa": "S",
+        "num": 128,
+        "ca_dist_A": 0.37,
+        "plddt": 92.0
+      },
+      "129": {
+        "equiv": "F129",
+        "aa": "F",
+        "num": 129,
+        "ca_dist_A": 0.71,
+        "plddt": 91.3
+      },
+      "222": {
+        "equiv": "L222",
+        "aa": "L",
+        "num": 222,
+        "ca_dist_A": 2.72,
+        "plddt": 80.7
+      },
+      "322": {
+        "equiv": "D322",
+        "aa": "D",
+        "num": 322,
+        "ca_dist_A": 0.58,
+        "plddt": 92.2
+      },
+      "326": {
+        "equiv": "V326",
+        "aa": "V",
+        "num": 326,
+        "ca_dist_A": 0.92,
+        "plddt": 86.1
+      },
+      "329": {
+        "equiv": "D329",
+        "aa": "D",
+        "num": 329,
+        "ca_dist_A": 1.4,
+        "plddt": 75.7
+      },
+      "330": {
+        "equiv": "T330",
+        "aa": "T",
+        "num": 330,
+        "ca_dist_A": 1.38,
+        "plddt": 79.0
+      },
+      "391": {
+        "equiv": "L391",
+        "aa": "L",
+        "num": 391,
+        "ca_dist_A": 0.63,
+        "plddt": 90.5
+      },
+      "456": {
+        "equiv": "P456",
+        "aa": "P",
+        "num": 456,
+        "ca_dist_A": 0.34,
+        "plddt": 97.1
+      },
+      "464": {
+        "equiv": "C464",
+        "aa": "C",
+        "num": 464,
+        "ca_dist_A": 0.45,
+        "plddt": 94.1
+      },
+      "465": {
+        "equiv": "P465",
+        "aa": "P",
+        "num": 465,
+        "ca_dist_A": 0.6,
+        "plddt": 90.8
+      },
+      "506": {
+        "equiv": "L506",
+        "aa": "L",
+        "num": 506,
+        "ca_dist_A": 1.66,
+        "plddt": 69.9
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 2.12,
+      "transferred_nar_closest_atom": "ASP322.OD1",
+      "clashing_residues_lt2p2A": [
+        "ASP322"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ASP322"
+      ]
+    }
+  },
+  {
+    "job": "mtcyp93c20_a0a072umr6_hem",
+    "len": 522,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.9,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.96,
+      0.96
+    ],
+    "fraction_disordered": 0.02,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 91.36,
+    "hem_plddt": 93.31,
+    "axial_cys": "CYS449",
+    "fe_sg_A": 2.21,
+    "fe_oop_A": -0.084,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.101,
+      "core_ca_count": 127,
+      "heme_tilt_deg": 4.54,
+      "fe_shift_A": 0.088,
+      "prox_loop_rmsd_A": 0.781
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.586,
+      "core_ca_count": 363,
+      "heme_tilt_deg": 46.51,
+      "fe_shift_A": 6.537,
+      "prox_loop_rmsd_A": 11.487
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 1.327,
+      "core_ca_count": 145,
+      "heme_tilt_deg": 6.86,
+      "fe_shift_A": 0.999,
+      "prox_loop_rmsd_A": 0.928
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 1.059,
+      "core_ca_count": 146,
+      "heme_tilt_deg": 7.51,
+      "fe_shift_A": 1.099,
+      "prox_loop_rmsd_A": 0.718
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R104",
+        "aa": "R",
+        "num": 104,
+        "ca_dist_A": 0.94,
+        "plddt": 93.7
+      },
+      "128": {
+        "equiv": "A120",
+        "aa": "A",
+        "num": 120,
+        "ca_dist_A": 1.77,
+        "plddt": 93.8
+      },
+      "129": {
+        "equiv": "M121",
+        "aa": "M",
+        "num": 121,
+        "ca_dist_A": 2.18,
+        "plddt": 93.8
+      },
+      "222": {
+        "equiv": "G210",
+        "aa": "G",
+        "num": 210,
+        "ca_dist_A": 3.38,
+        "plddt": 69.8
+      },
+      "322": {
+        "equiv": "D300",
+        "aa": "D",
+        "num": 300,
+        "ca_dist_A": 1.68,
+        "plddt": 91.8
+      },
+      "326": {
+        "equiv": "G305",
+        "aa": "G",
+        "num": 305,
+        "ca_dist_A": 1.9,
+        "plddt": 87.9
+      },
+      "329": {
+        "equiv": "D307",
+        "aa": "D",
+        "num": 307,
+        "ca_dist_A": 1.6,
+        "plddt": 92.0
+      },
+      "330": {
+        "equiv": "S308",
+        "aa": "S",
+        "num": 308,
+        "ca_dist_A": 2.53,
+        "plddt": 95.9
+      },
+      "391": {
+        "equiv": "L369",
+        "aa": "L",
+        "num": 369,
+        "ca_dist_A": 0.81,
+        "plddt": 96.5
+      },
+      "456": {
+        "equiv": "P441",
+        "aa": "P",
+        "num": 441,
+        "ca_dist_A": 1.11,
+        "plddt": 98.3
+      },
+      "464": {
+        "equiv": "C449",
+        "aa": "C",
+        "num": 449,
+        "ca_dist_A": 0.97,
+        "plddt": 97.7
+      },
+      "465": {
+        "equiv": "P450",
+        "aa": "P",
+        "num": 450,
+        "ca_dist_A": 0.61,
+        "plddt": 97.1
+      },
+      "506": {
+        "equiv": "L497",
+        "aa": "L",
+        "num": 497,
+        "ca_dist_A": 2.17,
+        "plddt": 82.2
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 1.29,
+      "transferred_nar_closest_atom": "SER303.OG",
+      "clashing_residues_lt2p2A": [
+        "ALA304",
+        "ASP300",
+        "SER303"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA304",
+        "ASP300",
+        "SER303"
+      ]
+    }
+  },
+  {
+    "job": "gecyp93c2_q9sxs3_hem",
+    "len": 523,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.9,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.95,
+      0.96
+    ],
+    "fraction_disordered": 0.02,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 90.51,
+    "hem_plddt": 92.33,
+    "axial_cys": "CYS450",
+    "fe_sg_A": 2.202,
+    "fe_oop_A": -0.074,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.184,
+      "core_ca_count": 128,
+      "heme_tilt_deg": 5.82,
+      "fe_shift_A": 0.222,
+      "prox_loop_rmsd_A": 0.837
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.858,
+      "core_ca_count": 302,
+      "heme_tilt_deg": 45.86,
+      "fe_shift_A": 6.566,
+      "prox_loop_rmsd_A": 11.459
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 1.338,
+      "core_ca_count": 160,
+      "heme_tilt_deg": 7.46,
+      "fe_shift_A": 1.059,
+      "prox_loop_rmsd_A": 0.937
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 1.061,
+      "core_ca_count": 160,
+      "heme_tilt_deg": 8.45,
+      "fe_shift_A": 1.137,
+      "prox_loop_rmsd_A": 0.711
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R104",
+        "aa": "R",
+        "num": 104,
+        "ca_dist_A": 1.19,
+        "plddt": 92.2
+      },
+      "128": {
+        "equiv": "A120",
+        "aa": "A",
+        "num": 120,
+        "ca_dist_A": 2.13,
+        "plddt": 92.9
+      },
+      "129": {
+        "equiv": "M121",
+        "aa": "M",
+        "num": 121,
+        "ca_dist_A": 2.32,
+        "plddt": 91.9
+      },
+      "222": {
+        "equiv": "G210",
+        "aa": "G",
+        "num": 210,
+        "ca_dist_A": 3.05,
+        "plddt": 72.0
+      },
+      "322": {
+        "equiv": "D302",
+        "aa": "D",
+        "num": 302,
+        "ca_dist_A": 1.88,
+        "plddt": 91.1
+      },
+      "326": {
+        "equiv": "G307",
+        "aa": "G",
+        "num": 307,
+        "ca_dist_A": 2.04,
+        "plddt": 86.9
+      },
+      "329": {
+        "equiv": "D309",
+        "aa": "D",
+        "num": 309,
+        "ca_dist_A": 1.74,
+        "plddt": 91.8
+      },
+      "330": {
+        "equiv": "S310",
+        "aa": "S",
+        "num": 310,
+        "ca_dist_A": 2.66,
+        "plddt": 95.8
+      },
+      "391": {
+        "equiv": "L371",
+        "aa": "L",
+        "num": 371,
+        "ca_dist_A": 0.85,
+        "plddt": 96.4
+      },
+      "456": {
+        "equiv": "P442",
+        "aa": "P",
+        "num": 442,
+        "ca_dist_A": 1.13,
+        "plddt": 98.2
+      },
+      "464": {
+        "equiv": "C450",
+        "aa": "C",
+        "num": 450,
+        "ca_dist_A": 1.01,
+        "plddt": 97.1
+      },
+      "465": {
+        "equiv": "P451",
+        "aa": "P",
+        "num": 451,
+        "ca_dist_A": 0.71,
+        "plddt": 96.4
+      },
+      "506": {
+        "equiv": "L498",
+        "aa": "L",
+        "num": 498,
+        "ca_dist_A": 2.08,
+        "plddt": 81.4
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 1.28,
+      "transferred_nar_closest_atom": "SER305.OG",
+      "clashing_residues_lt2p2A": [
+        "ALA306",
+        "ASP302",
+        "SER305"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA306",
+        "ASP302",
+        "SER305"
+      ]
+    }
+  },
+  {
+    "job": "cscyp736_a0a4s4e4q8_hem",
+    "len": 503,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.9,
+    "ranking_m0": 0.97,
+    "ranking_5mod_range": [
+      0.96,
+      0.97
+    ],
+    "fraction_disordered": 0.04,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 92.03,
+    "hem_plddt": 93.1,
+    "axial_cys": "CYS443",
+    "fe_sg_A": 2.236,
+    "fe_oop_A": -0.113,
+    "vs_5YLW": {
+      "core_ca_rmsd": 0.996,
+      "core_ca_count": 147,
+      "heme_tilt_deg": 6.07,
+      "fe_shift_A": 0.503,
+      "prox_loop_rmsd_A": 0.591
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.52,
+      "core_ca_count": 117,
+      "heme_tilt_deg": 51.01,
+      "fe_shift_A": 6.716,
+      "prox_loop_rmsd_A": 12.079
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.997,
+      "core_ca_count": 205,
+      "heme_tilt_deg": 4.1,
+      "fe_shift_A": 0.837,
+      "prox_loop_rmsd_A": 0.905
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.896,
+      "core_ca_count": 221,
+      "heme_tilt_deg": 5.21,
+      "fe_shift_A": 1.017,
+      "prox_loop_rmsd_A": 0.815
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R98",
+        "aa": "R",
+        "num": 98,
+        "ca_dist_A": 0.85,
+        "plddt": 96.0
+      },
+      "128": {
+        "equiv": "S115",
+        "aa": "S",
+        "num": 115,
+        "ca_dist_A": 1.08,
+        "plddt": 92.4
+      },
+      "129": {
+        "equiv": "F116",
+        "aa": "F",
+        "num": 116,
+        "ca_dist_A": 0.93,
+        "plddt": 91.5
+      },
+      "222": {
+        "equiv": "M209",
+        "aa": "M",
+        "num": 209,
+        "ca_dist_A": 3.44,
+        "plddt": 82.7
+      },
+      "322": {
+        "equiv": "D300",
+        "aa": "D",
+        "num": 300,
+        "ca_dist_A": 1.16,
+        "plddt": 92.7
+      },
+      "326": {
+        "equiv": "A304",
+        "aa": "A",
+        "num": 304,
+        "ca_dist_A": 1.95,
+        "plddt": 92.9
+      },
+      "329": {
+        "equiv": "D307",
+        "aa": "D",
+        "num": 307,
+        "ca_dist_A": 1.04,
+        "plddt": 93.3
+      },
+      "330": {
+        "equiv": "T308",
+        "aa": "T",
+        "num": 308,
+        "ca_dist_A": 1.44,
+        "plddt": 97.3
+      },
+      "391": {
+        "equiv": "A369",
+        "aa": "A",
+        "num": 369,
+        "ca_dist_A": 0.84,
+        "plddt": 97.5
+      },
+      "456": {
+        "equiv": "P435",
+        "aa": "P",
+        "num": 435,
+        "ca_dist_A": 1.16,
+        "plddt": 98.6
+      },
+      "464": {
+        "equiv": "C443",
+        "aa": "C",
+        "num": 443,
+        "ca_dist_A": 0.9,
+        "plddt": 98.3
+      },
+      "465": {
+        "equiv": "P444",
+        "aa": "P",
+        "num": 444,
+        "ca_dist_A": 0.66,
+        "plddt": 97.8
+      },
+      "506": {
+        "equiv": "L485",
+        "aa": "L",
+        "num": 485,
+        "ca_dist_A": 1.87,
+        "plddt": 87.3
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 0.65,
+      "transferred_nar_closest_atom": "LEU373.CD1",
+      "clashing_residues_lt2p2A": [
+        "LEU373"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA303",
+        "ALA304",
+        "LEU373"
+      ]
+    }
+  },
+  {
+    "job": "vrcyp736_upi00155a06c3_hem",
+    "len": 498,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.91,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.95,
+      0.96
+    ],
+    "fraction_disordered": 0.02,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 93.84,
+    "hem_plddt": 94.56,
+    "axial_cys": "CYS438",
+    "fe_sg_A": 2.256,
+    "fe_oop_A": -0.111,
+    "vs_5YLW": {
+      "core_ca_rmsd": 0.968,
+      "core_ca_count": 145,
+      "heme_tilt_deg": 5.09,
+      "fe_shift_A": 0.315,
+      "prox_loop_rmsd_A": 0.492
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 1.559,
+      "core_ca_count": 115,
+      "heme_tilt_deg": 53.39,
+      "fe_shift_A": 6.917,
+      "prox_loop_rmsd_A": 11.829
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.877,
+      "core_ca_count": 219,
+      "heme_tilt_deg": 0.56,
+      "fe_shift_A": 0.778,
+      "prox_loop_rmsd_A": 0.793
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.835,
+      "core_ca_count": 231,
+      "heme_tilt_deg": 1.27,
+      "fe_shift_A": 0.834,
+      "prox_loop_rmsd_A": 0.735
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R98",
+        "aa": "R",
+        "num": 98,
+        "ca_dist_A": 0.91,
+        "plddt": 97.7
+      },
+      "128": {
+        "equiv": "S115",
+        "aa": "S",
+        "num": 115,
+        "ca_dist_A": 1.55,
+        "plddt": 96.7
+      },
+      "129": {
+        "equiv": "F116",
+        "aa": "F",
+        "num": 116,
+        "ca_dist_A": 1.19,
+        "plddt": 95.2
+      },
+      "222": {
+        "equiv": "M209",
+        "aa": "M",
+        "num": 209,
+        "ca_dist_A": 3.2,
+        "plddt": 91.1
+      },
+      "322": {
+        "equiv": "D295",
+        "aa": "D",
+        "num": 295,
+        "ca_dist_A": 1.29,
+        "plddt": 95.9
+      },
+      "326": {
+        "equiv": "G299",
+        "aa": "G",
+        "num": 299,
+        "ca_dist_A": 1.88,
+        "plddt": 95.2
+      },
+      "329": {
+        "equiv": "D302",
+        "aa": "D",
+        "num": 302,
+        "ca_dist_A": 0.81,
+        "plddt": 94.5
+      },
+      "330": {
+        "equiv": "T303",
+        "aa": "T",
+        "num": 303,
+        "ca_dist_A": 1.25,
+        "plddt": 97.9
+      },
+      "391": {
+        "equiv": "A364",
+        "aa": "A",
+        "num": 364,
+        "ca_dist_A": 0.61,
+        "plddt": 98.2
+      },
+      "456": {
+        "equiv": "P430",
+        "aa": "P",
+        "num": 430,
+        "ca_dist_A": 0.45,
+        "plddt": 98.8
+      },
+      "464": {
+        "equiv": "C438",
+        "aa": "C",
+        "num": 438,
+        "ca_dist_A": 1.0,
+        "plddt": 98.3
+      },
+      "465": {
+        "equiv": "P439",
+        "aa": "P",
+        "num": 439,
+        "ca_dist_A": 0.97,
+        "plddt": 97.9
+      },
+      "506": {
+        "equiv": "L480",
+        "aa": "L",
+        "num": 480,
+        "ca_dist_A": 1.6,
+        "plddt": 92.9
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 0.78,
+      "transferred_nar_closest_atom": "ILE368.CD1",
+      "clashing_residues_lt2p2A": [
+        "ALA298",
+        "ILE368"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA298",
+        "GLY299",
+        "ILE368"
+      ]
+    }
+  },
+  {
+    "job": "pgcyp736b6_a0a0g7zp13_hem",
+    "len": 512,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.88,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.95,
+      0.96
+    ],
+    "fraction_disordered": 0.03,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 92.42,
+    "hem_plddt": 93.71,
+    "axial_cys": "CYS443",
+    "fe_sg_A": 2.217,
+    "fe_oop_A": -0.089,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.289,
+      "core_ca_count": 136,
+      "heme_tilt_deg": 4.77,
+      "fe_shift_A": 0.861,
+      "prox_loop_rmsd_A": 0.889
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 2.406,
+      "core_ca_count": 124,
+      "heme_tilt_deg": 48.68,
+      "fe_shift_A": 6.793,
+      "prox_loop_rmsd_A": 11.622
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 0.966,
+      "core_ca_count": 184,
+      "heme_tilt_deg": 4.02,
+      "fe_shift_A": 0.551,
+      "prox_loop_rmsd_A": 0.418
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.904,
+      "core_ca_count": 177,
+      "heme_tilt_deg": 5.53,
+      "fe_shift_A": 0.758,
+      "prox_loop_rmsd_A": 0.517
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R103",
+        "aa": "R",
+        "num": 103,
+        "ca_dist_A": 1.11,
+        "plddt": 98.0
+      },
+      "128": {
+        "equiv": "I120",
+        "aa": "I",
+        "num": 120,
+        "ca_dist_A": 1.09,
+        "plddt": 98.2
+      },
+      "129": {
+        "equiv": "F121",
+        "aa": "F",
+        "num": 121,
+        "ca_dist_A": 0.9,
+        "plddt": 98.2
+      },
+      "222": {
+        "equiv": "F211",
+        "aa": "F",
+        "num": 211,
+        "ca_dist_A": 1.61,
+        "plddt": 97.9
+      },
+      "322": {
+        "equiv": "D296",
+        "aa": "D",
+        "num": 296,
+        "ca_dist_A": 1.69,
+        "plddt": 98.4
+      },
+      "326": {
+        "equiv": "G300",
+        "aa": "G",
+        "num": 300,
+        "ca_dist_A": 1.64,
+        "plddt": 97.4
+      },
+      "329": {
+        "equiv": "D303",
+        "aa": "D",
+        "num": 303,
+        "ca_dist_A": 0.38,
+        "plddt": 96.0
+      },
+      "330": {
+        "equiv": "T304",
+        "aa": "T",
+        "num": 304,
+        "ca_dist_A": 1.19,
+        "plddt": 97.3
+      },
+      "391": {
+        "equiv": "G365",
+        "aa": "G",
+        "num": 365,
+        "ca_dist_A": 0.69,
+        "plddt": 95.2
+      },
+      "456": {
+        "equiv": "S435",
+        "aa": "S",
+        "num": 435,
+        "ca_dist_A": 0.56,
+        "plddt": 95.1
+      },
+      "464": {
+        "equiv": "C443",
+        "aa": "C",
+        "num": 443,
+        "ca_dist_A": 0.41,
+        "plddt": 97.2
+      },
+      "465": {
+        "equiv": "P444",
+        "aa": "P",
+        "num": 444,
+        "ca_dist_A": 0.15,
+        "plddt": 97.9
+      },
+      "506": {
+        "equiv": "I489",
+        "aa": "I",
+        "num": 489,
+        "ca_dist_A": 1.6,
+        "plddt": 97.0
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 0.67,
+      "transferred_nar_closest_atom": "PHE369.CE2",
+      "clashing_residues_lt2p2A": [
+        "ILE120",
+        "LEU299",
+        "PHE211",
+        "PHE369"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ILE120",
+        "LEU299",
+        "PHE211",
+        "PHE369"
+      ]
+    }
+  },
+  {
+    "job": "sacyp736a107_ahn09742_hem",
+    "len": 499,
+    "iptm_m0": 0.95,
+    "ptm_m0": 0.9,
+    "ranking_m0": 0.96,
+    "ranking_5mod_range": [
+      0.94,
+      0.96
+    ],
+    "fraction_disordered": 0.04,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 93.65,
+    "hem_plddt": 91.77,
+    "axial_cys": "CYS439",
+    "fe_sg_A": 2.251,
+    "fe_oop_A": -0.091,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.209,
+      "core_ca_count": 149,
+      "heme_tilt_deg": 6.97,
+      "fe_shift_A": 0.554,
+      "prox_loop_rmsd_A": 0.65
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 2.234,
+      "core_ca_count": 108,
+      "heme_tilt_deg": 48.05,
+      "fe_shift_A": 6.65,
+      "prox_loop_rmsd_A": 11.803
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 1.151,
+      "core_ca_count": 197,
+      "heme_tilt_deg": 5.53,
+      "fe_shift_A": 0.77,
+      "prox_loop_rmsd_A": 0.896
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 0.876,
+      "core_ca_count": 198,
+      "heme_tilt_deg": 7.1,
+      "fe_shift_A": 0.871,
+      "prox_loop_rmsd_A": 0.684
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R99",
+        "aa": "R",
+        "num": 99,
+        "ca_dist_A": 1.09,
+        "plddt": 98.2
+      },
+      "128": {
+        "equiv": "S116",
+        "aa": "S",
+        "num": 116,
+        "ca_dist_A": 0.92,
+        "plddt": 97.2
+      },
+      "129": {
+        "equiv": "F117",
+        "aa": "F",
+        "num": 117,
+        "ca_dist_A": 0.94,
+        "plddt": 96.8
+      },
+      "222": {
+        "equiv": "I211",
+        "aa": "I",
+        "num": 211,
+        "ca_dist_A": 3.01,
+        "plddt": 89.1
+      },
+      "322": {
+        "equiv": "D296",
+        "aa": "D",
+        "num": 296,
+        "ca_dist_A": 1.28,
+        "plddt": 95.6
+      },
+      "326": {
+        "equiv": "A300",
+        "aa": "A",
+        "num": 300,
+        "ca_dist_A": 1.89,
+        "plddt": 95.7
+      },
+      "329": {
+        "equiv": "D303",
+        "aa": "D",
+        "num": 303,
+        "ca_dist_A": 1.24,
+        "plddt": 95.4
+      },
+      "330": {
+        "equiv": "T304",
+        "aa": "T",
+        "num": 304,
+        "ca_dist_A": 1.53,
+        "plddt": 98.1
+      },
+      "391": {
+        "equiv": "V365",
+        "aa": "V",
+        "num": 365,
+        "ca_dist_A": 1.25,
+        "plddt": 97.9
+      },
+      "456": {
+        "equiv": "P431",
+        "aa": "P",
+        "num": 431,
+        "ca_dist_A": 0.89,
+        "plddt": 98.6
+      },
+      "464": {
+        "equiv": "C439",
+        "aa": "C",
+        "num": 439,
+        "ca_dist_A": 1.05,
+        "plddt": 97.9
+      },
+      "465": {
+        "equiv": "A440",
+        "aa": "A",
+        "num": 440,
+        "ca_dist_A": 1.37,
+        "plddt": 97.7
+      },
+      "506": {
+        "equiv": "L481",
+        "aa": "L",
+        "num": 481,
+        "ca_dist_A": 2.27,
+        "plddt": 90.4
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 0.62,
+      "transferred_nar_closest_atom": "LEU369.CD1",
+      "clashing_residues_lt2p2A": [
+        "LEU369"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA299",
+        "ALA300",
+        "ASP296",
+        "LEU369"
+      ]
+    }
+  },
+  {
+    "job": "aacyp71av1_q1ps23_hem",
+    "len": 495,
+    "iptm_m0": 0.96,
+    "ptm_m0": 0.89,
+    "ranking_m0": 0.98,
+    "ranking_5mod_range": [
+      0.98,
+      0.98
+    ],
+    "fraction_disordered": 0.07,
+    "has_clash": 0.0,
+    "mean_ca_plddt": 91.33,
+    "hem_plddt": 92.88,
+    "axial_cys": "CYS439",
+    "fe_sg_A": 2.229,
+    "fe_oop_A": -0.109,
+    "vs_5YLW": {
+      "core_ca_rmsd": 1.032,
+      "core_ca_count": 129,
+      "heme_tilt_deg": 6.06,
+      "fe_shift_A": 0.684,
+      "prox_loop_rmsd_A": 0.599
+    },
+    "vs_8E83": {
+      "core_ca_rmsd": 2.459,
+      "core_ca_count": 118,
+      "heme_tilt_deg": 52.3,
+      "fe_shift_A": 6.497,
+      "prox_loop_rmsd_A": 11.905
+    },
+    "vs_Boltz21_BcIFS": {
+      "core_ca_rmsd": 1.365,
+      "core_ca_count": 154,
+      "heme_tilt_deg": 1.79,
+      "fe_shift_A": 0.776,
+      "prox_loop_rmsd_A": 0.949
+    },
+    "vs_AF3_WT_BcIFS": {
+      "core_ca_rmsd": 1.226,
+      "core_ca_count": 153,
+      "heme_tilt_deg": 4.1,
+      "fe_shift_A": 0.884,
+      "prox_loop_rmsd_A": 0.955
+    },
+    "pocket_map": {
+      "111": {
+        "equiv": "R106",
+        "aa": "R",
+        "num": 106,
+        "ca_dist_A": 1.04,
+        "plddt": 96.0
+      },
+      "128": {
+        "equiv": "V123",
+        "aa": "V",
+        "num": 123,
+        "ca_dist_A": 1.28,
+        "plddt": 95.1
+      },
+      "129": {
+        "equiv": "L124",
+        "aa": "L",
+        "num": 124,
+        "ca_dist_A": 0.95,
+        "plddt": 94.3
+      },
+      "222": {
+        "equiv": "L212",
+        "aa": "L",
+        "num": 212,
+        "ca_dist_A": 1.25,
+        "plddt": 84.1
+      },
+      "322": {
+        "equiv": "D296",
+        "aa": "D",
+        "num": 296,
+        "ca_dist_A": 1.42,
+        "plddt": 94.1
+      },
+      "326": {
+        "equiv": "G301",
+        "aa": "G",
+        "num": 301,
+        "ca_dist_A": 2.28,
+        "plddt": 93.7
+      },
+      "329": {
+        "equiv": "D303",
+        "aa": "D",
+        "num": 303,
+        "ca_dist_A": 1.5,
+        "plddt": 92.3
+      },
+      "330": {
+        "equiv": "T304",
+        "aa": "T",
+        "num": 304,
+        "ca_dist_A": 1.76,
+        "plddt": 96.1
+      },
+      "391": {
+        "equiv": "L365",
+        "aa": "L",
+        "num": 365,
+        "ca_dist_A": 0.75,
+        "plddt": 95.9
+      },
+      "456": {
+        "equiv": "P431",
+        "aa": "P",
+        "num": 431,
+        "ca_dist_A": 0.26,
+        "plddt": 98.1
+      },
+      "464": {
+        "equiv": "C439",
+        "aa": "C",
+        "num": 439,
+        "ca_dist_A": 0.95,
+        "plddt": 97.9
+      },
+      "465": {
+        "equiv": "P440",
+        "aa": "P",
+        "num": 440,
+        "ca_dist_A": 0.78,
+        "plddt": 97.8
+      },
+      "506": {
+        "equiv": "A481",
+        "aa": "A",
+        "num": 481,
+        "ca_dist_A": 2.02,
+        "plddt": 74.7
+      }
+    },
+    "transferred_naringenin_check": {
+      "transferred_nar_min_dist_A": 0.66,
+      "transferred_nar_closest_atom": "LEU369.CD2",
+      "clashing_residues_lt2p2A": [
+        "ALA300",
+        "GLY299",
+        "LEU369",
+        "VAL123"
+      ],
+      "clashing_residues_lt2p5A": [
+        "ALA300",
+        "GLY299",
+        "LEU369",
+        "VAL123"
+      ]
+    }
+  }
+]

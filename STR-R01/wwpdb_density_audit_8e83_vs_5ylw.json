@@ -1,0 +1,1117 @@
+{
+  "8E83": {
+    "global_metrics": {
+      "pdb_id": "8E83",
+      "resolution_A": "2.00",
+      "DCC_R": "0.1945",
+      "DCC_Rfree": "0.2263",
+      "PDB_R": "0.1916",
+      "PDB_Rfree": "0.2277",
+      "percent_RSRZ_outliers": "11.16",
+      "clashscore": "2.41",
+      "percent_rama_outliers": "0.44",
+      "percent_rota_outliers": "1.43",
+      "Fo_Fc_correlation": "0.956"
+    },
+    "protein_rscc_median": 0.936,
+    "protein_rscc_p10": 0.765,
+    "protein_rsr_median": 0.09,
+    "proximal_loop_summary": {
+      "A": {
+        "n_res": 11,
+        "rscc_mean": 0.947,
+        "rscc_min": 0.886,
+        "rsrz_max": 0.77,
+        "rsrz_outliers_gt2": [],
+        "owab_mean": 32.2
+      },
+      "B": {
+        "n_res": 11,
+        "rscc_mean": 0.922,
+        "rscc_min": 0.872,
+        "rsrz_max": 2.33,
+        "rsrz_outliers_gt2": [
+          "PHE442"
+        ],
+        "owab_mean": 49.9
+      }
+    },
+    "ligands": [
+      {
+        "chain": "A",
+        "resname": "HEM",
+        "resnum": 600,
+        "rscc": 0.975,
+        "rsr": 0.071,
+        "owab_Bfactor": 24.1,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "1.46",
+        "mogul_angles_rmsz": "1.29",
+        "clashes": [
+          {
+            "atom": "HBB2",
+            "dist": "1.68",
+            "clashmag": "0.76",
+            "cid": "0"
+          },
+          {
+            "atom": "HHC",
+            "dist": "1.68",
+            "clashmag": "0.76",
+            "cid": "0"
+          },
+          {
+            "atom": "HBC2",
+            "dist": "1.77",
+            "clashmag": "0.65",
+            "cid": "1"
+          },
+          {
+            "atom": "HHD",
+            "dist": "1.77",
+            "clashmag": "0.65",
+            "cid": "1"
+          },
+          {
+            "atom": "HBD2",
+            "dist": "1.88",
+            "clashmag": "0.56",
+            "cid": "2"
+          },
+          {
+            "atom": "HBB1",
+            "dist": "2.44",
+            "clashmag": "0.51",
+            "cid": "3"
+          },
+          {
+            "atom": "CBC",
+            "dist": "2.42",
+            "clashmag": "0.50",
+            "cid": "4"
+          },
+          {
+            "atom": "HAD1",
+            "dist": "1.99",
+            "clashmag": "0.44",
+            "cid": "5"
+          },
+          {
+            "atom": "C4C",
+            "dist": "2.52",
+            "clashmag": "0.44",
+            "cid": "6"
+          }
+        ],
+        "bond_outliers": [
+          {
+            "atoms": "C2A,C3A",
+            "numobs": "1539",
+            "mean": "1.38",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "-2.02",
+            "obsval": "1.33"
+          },
+          {
+            "atoms": "CMA,C3A",
+            "numobs": "10571",
+            "mean": "1.50",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.00",
+            "obsval": "1.54"
+          },
+          {
+            "atoms": "CAB,C3B",
+            "numobs": "151",
+            "mean": "1.47",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "2.84",
+            "obsval": "1.55"
+          },
+          {
+            "atoms": "CMC,C2C",
+            "numobs": "10571",
+            "mean": "1.50",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.01",
+            "obsval": "1.54"
+          },
+          {
+            "atoms": "CAC,C3C",
+            "numobs": "151",
+            "mean": "1.47",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "2.94",
+            "obsval": "1.55"
+          },
+          {
+            "atoms": "FE,NA",
+            "numobs": "68",
+            "mean": "1.95",
+            "stdev": "0.03",
+            "mindiff": "0.06",
+            "Zscore": "3.64",
+            "obsval": "2.07"
+          },
+          {
+            "atoms": "FE,NB",
+            "numobs": "72",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.06",
+            "Zscore": "3.68",
+            "obsval": "2.06"
+          },
+          {
+            "atoms": "FE,NC",
+            "numobs": "68",
+            "mean": "1.95",
+            "stdev": "0.03",
+            "mindiff": "0.03",
+            "Zscore": "2.74",
+            "obsval": "2.04"
+          },
+          {
+            "atoms": "FE,ND",
+            "numobs": "72",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.04",
+            "Zscore": "3.26",
+            "obsval": "2.04"
+          }
+        ]
+      },
+      {
+        "chain": "A",
+        "resname": "SO4",
+        "resnum": 601,
+        "rscc": 0.98,
+        "rsr": 0.046,
+        "owab_Bfactor": 34.85,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "0.25",
+        "mogul_angles_rmsz": "0.08",
+        "clashes": [],
+        "bond_outliers": []
+      },
+      {
+        "chain": "A",
+        "resname": "SO4",
+        "resnum": 602,
+        "rscc": 0.878,
+        "rsr": 0.091,
+        "owab_Bfactor": 52.03,
+        "avgoccu": 0.83,
+        "mogul_bonds_rmsz": "0.25",
+        "mogul_angles_rmsz": "0.07",
+        "clashes": [],
+        "bond_outliers": []
+      },
+      {
+        "chain": "A",
+        "resname": "SO4",
+        "resnum": 603,
+        "rscc": 0.864,
+        "rsr": 0.182,
+        "owab_Bfactor": 45.11,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "0.21",
+        "mogul_angles_rmsz": "0.16",
+        "clashes": [],
+        "bond_outliers": []
+      },
+      {
+        "chain": "B",
+        "resname": "HEM",
+        "resnum": 600,
+        "rscc": 0.972,
+        "rsr": 0.078,
+        "owab_Bfactor": 33.84,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "1.45",
+        "mogul_angles_rmsz": "1.32",
+        "clashes": [
+          {
+            "atom": "HBB2",
+            "dist": "1.70",
+            "clashmag": "0.74",
+            "cid": "7"
+          },
+          {
+            "atom": "HHC",
+            "dist": "1.70",
+            "clashmag": "0.74",
+            "cid": "7"
+          },
+          {
+            "atom": "HHD",
+            "dist": "1.73",
+            "clashmag": "0.70",
+            "cid": "8"
+          },
+          {
+            "atom": "HBC2",
+            "dist": "1.73",
+            "clashmag": "0.70",
+            "cid": "8"
+          },
+          {
+            "atom": "HBB1",
+            "dist": "2.47",
+            "clashmag": "0.49",
+            "cid": "9"
+          },
+          {
+            "atom": "HMD2",
+            "dist": "1.95",
+            "clashmag": "0.47",
+            "cid": "10"
+          },
+          {
+            "atom": "C4C",
+            "dist": "2.52",
+            "clashmag": "0.45",
+            "cid": "11"
+          },
+          {
+            "atom": "CBC",
+            "dist": "2.50",
+            "clashmag": "0.41",
+            "cid": "12"
+          }
+        ],
+        "bond_outliers": [
+          {
+            "atoms": "CMA,C3A",
+            "numobs": "10571",
+            "mean": "1.50",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.00",
+            "obsval": "1.54"
+          },
+          {
+            "atoms": "CAB,C3B",
+            "numobs": "151",
+            "mean": "1.47",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "2.80",
+            "obsval": "1.54"
+          },
+          {
+            "atoms": "CAC,C3C",
+            "numobs": "151",
+            "mean": "1.47",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "2.89",
+            "obsval": "1.55"
+          },
+          {
+            "atoms": "FE,NA",
+            "numobs": "68",
+            "mean": "1.95",
+            "stdev": "0.03",
+            "mindiff": "0.07",
+            "Zscore": "3.85",
+            "obsval": "2.07"
+          },
+          {
+            "atoms": "FE,NB",
+            "numobs": "72",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.05",
+            "Zscore": "3.46",
+            "obsval": "2.05"
+          },
+          {
+            "atoms": "FE,NC",
+            "numobs": "68",
+            "mean": "1.95",
+            "stdev": "0.03",
+            "mindiff": "0.02",
+            "Zscore": "2.57",
+            "obsval": "2.03"
+          },
+          {
+            "atoms": "FE,ND",
+            "numobs": "72",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.05",
+            "Zscore": "3.49",
+            "obsval": "2.05"
+          }
+        ]
+      },
+      {
+        "chain": "B",
+        "resname": "SO4",
+        "resnum": 601,
+        "rscc": 0.753,
+        "rsr": 0.148,
+        "owab_Bfactor": 76.26,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "0.22",
+        "mogul_angles_rmsz": "0.09",
+        "clashes": [],
+        "bond_outliers": []
+      },
+      {
+        "chain": "B",
+        "resname": "SO4",
+        "resnum": 602,
+        "rscc": 0.894,
+        "rsr": 0.08,
+        "owab_Bfactor": 76.28,
+        "avgoccu": 0.93,
+        "mogul_bonds_rmsz": "0.23",
+        "mogul_angles_rmsz": "0.07",
+        "clashes": [],
+        "bond_outliers": []
+      },
+      {
+        "chain": "B",
+        "resname": "SO4",
+        "resnum": 603,
+        "rscc": 0.845,
+        "rsr": 0.172,
+        "owab_Bfactor": 49.32,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "0.25",
+        "mogul_angles_rmsz": "0.16",
+        "clashes": [],
+        "bond_outliers": []
+      }
+    ],
+    "key_residues": [
+      {
+        "chain": "A",
+        "residue": "ASP307",
+        "resnum": 307,
+        "rscc": 0.947,
+        "rsr": 0.089,
+        "rsrz": 0.081,
+        "owab_Bfactor": 30.39,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "p0"
+      },
+      {
+        "chain": "A",
+        "residue": "SER308",
+        "resnum": 308,
+        "rscc": 0.925,
+        "rsr": 0.081,
+        "rsrz": 0.017,
+        "owab_Bfactor": 23.53,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m"
+      },
+      {
+        "chain": "A",
+        "residue": "LEU369",
+        "resnum": 369,
+        "rscc": 0.942,
+        "rsr": 0.109,
+        "rsrz": 0.831,
+        "owab_Bfactor": 29.31,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mt"
+      },
+      {
+        "chain": "A",
+        "residue": "PRO441",
+        "resnum": 441,
+        "rscc": 0.95,
+        "rsr": 0.078,
+        "rsrz": -0.012,
+        "owab_Bfactor": 41.17,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_exo"
+      },
+      {
+        "chain": "A",
+        "residue": "PHE442",
+        "resnum": 442,
+        "rscc": 0.956,
+        "rsr": 0.063,
+        "rsrz": -0.352,
+        "owab_Bfactor": 33.01,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "t80"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY443",
+        "resnum": 443,
+        "rscc": 0.944,
+        "rsr": 0.055,
+        "rsrz": -0.54,
+        "owab_Bfactor": 34.4,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "A",
+        "residue": "SER444",
+        "resnum": 444,
+        "rscc": 0.914,
+        "rsr": 0.097,
+        "rsrz": 0.462,
+        "owab_Bfactor": 36.18,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY445",
+        "resnum": 445,
+        "rscc": 0.968,
+        "rsr": 0.055,
+        "rsrz": -0.54,
+        "owab_Bfactor": 30.24,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "A",
+        "residue": "ARG446",
+        "resnum": 446,
+        "rscc": 0.93,
+        "rsr": 0.127,
+        "rsrz": 0.765,
+        "owab_Bfactor": 38.94,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mtp85"
+      },
+      {
+        "chain": "A",
+        "residue": "ARG447",
+        "resnum": 447,
+        "rscc": 0.886,
+        "rsr": 0.122,
+        "rsrz": 0.642,
+        "owab_Bfactor": 37.86,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mtm180"
+      },
+      {
+        "chain": "A",
+        "residue": "MET448",
+        "resnum": 448,
+        "rscc": 0.946,
+        "rsr": 0.107,
+        "rsrz": 0.631,
+        "owab_Bfactor": 34.45,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mpt"
+      },
+      {
+        "chain": "A",
+        "residue": "CYS449",
+        "resnum": 449,
+        "rscc": 0.969,
+        "rsr": 0.057,
+        "rsrz": -0.426,
+        "owab_Bfactor": 20.82,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "t"
+      },
+      {
+        "chain": "A",
+        "residue": "PRO450",
+        "resnum": 450,
+        "rscc": 0.974,
+        "rsr": 0.049,
+        "rsrz": -0.847,
+        "owab_Bfactor": 24.63,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_exo"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY451",
+        "resnum": 451,
+        "rscc": 0.985,
+        "rsr": 0.045,
+        "rsrz": -0.822,
+        "owab_Bfactor": 22.91,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "B",
+        "residue": "ASP307",
+        "resnum": 307,
+        "rscc": 0.884,
+        "rsr": 0.111,
+        "rsrz": 0.672,
+        "owab_Bfactor": 43.41,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "p0"
+      },
+      {
+        "chain": "B",
+        "residue": "SER308",
+        "resnum": 308,
+        "rscc": 0.915,
+        "rsr": 0.082,
+        "rsrz": 0.045,
+        "owab_Bfactor": 32.02,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m"
+      },
+      {
+        "chain": "B",
+        "residue": "LEU369",
+        "resnum": 369,
+        "rscc": 0.933,
+        "rsr": 0.095,
+        "rsrz": 0.415,
+        "owab_Bfactor": 33.59,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "OUTLIER"
+      },
+      {
+        "chain": "B",
+        "residue": "PRO441",
+        "resnum": 441,
+        "rscc": 0.964,
+        "rsr": 0.077,
+        "rsrz": -0.04,
+        "owab_Bfactor": 44.04,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_endo"
+      },
+      {
+        "chain": "B",
+        "residue": "PHE442",
+        "resnum": 442,
+        "rscc": 0.872,
+        "rsr": 0.15,
+        "rsrz": 2.333,
+        "owab_Bfactor": 72.42,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m-80"
+      },
+      {
+        "chain": "B",
+        "residue": "GLY443",
+        "resnum": 443,
+        "rscc": 0.896,
+        "rsr": 0.105,
+        "rsrz": 0.873,
+        "owab_Bfactor": 47.74,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "B",
+        "residue": "SER444",
+        "resnum": 444,
+        "rscc": 0.903,
+        "rsr": 0.076,
+        "rsrz": -0.123,
+        "owab_Bfactor": 44.09,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m"
+      },
+      {
+        "chain": "B",
+        "residue": "GLY445",
+        "resnum": 445,
+        "rscc": 0.954,
+        "rsr": 0.062,
+        "rsrz": -0.342,
+        "owab_Bfactor": 45.36,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "B",
+        "residue": "ARG446",
+        "resnum": 446,
+        "rscc": 0.889,
+        "rsr": 0.145,
+        "rsrz": 1.206,
+        "owab_Bfactor": 58.62,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "ttp-110"
+      },
+      {
+        "chain": "B",
+        "residue": "ARG447",
+        "resnum": 447,
+        "rscc": 0.882,
+        "rsr": 0.115,
+        "rsrz": 0.471,
+        "owab_Bfactor": 69.66,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mtm180"
+      },
+      {
+        "chain": "B",
+        "residue": "MET448",
+        "resnum": 448,
+        "rscc": 0.905,
+        "rsr": 0.13,
+        "rsrz": 1.224,
+        "owab_Bfactor": 55.51,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mpp"
+      },
+      {
+        "chain": "B",
+        "residue": "CYS449",
+        "resnum": 449,
+        "rscc": 0.931,
+        "rsr": 0.095,
+        "rsrz": 0.747,
+        "owab_Bfactor": 37.75,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "t"
+      },
+      {
+        "chain": "B",
+        "residue": "PRO450",
+        "resnum": 450,
+        "rscc": 0.97,
+        "rsr": 0.071,
+        "rsrz": -0.213,
+        "owab_Bfactor": 40.02,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_exo"
+      },
+      {
+        "chain": "B",
+        "residue": "GLY451",
+        "resnum": 451,
+        "rscc": 0.975,
+        "rsr": 0.056,
+        "rsrz": -0.511,
+        "owab_Bfactor": 33.81,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      }
+    ]
+  },
+  "5YLW": {
+    "global_metrics": {
+      "pdb_id": "5YLW",
+      "resolution_A": "1.70",
+      "DCC_R": "0.1476",
+      "DCC_Rfree": "0.1732",
+      "PDB_R": "0.1373",
+      "PDB_Rfree": "0.1682",
+      "percent_RSRZ_outliers": "1.72",
+      "clashscore": "3.63",
+      "percent_rama_outliers": "0.00",
+      "percent_rota_outliers": "0.50",
+      "Fo_Fc_correlation": "0.965"
+    },
+    "protein_rscc_median": 0.977,
+    "protein_rscc_p10": 0.935,
+    "protein_rsr_median": 0.048,
+    "proximal_loop_summary": {
+      "A": {
+        "n_res": 11,
+        "rscc_mean": 0.979,
+        "rscc_min": 0.892,
+        "rsrz_max": 1.36,
+        "rsrz_outliers_gt2": [],
+        "owab_mean": 7.3
+      }
+    },
+    "ligands": [
+      {
+        "chain": "A",
+        "resname": "HEM",
+        "resnum": 501,
+        "rscc": 0.991,
+        "rsr": 0.041,
+        "owab_Bfactor": 6.28,
+        "avgoccu": 1.0,
+        "mogul_bonds_rmsz": "2.11",
+        "mogul_angles_rmsz": "2.40",
+        "clashes": [
+          {
+            "atom": "HBC2",
+            "dist": "2.44",
+            "clashmag": "0.47",
+            "cid": "16"
+          },
+          {
+            "atom": "HBC2",
+            "dist": "1.97",
+            "clashmag": "0.47",
+            "cid": "17"
+          },
+          {
+            "atom": "CMC",
+            "dist": "2.44",
+            "clashmag": "0.47",
+            "cid": "16"
+          },
+          {
+            "atom": "HMC2",
+            "dist": "1.97",
+            "clashmag": "0.47",
+            "cid": "17"
+          }
+        ],
+        "bond_outliers": [
+          {
+            "atoms": "CHA,C1A",
+            "numobs": "3668",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.21",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHA,C4D",
+            "numobs": "3230",
+            "mean": "1.38",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.83",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHB,C4A",
+            "numobs": "3668",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.39",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHB,C1B",
+            "numobs": "3230",
+            "mean": "1.38",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.80",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHC,C4B",
+            "numobs": "3062",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.39",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHC,C1C",
+            "numobs": "3197",
+            "mean": "1.38",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "3.12",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHD,C4C",
+            "numobs": "3197",
+            "mean": "1.38",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "3.08",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "CHD,C1D",
+            "numobs": "3062",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "3.15",
+            "obsval": "1.46"
+          },
+          {
+            "atoms": "C1A,C2A",
+            "numobs": "2619",
+            "mean": "1.44",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "2.10",
+            "obsval": "1.48"
+          },
+          {
+            "atoms": "C2A,C3A",
+            "numobs": "1409",
+            "mean": "1.38",
+            "stdev": "0.03",
+            "mindiff": "0.00",
+            "Zscore": "2.52",
+            "obsval": "1.45"
+          },
+          {
+            "atoms": "C4A,NA",
+            "numobs": "106",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.02",
+            "Zscore": "2.77",
+            "obsval": "1.45"
+          },
+          {
+            "atoms": "C1B,NB",
+            "numobs": "85",
+            "mean": "1.40",
+            "stdev": "0.02",
+            "mindiff": "0.01",
+            "Zscore": "-3.40",
+            "obsval": "1.34"
+          },
+          {
+            "atoms": "C3B,C2B",
+            "numobs": "128",
+            "mean": "1.37",
+            "stdev": "0.02",
+            "mindiff": "0.02",
+            "Zscore": "3.35",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "C1C,NC",
+            "numobs": "106",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.01",
+            "Zscore": "2.61",
+            "obsval": "1.44"
+          },
+          {
+            "atoms": "C3C,C2C",
+            "numobs": "128",
+            "mean": "1.37",
+            "stdev": "0.02",
+            "mindiff": "0.04",
+            "Zscore": "4.52",
+            "obsval": "1.46"
+          },
+          {
+            "atoms": "C4C,NC",
+            "numobs": "106",
+            "mean": "1.39",
+            "stdev": "0.02",
+            "mindiff": "0.02",
+            "Zscore": "2.90",
+            "obsval": "1.45"
+          },
+          {
+            "atoms": "C3D,C2D",
+            "numobs": "2340",
+            "mean": "1.36",
+            "stdev": "0.02",
+            "mindiff": "0.00",
+            "Zscore": "4.11",
+            "obsval": "1.45"
+          },
+          {
+            "atoms": "C4D,ND",
+            "numobs": "85",
+            "mean": "1.40",
+            "stdev": "0.02",
+            "mindiff": "0.01",
+            "Zscore": "-3.27",
+            "obsval": "1.34"
+          },
+          {
+            "atoms": "FE,NB",
+            "numobs": "64",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.06",
+            "Zscore": "3.95",
+            "obsval": "2.07"
+          },
+          {
+            "atoms": "FE,ND",
+            "numobs": "64",
+            "mean": "1.94",
+            "stdev": "0.03",
+            "mindiff": "0.05",
+            "Zscore": "3.64",
+            "obsval": "2.06"
+          }
+        ]
+      }
+    ],
+    "key_residues": [
+      {
+        "chain": "A",
+        "residue": "PRO429",
+        "resnum": 429,
+        "rscc": 0.983,
+        "rsr": 0.038,
+        "rsrz": -1.006,
+        "owab_Bfactor": 5.09,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_endo"
+      },
+      {
+        "chain": "A",
+        "residue": "PHE430",
+        "resnum": 430,
+        "rscc": 0.986,
+        "rsr": 0.033,
+        "rsrz": -1.062,
+        "owab_Bfactor": 5.87,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "m-80"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY431",
+        "resnum": 431,
+        "rscc": 0.987,
+        "rsr": 0.036,
+        "rsrz": -0.845,
+        "owab_Bfactor": 5.2,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "A",
+        "residue": "SER432",
+        "resnum": 432,
+        "rscc": 0.99,
+        "rsr": 0.027,
+        "rsrz": -1.238,
+        "owab_Bfactor": 7.13,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "t"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY433",
+        "resnum": 433,
+        "rscc": 0.99,
+        "rsr": 0.03,
+        "rsrz": -1.02,
+        "owab_Bfactor": 8.45,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      },
+      {
+        "chain": "A",
+        "residue": "ARG434",
+        "resnum": 434,
+        "rscc": 0.892,
+        "rsr": 0.143,
+        "rsrz": 1.36,
+        "owab_Bfactor": 14.91,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "OUTLIER"
+      },
+      {
+        "chain": "A",
+        "residue": "ARG435",
+        "resnum": 435,
+        "rscc": 0.981,
+        "rsr": 0.039,
+        "rsrz": -1.17,
+        "owab_Bfactor": 7.21,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "mtp85"
+      },
+      {
+        "chain": "A",
+        "residue": "VAL436",
+        "resnum": 436,
+        "rscc": 0.993,
+        "rsr": 0.029,
+        "rsrz": -1.292,
+        "owab_Bfactor": 6.2,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "p"
+      },
+      {
+        "chain": "A",
+        "residue": "CYS437",
+        "resnum": 437,
+        "rscc": 0.994,
+        "rsr": 0.031,
+        "rsrz": -0.997,
+        "owab_Bfactor": 6.13,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "t"
+      },
+      {
+        "chain": "A",
+        "residue": "PRO438",
+        "resnum": 438,
+        "rscc": 0.985,
+        "rsr": 0.032,
+        "rsrz": -1.192,
+        "owab_Bfactor": 7.03,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": "Cg_endo"
+      },
+      {
+        "chain": "A",
+        "residue": "GLY439",
+        "resnum": 439,
+        "rscc": 0.989,
+        "rsr": 0.044,
+        "rsrz": -0.611,
+        "owab_Bfactor": 7.21,
+        "avgoccu": 1.0,
+        "rama": "Favored",
+        "rota": null
+      }
+    ]
+  }
+}
