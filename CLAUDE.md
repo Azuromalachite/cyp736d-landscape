@@ -102,10 +102,11 @@ add a directory, add it there in the same commit.
    existing register and record the SHA-256, as `CYP71F/` and `PHASE-V/`
    already do. SHA-256 crosswalks are what caught the `A0A0N7KM29` defect.
 4. **Alignment identities require matched alignment policies, not just gap parameters.**
-   Three settings are live: `−10 / −0.5` (`CYP71F`, `NEXT-E`, `PHASE-V`,
-   `STR-R03/af3_heme_panel_audit.py`), `−11 / −1` (`MIN-R02`), and
-   `−5 / −0.5` (`STR-R03/crosswalk_8e83.py`); across two stacks (hand-rolled
-   stdlib Gotoh in Phases I–II, Biopython `PairwiseAligner` in III–V). State
+   Two BLOSUM62 gap settings are live (`−10 / −0.5` in `CYP71F`, `NEXT-E`, `PHASE-V`,
+   `STR-R03/af3_heme_panel_audit.py`; `−11 / −1` in `MIN-R02`) across two stacks
+   (hand-rolled stdlib Gotoh in Phases I–II, Biopython `PairwiseAligner` in III–V),
+   plus one non-BLOSUM62 aligner (`STR-R03/crosswalk_8e83.py`, scoring
+   `match = 2 / mismatch = −1` with no substitution matrix, gaps `−5 / −0.5`). State
    the parameters with any identity percentage, as `MIN-R02` does. Do not
    place a `−11/−1` identity and a `−10/−0.5` identity in the same table
    without saying so. Also record algorithm/backend, substitution matrix,
@@ -119,17 +120,18 @@ add a directory, add it there in the same commit.
    `E2_partner` requires a redox partner); `M2` computational model,
    hypothesis-generating and never catalytic proof; `H` / `H_function`
    homology or phylogeny without individual assay. A model-derived distance
-   is `M2` however precise it looks. The tier is currently a column in only
-   5 of 75 data files, under three names (`evidence_tier`, `curation_tier`,
-   `identification_evidence`) — when you touch one of those files, do not
-   drop the column, and prefer `evidence_tier`.
+   is `M2` however precise it looks. As audited at `97d8302` (`2026-12-10`),
+   the tier is a column in only 5 of 79 data files (75 TSV + 4 CSV), under two
+   names (`evidence_tier` ×4, and `evidence` in `MECH/accession_register.tsv`)
+   — when you touch one of those files, do not drop the column, and prefer
+   `evidence_tier`.
 7. **Ligand density qualifies a structure before it is docked into.** Package
    X exists because `8X3E` looked usable and was not (`RSCC = 0.485`,
    `RSR = 0.234`, 3 clashes). `7CB9` failed the same gate
    (`RSCC = 0.574`). Run the wwPDB validation-XML check
    (`PHASE-V/audit_density_wwpdb.py`) before a structure enters a docking or
    benchmark panel, not after.
-8. **Template independence is what makes the AF3 panel evidence.** All 11 AF3
+8. **The AF3 panel is template-guided; record which templates it used.** All 11 AF3
    Server jobs retrieved `5YLW`/`6VBY`/`6B82` and **zero retrieved `8E83`**
    (`STR-R03/template_manifest.tsv`). This excludes direct use of `8E83` as a retrieved template, not dependence
    on canonical templates or other training exposure. If a future panel retrieves
@@ -239,17 +241,19 @@ search it for the number before assuming it lives in one place.
 
 ## Reorganization
 
-The implementation roadmap is [PR #14](https://github.com/Azuromalachite/cyp736d-landscape/pull/14)
-until it is merged; thereafter use `proposals/MOD-modularization-roadmap.md`.
-It owns package naming (`src/cyp_landscape/`), registry and migration order.
+The implementation roadmap lives in `proposals/MOD-modularization-roadmap.md`
+(when present). It owns package naming (`src/cyp_landscape/`), registry and migration order.
 The README/claim audit (#16) owns its dated findings, not another implementation
 queue. Keep legacy paths until parity is established. Any eventual path-only
 move should preserve bytes, references and reproduction commands and be reviewed
 separately. Do not create empty scaffold directories or duplicate reports.
 
-The existing audit found 7 BLOSUM62 call sites, 7 mmCIF loop parsers,
-4 Kabsch superpositions, 2 Kimura-NJ builders and 17 scripts with their own
-HTTP retrieval across roughly 9,496 lines; tests are sparse. These are
+The existing audit (at `97d8302`) found 6 BLOSUM62 alignment configurations
+(plus 1 non-BLOSUM62 aligner), 2 hand-rolled mmCIF loop parsers (`STR-R01`,
+`LANDSCAPE/D`; `STR-R02` reuses `STR-R01` and `NEXT-E`/`STR-R03` use
+`gemmi`/`Bio.PDB`), 4 Kabsch/SVD superpositions (`STR-R01`, `STR-R03`,
+`NEXT-E`, `LANDSCAPE/D`), 2 Kimura-NJ builders and 17 scripts with their own
+HTTP retrieval across 9,496 lines; tests are sparse. These are
 inventory observations, not instructions to build a new abstraction for every
 call site. See the MOD roadmap for actual migration gates.
 
