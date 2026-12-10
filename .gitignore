@@ -8,3 +8,8 @@ pdb_p450_hem_entries.json
 pdb_p450_metadata.json
 __pycache__/
 *.pyc
+/results/
+/.venv/
+/build/
+/dist/
+*.egg-info/

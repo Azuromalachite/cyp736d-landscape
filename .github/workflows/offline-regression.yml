@@ -1,0 +1,37 @@
+name: Offline scientific regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare build tools
+        run: python -m pip install 'setuptools>=61' wheel
+      - name: Install package without dependency resolution
+        run: python -m pip install --no-index --no-deps --no-build-isolation .
+      - name: Run offline regression suite
+        run: |
+          PYTHON="$(command -v python)"
+          # Drop back to the checkout owner inside the isolated namespace.
+          # The claim checker invokes git ls-files; running as root would
+          # trip Git ownership checks on a normal runner checkout.
+          offline() { sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- "$PYTHON" "$@"; }
+          offline -m unittest discover -s tests -v
+          offline -m unittest discover -s PROFILE-R01/tests -v
+          offline docs/readme_claim_audit_checks.py
+          offline PROFILE-R01/run_profiles.py --help
+          offline MIN-R02/analyze_cyp736_boundary.py --help
+          # End-to-end replay of the migrated aligner on committed inputs: the
+          # unit tests exercise two matrix cells and no tie-breaking, so a
+          # changed score, tie-break or rounding only shows up here.
+          offline MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
+          cmp "$RUNNER_TEMP/min_r02_replay.json" MIN-R02/cyp736_boundary_audit.json
