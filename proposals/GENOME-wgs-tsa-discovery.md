@@ -1,0 +1,45 @@
+# GENOME — Taxonomy-Guided Nucleotide Discovery (`GENOME-R01–R06`)
+
+**Status: `partial`** — Bounded *Iris* (`txid26378`) nuclear annotation coverage audit and 6-archive local Transcriptome Shotgun Assembly (TSA) pilot (`GENOME-R02` `completed`; `GENOME-R01`, `GENOME-R04`, `GENOME-R06` `partial`; `2026-12-10 UTC`, see [`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)); local Whole-Genome Shotgun (WGS) splice-aware `miniprot` reconstruction (`GENOME-R03`), Iridaceae/Asparagaceae expansion, and rooted maximum-likelihood (ML) phylogeny (`GENOME-R05`) remain `proposed` (gated by [`MOD` MS1–MS3](MOD-modularization-roadmap.md)).
+
+Extends [`MIN-R02`](../MIN-R02/min_r02_summary.md) Phase II rather than establishing a parallel discovery pipeline. [`ORTH-3WAY`](../ORTH-3WAY/README.md) superseded the earlier protein-only identity ceiling: two distinct *Iris pallida* proteins (`KAJ6813203.1`, `KAJ6793392.1`) exceed 92% aligned-residue identity to `BcIFS`, while *Asparagus* candidates (`ONK66679.1`, `XP_020270790.1`) retain pre-heme Ser (`S456`) with divergent Substrate Recognition Site 5 (`SRS5`) residues (`N–I–F` and `S–M–F`, respectively).
+
+**Question:** Does the sparse `CYP736D` protein neighbourhood reflect biological restriction, missing genomic sampling, or absent protein annotation? Can nucleotide resources reveal intermediate motif architectures? Do not treat an intermediate pattern as an ancestor or an isoflavone synthase (IFS) assay.
+
+## Search scope and budget
+
+| Stage | NCBI taxon (include descendants) | TaxID | Priority | Status |
+|---|---|---:|---|---|
+| 1 | *Iris* | 26378 | P0 | `partial` (coverage audit + 6/6 TSA `completed`; WGS `miniprot` `proposed`) |
+| 2 | Iridaceae (expand beyond *Iris*) | 26339 | P0 | `partial` (coverage audit `completed`: 48/49 unannotated; 7th TSA `GIYA01` & WGS `proposed`) |
+| 3 | Asparagaceae | 40552 | P0 | `proposed` (assembly/TSA counts audited) |
+| 4 | Asparagales (remaining families) | 73496 | P1 | `proposed` (assembly/TSA counts audited) |
+| 5 | Liliopsida | 4447 | P2, review before launch | `proposed` |
+
+TaxIDs are from the [NCBI Taxonomy browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi); resolve names/descendants at execution. Avoid double counting overlapping searches. Query WGS and TSA separately, verifying the actual database identifier and supported organism filter in [NCBI TBLASTN](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROGRAM=tblastn). Search taxon-filtered nucleotide databases or explicit project/assembly subsets if the desired endpoint cannot express the filter. Do not silently substitute a database or assume taxonomic restriction guarantees runtime.
+
+MacNeill et al. (2026), [38 Iridaceae genomes](https://doi.org/10.56179/001c.162758) (verified Crossref `HTTP 200` on `2026-12-10 UTC`), focused on *Tigridia* and relatives, report short-read assemblies and sequence deposits, not a nuclear protein annotation workflow. The live NCBI audit ([`MIN-R02/genome_pilot/iris_coverage_audit.tsv`](../MIN-R02/genome_pilot/iris_coverage_audit.tsv)) verified that `48/49` Iridaceae assemblies (and `7/8` *Iris* assemblies) lack NCBI protein annotation, leaving only `GCA_029216955.1` (*I. pallida*, `PRJNA813844`) annotated as a positive recovery control.
+
+Use the existing seed/alias records and verify sequence bytes/accession versions (do not add another registry): `BcIFS` `WYV92565.1`, *I. pallida* `KAJ6813203.1`, *Asparagus* `ONK66679.1` (alias `A0A5P1EPE4`), canonical `CYP736A12` `A0A371G8U6`. Only `BcIFS` and the canonical reference with its verified assay status are reference controls; homology candidates remain `H`. Resolve any missing record before running; never infer unreleased sequences (e.g., do not equate *I. germanica* TSA `GIQU01046142.1` to unreleased `IgCYP736D1 AB538229`).
+
+Start with `BcIFS` + canonical seed in *Iris* WGS/TSA (4 jobs), then test the other two seeds and expand to Iridaceae/Asparagaceae only after the pilot passes. Cap initial P0 at 24 logical seed × taxon × database searches, including the pilot; additional partitions require review. Start with `E ≤ 1e-5`, `BLOSUM62`, low-complexity masking, nuclear standard genetic code, up to `5,000` target sequences if supported (the bounded remote QBLAST feasibility test used `HITLIST_SIZE = 500`). Observe [NCBI BLAST usage rules](https://blast.ncbi.nlm.nih.gov/doc/blast-help/developerinfo.html) (`≥ 10 s` between requests and `≥ 60 s` between polls of a Request Identifier [RID]). Prefer local searches of scoped assemblies if remote search is capped or impractical; record measured cost before scaling: in the *Iris* pilot, all 4 remote QBLAST jobs stayed `Status=WAITING` past the `480 s` polling deadline (`> 15 min` on follow-up), motivating the 4-seed local 6-archive `901,030`-transcript TSA scan (`504.9 s` on `4` CPUs from cached `.fsa_nt.gz`; `714.1 s` initial live download + 1-thread run).
+
+## Task package
+
+| ID | Priority | Status | Deliverable / acceptance |
+|---|---|---|---|
+| `GENOME-R01` | P0 | `partial` | Taxonomy-filtered WGS TBLASTN / local assembly search with project coverage audit (`completed`) and known annotated WGS locus recovery (`proposed` until local `miniprot` is available) |
+| `GENOME-R02` | P0 | `completed` | *Iris* 6-archive TSA scan (`901,030` transcripts, `1,176,880` open reading frames [ORFs] `≥ 120 aa`) with BioProject/assembler/platform metadata and ORF verification ([`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)) |
+| `GENOME-R03` | P0 | `proposed` | Reconstruct WGS candidate loci using splice-aware [miniprot](https://doi.org/10.1093/bioinformatics/btad014); record assembly/contig version, strand, coordinates, exon boundaries, translated coding sequence (CDS), gaps, frameshifts/stops and partial status |
+| `GENOME-R04` | P0 | `partial` | Extend the existing `ORTH-3WAY` 12-landmark comparison (+ `F117/F129` = 14 landmarks) by multiple sequence alignment (MSA; `pyfamsa`); *Iris* TSA 49-ORF (`47`-transcript) MSA crosswalk `completed`; WGS/Iridaceae expansion `proposed` |
+| `GENOME-R05` | P1 | `proposed` | Add qualified candidates to the existing MSA/ML phylogeny plan, with support and sampling/duplication uncertainty |
+| `GENOME-R06` | P1 | `partial` | Compare WGS/TSA recoveries against versioned protein resources, separating locus, transcript, sequence (`37` unique / `25` non-subsumed) and species counts (*Iris* TSA comparison `completed`; WGS comparison `proposed`) |
+
+Chain genomic High-Scoring Segment Pairs (HSPs) by assembly, contig, strand and compatible query/genome order; preserve separate loci/paralogs and ambiguous chains. Never concatenate unrelated contigs/exons to manufacture a complete ORF (e.g., *I. pseudacorus* `GKZS01012359.1` and `GKZS01012360.1` are preserved as separate partial transcripts). For TSA use transcript ORF translation and check assembly artefacts (multi-ORF PacBio frameshifts in `GKDS01041124.1` and `GKDS01134553.1` are flagged explicitly in [`MIN-R02/genome_pilot/iris_tsa_cyp736_candidates_msa.tsv`](../MIN-R02/genome_pilot/iris_tsa_cyp736_candidates_msa.tsv)). A candidate can be partial without being discarded; label an unobserved landmark unknown (`-`) rather than substituted. Verify landmark correspondence by MSA (`pyfamsa`), not regex or pairwise alignment alone. Compare full recovered proteins using the existing `ORTH-3WAY` `BLOSUM62` global alignment policy (`−10 / −0.5`, penalized end gaps; matches / ungapped pairs, query coverage [`qcov`] separate). Preserve sequence hashes and locus/accession aliases; do not collapse distinct loci solely because translations match.
+
+## Stop-go and reporting
+
+- Pilot passes only when known annotated `CYP736D` controls are recovered with exact translation (`GGPC01011939.1` = exact `BcIFS WYV92565.1`, `7` `GKDS01`/`GKDR01` transcripts = exact `KAJ6813203.1`, and `6` `GKDS01` transcripts = exact `KAJ6793392.1` — **passed** for TSA; WGS exon-structure recovery on `GCA_029216955.1` remains `proposed` for `miniprot`).
+- No-hit, capped, timed-out, unavailable and incomplete are distinct outcomes ([`iris_qblast_pilot_manifest.tsv`](../MIN-R02/genome_pilot/iris_qblast_pilot_manifest.tsv) records `TIMED_OUT` separately from no-hit).
+- A reproducible candidate with pre-heme Ser and a divergent distal pattern — recovered across `3/5` sampled *Iris* TSA species (`56.78–59.18%` identity to `BcIFS` vs. `60.18–64.06%` to *Asparagus* `ONK66679.1`, carrying `D329–T330–S391–L394–F395–S456–C464–T507` and I-helix `A–S`) — is a useful `H`-tier result; neither this paralog group nor the single-contig *I. pseudacorus* `Y456` partial (`GKZS01012360.1`) establishes catalytic activity, clade sisterhood, direction of motif acquisition, or ancestral status prior to `GENOME-R05` phylogeny and assays.
+- Scaled discovery and new shared infrastructure remain gated by `MOD MS1–MS3`; reuse existing retrieval/alignment/registry owners. No broad genome downloads, raw sequence archive commits, or automatic successor PRs are authorized here.

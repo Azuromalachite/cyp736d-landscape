@@ -1,0 +1,5 @@
+taxon	taxid	priority	ncbi_assemblies_total	ncbi_assemblies_annotated	ncbi_tsa_masters	ncbi_tsa_nuccore_records	ncbi_proteins	audited_utc	api_status	note
+Iris	26378	P0	8	1	6	901030	90999	2026-12-10T19:03:00Z	HTTP 200	Only GCA_029216955.1 (I. pallida, PRJNA813844) carries NCBI protein annotation; 7/8 Iris assemblies unannotated; all 6 TSA masters scanned locally in this pilot
+Iridaceae	26339	P0	49	1	7	944727	95628	2026-12-10T19:03:00Z	HTTP 200	48/49 assemblies unannotated (includes MacNeill et al. 2026 Tigridia/Iridaceae assemblies, DOI 10.56179/001c.162758 verified Crossref HTTP 200); 7th TSA master is Freesia (GIYA01, 43697 transcripts)
+Asparagaceae	40552	P0	25	NA	NA	363940	NA	2026-12-10T19:03:00Z	HTTP 200 (assembly/TSA only; annotation/protein unqueried)	Queued for Stage 3 expansion after P0 Iris review
+Asparagales	73496	P1	166	NA	NA	1471083	NA	2026-12-10T19:03:00Z	HTTP 200 (assembly/TSA only; annotation/protein unqueried)	Queued for Stage 4 expansion after P0 review

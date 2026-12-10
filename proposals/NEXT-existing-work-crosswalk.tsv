@@ -1,6 +1,6 @@
 existing	repo_status	reuse_in	remaining
 MIN-R01	merged_main	NEXT-A/C/F	Full taxonomic expansion beyond 250-record UniProt CYP736 snapshot
-MIN-R02	merged_main	NEXT-C/F	Experimental verification of top-4 uncharacterized hits and pre-heme Ser456/insertion leads; proposed GENOME-R01–R06 nucleotide-discovery extension in MIN-R02/min_r02_summary.md §6
+MIN-R02	merged_main	NEXT-C/F	Experimental verification of top-4 uncharacterized hits and pre-heme Ser456/insertion leads; GENOME-R01–R06 nucleotide-discovery extension in proposals/GENOME-wgs-tsa-discovery.md (bounded Iris TSA pilot completed in MIN-R02/genome_pilot/README.md; WGS miniprot & Iridaceae expansion proposed)
 STR-R01/R02	merged_main_E1_E2	NEXT-E/H	Benchmark panel freeze; 8E83 wwPDB E1 density audit merged (STR-R01/wwpdb_density_summary.md)
 SEED-R01/R02	partial_executed_main	NEXT-A/C/F	Iris independent seeds, source construct, full target sequences
 PROFILE-R01 HMM-R01-04	implemented_search_pending	NEXT-C/D/F	Full target mining, balanced profile seeds

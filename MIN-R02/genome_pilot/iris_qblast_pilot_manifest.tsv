@@ -1,0 +1,5 @@
+job	seed_accession	seed_sha256_12	database_requested	database_returned	entrez_query	rid	submitted_utc	completed_or_timeout_utc	put_http	get_or_last_poll_http	status	hitlist_cap	returned_hits	hitlist_capped	db_num_seqs	eff_space	top_hit_accession	top_hit_chain_pct_id	top_hit_qcov_pct	top_hit_title
+BcIFS_WYV92565_Iris_TSA	WYV92565.1	584ee5aa4dda	tsa_nt		txid26378[ORGN]	HNXXS2HT014	2026-12-10T19:04:20Z	2026-12-10T19:13:59Z	200	200	TIMED_OUT	500	0	0						
+BcIFS_WYV92565_Iris_WGS	WYV92565.1	584ee5aa4dda	wgs		txid26378[ORGN]	HNXY6H1C014	2026-12-10T19:04:34Z	2026-12-10T19:13:59Z	200	200	TIMED_OUT	500	0	0						
+CYP736A12_A0A371G8U6_Iris_TSA	A0A371G8U6	de5817360ddf	tsa_nt		txid26378[ORGN]	HNXYK0XM014	2026-12-10T19:04:47Z	2026-12-10T19:13:59Z	200	200	TIMED_OUT	500	0	0						
+CYP736A12_A0A371G8U6_Iris_WGS	A0A371G8U6	de5817360ddf	wgs		txid26378[ORGN]	HNXZ13XM016	2026-12-10T19:05:01Z	2026-12-10T19:13:59Z	200	200	TIMED_OUT	500	0	0						
