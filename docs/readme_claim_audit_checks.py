@@ -3,21 +3,31 @@
 
 Standard library only. Reads committed result tables, recomputes each figure
 with code written independently of the analysis scripts, and exits 1 if any
-differs from the value the audit and the README quote.
+differs from the value the audit quotes, or from the value README.md states.
 
     python docs/readme_claim_audit_checks.py
+    python docs/readme_claim_audit_checks.py --readme path/to/another/README.md
 
-Two kinds of line are printed. "ok" / "FAIL" compare a figure derived from
+Three kinds of line are printed. "ok" / "FAIL" compare a figure derived from
 result tables that existed when the audit was written; a FAIL means the audit
-or the data is wrong. "note" reports a count over the whole repository (how
-many data files are tracked, which of them carry a tier column) that has moved
-since the audit because files were added. A note does not fail the run: the
-audit's count is dated, and the note says the README's copy needs re-dating.
+or the data is wrong. "ok README" / "FAIL README" then compare that derived
+figure with the number README.md prints, for the checks listed in
+README_CLAIMS; a FAIL means the README and the tables disagree, or the README
+no longer contains the sentence the check backs. "note" reports a count that is
+expected to move: files tracked in the whole repository (how many data files,
+which of them carry a tier column), and the numbers in the README that no
+check covers. A note does not fail the run: the count is dated, and the note
+says what it is now.
+
+Only the README sentences listed in README_CLAIMS are read. A number the
+README states that is not listed there is not checked by this script, however
+many checks pass.
 """
 import csv
 import itertools
 import json
 import math
+import re
 import statistics as st
 import subprocess
 import sys
@@ -25,9 +35,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FAILED = []
+DERIVED = {}
 
 
 def check(label, got, want, tol=0.0):
+    assert label not in DERIVED, f"two checks share the label {label!r}"
+    DERIVED[label] = got
     ok = abs(got - want) <= tol if isinstance(want, float) else got == want
     print(f"{'ok  ' if ok else 'FAIL'} {label}: {got}" + ("" if ok else f"  (audit says {want})"))
     if not ok:
@@ -468,7 +481,214 @@ def orth_3way():
     check("F25 GeCYP93C2 baseline landmarks conserved (7/12)", int(lm["Q9SXS3"]["landmarks_conserved_of_12"]), 7)
 
 
+def each(sentence, *labels):
+    """One README_CLAIMS row per label: the sentence with its i-th # turned into {}."""
+    parts = sentence.split("#")
+    assert len(labels) == len(parts) - 1, sentence
+    return [(label, "#".join(parts[:i + 1]) + "{}" + "#".join(parts[i + 1:]))
+            for i, label in enumerate(labels) if label]
+
+
+# Which README sentence each check backs. A row is (check label, sentence): the
+# sentence is README prose as readme_text() normalises it, with {} where the
+# checked number stands and # for a neighbouring number. each() writes one row
+# per number of a sentence; None marks a number no check derives. A check that
+# is not named here has no README counterpart and is compared with the audit's
+# value only. A checked number is never written in a sentence, so it can be
+# corrected in the README or in the tables but not here.
+ORTH_ROWS = (("BcIFS_WYV92565", "BcIFS (CYP736D)"), ("TaCYP71F53_ON108661", "TaCYP71F53 (CYP71F)"),
+             ("GeCYP93C2_Q9SXS3", "GeCYP93C2 (CYP93C)"))
+README_CLAIMS = [
+    # 8E83 is a geometric outlier
+    *each("across # heme chains from # experimental PDB entries (≤ # Å), reduced to # non-redundant UniProt CYP enzymes",
+          "C1 heme chains", "C1 PDB entries", "C28 worst resolution kept (A)", "C1 background enzymes"),
+    *each("background (n = # enzymes)", "C1 background enzymes"),
+    *each("heme tilt vs 5YLW | median #°, p95 #°, max #° (#° among eukaryotes)", "F5 background tilt p50 (deg)",
+          "F5 background tilt p95 (deg)", "F10 background max, tilt (deg)", "F5 eukaryote max tilt (deg)"),
+    *each("Fe shift vs 5YLW | p99 # Å, max # Å", "F6 background Fe shift p99 (A)", "F10 background max, Fe shift (A)"),
+    *each("Fe–Sγ | p05 #, median #, p95 #, p99 # Å", "F5 background Fe-Sg p05 (A)", "F5 background Fe-Sg p50 (A)",
+          "F5 background Fe-Sg p95 (A)", "F5 background Fe-Sg p99 (A)"),
+    *each("on tilt and #× on Fe displacement", "C16 8E83 Fe shift / background max"),
+    *each("longest Fe–Sγ chains in the atlas (#–# Å)", "C15 seven longest Fe-Sg, shortest of them (A)",
+          "C15 seven longest Fe-Sg, longest (A)"),
+    # Proximal sulfate
+    *each("The atlas holds # enzymes crystallized both with and without proximal SO4", "F10 paired enzymes, heme tilt (deg)"),
+    *each("range over the # enzymes", "F10 paired enzymes, Fe shift (A)"),
+    *each("This is a bound from # enzymes", "F10 paired enzymes, Fe-Sg (A)"),
+    *each("8E83's own enzyme is not among the #,", "F10 paired enzymes, Fe-Sg (A)"),
+    *each("a non-significant test on # pairs", "F10 paired enzymes, Fe-Sg (A)"),
+    *each("background max (# enzymes)", "C1 background enzymes"),
+    *each("heme tilt vs 5YLW | #° | #° to #° | #° | #° |", "F10 paired median, heme tilt (deg)",
+          "F10 paired min, heme tilt (deg)", "F10 paired max, heme tilt (deg)", None, "F10 background max, tilt (deg)"),
+    *each("Fe shift vs 5YLW | # Å | # to # Å | # Å | # Å |", "F10 paired median, Fe shift (A)",
+          "F10 paired min, Fe shift (A)", "F10 paired max, Fe shift (A)", None, "F10 background max, Fe shift (A)"),
+    *each("Fe–Sγ | # Å | # to # Å | # Å | # Å |", "F10 paired median, Fe-Sg (A)", "F10 paired min, Fe-Sg (A)",
+          "F10 paired max, Fe-Sg (A)", None, "F10 background max, Fe-Sg (A)"),
+    *each("tilted the heme by at most #° and moved Fe by at most # Å", "F10 paired max, heme tilt (deg)",
+          "F10 paired max, Fe shift (A)"),
+    *each("Across all # background chains with proximal sulfate, the largest tilt is #°",
+          "F10 background chains with proximal SO4", "F10 largest tilt among them (deg)"),
+    *each("comparison of # SO4 enzymes against # without; those groups share # enzymes",
+          "F4 enzymes with proximal SO4", "F4 enzymes with no SO4", "F4 enzymes in both groups"),
+    # Density
+    *each("| heme | # | # |", "C17 heme RSCC chain A", "C17 heme RSCC chain B"),
+    *each("mean of 11 residues | #, no RSRZ outlier | #, one (Phe442)", "C17 Cys-loop mean RSCC chain A",
+          "C17 Cys-loop mean RSCC chain B"),
+    *each("proximal SO4 601 | # | # |", "C17 proximal SO4 601 RSCC chain A", "C17 proximal SO4 601 RSCC chain B"),
+    *each("#% global RSRZ outliers", "C17 global RSRZ outliers (%)"),
+    # How isolated CYP736D is. KAJ6793393.1 is the 92.61% I. pallida protein under its other accession (C32).
+    *each("two public Iris pallida proteins at #% and #% identity to BcIFS, conserving all #/12",
+          "C32 KAJ6793393.1 aligned-residue BLOSUM62 identity (%)", None, "C32 KAJ6793393.1 landmarks conserved"),
+    *each("#–# UniRef rows and #–# BFD/environmental rows",
+          "C30 GeCYP93C2_Q9SXS3 ColabFold UniRef total E<=1e-5", "C30 TaCYP71F53_ON108661 ColabFold UniRef total E<=1e-5",
+          "C30 BcIFS_WYV92565 ColabFold BFD/Env total E<=1e-5", "C30 GeCYP93C2_Q9SXS3 ColabFold BFD/Env total E<=1e-5"),
+    *(row for query, name in ORTH_ROWS for row in each(
+        f"{name} | UniRef # / #; BFD/Env # / # | # / # / #",
+        f"C30 {query} ColabFold UniRef >60% qcov>=80", f"C30 {query} ColabFold UniRef >50% qcov>=80",
+        f"C30 {query} ColabFold BFD/Env >60% qcov>=80", f"C30 {query} ColabFold BFD/Env >50% qcov>=80",
+        f"C31 {query} clustered_nr >70% qcov>=80", f"C31 {query} clustered_nr >60% qcov>=80",
+        f"C31 {query} clustered_nr >50% qcov>=80")),
+    *each("Iridaceae (# species:", "C31 BcIFS_WYV92565 clustered_nr >60% distinct species"),
+    *each("Pooideae grasses (# species, # NCBI organism strings)", "C31 TaCYP71F53_ON108661 clustered_nr >60% distinct species",
+          "C31 TaCYP71F53_ON108661 clustered_nr >60% organism strings"),
+    *each("Papilionoideae legumes (# species)", "C31 GeCYP93C2_Q9SXS3 clustered_nr >60% distinct species"),
+    *each("are #% in UniRef (A0A5P1EPE4) and #% in BFD/Env (K4BSI1)", "C30 BcIFS ColabFold UniRef max ID (%)",
+          "C30 BcIFS ColabFold BFD/Env max ID (%)"),
+    *each("BcIFS's # clusters >60%", "C31 BcIFS_WYV92565 clustered_nr >60% qcov>=80"),
+    *each("For TaCYP71F53, # clusters >70% span # Triticeae species (# NCBI organism strings",
+          "C31 TaCYP71F53_ON108661 clustered_nr >70% qcov>=80", "F23 TaCYP71F53 >70% distinct species",
+          "F23 TaCYP71F53 >70% organism strings"),
+    *(row for query, _ in ORTH_ROWS for sentence in ("nr_cluster_seq, top-# 90%-identity", "searches hit the #-cluster cap",
+                                                     "nr_cluster_seq, capped at # clusters")
+      for row in each(sentence, f"C31 {query} clustered_nr returned hits (cap)")),
+    *each("-cluster cap (#–# bits", "F24 BcIFS_WYV92565 clustered_nr rank-500 bit score",
+          "F24 GeCYP93C2_Q9SXS3 clustered_nr rank-500 bit score"),
+    # Pre-heme serine
+    *each("Across the # motif-matching entries among the first # results of a UniProt CYP736 text query, # (#%) carry Pro",
+          "C18 with a matching heme motif", "C18 UniProt CYP736 entries", None, "C18 Pro share (%)"),
+    ("C18 pre-heme residue counts",
+     "text query, {} (#%) carry Pro; the four exceptions are {} Leu, {} Ser (Picea glauca) and {} Ala"),
+    *each("The query was capped at # results", "C18 entries in the stored set (the request cap)"),
+    *each("(ONK66679.1, qcov = #%)", "C33 BcIFS ONK66679 qcov (%)"),
+    *each("the same #-aa Asparagus officinalis protein", "C33 ONK66679.1 length (aa)"),
+    *each("#% aligned-residue identity over # residue pairs to BcIFS",
+          "C33 ONK66679.1 aligned-residue BLOSUM62 identity (%)", "C33 ONK66679.1 aligned residue pairs"),
+    *each("XP_020270790.1 (# aa, #% over # residue pairs; qcov = #% in clustered_nr, outside the qcov ≥ 80% curve count of #)",
+          "C33 XP_020270790.1 length (aa)", "C33 XP_020270790.1 aligned-residue BLOSUM62 identity (%)",
+          "C33 XP_020270790.1 aligned residue pairs", "C33 BcIFS XP_020270790 qcov (%)",
+          "C31 BcIFS_WYV92565 clustered_nr >50% qcov>=80"),
+    *each("(GeCYP93C2 itself matches #/12)", "F25 GeCYP93C2 baseline landmarks conserved (7/12)"),
+    # HMM screen
+    *each("Of the # held out of training", "C8 held-out sequences"),
+    *each("Of the other #, # have a negative margin (largest #) and # have none because", None,
+          "C8 held-out sequences with a negative margin", None,
+          "C8 held-out sequences with no margin (a profile did not hit)"),
+    # Rice CYPome
+    *each("Corrected result: #/204 true L–V–T triads, with #/204 accessions across # loci", "C20 verified L-V-T triads",
+          "C20 accessions with a verified EXXR+8 = L", "C20 loci among them"),
+    *each("#/204 says the 204 retained", "C20 verified L-V-T triads"),
+    # AF3 panel. The 99.80% check is arithmetic on 487 of 488, which no check reads from a table.
+    *each("All # AlphaFold 3 Server jobs (# models, 5 per job)", "C21 AF3 jobs", "C21 AF3 models"),
+    *each("per-job median tilt against 8E83 is #°–#° (#°–#° over all # models)",
+          "C21 per-job median tilt vs 8E83, low (deg)", "C21 per-job median tilt vs 8E83, high (deg)",
+          "C21 all 55 models, low (deg)", "C21 all 55 models, high (deg)", "C21 AF3 models"),
+    *each("catalytic core (#%;", "C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)"),
+    # What this cannot tell you
+    *each("in all # distinct models across its two panels (#–# Å: #–# Å above the PDB median and #–# Å above the AF3 median)",
+          "C23 distinct Boltz-2.1 Fe-Sg values across both panels", "C23 shortest Boltz-2.1 Fe-Sg (A)",
+          "C23 longest Boltz-2.1 Fe-Sg (A)", "C23 Boltz minus PDB median 2.342, low (A)", None, None,
+          "C23 Boltz minus AF3 median, high (A)"),
+    ("C24 positions whose 3Di state differs", "structural state at {} and {} of # distal positions"),
+    *each("structural state at # and # of # distal positions", None, None, "C24 distal positions compared"),
+    *each("deep inter-family splits at #–#% support", "C25 lowest clade support (%)", None),
+    # Reading the numbers
+    *each("differ by #–# points on the same pair", "C27 smallest gap between the metrics (points)", "C27 largest gap (points)"),
+    *each("is quoted at #%, #% and #%", "C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)", None, None),
+    *each("p95 Fe–Sγ #–# Å, maximum tilt #°–#°", "F5 p95 Fe-Sg across five representative rules, low (A)",
+          "F5 p95 Fe-Sg across five representative rules, high (A)", "F5 max tilt across five rules, low (deg)", None),
+    *each("a column in only # of # data files", "F8 audited files that carry a tier-valued column", None),
+    # What is here
+    *each("the #-chain / #-entry / #-enzyme heme geometry atlas", "C1 heme chains", "C1 PDB entries", "C1 background enzymes"),
+    *each("#-model AF3 heme-bound panel", "C21 AF3 models"),
+    *each("#-complex Boltz-2.1 ternary panel", "C23 Boltz-2.1 models in the COFOLD panel"),
+    *each("NJ tree, # HMMs", "C29 HMM profiles tracked"),
+    *each("#-entry plant screen", "C29 plant replacement screen entries"),
+    *each("NEXT roadmap: # bundles, # tasks", "C29 NEXT bundles", "C29 NEXT tasks"),
+    # Provenance
+    *each("PF00067/IPR001128, ≤ # Å", "C28 worst resolution kept (A)"),
+    *each("# of # selected entries lacked", "C28 entries skipped", "C28 entries selected"),
+    *each("uses the first # results of a capped UniProt query", "C18 UniProt CYP736 entries"),
+]
+# Numbers in the README that no row above covers, of all its numbers, when the mapping was written.
+README_UNCOVERED_WHEN_MAPPED = (141, 295)
+
+# A number as the README prints it: U+2212 or + for a sign, commas between thousands.
+NUMBER = r"(?<![\d.,])[+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d)"
+# A number for the coverage count: not part of an identifier (8E83, T330, p95), a date or an exponent.
+COUNTED = r"\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)?e-?\d+|(?P<n>(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?(?!\w))"
+
+
+def readme_text(path):
+    """The README as one line of prose, and the source line of each character.
+
+    Link targets, backticks, emphasis marks and ordered-list markers are
+    dropped and whitespace is collapsed, so a sentence reads the same wherever
+    the file wraps it and however it is marked up.
+    """
+    words, line_of = [], []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = re.sub(r"^\s*\d+\.\s", "", re.sub(r"\]\([^)]*\)", "]", line))
+        for word in line.replace("`", "").replace("*", "").split():
+            words.append(word)
+            line_of += [n] * (len(word) + 1)
+    return " ".join(words), line_of
+
+
+def agrees(stated, got):
+    """True if the README's number is the derived one at the precision the README prints it."""
+    if isinstance(got, bool) or not isinstance(got, (int, float)):
+        return False
+    if isinstance(got, int):
+        return stated.isdigit() and int(stated) == got
+    return abs(float(stated) - got) <= 0.5 * 10 ** -len(stated.partition(".")[2]) + 1e-9
+
+
+def readme_claims(path):
+    """Compare the figures derived above with what the README states (README_CLAIMS)."""
+    text, line_of = readme_text(path)
+    covered = []
+    for label, sentence in README_CLAIMS:
+        if label not in DERIVED:
+            print(f"FAIL README mapping names a check that did not run: {label}")
+            FAILED.append(f"README mapping: {label}")
+            continue
+        got = DERIVED[label]
+        want = list(got) if isinstance(got, (tuple, list)) else [got]
+        pattern = "".join(f"({NUMBER})" if part == "{}" else f"(?:{NUMBER})" if part == "#" else re.escape(part)
+                          for part in re.split(r"(\{\}|#)", sentence))
+        found = list(re.finditer(pattern, text))
+        if not found:
+            print(f"FAIL README no longer has the sentence for {label}: {ascii(sentence)}")
+            FAILED.append(f"README: {label}")
+        for m in found:
+            stated = [g.replace(",", "").replace("−", "-") for g in m.groups()]
+            ok = len(stated) == len(want) and all(agrees(s, g) for s, g in zip(stated, want))
+            print(f"{'ok  ' if ok else 'FAIL'} README line {line_of[m.start(1)]} states {', '.join(stated)}: {label}"
+                  + ("" if ok else f"  (tables give {got})"))
+            if not ok:
+                FAILED.append(f"README: {label}")
+            covered += [m.span(i) for i in range(1, len(stated) + 1)]
+    numbers = [m.span("n") for m in re.finditer(COUNTED, text) if m["n"]]
+    uncovered = sum(not any(a <= start and end <= b for a, b in covered) for start, end in numbers)
+    then = README_UNCOVERED_WHEN_MAPPED
+    print(f"note README sentences read: {len(README_CLAIMS)}, backed by {len({label for label, _ in README_CLAIMS})}"
+          f" of {len(DERIVED)} checks; the other checks have no README counterpart")
+    print(f"note README numbers covered by no check: {uncovered} of {len(numbers)} now, {then[0]} of {then[1]}"
+          " when the mapping was written (main at e0b0bae, 2026-12-10)")
+
+
 if __name__ == "__main__":
+    readme = Path(sys.argv[sys.argv.index("--readme") + 1]) if "--readme" in sys.argv else ROOT / "README.md"
     atlas_distribution()
     sulfate()
     density()
@@ -477,5 +697,6 @@ if __name__ == "__main__":
     tiers()
     hmm_screen()
     orth_3way()
-    print(f"\n{len(FAILED)} mismatch(es)" if FAILED else "\nall figures reproduce")
+    readme_claims(readme)
+    print(f"\n{len(FAILED)} mismatch(es)" if FAILED else "\nall figures reproduce, and the README agrees where README_CLAIMS reads it")
     sys.exit(1 if FAILED else 0)

@@ -24,6 +24,14 @@ when later work adds data files the script prints a `note` with the current
 count instead of failing. Figures marked `[V]` are read from the repository's
 own reports and were not recomputed.
 
+For 130 of its 174 checks the script also reads `README.md`: it exits non-zero
+if the number the README prints differs from the derived one at the precision
+printed, or if the sentence is no longer there. The sentences are listed in
+`README_CLAIMS` in the script, and nothing outside that list is read. The script
+prints how many README numbers no check covers: 141 of 295 at `e0b0bae`
+(`2026-12-10`), among them every `[V]` figure and the `8E83` values themselves
+(`41.6°`, `3.56 Å`, `2.561 Å`).
+
 ---
 
 ## Corrections to the first version of this audit
