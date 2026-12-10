@@ -255,8 +255,9 @@ break without noticing.
    density · `E2` direct biochemical assay (`E2_in_vivo` whole-cell,
    `E2_partner` redox-partner-dependent) · `M2` computational model,
    hypothesis-generating and never catalytic proof · `H` homology or phylogeny
-   without individual assay. The tier is currently a column in only **5 of 79**
-   data files; elsewhere it is in prose, where it cannot be filtered.
+   without individual assay. When this was audited (`2026-12-10`) the tier was a
+   column in only **5 of 79** data files; elsewhere it is in prose, where it
+   cannot be filtered.
 
 ---
 

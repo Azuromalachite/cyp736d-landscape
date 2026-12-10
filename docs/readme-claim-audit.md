@@ -16,7 +16,9 @@ python docs/readme_claim_audit_checks.py
 
 It reads `STR-R02/str_r02_heme_atlas.csv` and the other committed tables, and
 re-implements the repository's `dedup_by_uniprot` rule and both rank tests
-rather than importing them. The percentile figures in F5 and F6 were measured
+rather than importing them. Counts over the whole repository (F8) are dated:
+when later work adds data files the script prints a `note` with the current
+count instead of failing. The percentile figures in F5 and F6 were measured
 once by hand and are not in that script.
 
 ---
@@ -211,7 +213,8 @@ not concealment — but `26/26` reads as a complete panel.
 
 `[V]` The README defines `E1 / E2 / M2 / H` prominently, as the repository's
 epistemic spine. `[M]` A column whose values are tier labels exists in **5 of
-79** tracked data files (75 TSV, 4 CSV), under two names: `evidence_tier` in
+79** tracked data files (75 TSV, 4 CSV; `main` at `97d8302`, `2026-12-10`),
+under two names: `evidence_tier` in
 four and `evidence` in `MECH/accession_register.tsv`. `curation_tier`
 (`M-T1..3`) and `identification_evidence` (free text) in
 `NEXT-I-III/metabolites.tsv` are different vocabularies and are not counted.

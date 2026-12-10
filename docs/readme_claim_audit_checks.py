@@ -6,6 +6,13 @@ with code written independently of the analysis scripts, and exits 1 if any
 differs from the value the audit and the README quote.
 
     python docs/readme_claim_audit_checks.py
+
+Two kinds of line are printed. "ok" / "FAIL" compare a figure derived from
+result tables that existed when the audit was written; a FAIL means the audit
+or the data is wrong. "note" reports a count over the whole repository (how
+many data files are tracked, which of them carry a tier column) that has moved
+since the audit because files were added. A note does not fail the run: the
+audit's count is dated, and the note says the README's copy needs re-dating.
 """
 import csv
 import itertools
@@ -24,6 +31,11 @@ def check(label, got, want, tol=0.0):
     print(f"{'ok  ' if ok else 'FAIL'} {label}: {got}" + ("" if ok else f"  (audit says {want})"))
     if not ok:
         FAILED.append(label)
+
+
+def note(label, now, audited):
+    if now != audited:
+        print(f"note {label}: {now} now, {audited} when audited (main at 97d8302, 2026-12-10)")
 
 
 def true(row, key):
@@ -132,20 +144,37 @@ def sulfate():
     check("F10 largest tilt among them (deg)", round(max(tilts), 1), 15.4, 0.05)
 
 
+# The files that carried a tier-valued column when the audit was written (F8).
+AUDITED_TIER_COLUMNS = {
+    "CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv": "evidence_tier",
+    "CYP71F/results/orth_r03_hmm_loocv.tsv": "evidence_tier",
+    "CYP71F/results/orth_r03_hmm_seed_manifest.tsv": "evidence_tier",
+    "MECH/accession_register.tsv": "evidence",
+    "NEXT-I-III/reaction_assays.tsv": "evidence_tier",
+}
+AUDITED_DATA_FILES = 79
+
+
 def tiers():
     vocab = {"E1", "E2", "E2_in_vivo", "E2_partner", "M1", "M2", "H", "H_function", "U"}
     files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "*.tsv", "*.csv"], text=True).split()
     hits = set()
     for f in files:
         with open(ROOT / f, encoding="utf-8", errors="replace", newline="") as fh:
-            table = list(csv.reader(fh, delimiter="\t" if f.endswith(".tsv") else ","))
+            table = list(csv.reader(fh, delimiter="	" if f.endswith(".tsv") else ","))
         for i, name in enumerate(table[0] if table else []):
             values = [row[i].strip() for row in table[1:] if i < len(row) and row[i].strip()]
             if values and sum(v in vocab for v in values) / len(values) >= 0.8:
                 hits.add((f, name))
-    check("F8 tracked data files (.tsv + .csv)", len(files), 79)
-    check("F8 files with a tier-valued column", len({f for f, _ in hits}), 5)
-    check("F8 distinct names for that column", len({n for _, n in hits}), 2)
+    audited = {(f, n) for f, n in hits if f in AUDITED_TIER_COLUMNS}
+    check("F8 audited files that carry a tier-valued column", len({f for f, _ in audited}), 5)
+    check("F8 each under the column name the audit gives", audited, set(AUDITED_TIER_COLUMNS.items()))
+    check("F8 distinct names for that column", len({n for _, n in audited}), 2)
+    note("F8 tracked data files (.tsv + .csv)", len(files), AUDITED_DATA_FILES)
+    later = sorted({f for f, _ in hits} - set(AUDITED_TIER_COLUMNS))
+    note("F8 files with a tier-valued column", 5 + len(later), 5)
+    for f in later:
+        print(f"     added since the audit: {f}")
 
 
 def hmm_screen():
