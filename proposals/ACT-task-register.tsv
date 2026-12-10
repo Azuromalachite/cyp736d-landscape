@@ -6,7 +6,7 @@ ACT-R04	P0	R03	Pocket and SRS architecture inventory	proposed
 ACT-R05	P0	R03,R04	Benchmark and pose ensemble including alternatives	proposed
 ACT-R06	P0	R05	Atom-resolved contact atlas and robustness	proposed
 ACT-R07	P0	R05,R06	Competing reaction geometry audit	proposed
-ACT-R08	P1	R05,R07	Matched substrate comparison versus product data	proposed
+ACT-R08	P1	R05,R07	Matched substrate comparison versus product data; bounded two-IFS pilot, gated rice controls, ligand chemistry and literature integration (ACT roadmap execution package; Part B computational conformer pilot & Part C committed-assay curation completed, literature audits and Part A/D docking proposed)	partial
 ACT-R09	P1	R04	Channel bottleneck sensitivity	proposed
 ACT-R10	P1	R06	Comparative active site and contact conservation (consuming PROFILE-R01 and LANDSCAPE/B2-D outputs)	proposed
 ACT-R11	P1	R07,R10	Mutagenesis interpretation and discriminating hypotheses	proposed

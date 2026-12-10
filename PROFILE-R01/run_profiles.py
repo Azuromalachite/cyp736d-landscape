@@ -2,65 +2,21 @@
 """Reproducible fixed-profile and iterative searches on an explicit protein FASTA."""
 import argparse
 import csv
-import hashlib
 import json
-import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Keep direct checkout execution compatible without requiring installation.
+sys.path.insert(0, str(ROOT / "src"))
+from cyp_landscape.sequence import read_fasta, write_fasta, file_sha
+from cyp_landscape.registry import dedup
+
 ANCHOR = ROOT / "MIN-R02/bcifs_wyv92565.fasta"
 MIXED = ROOT / "MIN-R01/min_r01_curated_seeds.fasta"
 CONTROL_PREFIX = "CYP736A"
-
-def read_fasta(path):
-    records = []
-    name, parts = None, []
-    def save():
-        if name is None:
-            return
-        seq = "".join(parts).upper().rstrip("*")
-        if not seq or not re.fullmatch("[ACDEFGHIKLMNPQRSTVWYBXZJUO]+", seq):
-            raise ValueError(f"invalid ungapped protein sequence: {name}")
-        records.append((name, seq))
-    with path.open(encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line.startswith(">"):
-                save()
-                name = line[1:].split()[0]
-                parts = []
-            elif line:
-                if name is None:
-                    raise ValueError(f"sequence before header: {path}")
-                parts.append(line)
-    save()
-    if not records or len({r[0] for r in records}) != len(records):
-        raise ValueError(f"empty FASTA or duplicate IDs: {path}")
-    return records
-
-def dedup(records):
-    seen, aliases = {}, {}
-    for name, seq in records:
-        key = hashlib.sha256(seq.encode()).hexdigest()
-        if key not in seen:
-            seen[key] = (name, seq)
-            aliases[name] = []
-        aliases[seen[key][0]].append(name)
-    return list(seen.values()), aliases
-
-def write_fasta(path, records):
-    with path.open("w", encoding="utf-8", newline="\n") as f:
-        for name, seq in records:
-            f.write(f">{name}\n{seq}\n")
-
-def file_sha(path):
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 def default_controls():
     return [(name, seq) for name, seq in read_fasta(MIXED)

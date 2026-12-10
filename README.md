@@ -397,8 +397,12 @@ uv run ORTH-3WAY/scripts/run_colabfold_env_3way.py --base-dir . --out-dir ORTH-3
 uv run ORTH-3WAY/scripts/run_clustered_nr_3way.py --base-dir . --out-dir ORTH-3WAY/results --email <your-email>
 uv run ORTH-3WAY/scripts/verify_asparagales_landmarks.py --base-dir . --out-dir ORTH-3WAY/results
 
-# existing unit tests
+# unit tests: the shared package, then PROFILE-R01
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s PROFILE-R01/tests -v
+
+# replay the MIN-R02 alignments offline; must match the committed audit byte for byte
+python3 MIN-R02/analyze_cyp736_boundary.py --out-json /tmp/r.json && cmp /tmp/r.json MIN-R02/cyp736_boundary_audit.json
 
 # re-derive the audited README figures from the committed tables (stdlib only)
 python docs/readme_claim_audit_checks.py

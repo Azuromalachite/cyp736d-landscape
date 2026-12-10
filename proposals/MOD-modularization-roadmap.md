@@ -7,9 +7,10 @@ Date: `2026-12-10`. Baseline: `main` at `e0b0baee29304e942f70ccbec41786b767f5b02
 (`PROFILE-R01/tests`, 8 tests), and the 174-check committed-table audit script
 (`docs/readme_claim_audit_checks.py`).
 
-This document proposes the modularization architecture and migration gates; no
-computational refactor has been implemented yet. A complete function-level
-inventory remains `MOD-R01` (see [`MOD-task-register.tsv`](MOD-task-register.tsv)).
+This document owns the modularization architecture and migration gates. The first
+MS1 sequence/CI implementation slice is described in [MS1 foundation](../docs/ms1-foundation.md);
+full MS1 acceptance and function-level inventory remain open (see
+[`MOD-task-register.tsv`](MOD-task-register.tsv)).
 
 ---
 
