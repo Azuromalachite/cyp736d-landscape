@@ -1,6 +1,6 @@
 file	roadmap_bundles	roadmap_task_ids	artifact_status	description
 README.md	NEXT-A/D/E	RICE-R02..R04;SRS-R01..R02;CONV-R03;CONV-3D-R01..R03;STR-R03-FU04	completed	Pilot report, NEXT-E stop-go verdict, RICE-R03 crosswalk, and Boltz-2.1 co-folding comparison (all linked tasks partial)
-manifest.tsv	NEXT-A/D/E	all	completed	File-to-roadmap-task manifest for NEXT-E/
+manifest.tsv	NEXT-A/D/E/G	all	completed	File-to-roadmap-task manifest for NEXT-E/
 scripts/run_next_e_pilot.py	NEXT-D/E	SRS-R01..R02;CONV-R03;CONV-3D-R01..R03;RICE-R03	completed	PEP 723 CLI script for full-chain 3Di, 5YLW SRS1-6/Distal_10A, tetrahedral vCbeta/CA, blind 5OHXS/F6H, and AFDB-matched OLS
 scripts/screen_rice_cypome.py	NEXT-D	RICE-R02;RICE-R04	completed	PEP 723 CLI script aligning all 204 full-length rice UP000059680 CYPs via BLOSUM62 vs. BcIFS, GeCYP93C2, TaCYP71F53 + SRS6
 scripts/analyze_boltz21_rice_fu04.py	NEXT-D/E	RICE-R03;STR-R03-FU04	completed	PEP 723 CLI script for Boltz-2.1 CIP, Fe-Sg/Fe-oop/clashes, C2/C3-to-Fe geometry, polar contacts, and BcIFS HEM-only QC
@@ -17,3 +17,13 @@ results/boltz21_rice_vs_ifs_ternary.tsv	NEXT-D/E	RICE-R03	completed	Matched Bolt
 results/boltz21_rice_fu04_summary.json	NEXT-D/E	RICE-R03;STR-R03-FU04	completed	Machine-readable summary of 6 ternary poses and BcIFS HEM-only QC (sab_pred_ZtbiNQOijnUnZKIE4MIu; Fe-Sg=3.059 A)
 results/next_e_pilot_summary.json	NEXT-E	CONV-3D-R01..R03	completed	Complete pilot summary (3D-vs-MSA 97.5%, CYP71AZ5 QC, named apo/holo sensitivity, blind ranks, AFDB OLS, matched rice metrics)
 results/next_e_falsification_summary.png	NEXT-D/E	RICE-R03;CONV-3D-R03	completed	300-DPI data-driven 4-panel figure summarizing NEXT-E falsification, RICE-R03 L-V-T hypothesis, and Boltz-2.1 C2-vs-C3 poses
+scripts/run_functional_group_convergence_pilot.py	NEXT-E/G	SRS-R03;CONV-R07;CONV-R08	completed	PEP 723 CLI script for multi-frame hydroxyl audit, 8-panel aromatic/basic-ring geometry, and pyfamsa-MSA 4-landmark CYP736 MI/NMI pilot (linked tasks partial)
+results/functional_group_convergence_pilot.md	NEXT-E/G	SRS-R03;CONV-R07;CONV-R08	completed	Bounded existing-data pilot report: multi-frame S308/S456 audit, 8-panel aromatic/Arg geometry, 4-landmark CYP736 MI/NMI, and DOI verification (linked tasks partial)
+results/functional_group_archive_manifest.tsv	NEXT-E/G	SRS-R03;CONV-R07;CONV-R08	completed	SHA-256 provenance manifest for all 25 coordinate inputs, 2 committed CYP736 sequence inputs, and missing CYP93 panel note
+results/functional_group_hydroxyl_12A_atlas.tsv	NEXT-E/G	CONV-R07	completed	All SER/THR/TYR hydroxyl groups within 12 A of Fe (NA rank >12 A; plus key sites) with symmetry-collapsed propionates, altloc, heme, prox16, and rigid_ikl metrics across 21 chains/models
+results/functional_group_hydroxyl_dual_frame.tsv	NEXT-E/G	CONV-R07	completed	Pairwise heme, prox16, and rigid_ikl hydroxyl-oxygen displacements across 8E83 A/B, all 5x5 AF3 ensembles, and Boltz-2.1 models with evidence_tier and Fe-Sg
+results/functional_group_aromatic_8panel.tsv	NEXT-E	SRS-R03	completed	Ring-specific PHE/TYR/TRP(5+6)/HIS geometry (5/6/7 A sensitivity, angles, dual-frame offsets, canonical O polar notes) across all 8 Boltz-2.1 complexes (M2)
+results/functional_group_basic_ring_proximity_8panel.tsv	NEXT-E	SRS-R03	completed	ARG/LYS basic atoms within 6 A of ligand A/B-ring centroids with axial elevation, lateral offset, nearest ligand O, and cation-pi vs equatorial classification (M2)
+results/functional_group_f129_y212_dual_frame.tsv	NEXT-E	SRS-R03;CONV-R07	completed	Multi-frame centroid displacement between Bc_F129/F117 and Mt_Y212 across 8E83 A/B, 5x5 AF3 ensembles, and Boltz-2.1 with evidence_tier and Fe-Sg
+results/functional_group_cyp736_4site_combos.tsv	NEXT-G	CONV-R08	completed	pyfamsa-MSA EXXR+C464 verified raw and 90%-identity cluster-weighted T330-L391-I395-S456 counts across 221 CYP736 sequences (H)
+results/functional_group_cyp736_4site_mi.tsv	NEXT-G	CONV-R08	completed	Family-stratified CYP736 MI, NMI, Miller-Madow bias correction, and 1,000-shuffle permutation null for all 6 prespecified pairs among T330/L391/I395/S456 (H)
