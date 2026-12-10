@@ -51,7 +51,8 @@ longest `Fe–Sγ` chains in the atlas (`2.707–2.956 Å`) all lack an explicit
 
 ### Proximal sulfate moves the heme far less than `8E83` is displaced
 
-`8E83` has a sulfate hydrogen-bonded to the proximal Cys-loop in both chains, so
+`8E83` has a sulfate modeled at the proximal Cys-loop in both chains (well
+supported by density in chain A, weakly in chain B; see the next section), so
 the obvious alternative is that `SO4` causes the distortion. The atlas holds
 **11 enzymes crystallized both with and without proximal `SO4`**. Within each,
 taking the median with sulfate minus the median without:
@@ -80,15 +81,26 @@ enzymes**, so it is not a comparison of independent samples.
 
 ### The heme is where the density says it is
 
-Official wwPDB real-space density puts `8E83`'s heme at `RSCC 0.975 / 0.972`,
-`Cys449` at `0.969 / 0.931`, the proximal Cys-loop at mean `RSCC 0.947` with no
-chain A RSRZ outliers, and `A:SO4 601` at `0.980`. The entry is not uniformly
-clean — `11.16%` global RSRZ outliers, 12 unmodeled meander residues — but the
-atoms the argument depends on are resolved.
+Official wwPDB real-space density supports the heme in both chains and the
+proximal sulfate in one:
+
+| `RSCC` | chain A | chain B |
+|---|---|---|
+| heme | `0.975` | `0.972` |
+| `Cys449` | `0.969` | `0.931` |
+| proximal Cys-loop, mean of 11 residues | `0.947`, no RSRZ outlier | `0.922`, one (`Phe442`) |
+| proximal `SO4 601` | `0.980` | **`0.753`** |
+
+The entry is not uniformly clean: `11.16%` global RSRZ outliers, and 12 residues
+immediately upstream of the Cys-loop are unmodeled in chain A (10 in chain B).
+The atoms the argument depends on are resolved.
 
 That rules out a model-building error. It does not address whether the
 conformation is induced by crystallization: a well-ordered, crystal-specific
-conformation gives good density too.
+conformation gives good density too. The two chains have the same heme
+geometry (`41.6°` and `41.3°`) although the sulfate is well supported only in
+chain A; that is an observation about one crystal, not a test of the sulfate
+hypothesis.
 
 → [`STR-R01/wwpdb_density_summary.md`](STR-R01/wwpdb_density_summary.md) · tier `E1`
 
@@ -106,7 +118,9 @@ family/subfamily boundary of
 
 **A later live search of UniProtKB and NCBI found two public *Iris pallida*
 proteins at `92.61%` and `92.23%` identity to `BcIFS`**, conserving all `12/12`
-`BcIFS` active-site landmarks and the exact `T314`/`L375`/`I379` coordinates.
+`BcIFS` active-site landmarks. Among them are `BcIFS` `T330`/`L391`/`I395`
+(`T314`/`L375`/`I379` in *I. pallida* numbering), the three positions the
+published `IgCYP736D1` alignment sets against `GeCYP93C2` `S310`/`L371`/`K375`.
 
 The second result supersedes the first. `49.7%` describes that search, not the
 protein. **Why the first search missed the congeners is unresolved**: both
@@ -124,10 +138,14 @@ are `H`-tier: sequence homology with no individual enzymatic assay.
 ### `BcIFS` carries a rare pre-heme serine
 
 `WYV92565.1` (531 aa) has `SFGSGRRICIG` — `Ser456` where the heme-binding motif
-almost always has proline. Across the **236 motif-matching entries in a 250-entry
-UniProt `CYP736` set, 232 (98.3%) carry `Pro`**; the four exceptions are 2 Leu,
-1 Ser (*Picea glauca*) and 1 Ala (*Ziziphus jujuba*). Whether this matters
-catalytically is untested here.
+almost always has proline. Across the **236 motif-matching entries among the
+first 250 results of a UniProt `CYP736` text query, 232 (98.3%) carry `Pro`**; the four exceptions are 2 Leu,
+1 Ser (*Picea glauca*) and 1 Ala (*Ziziphus jujuba*). The query was capped at
+250 results, so this is a sample of annotated `CYP736` entries and not the
+family. It does not contain the two *I. pallida* homologs, and both of them
+carry the same serine (`S440`). So the serine is rare in that sample and shared
+by all three public `CYP736D`-like sequences.
+Whether it matters catalytically is untested here.
 
 → [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json) · tier `H`
 
@@ -162,7 +180,9 @@ enzymes lack. A regex screen of the **204 rice CYPs retained as full-length
 one hit, `A0A0N7KM29` / `OsF5HL`. MSA verification at the true K-helix `EXXR`
 showed that protein carries a **37-residue internal deletion removing `EXXR` and
 all of `SRS5`**; the regex had matched the upstream J-helix `ELKR`. RefSeq
-`XP_015642625.2` restores the segment as `L–R–T`.
+`XP_015642625.2` restores the segment as `L–R–T`, in a record RefSeq itself
+flags `LOW QUALITY PROTEIN` and whose restored segment ends in an undetermined
+residue.
 
 Corrected result: **`0/204` true `L–V–T` triads**, with `8/204` accessions across
 `7` loci carrying a genuine `EXXR+8 = L`. The original call is in `NEXT-E/`; the
@@ -173,9 +193,11 @@ correction is in `PHASE-V/`.
 
 ### AF3 models follow their canonical templates; none was shown `8E83`
 
-All **11 AlphaFold 3 Server jobs (55 models)** align closely to `5YLW` under the
-atlas core and diverge from `8E83` by `35.19°–45.73°` — including full-length
-`MtCYP93C20`, which is `99.80%` identical to `8E83` across the catalytic core.
+All **11 AlphaFold 3 Server jobs (55 models, 5 per job)** align closely to `5YLW`
+under the atlas core and diverge from `8E83`: the per-job median tilt against
+`8E83` is `35.19°–45.73°` (`35.00°–46.04°` over all 55 models). That includes
+full-length `MtCYP93C20`, identical to `8E83` at 487 of the 488 residues of the
+catalytic core (`99.80%`; the crystal construct also carries tags).
 **Every job retrieved `5YLW`, `6VBY` or `6B82` among its templates and none
 retrieved `8E83`.**
 
@@ -206,19 +228,22 @@ All four *Iris* accessions in that work are **unreleased on INSDC** — live `EN
   establishes that it is unlike every other deposited P450 under one measurement
   frame. "Unusual" is not "inactive" and not "specialized".
 - **Anything about reaction barriers.** No MD, no Compound I, no transition
-  states. Boltz-2.1 co-folding elongates `Fe–Sγ` in **7 of 7 models**
-  (`3.006–3.059 Å`, about `0.7 Å` above both AF3 and the PDB median), consistent
-  with the absence of an explicit `Fe–Sγ` covalent restraint. Treat it as a
-  modelling artefact of this panel, not a property of the enzymes, and never
-  start MD from those coordinates.
+  states. Boltz-2.1 co-folding elongates `Fe–Sγ` in **all 11 distinct models
+  across its two panels** (`3.006–3.059 Å`: `0.66–0.72 Å` above the PDB median
+  and `0.79–0.84 Å` above the AF3 median), consistent with the absence of an
+  explicit `Fe–Sγ` covalent restraint. Treat it as a modelling artefact of
+  these panels, not a property of the enzymes, and never start MD from those
+  coordinates.
 - **Whether a motif is functionally diagnostic.** `0/204` says the 204 retained
   rice sequences lack the triad. It does not say the triad causes aryl
   migration, and the 181 excluded sequences were not screened.
-- **What a small model-to-model difference means.** AF3 and AlphaFold DB
-  disagree with each other by `12.5–25.0%` on `Distal_10A` composition in the
-  paired controls. That is an observed range from one small panel, not a
-  calibrated noise floor; a difference of that size between two models should
-  not be read as a finding.
+- **What a small model-to-model difference means.** For the two sequences
+  modelled both ways, a heme-bound AF3 model and a heme-free AlphaFold DB model
+  of the same protein differ in `3Di` structural state at 2 and 4 of 16 distal
+  positions (`12.5%` and `25.0%`). That is two sequences, and the models differ
+  in ligand as well as method, so it is an observed range and not a calibrated
+  noise floor. A difference of that size between two models should not be read
+  as a finding.
 - **Whether sulfate contributes in `8E83` itself.** The bound above comes from
   other enzymes.
 - **The four unreleased *Iris* sequences.** Verified absent from INSDC, not
@@ -238,19 +263,23 @@ break without noticing.
 1. **The superposition frame is part of the number.** `STR-R01`, `STR-R02` and
    `STR-R03` measure tilt and Fe shift in the 16-residue `Cys-2 .. Cys+13` core
    onto `5YLW` chain A. `LANDSCAPE/D` uses two different frames and `NEXT-E` a
-   third. `STR-R02`'s `3.56 Å` and `LANDSCAPE/D`'s `11.30 Å` are **not** on the
-   same scale.
+   third. `STR-R02`'s `3.56 Å` (an Fe shift) and `LANDSCAPE/D`'s `11.30 Å` (a
+   Cys-loop RMSD in another frame) are different quantities and are **not** on
+   the same scale.
 2. **Alignment identities compare only under one whole alignment policy.**
    Backend, substitution matrix, gap penalties and identity denominator each
    differ somewhere in the repository: a hand-rolled stdlib aligner and
    Biopython's `PairwiseAligner`, both with BLOSUM62 at `−10/−0.5`; `−11/−1` in
    `MIN-R02`; and one script (`STR-R03/crosswalk_8e83.py`) that scores
    match/mismatch `2/−1` with no matrix. Aligned-column and aligned-residue
-   identity also differ by 3–5 points on the same pair.
+   identity also differ by `2.6–5.8` points on the same pair, and one pair
+   (`MtCYP93C20` vs `8E83`) is quoted at `99.80%`, `98.40%` and `99.1%` in three
+   directories under three denominators.
 3. **Distributional figures are per-enzyme, best-resolution chain.** The atlas
    percentiles come from one representative chain per UniProt accession, chosen
-   by resolution. Under a different representative rule the tails move
-   (`p95 Fe–Sγ` `2.511 → 2.525 Å`).
+   by resolution. Under four other representative rules the tails move: `p95
+   Fe–Sγ` `2.511–2.541 Å`, maximum tilt `19.0°–20.4°`. `8E83` stays above `p95`
+   on `Fe–Sγ` and at least `2.0×` the maximum tilt under all of them.
 4. **Evidence tier travels with the claim.** `E1` experimental structure or
    density · `E2` direct biochemical assay (`E2_in_vivo` whole-cell,
    `E2_partner` redox-partner-dependent) · `M2` computational model,
@@ -338,6 +367,7 @@ write into a top-level `results/`, which is not gitignored; do not commit it.
   3 of 282 selected entries lacked a canonical `HEM`–`CYS` pair and are logged
   in [`STR-R02/skipped_entries.json`](STR-R02/skipped_entries.json).
 - **Sequence data:** UniProtKB, NCBI and UniRef100 via ColabFold MMseqs2. The
+  `CYP736` motif scan uses the first 250 results of a capped UniProt query. The
   MMseqs2 export is capped at 300 hits by E-value and is saturated for `BcIFS`;
   identity counts from it are lower bounds.
 - **Reference panel:** **26 of 28** targets in
@@ -354,6 +384,7 @@ write into a top-level `results/`, which is not gitignored; do not commit it.
 
 Every quantitative claim above was re-derived from the committed data files and
 is logged, with its verdict and its bound, in
-[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). Nine claims in the
-previous version of this README were narrowed there; the audit says which and
-why, and lists the corrections made to its own first version.
+[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). A first pass
+narrowed nine claims of the previous README; a second pass over this version
+narrowed eight more and withdrew one. The audit says which and why, and lists
+the corrections made to its own first version.

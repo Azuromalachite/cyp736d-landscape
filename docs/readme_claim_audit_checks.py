@@ -16,6 +16,7 @@ audit's count is dated, and the note says the README's copy needs re-dating.
 """
 import csv
 import itertools
+import json
 import math
 import statistics as st
 import subprocess
@@ -177,6 +178,199 @@ def tiers():
         print(f"     added since the audit: {f}")
 
 
+def percentile(values, q):
+    """Linear interpolation between order statistics, as the atlas summary uses."""
+    v = sorted(values)
+    i = (len(v) - 1) * q / 100
+    lo = int(i)
+    hi = min(lo + 1, len(v) - 1)
+    return v[lo] + (v[hi] - v[lo]) * (i - lo)
+
+
+def read_tsv(path):
+    with open(ROOT / path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def read_json(path):
+    with open(ROOT / path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def atlas_distribution():
+    """C1, C2, F5, F6, C15, C16, C28: the background distribution and its sensitivity."""
+    with open(ROOT / "STR-R02/str_r02_heme_atlas.csv", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    check("C1 heme chains", len(rows), 511)
+    check("C1 PDB entries", len({r["pdb_id"] for r in rows}), 279)
+    check("C28 entries selected", len(read_json("STR-R02/selected_entries.json")), 282)
+    check("C28 entries skipped", len(read_json("STR-R02/skipped_entries.json")), 3)
+    check("C28 worst resolution kept (A)", max(float(r["res_A"]) for r in rows if r["res_A"]), 2.8, 1e-9)
+    bg = [r for r in rows if r["pdb_id"] != "8E83" and r["cyp_uniprot"]]
+    rep = dedup_by_uniprot(bg)
+    fs = [float(r["fe_sg_A"]) for r in rep if r["fe_sg_A"]]
+    tilt = [float(r["heme_tilt_vs_5ylw_deg"]) for r in rep if r["heme_tilt_vs_5ylw_deg"]]
+    shift = [float(r["fe_shift_vs_5ylw_A"]) for r in rep if r["fe_shift_vs_5ylw_A"]]
+    for q, want in ((5, 2.215), (25, 2.300), (50, 2.342), (75, 2.398), (95, 2.511), (99, 2.721)):
+        check(f"F5 background Fe-Sg p{q:02d} (A)", round(percentile(fs, q), 3), want, 0.0006)
+    for q, want in ((50, 6.8), (95, 13.8), (99, 18.6)):
+        check(f"F5 background tilt p{q} (deg)", round(percentile(tilt, q), 1), want, 0.051)
+    check("F5 eukaryote max tilt (deg)", round(max(float(r["heme_tilt_vs_5ylw_deg"]) for r in rep
+          if r["kingdom"] == "Eukaryote" and r["heme_tilt_vs_5ylw_deg"]), 1), 11.8, 0.051)
+    check("F6 background Fe shift p99 (A)", round(percentile(shift, 99), 2), 1.15, 0.0051)
+    target = {r["chain"]: r for r in rows if r["pdb_id"] == "8E83"}
+    check("C16 8E83 tilt / background max", round(float(target["A"]["heme_tilt_vs_5ylw_deg"]) / max(tilt), 2), 2.04, 0.006)
+    check("C16 8E83 Fe shift / background max", round(float(target["A"]["fe_shift_vs_5ylw_A"]) / max(shift), 2), 2.83, 0.006)
+
+    # F5: how far the tails move when another chain represents each enzyme.
+    rules = {
+        "first chain in file order": lambda i, r: (i,),
+        "last chain in file order": lambda i, r: (-i,),
+        "worst resolution": lambda i, r: (-(float(r["res_A"]) if r["res_A"] else 0.0), r["pdb_id"], r["chain"]),
+        "best R-free": lambda i, r: (float(r["r_free"]) if r["r_free"] else 9.0, r["pdb_id"], r["chain"]),
+    }
+    p95, t99, tmax = [percentile(fs, 95)], [percentile(tilt, 99)], [max(tilt)]
+    for key in rules.values():
+        best = {}
+        for i, r in enumerate(bg):
+            k = key(i, r)
+            if r["cyp_uniprot"] not in best or k < best[r["cyp_uniprot"]][0]:
+                best[r["cyp_uniprot"]] = (k, r)
+        alt = [r for _, r in best.values()]
+        p95.append(percentile([float(r["fe_sg_A"]) for r in alt if r["fe_sg_A"]], 95))
+        alt_tilt = [float(r["heme_tilt_vs_5ylw_deg"]) for r in alt if r["heme_tilt_vs_5ylw_deg"]]
+        t99.append(percentile(alt_tilt, 99))
+        tmax.append(max(alt_tilt))
+    check("F5 p95 Fe-Sg across five representative rules, low (A)", round(min(p95), 3), 2.511, 0.0006)
+    check("F5 p95 Fe-Sg across five representative rules, high (A)", round(max(p95), 3), 2.541, 0.0006)
+    check("F5 p99 tilt across five rules, low (deg)", round(min(t99), 1), 17.1, 0.051)
+    check("F5 p99 tilt across five rules, high (deg)", round(max(t99), 1), 18.6, 0.051)
+    check("F5 max tilt across five rules, low (deg)", round(min(tmax), 1), 19.0, 0.051)
+
+    longest = sorted((r for r in rows if r["fe_sg_A"]), key=lambda r: -float(r["fe_sg_A"]))[:7]
+    check("C15 seven longest Fe-Sg, shortest of them (A)", float(longest[-1]["fe_sg_A"]), 2.707, 0.0006)
+    check("C15 seven longest Fe-Sg, longest (A)", float(longest[0]["fe_sg_A"]), 2.956, 0.0006)
+    check("C15 of those, with a struct_conn Fe-SG link", sum(true(r, "fe_sg_struct_conn") for r in longest), 0)
+    check("C15 8E83 chains with the link", sum(true(r, "fe_sg_struct_conn") for r in target.values()), 2)
+
+
+def density():
+    """C17: wwPDB real-space fit, both chains."""
+    d = read_json("STR-R01/wwpdb_density_audit_8e83_vs_5ylw.json")["8E83"]
+    lig = {(x["chain"], x["resname"], str(x["resnum"])): float(x["rscc"]) for x in d["ligands"]}
+    check("C17 heme RSCC chain A", lig[("A", "HEM", "600")], 0.975, 1e-9)
+    check("C17 heme RSCC chain B", lig[("B", "HEM", "600")], 0.972, 1e-9)
+    check("C17 proximal SO4 601 RSCC chain A", lig[("A", "SO4", "601")], 0.980, 1e-9)
+    check("C17 proximal SO4 601 RSCC chain B", lig[("B", "SO4", "601")], 0.753, 1e-9)
+    loop = d["proximal_loop_summary"]
+    check("C17 Cys-loop mean RSCC chain A", float(loop["A"]["rscc_mean"]), 0.947, 1e-9)
+    check("C17 Cys-loop mean RSCC chain B", float(loop["B"]["rscc_mean"]), 0.922, 1e-9)
+    check("C17 Cys-loop RSRZ outliers chain A", len(loop["A"].get("rsrz_outliers_gt2", [])), 0)
+    check("C17 Cys-loop RSRZ outliers chain B", len(loop["B"].get("rsrz_outliers_gt2", [])), 1)
+    check("C17 global RSRZ outliers (%)", float(d["global_metrics"]["percent_RSRZ_outliers"]), 11.16, 1e-9)
+
+
+def sequence_claims():
+    """C18-C20, C27: pre-heme serine, landmark numbering, rice audit, identity metrics."""
+    j = read_json("MIN-R02/cyp736_boundary_audit.json")
+    counts = j["pre_heme_residue_counts"]
+    check("C18 UniProt CYP736 entries", j["uniprot_cyp736_total"], 250)
+    check("C18 with a matching heme motif", j["uniprot_cyp736_motif_matched"], 236)
+    check("C18 pre-heme residue counts", (counts["P"], counts["L"], counts["S"], counts["A"]), (232, 2, 1, 1))
+    check("C18 Pro share (%)", round(100 * counts["P"] / j["uniprot_cyp736_motif_matched"], 1), 98.3, 0.051)
+    sample = read_json("MIN-R01/uniprot_cyp736_250.json")["results"]
+    check("C18 entries in the stored set (the request cap)", len(sample), 250)
+    check("C18 I. pallida homologs in the stored set", sum(e["accession"] in ("A0AAX6DNM9", "A0AAX6DNI0") for e in sample), 0)
+    lm = {r["sequence_label"]: r for r in read_tsv("CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv")}
+    pallida = [r for k, r in lm.items() if k.startswith("Iridaceae_")]
+    check("C18 I. pallida homologs with Ser at the pre-heme position", sum(r["Bc_S456"].startswith("S") for r in pallida), 2)
+    check("C19 BcIFS T330/L391/I395 in I. pallida numbering", {(r["Bc_T330"], r["Bc_L391"], r["Bc_I395"]) for r in pallida},
+          {("T314", "L375", "I379")})
+    rice = read_tsv("PHASE-V/rice-lvt-audit.tsv")
+    genuine = [r for r in rice if r["msa_verified_triad"].startswith("L")]
+    check("C20 regex hits re-audited", len(rice), 9)
+    check("C20 accessions with a verified EXXR+8 = L", len(genuine), 8)
+    check("C20 loci among them", len({r["locus_id"] for r in genuine}), 7)
+    check("C20 verified L-V-T triads", sum(r["msa_verified_triad"] == "LVT" for r in rice), 0)
+    gaps = []
+    for f in ("LANDSCAPE/B2/seed_features_executed.tsv", "LANDSCAPE/B2/top_hits_features_executed.tsv"):
+        for r in read_tsv(f):
+            try:
+                col, aligned = float(r["identity_columns"]), float(r["identity_aligned"])
+            except ValueError:
+                continue
+            if col != aligned:
+                gaps.append(100 * (aligned - col))
+    check("C27 pairs reporting both identity metrics", len(gaps), 17)
+    check("C27 smallest gap between the metrics (points)", round(min(gaps), 1), 2.6, 0.051)
+    check("C27 largest gap (points)", round(max(gaps), 1), 5.8, 0.051)
+
+
+def model_claims():
+    """C21-C26: AF3 panel, Boltz-2.1 bond lengths, AF3 vs AlphaFold DB, tree support."""
+    with open(ROOT / "STR-R03/af3_heme_panel_metrics.csv", encoding="utf-8", newline="") as fh:
+        models = list(csv.DictReader(fh))
+    jobs = {}
+    for m in models:
+        jobs.setdefault(m["job"], []).append(m)
+    check("C21 AF3 models", len(models), 55)
+    check("C21 AF3 jobs", len(jobs), 11)
+    med = [st.median(float(m["str02_heme_tilt_8E83_deg"]) for m in v) for v in jobs.values()]
+    check("C21 per-job median tilt vs 8E83, low (deg)", round(min(med), 2), 35.19, 0.006)
+    check("C21 per-job median tilt vs 8E83, high (deg)", round(max(med), 2), 45.73, 0.006)
+    every = [float(m["str02_heme_tilt_8E83_deg"]) for m in models]
+    check("C21 all 55 models, low (deg)", round(min(every), 2), 35.00, 0.006)
+    check("C21 all 55 models, high (deg)", round(max(every), 2), 46.04, 0.006)
+    af3_fes = st.median(float(m["fe_s_A"]) for m in models)
+    check("C23 AF3 median Fe-S (A)", round(af3_fes, 3), 2.218, 0.0006)
+    check("C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)", round(100 * 487 / 488, 2), 99.80, 0.006)
+
+    next_e = read_json("NEXT-E/results/boltz21_rice_fu04_summary.json")
+    boltz = {}
+
+    def collect(o, label=""):
+        if isinstance(o, dict):
+            name = str(o.get("label") or o.get("system") or o.get("name") or label)
+            if "fe_sg_A" in o:
+                boltz[("NEXT-E", name, float(o["fe_sg_A"]))] = float(o["fe_sg_A"])
+            for k, v in o.items():
+                collect(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                collect(v, label)
+
+    collect(next_e)
+    n_next_e = len(boltz)
+    cofold = [float(x["fe_sg_A"]) for x in read_json("COFOLD/boltz21_8panel_summary.json")]
+    values = sorted(set(boltz.values()) | set(cofold))
+    check("C23 Boltz-2.1 models in the NEXT-E panel", n_next_e, 7)
+    check("C23 Boltz-2.1 models in the COFOLD panel", len(cofold), 8)
+    check("C23 COFOLD values also present in NEXT-E", len(set(cofold) & set(boltz.values())), 4)
+    check("C23 distinct Boltz-2.1 Fe-Sg values across both panels", len(values), 11)
+    check("C23 shortest Boltz-2.1 Fe-Sg (A)", values[0], 3.006, 1e-9)
+    check("C23 longest Boltz-2.1 Fe-Sg (A)", values[-1], 3.059, 1e-9)
+    check("C23 Boltz minus PDB median 2.342, low (A)", round(values[0] - 2.342, 2), 0.66, 0.006)
+    check("C23 Boltz minus AF3 median, high (A)", round(values[-1] - af3_fes, 2), 0.84, 0.006)
+
+    pilot = read_json("NEXT-E/results/next_e_pilot_summary.json")
+    same = [x for x in pilot["sensitivity_apo_holo_xtal"] if x["s1"].split("_")[0] == x["s2"].split("_")[0]
+            and x["s1"].endswith("_AF3") and x["s2"].endswith("_AFDB")]
+    n = pilot["distal_10a_5ylw_count"]
+    check("C24 sequences modelled by both AF3 and AlphaFold DB", len(same), 2)
+    check("C24 distal positions compared", n, 16)
+    check("C24 positions whose 3Di state differs", sorted(round((1 - x["Distal10_3Di"]) * n) for x in same), [2, 4])
+
+    clades = read_tsv("PHASE-V/rice_cyp84_placement_clades.tsv")
+    support = sorted(float(r["bootstrap_pct"]) for r in clades)
+    check("C25 lowest clade support (%)", support[0], 17.0, 1e-9)
+    check("C25 clades at or below 58% support", sum(v <= 58 for v in support), 8)
+    check("C29 HMM profiles tracked", len(subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-files", "*.hmm"], text=True).split()), 6)
+    check("C29 NEXT bundles", len(read_tsv("proposals/NEXT-bundle-register.tsv")), 10)
+    check("C29 NEXT tasks", len(read_tsv("proposals/NEXT-task-register.tsv")), 60)
+    check("C29 plant replacement screen entries", len(read_tsv("PHASE-V/plant_p450_replacement_screen.tsv")), 27)
+
+
 def hmm_screen():
     with open(ROOT / "CYP71F/results/orth_r03_hmm_benchmark_scores.tsv", encoding="utf-8", newline="") as fh:
         held = [r for r in csv.DictReader(fh, delimiter="\t") if r["in_training_set"] == "0"]
@@ -190,7 +384,11 @@ def hmm_screen():
 
 
 if __name__ == "__main__":
+    atlas_distribution()
     sulfate()
+    density()
+    sequence_claims()
+    model_claims()
     tiers()
     hmm_screen()
     print(f"\n{len(FAILED)} mismatch(es)" if FAILED else "\nall figures reproduce")
