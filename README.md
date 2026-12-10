@@ -132,10 +132,40 @@ identity-threshold count from that search a lower bound. **Do not quote `49.7%`
 as the identity of `BcIFS`'s closest relative.** The two *I. pallida* proteins
 are `H`-tier: sequence homology with no individual enzymatic assay.
 
-→ [`CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`](CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv),
-[`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md) · tiers `H`, `E1`
+A **three-way follow-up (`ORTH-3WAY/`)** parsed the complete ColabFold
+`mode=env` A3M archives (removing `MIN-R02`'s 300-hit export cap; `6,437–7,663`
+UniRef rows and `6,120–7,191` BFD/environmental rows at `E ≤ 1e-5` per query,
+reported separately because BFD incorporates UniProt accessions) and ran NCBI
+`clustered_nr` (`nr_cluster_seq`, top-500 90%-identity / 90%-length clusters)
+across all three `E2` aryl-migration anchors (`qcov` = query coverage):
 
-### `BcIFS` carries a rare pre-heme serine
+| `E2` anchor | ColabFold `mode=env` (`>60%` / `>50%`, `qcov ≥ 80%`) | NCBI `clustered_nr` (`>70%` / `>60%` / `>50%`, `qcov ≥ 80%`) | `clustered_nr` `>60%` span (`qcov ≥ 80%`) |
+|---|---|---|---|
+| `BcIFS` (`CYP736D`) | UniRef `0` / `1`; BFD/Env `0` / `0` | `2` / `2` / `3` (incl. self) | Iridaceae (2 species: *Iris domestica*, *Iris pallida*) |
+| `TaCYP71F53` (`CYP71F`) | UniRef `73` / `104`; BFD/Env `11` / `18` | `8` / `101` / `177` (incl. self) | Pooideae grasses (15 species, 16 NCBI organism strings) |
+| `GeCYP93C2` (`CYP93C`) | UniRef `23` / `41`; BFD/Env `2` / `4` | `36` / `36` / `67` | Papilionoideae legumes (27 species) |
+
+In `BcIFS`'s full ColabFold A3M output, the highest-identity hits (`qcov ≥ 80%`)
+are `52.0%` in UniRef (`A0A5P1EPE4`) and `45.1%` in BFD/Env (`K4BSI1`), with 0
+self-hits (whereas `TaCYP71F53` and `GeCYP93C2` include `99.8%` and `100.0%`
+hits). In `clustered_nr`, `BcIFS`'s 2 clusters `>60%` are the query itself
+(`WYV92565.1`) plus one *I. pallida* cluster (`KAJ6793393.1`); SHA-256
+verification confirms `KAJ6793393.1` is identical to `KAJ6813203.1` /
+`A0AAX6DNM9`, leaving two distinct public *I. pallida* `CYP736D` sequences
+across three GenBank records. For `TaCYP71F53`, 8 clusters `>70%` span 3
+Triticeae species (4 NCBI organism strings, counting *Hordeum vulgare* and
+*H. vulgare subsp. vulgare* once). All three `clustered_nr` searches hit the
+500-cluster cap (`420.6–431.4` bits, `E ≤ 1.12e-138`), making `>50%` and `>40%`
+counts lower bounds for shorter hits, and representative-only cluster labels
+understate member species (for `GeCYP93C2`, *Glycyrrhiza echinata* itself is
+clustered under *Caragana arborescens*). Cross-clade count differences also
+reflect sequencing depth in Iridaceae vs. grasses and legumes.
+
+→ [`CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`](CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv),
+[`ORTH-3WAY/README.md`](ORTH-3WAY/README.md),
+[`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md) · tiers `H`, `E2`
+
+### `BcIFS` carries a rare pre-heme serine — also present in *Asparagus* (Asparagales)
 
 `WYV92565.1` (531 aa) has `SFGSGRRICIG` — `Ser456` where the heme-binding motif
 almost always has proline. Across the **236 motif-matching entries among the
@@ -145,9 +175,24 @@ first 250 results of a UniProt `CYP736` text query, 232 (98.3%) carry `Pro`**; t
 family. It does not contain the two *I. pallida* homologs, and both of them
 carry the same serine (`S440`). So the serine is rare in that sample and shared
 by all three public `CYP736D`-like sequences.
-Whether it matters catalytically is untested here.
 
-→ [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json) · tier `H`
+In `ORTH-3WAY/`, full parsing of ColabFold's UniRef A3M (`A0A5P1EPE4`) and live
+NCBI `clustered_nr` (`ONK66679.1`, `qcov = 83.62%`) both return the same
+**471-aa *Asparagus officinalis* protein** (`sha256_12 = 46bda5a1c1cc`; `54.55%`
+aligned-residue identity over 440 residue pairs to `BcIFS`, Biopython global
+`BLOSUM62`, open `−10` / extend `−0.5`), alongside a second *A. officinalis*
+protein, `XP_020270790.1` (428 aa, `52.10%` over 428 residue pairs; `qcov =
+75.89%` in `clustered_nr`, outside the `qcov ≥ 80%` curve count of 3). Both
+sequences (family Asparagaceae, same monocot order Asparagales as Iridaceae)
+carry `SFGSGRRMCAG` (`S368`/`S361`) and canonical K-helix `ETLR`, matching 6/12
+`BcIFS` landmarks — five of which (`D322`, `D329`, `T330`, `C464`, `T507`) are
+broadly conserved P450 residues (`GeCYP93C2` itself matches 7/12) — while
+lacking `BcIFS`'s `SRS2`/`SRS5` residues (`L222`, `L391–V394–I395`). Whether
+pre-heme `Ser` arose once in Asparagales or independently, and whether it
+affects catalysis, are untested here.
+
+→ [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json),
+[`ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv`](ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv) · tier `H`
 
 ### A six-profile HMM screen flags the two *Iris* congeners and nothing else in its benchmark
 
@@ -308,6 +353,7 @@ NEXT-E/       blind 3Di/SRS falsification pilot; rice CYPome screen; Boltz-2.1
 MECH/         Akashi 2026 IgCYP736D1 curation; live INSDC accession audit
 CYP71F/       TaCYP71F53 verification, grass/Iridaceae screens, NJ tree, 6 HMMs
 PHASE-V/      wwPDB density gate, 27-entry plant screen, rice CYP84A placement
+ORTH-3WAY/    three-way full-A3M ColabFold (mode=env) and NCBI clustered_nr audit
 ACT/          active-site architecture proposal; naringenin atom map
 ACT-BENCH/    heme-aware docking/co-folding benchmark; R01 coordinate pre-audit
 proposals/    NEXT roadmap: 10 bundles, 60 tasks, with a crosswalk to the above
@@ -347,6 +393,9 @@ uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
 uv run MECH/calculate_rates.py && uv run MECH/fetch_accessions.py --out results/mech-accessions
 uv run CYP71F/scripts/build_package_viii_all.py --base-dir .
 uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
+uv run ORTH-3WAY/scripts/run_colabfold_env_3way.py --base-dir . --out-dir ORTH-3WAY/results
+uv run ORTH-3WAY/scripts/run_clustered_nr_3way.py --base-dir . --out-dir ORTH-3WAY/results --email <your-email>
+uv run ORTH-3WAY/scripts/verify_asparagales_landmarks.py --base-dir . --out-dir ORTH-3WAY/results
 
 # the only tests
 python3 -m unittest discover -s PROFILE-R01/tests -v
@@ -366,10 +415,14 @@ write into a top-level `results/`, which is not gitignored; do not commit it.
   the audit scripts; entry selection is `PF00067`/`IPR001128`, `≤ 2.8 Å`.
   3 of 282 selected entries lacked a canonical `HEM`–`CYS` pair and are logged
   in [`STR-R02/skipped_entries.json`](STR-R02/skipped_entries.json).
-- **Sequence data:** UniProtKB, NCBI and UniRef100 via ColabFold MMseqs2. The
-  `CYP736` motif scan uses the first 250 results of a capped UniProt query. The
-  MMseqs2 export is capped at 300 hits by E-value and is saturated for `BcIFS`;
-  identity counts from it are lower bounds.
+- **Sequence data:** UniProtKB, NCBI (`clustered_nr` / `nr_cluster_seq`, capped
+  at 500 clusters, `E ≤ 1e-5` in `ORTH-3WAY/`), and UniRef/BFD-environmental
+  databases via ColabFold MMseqs2. The `CYP736` motif scan uses the first 250
+  results of a capped UniProt query. The earlier `MIN-R02` MMseqs2 export is
+  capped at 300 hits by E-value and saturated for `BcIFS`; `ORTH-3WAY/` parses
+  the complete `mode=env` A3M archives (`uniref.a3m` and
+  `bfd.mgnify30.metaeuk30.smag30.a3m`, reported separately because BFD contains
+  UniProt accessions).
 - **Reference panel:** **26 of 28** targets in
   [`PHASE-V/reference-targets.tsv`](PHASE-V/reference-targets.tsv) were verified
   live against UniProt/NCBI, including one accepted NCBI synonym. The remaining
@@ -386,5 +439,6 @@ Every quantitative claim above was re-derived from the committed data files and
 is logged, with its verdict and its bound, in
 [`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). A first pass
 narrowed nine claims of the previous README; a second pass over this version
-narrowed eight more and withdrew one. The audit says which and why, and lists
-the corrections made to its own first version.
+narrowed eight more and withdrew one; a third pass audited the `ORTH-3WAY`
+additions (`C30–C33`, `F22–F25`). The audit says which and why, and lists the
+corrections made to its own first version.

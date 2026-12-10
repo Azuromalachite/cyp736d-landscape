@@ -383,6 +383,91 @@ def hmm_screen():
     check("C8 held-out sequences with no margin (a profile did not hit)", sum(r["D_minus_nonD_bits"] in ("", "NA") for r in held), 12)
 
 
+def orth_3way():
+    """C30-C33, F22-F25: three-way ColabFold mode=env, NCBI clustered_nr, and Asparagales landmarks."""
+    cf_curves = read_tsv("ORTH-3WAY/results/three_way_colabfold_env_curves.tsv")
+    cf_sum = read_json("ORTH-3WAY/results/three_way_colabfold_env_summary.json")
+
+    def cf_row(q, db, comp):
+        return next(r for r in cf_curves if r["query"] == q and r["database"] == db and r["comparator"] == comp)
+
+    for q, u_tot, e_tot, u60, u50, e60, e50 in (
+        ("BcIFS_WYV92565", 6908, 6120, 0, 1, 0, 0),
+        ("TaCYP71F53_ON108661", 7663, 6636, 73, 104, 11, 18),
+        ("GeCYP93C2_Q9SXS3", 6437, 7191, 23, 41, 2, 4),
+    ):
+        u_db = "ColabFold_UniRef_uncapped"
+        e_db = "ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped"
+        check(f"C30 {q} ColabFold UniRef total E<=1e-5", int(cf_row(q, u_db, "no_id_filter")["hits_all_cov"]), u_tot)
+        check(f"C30 {q} ColabFold BFD/Env total E<=1e-5", int(cf_row(q, e_db, "no_id_filter")["hits_all_cov"]), e_tot)
+        check(f"C30 {q} ColabFold UniRef >60% qcov>=80", int(cf_row(q, u_db, "gt_60pct")["hits_qcov_ge80"]), u60)
+        check(f"C30 {q} ColabFold UniRef >50% qcov>=80", int(cf_row(q, u_db, "gt_50pct")["hits_qcov_ge80"]), u50)
+        check(f"C30 {q} ColabFold BFD/Env >60% qcov>=80", int(cf_row(q, e_db, "gt_60pct")["hits_qcov_ge80"]), e60)
+        check(f"C30 {q} ColabFold BFD/Env >50% qcov>=80", int(cf_row(q, e_db, "gt_50pct")["hits_qcov_ge80"]), e50)
+
+    bc_cf = cf_sum["queries"]["BcIFS_WYV92565"]
+    check("C30 BcIFS ColabFold UniRef max ID (%)", float(bc_cf["max_id_uniref_qcov50"]), 52.0, 1e-9)
+    check("C30 BcIFS ColabFold BFD/Env max ID (%)", float(bc_cf["max_id_env_qcov50"]), 45.1, 1e-9)
+    ta_u_ids = {h["target_id"].removeprefix("UniRef100_") for h in cf_sum["queries"]["TaCYP71F53_ON108661"]["top10_uniref_by_id"]}
+    ta_e_ids = {h["target_id"].removeprefix("UniRef100_") for h in cf_sum["queries"]["TaCYP71F53_ON108661"]["top10_env_by_id"]}
+    check("F22 M8A217 duplicated across TaCYP71F53 UniRef and BFD/Env", "M8A217" in (ta_u_ids & ta_e_ids), True)
+    ge_u_ids = {h["target_id"].removeprefix("UniRef100_") for h in cf_sum["queries"]["GeCYP93C2_Q9SXS3"]["top10_uniref_by_id"]}
+    ge_e_ids = {h["target_id"].removeprefix("UniRef100_") for h in cf_sum["queries"]["GeCYP93C2_Q9SXS3"]["top10_env_by_id"]}
+    check("F22 Q3HNP6 duplicated across GeCYP93C2 UniRef and BFD/Env", "Q3HNP6" in (ge_u_ids & ge_e_ids), True)
+
+    for q, w70, w60, w50, org60, sp60, bits500 in (
+        ("BcIFS_WYV92565", 2, 2, 3, 2, 2, 420.6),
+        ("TaCYP71F53_ON108661", 8, 101, 177, 16, 15, 422.9),
+        ("GeCYP93C2_Q9SXS3", 36, 36, 67, 27, 27, 431.4),
+    ):
+        hits = read_tsv(f"ORTH-3WAY/results/clustered_nr_hits_{q}.tsv")
+        check(f"C31 {q} clustered_nr returned hits (cap)", len(hits), 500)
+        q80 = [h for h in hits if float(h["query_cov_pct"]) >= 80.0]
+        check(f"C31 {q} clustered_nr >70% qcov>=80", sum(float(h["pct_identity"]) > 70.0 for h in q80), w70)
+        h60 = [h for h in q80 if float(h["pct_identity"]) > 60.0]
+        check(f"C31 {q} clustered_nr >60% qcov>=80", len(h60), w60)
+        check(f"C31 {q} clustered_nr >50% qcov>=80", sum(float(h["pct_identity"]) > 50.0 for h in q80), w50)
+        orgs = {h["organism"] for h in h60}
+        species = {" ".join(o.split()[:2]) for o in orgs}
+        check(f"C31 {q} clustered_nr >60% organism strings", len(orgs), org60)
+        check(f"C31 {q} clustered_nr >60% distinct species", len(species), sp60)
+        check(f"F24 {q} clustered_nr rank-500 bit score", float(hits[-1]["bit_score"]), bits500, 0.05)
+        if q == "TaCYP71F53_ON108661":
+            orgs70 = {h["organism"] for h in q80 if float(h["pct_identity"]) > 70.0}
+            sp70 = {" ".join(o.split()[:2]) for o in orgs70}
+            check("F23 TaCYP71F53 >70% organism strings", len(orgs70), 4)
+            check("F23 TaCYP71F53 >70% distinct species", len(sp70), 3)
+        elif q == "GeCYP93C2_Q9SXS3":
+            check("F23 Astragalus present in GeCYP93C2 >60% qcov>=80", any("Astragalus" in o for o in orgs), False)
+            check("F24 GeCYP93C2 top hit organism (Caragana arborescens)", hits[0]["organism"], "Caragana arborescens")
+        elif q == "BcIFS_WYV92565":
+            xp = [(i, h) for i, h in enumerate(hits, 1) if h["accession"] == "XP_020270790"]
+            check("F24 BcIFS XP_020270790 rank in clustered_nr", xp[0][0], 337)
+            check("F24 BcIFS XP_020270790 bit score", float(xp[0][1]["bit_score"]), 426.8, 0.05)
+            check("C33 BcIFS XP_020270790 qcov (%)", float(xp[0][1]["query_cov_pct"]), 75.89, 0.006)
+            onk = next(h for h in hits if h["accession"] == "ONK66679")
+            check("C33 BcIFS ONK66679 qcov (%)", float(onk["query_cov_pct"]), 83.62, 0.006)
+
+    lm = {r["accession"]: r for r in read_tsv("ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv")}
+    check("C32 KAJ6793393.1 SHA-256 matches KAJ6813203.1",
+          lm["KAJ6793393.1"]["sha256_12"] == lm["KAJ6813203.1"]["sha256_12"] == "e50d8d3d7739", True)
+    check("C32 KAJ6793393.1 aligned-residue BLOSUM62 identity (%)", float(lm["KAJ6793393.1"]["blosum62_id_BcIFS_pct"]), 92.61, 0.006)
+    check("C32 KAJ6793393.1 landmarks conserved", int(lm["KAJ6793393.1"]["landmarks_conserved_of_12"]), 12)
+    check("C33 ONK66679.1 SHA-256 matches A0A5P1EPE4",
+          lm["ONK66679.1"]["sha256_12"] == lm["A0A5P1EPE4"]["sha256_12"] == "46bda5a1c1cc", True)
+    check("C33 ONK66679.1 length (aa)", int(lm["ONK66679.1"]["length"]), 471)
+    check("C33 ONK66679.1 aligned-residue BLOSUM62 identity (%)", float(lm["ONK66679.1"]["blosum62_id_BcIFS_pct"]), 54.55, 0.006)
+    check("C33 ONK66679.1 aligned residue pairs", int(lm["ONK66679.1"]["aligned_cols"]), 440)
+    check("C33 XP_020270790.1 length (aa)", int(lm["XP_020270790.1"]["length"]), 428)
+    check("C33 XP_020270790.1 aligned-residue BLOSUM62 identity (%)", float(lm["XP_020270790.1"]["blosum62_id_BcIFS_pct"]), 52.10, 0.006)
+    check("C33 XP_020270790.1 aligned residue pairs", int(lm["XP_020270790.1"]["aligned_cols"]), 428)
+    check("C33 both Asparagus proteins conserve 6/12 landmarks with pre-heme Ser",
+          (int(lm["ONK66679.1"]["landmarks_conserved_of_12"]), int(lm["XP_020270790.1"]["landmarks_conserved_of_12"]),
+           lm["ONK66679.1"]["Bc_S456"], lm["XP_020270790.1"]["Bc_S456"]),
+          (6, 6, "S368", "S361"))
+    check("F25 GeCYP93C2 baseline landmarks conserved (7/12)", int(lm["Q9SXS3"]["landmarks_conserved_of_12"]), 7)
+
+
 if __name__ == "__main__":
     atlas_distribution()
     sulfate()
@@ -391,5 +476,6 @@ if __name__ == "__main__":
     model_claims()
     tiers()
     hmm_screen()
+    orth_3way()
     print(f"\n{len(FAILED)} mismatch(es)" if FAILED else "\nall figures reproduce")
     sys.exit(1 if FAILED else 0)

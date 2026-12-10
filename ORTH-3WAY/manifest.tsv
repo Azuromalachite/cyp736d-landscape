@@ -1,0 +1,14 @@
+file	task	file_status	deliverable_status	description
+ORTH-3WAY/README.md	ORTH-3WAY	present	completed	Three-way full-A3M ColabFold (mode=env) and live NCBI clustered_nr summary, Asparagus pre-heme Ser analysis, glossary, and reproduction guide
+ORTH-3WAY/manifest.tsv	ORTH-3WAY	present	completed	Complete 1-to-1 file inventory for ORTH-3WAY/
+ORTH-3WAY/scripts/run_colabfold_env_3way.py	ORTH-3WAY	present	completed	PEP 723 script running ColabFold MMseqs2 mode=env (UniRef and BFD/MGnify30/MetaEuk30/SMAG30) and full A3M discovery curves
+ORTH-3WAY/scripts/run_clustered_nr_3way.py	ORTH-3WAY	present	completed	PEP 723 script running sequential live NCBI QBLAST clustered_nr (nr_cluster_seq) discovery curves for BcIFS, TaCYP71F53, and GeCYP93C2
+ORTH-3WAY/scripts/verify_asparagales_landmarks.py	ORTH-3WAY	present	completed	PEP 723 script verifying 12 BcIFS landmarks and SHA-256 alias identities across Iridaceae, Asparagus officinalis, and GeCYP93C2 baseline
+ORTH-3WAY/results/three_way_colabfold_env_curves.tsv	ORTH-3WAY	present	completed	Full-A3M ColabFold mode=env threshold curves (>90/70/60/55/50/40/30%/none; UniRef, Env, raw Combined sum) for all 3 convergent anchors
+ORTH-3WAY/results/three_way_colabfold_env_summary.json	ORTH-3WAY	present	completed	Summary counts, archive members, and top-10 UniRef/Env hits per anchor from ColabFold mode=env
+ORTH-3WAY/results/three_way_clustered_nr_curves.tsv	ORTH-3WAY	present	completed	Live 2026 NCBI clustered_nr (top-500 90%-clusters) threshold curves and unique organism-string counts for BcIFS, TaCYP71F53, and GeCYP93C2
+ORTH-3WAY/results/three_way_clustered_nr_summary.json	ORTH-3WAY	present	completed	Live 2026 NCBI clustered_nr summary metadata (cached re-parse: rid=CACHED), >60% organism lists, and top-10 hits per anchor
+ORTH-3WAY/results/clustered_nr_hits_BcIFS_WYV92565.tsv	ORTH-3WAY	present	completed	Top-500 live NCBI clustered_nr hits for BcIFS (WYV92565.1)
+ORTH-3WAY/results/clustered_nr_hits_TaCYP71F53_ON108661.tsv	ORTH-3WAY	present	completed	Top-500 live NCBI clustered_nr hits for TaCYP71F53 (UPL51477.1 / ON108661.1)
+ORTH-3WAY/results/clustered_nr_hits_GeCYP93C2_Q9SXS3.tsv	ORTH-3WAY	present	completed	Top-500 live NCBI clustered_nr hits for GeCYP93C2 (Q9SXS3)
+ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv	ORTH-3WAY	present	completed	Programmatic 12-landmark and SHA-256 crosswalk confirming KAJ6793393.1 == KAJ6813203.1 and Asparagus officinalis ONK66679.1/XP_020270790.1 pre-heme Ser (with GeCYP93C2 baseline)

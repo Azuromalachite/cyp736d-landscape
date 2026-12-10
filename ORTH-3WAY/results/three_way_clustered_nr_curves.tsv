@@ -1,0 +1,25 @@
+query	database	query_date_utc	evalue_cutoff	hitlist_cap	hitlist_capped	comparator	hits_all_cov	hits_qcov_ge50	hits_qcov_ge80	unique_orgs_qcov80	max_identity_in_bin	top5_orgs_qcov80
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_90pct	1	1	1	1	100.00	Iris domestica
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_70pct	2	2	2	2	100.00	Iris domestica; Iris pallida
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_60pct	2	2	2	2	100.00	Iris domestica; Iris pallida
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_55pct	2	2	2	2	100.00	Iris domestica; Iris pallida
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_50pct	4	4	3	3	100.00	Asparagus officinalis; Iris domestica; Iris pallida
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_40pct	500	500	499	238	100.00	Abeliophyllum distichum; Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer saccharum
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_30pct	500	500	499	238	100.00	Abeliophyllum distichum; Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer saccharum
+BcIFS_WYV92565	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	no_id_filter	500	500	499	238	100.00	Abeliophyllum distichum; Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer saccharum
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_90pct	1	1	1	1	100.00	Triticum aestivum
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_70pct	13	13	8	4	100.00	Hordeum vulgare; Hordeum vulgare subsp. vulgare; Triticum aestivum; Triticum urartu
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_60pct	129	129	101	16	100.00	Aegilops geniculata; Aegilops tauschii subsp. strangulata; Alopecurus aequalis; Brachypodium distachyon; Festuca glaucescens
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_55pct	178	178	146	31	100.00	Aegilops geniculata; Aegilops tauschii subsp. strangulata; Alopecurus aequalis; Andropogon gerardi; Brachypodium distachyon
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_50pct	210	210	177	35	100.00	Aegilops geniculata; Aegilops tauschii subsp. strangulata; Alopecurus aequalis; Andropogon gerardi; Bambusa tulda
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_40pct	500	500	467	109	100.00	Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer yangbiense; Aegilops geniculata
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_30pct	500	500	467	109	100.00	Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer yangbiense; Aegilops geniculata
+TaCYP71F53_ON108661	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	no_id_filter	500	500	467	109	100.00	Abrus precatorius; Acacia crassicarpa; Acacia pycnantha; Acer yangbiense; Aegilops geniculata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_90pct	2	2	1	1	91.53	Caragana arborescens
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_70pct	48	48	36	27	91.53	Amorpha fruticosa; Arachis duranensis; Arachis hypogaea; Cajanus cajan; Canavalia gladiata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_60pct	48	48	36	27	91.53	Amorpha fruticosa; Arachis duranensis; Arachis hypogaea; Cajanus cajan; Canavalia gladiata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_55pct	53	53	40	28	91.53	Amorpha fruticosa; Arachis duranensis; Arachis hypogaea; Cajanus cajan; Canavalia gladiata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_50pct	81	81	67	47	91.53	Abrus precatorius; Alnus glutinosa; Amorpha fruticosa; Arachis duranensis; Arachis hypogaea
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_40pct	500	500	486	260	91.53	Abrus precatorius; Acacia crassicarpa; Actinidia eriantha; Agalinis fasciculata; Akebia trifoliata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	gt_30pct	500	500	486	260	91.53	Abrus precatorius; Acacia crassicarpa; Actinidia eriantha; Agalinis fasciculata; Akebia trifoliata
+GeCYP93C2_Q9SXS3	NCBI_nr_cluster_seq	2026-12-09	1e-5	500	1	no_id_filter	500	500	486	260	91.53	Abrus precatorius; Acacia crassicarpa; Actinidia eriantha; Agalinis fasciculata; Akebia trifoliata
