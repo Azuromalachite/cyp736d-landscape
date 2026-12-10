@@ -27,7 +27,7 @@ CONV-R03	NEXT-E	P0	Structural residue correspondence and substrate recognition s
 CONV-3D-R01	NEXT-E	P0	Extract full-chain 3Di from available structures	partial
 CONV-3D-R02	NEXT-E	P0	Parallel AA and 3Di alignments on fixed correspondence	partial
 CONV-3D-R03	NEXT-E	P0	Global, SRS-specific, proximal and distal similarity	partial
-SRS-R03	NEXT-E	P0	Inter-SRS contact network representations	proposed
+SRS-R03	NEXT-E	P0	Inter-SRS contact network representations; aromatic ring-specific geometry audit linked to ACT-R06/R08	proposed
 SRS-R04	NEXT-E	P0	Reproduce CYP79 substrate-specificity comparison	proposed
 CONV-3D-R06	NEXT-E	P1	Compare 3Di, 3Dn and explicit geometry/binding-site vector baselines	proposed
 ALG-R01	NEXT-F	P0	Curate algal isoflavonoid detections and culture evidence	partial
@@ -42,8 +42,8 @@ CONV-R05	NEXT-G	P0	Identify independent recurrent substitutions	proposed
 CONV-R06	NEXT-G	P0	Phylogenetically controlled null models	proposed
 CONV-3D-R04	NEXT-G	P0	Evolutionary-distance-conditioned local structural nulls [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
 CONV-3D-R05	NEXT-G	P0	Excess structural similarity among independent origins [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
-CONV-R07	NEXT-G	P1	Physicochemical and spatial convergence	proposed
-CONV-R08	NEXT-G	P1	Combinatorial residue signatures	proposed
+CONV-R07	NEXT-G	P1	Physicochemical and spatial convergence; S308/S456 and alternative hydroxyl/polar/aromatic feature correspondence (bounded pilot in NEXT roadmap)	proposed
+CONV-R08	NEXT-G	P1	Combinatorial residue signatures; four-landmark state counts, experimental epistasis crosswalk and gated phylogenetic coupling tests	proposed
 CONV-3D-R07	NEXT-G	P1	Ancestral structural state reconstruction with uncertainty [post-NEXT-E: prioritize Distal_10A AA/volume over standalone exact 3Di]	proposed
 DYN-R01	NEXT-H	P0	Validate BioEmu2 HEM/ligand ensembles and feasibility	proposed
 DYN-R02	NEXT-H	P0	Benchmark channel accessibility against P450cam literature	proposed
