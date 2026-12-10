@@ -50,3 +50,47 @@ All pairwise identities below were recomputed with Needleman–Wunsch affine-gap
 
 - `ncbi_asparagales_cyp736.json` (`0` hits) and `ncbi_monocot_cyp736.json` (`60` hits, mostly `CYP81E` and non-P450 isoflavone enzymes) document **annotation-based NCBI text queries**, confirming that monocot `CYP736` genes are largely unannotated by gene name in NCBI Protein. They are **not** substitutes for sequence-similarity mining.
 - **Next Phase II steps:** (1) run taxonomy-restricted NCBI `BLASTP` (`nr`, `Liliopsida [txid4447]` / `Asparagales [txid73496]`) and `TBLASTN` against Iridaceae/Asparagales `TSA`/`WGS` assemblies using `WYV92565.1`; (2) build a rooted maximum-likelihood phylogeny (`MAFFT` + `IQ-TREE`) with `CYP93C` and `CYP71` outgroups to define the exact evolutionary origin of `CYP736D`.
+
+## 6. Proposed Phase II extension — taxonomy-guided nucleotide discovery
+
+**Status: proposed, not executed.** Extend the Phase II search in Section 5 rather than establish a parallel discovery pipeline. ORTH-3WAY supersedes the earlier protein-only identity ceiling: two distinct *Iris pallida* proteins exceed 92% aligned-residue identity to BcIFS. The Asparagus candidates retain pre-heme Ser but not the full landmark set. See [ORTH-3WAY](../ORTH-3WAY/README.md) for the reconciled result and search limitations.
+
+**Question:** Does the sparse CYP736D protein neighbourhood reflect biological restriction, missing genomic sampling, or absent protein annotation? Can nucleotide resources reveal intermediate motif architectures? Do not treat an intermediate pattern as an ancestor or an IFS assay.
+
+### Search scope and budget
+
+| Stage | NCBI taxon (include descendants) | TaxID | Priority |
+|---|---|---:|---|
+| 1 | Iris | 26378 | P0 |
+| 2 | Iridaceae (expand beyond Iris) | 26339 | P0 |
+| 3 | Asparagaceae | 40552 | P0 |
+| 4 | Asparagales (remaining families) | 73496 | P1 |
+| 5 | Liliopsida | 4447 | P2, review before launch |
+
+TaxIDs are from the [NCBI Taxonomy browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi); resolve names/descendants at execution. Avoid double counting overlapping searches. Query WGS and TSA separately, verifying the actual database identifier and supported organism filter in [NCBI TBLASTN](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROGRAM=tblastn). Search taxon-filtered nucleotide databases or explicit project/assembly subsets if the desired endpoint cannot express the filter. Do not silently substitute a database or assume taxonomic restriction guarantees runtime.
+
+MacNeill et al. (2026), [38 Iridaceae genomes](https://doi.org/10.56179/001c.162758), focused on Tigridia and relatives, report short-read assemblies and sequence deposits, not a nuclear protein annotation workflow. Inventory their Table 1 accessions and current assembly/annotation availability before using them; absence from nr is not established for every project. Include annotated Iris assemblies as positive recovery controls, and investigate the MacNeill projects as an explicit subset if WGS coverage is uncertain.
+
+Use the existing seed/alias records and verify sequence bytes/accession versions (do not add another registry): BcIFS WYV92565.1, I. pallida KAJ6813203.1, Asparagus ONK66679.1 (alias A0A5P1EPE4), canonical CYP736A12 A0A371G8U6. Only BcIFS and the canonical reference with its verified assay status are reference controls; homology candidates remain H. Resolve any missing record before running; never infer unreleased sequences.
+
+Start with BcIFS + canonical seed in Iris WGS/TSA (four jobs), then test the other two seeds and expand to Iridaceae/Asparagaceae only after the pilot passes. Cap initial P0 at 24 logical seed × taxon × database searches, including the pilot; additional partitions require review. Start with E <= 1e-5, BLOSUM62, low-complexity masking, nuclear standard genetic code, up to 5,000 target sequences if supported. Do not impose full-protein identity or 80% query coverage on individual exon HSPs. Record actual settings, effective search space if provided, database/date, taxonomic filter, target cap, raw output/RID, status and HTTP response, and any truncation. Observe [NCBI BLAST usage rules](https://blast.ncbi.nlm.nih.gov/doc/blast-help/developerinfo.html) (>=10 s between requests and >=60 s between polls of a RID); use bounded retries, no parallel request flood. Prefer local searches of scoped assemblies if remote search is capped or impractical; record measured cost before scaling.
+
+### Task package
+
+| ID | Priority | Deliverable / acceptance |
+|---|---|---|
+| GENOME-R01 | P0 | Taxonomy-filtered WGS TBLASTN with project coverage audit and known annotated locus recovery |
+| GENOME-R02 | P0 | TSA TBLASTN with expression-resource metadata; verify ORFs separately from WGS |
+| GENOME-R03 | P0 | Reconstruct candidate loci using splice-aware [miniprot](https://doi.org/10.1093/bioinformatics/btad014); record assembly/contig version, strand, coordinates, exon boundaries, translated CDS, gaps, frameshifts/stops and partial status |
+| GENOME-R04 | P0 | Extend the existing ORTH-3WAY 12-landmark comparison; report proximal pre-heme residue, I-helix and distal SRS separately, including missing/unresolved states |
+| GENOME-R05 | P1 | Add qualified candidates to the existing MSA/ML phylogeny plan, with support and sampling/duplication uncertainty |
+| GENOME-R06 | P1 | Compare WGS/TSA recoveries against versioned protein resources, separating locus, transcript, sequence and species counts |
+
+Chain genomic HSPs by assembly, contig, strand and compatible query/genome order; preserve separate loci/paralogs and ambiguous chains. Fetch bounded locus windows for reconstruction; expand only where a truncated alignment warrants it. Never concatenate unrelated contigs/exons to manufacture a complete ORF. For TSA use transcript ORF translation and check assembly artefacts. Map reconstructed CDS back to source nucleotides, verify splice/frame consistency and flag unsupported ends, internal stops, ambiguous bases or assembly gaps. A candidate can be partial without being discarded; label an unobserved landmark unknown rather than substituted. Verify landmark correspondence by MSA, not regex alone. Compare full recovered proteins using the existing ORTH-3WAY BLOSUM62 global alignment policy (-10/-0.5; matches/ungapped pairs, coverage separate); use existing HMM profiles as exploratory ranking, not calibrated activity labels. Preserve sequence hashes and locus/accession aliases; do not collapse distinct loci solely because translations match.
+
+### Stop/go and reporting
+
+- Pilot passes only when a known annotated CYP736 locus is recovered with correct strand/exon structure and a matching translation (or documented assembly/version differences), and the returned taxonomy/database scope is verified. Retain failure evidence and correct scope or reconstruction before expansion.
+- P0 completion means a traceable candidate table, raw search manifests, translated sequences with source coordinates and QC, and a landmark comparison for the searched taxa. No-hit, capped, unavailable and incomplete are distinct outcomes. Compare known positive recovery and general CYP recovery before interpreting negatives; no hit is not gene absence.
+- A reproducible non-Iris candidate with pre-heme Ser and a divergent distal pattern is a useful result even without an IFS-like full motif. A fully conserved pattern outside Iris changes the observed distribution. Neither pattern establishes catalytic activity, direction of motif acquisition or ancestral status; use H evidence tier.
+- Small source audits and the bounded pilot may proceed under the [MOD roadmap](../proposals/MOD-modularization-roadmap.md). Scaled discovery and new shared infrastructure remain gated by MS1–MS3; reuse existing retrieval/alignment/registry owners. No new pipeline, broad genome downloads, raw sequence archive commits, or automatic successor work is authorized by this proposal.
