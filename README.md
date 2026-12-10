@@ -49,28 +49,46 @@ longest `Fe–Sγ` chains in the atlas (`2.707–2.956 Å`) all lack an explicit
 → [`STR-R02/str_r02_summary.md`](STR-R02/str_r02_summary.md),
 [`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv) · tier `E1`
 
-### Proximal sulfate does not explain it
+### Proximal sulfate moves the heme far less than `8E83` is displaced
 
 `8E83` has a sulfate hydrogen-bonded to the proximal Cys-loop in both chains, so
-the obvious alternative is that `SO4` stretches the bond. Across the atlas it
-does not. **Among the 11 enzymes crystallized both with and without proximal
-`SO4`, the within-enzyme paired difference in `Fe–Sγ` is a median `−0.008 Å`
-(Wilcoxon signed-rank, `p = 0.894`)** — the wrong sign and no effect.
+the obvious alternative is that `SO4` causes the distortion. The atlas holds
+**11 enzymes crystallized both with and without proximal `SO4`**. Within each,
+taking the median with sulfate minus the median without:
 
-The paired test is the one that carries this claim. An unpaired comparison of
-15 `SO4` enzymes against 136 without is also reported in the summary, but the
-two groups **share 7 enzymes**, so it is not a comparison of independent samples
-and should not be read as one.
+| paired effect of proximal `SO4` | median | range over the 11 enzymes | `8E83` chain A | background max (159 enzymes) |
+|---|---|---|---|---|
+| heme tilt vs `5YLW` | `+0.35°` | `−2.33°` to `+3.15°` | `41.6°` | `20.4°` |
+| Fe shift vs `5YLW` | `−0.008 Å` | `−0.079` to `+0.147 Å` | `3.56 Å` | `1.26 Å` |
+| `Fe–Sγ` | `−0.008 Å` | `−0.124` to `+0.086 Å` | `2.561 Å` | `2.803 Å` |
 
-→ [`STR-R02/str_r02_summary.md`](STR-R02/str_r02_summary.md) · tier `E1`
+In those enzymes sulfate tilted the heme by at most `3.15°` and moved Fe by at
+most `0.147 Å`. Across all 90 background chains with proximal sulfate, the
+largest tilt is `15.4°`.
 
-### The density is good, so the geometry is not a modelling artefact
+**This is a bound from 11 enzymes, not a demonstration that sulfate does
+nothing.** `8E83`'s own enzyme is not among the 11, the comparison is
+observational, and it cannot exclude sulfate acting together with something
+particular to `8E83`. The repository's signed-rank test on the `Fe–Sγ`
+differences (`p = 0.894`) agrees with the bound but a non-significant test on 11
+pairs does not show equivalence. The summary also reports an unpaired
+comparison of 15 `SO4` enzymes against 136 without; those groups **share 7
+enzymes**, so it is not a comparison of independent samples.
+
+→ [`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv),
+[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md) F4 and F10 · tier `E1`
+
+### The heme is where the density says it is
 
 Official wwPDB real-space density puts `8E83`'s heme at `RSCC 0.975 / 0.972`,
 `Cys449` at `0.969 / 0.931`, the proximal Cys-loop at mean `RSCC 0.947` with no
 chain A RSRZ outliers, and `A:SO4 601` at `0.980`. The entry is not uniformly
 clean — `11.16%` global RSRZ outliers, 12 unmodeled meander residues — but the
 atoms the argument depends on are resolved.
+
+That rules out a model-building error. It does not address whether the
+conformation is induced by crystallization: a well-ordered, crystal-specific
+conformation gives good density too.
 
 → [`STR-R01/wwpdb_density_summary.md`](STR-R01/wwpdb_density_summary.md) · tier `E1`
 
@@ -90,12 +108,15 @@ family/subfamily boundary of
 proteins at `92.61%` and `92.23%` identity to `BcIFS`**, conserving all `12/12`
 `BcIFS` active-site landmarks and the exact `T314`/`L375`/`I379` coordinates.
 
-The second result supersedes the first. The `49.7%` figure is a maximum over
-`4.3%` of a hit list truncated by E-value rather than by identity — the repo's
-own export records `hitlist_saturated = True` — and it describes that search, not
-the protein. **Do not quote `49.7%` as the identity of `BcIFS`'s closest
-relative.** The two *I. pallida* proteins are `H`-tier: sequence homology with no
-individual enzymatic assay.
+The second result supersedes the first. `49.7%` describes that search, not the
+protein. **Why the first search missed the congeners is unresolved**: both
+*I. pallida* entries first became public in UniProtKB on `2024-11-27`, the build
+date of the database ColabFold searched is not exposed by its API, and the
+export kept the top 300 hits by E-value. A `92%` hit would have ranked first by
+E-value, so the cap alone is an unlikely cause; the cap does make every
+identity-threshold count from that search a lower bound. **Do not quote `49.7%`
+as the identity of `BcIFS`'s closest relative.** The two *I. pallida* proteins
+are `H`-tier: sequence homology with no individual enzymatic assay.
 
 → [`CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`](CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv),
 [`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md) · tiers `H`, `E1`
@@ -110,22 +131,25 @@ catalytically is untested here.
 
 → [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json) · tier `H`
 
-### A six-profile HMM screen finds the *Iris* congeners and nothing else
+### A six-profile HMM screen flags the two *Iris* congeners and nothing else in its benchmark
 
-Six `pyhmmer` profiles were built and screened against 2,299 sequences. Of the
-**2,269 held out of training, the two-stage `D_minus_nonD_bits > 0` criterion
-returns exactly the two *I. pallida* proteins and zero of the remaining 2,267**.
-The separation is not marginal: `+522.9` and `+521.9` bits against a next-best
-held-out score of `−17.1`.
+Six `pyhmmer` profiles were built and screened against 2,299 distinct sequences.
+Of the **2,269 held out of training, the two-stage `D_minus_nonD_bits > 0`
+criterion gives a positive margin to exactly two, the *I. pallida* proteins**
+(`+522.9` and `+521.9` bits). Of the other 2,267, 2,255 have a negative margin
+(largest `−17.1`) and 12 have none because one of the two profiles did not hit
+them.
 
-Two bounds on that result. **Leave-one-seed-out cross-validation covers 29 seeds
-across the four multi-seed profiles** (`CYP71F53_clade`, `CYP71_clan_decoy`,
-`CYP736_nonD_control`, `CYP93C`) and is `29/29` correct — but with a smallest
-margin of `184.5` bits, which says the groups are far apart rather than that the
-threshold is calibrated. **The `CYP736D` profile itself has one seed and is
-therefore not cross-validated at all**, and it supplies half of the discovery
-criterion. And a profile built from one *Iris domestica* protein recovering two
-*Iris pallida* proteins at `>92%` identity is a weak test of the profile.
+Three bounds on that result. **The two are sequence-assigned candidates, not
+verified positives**, and a closed benchmark with a 539-bit empty gap does not
+calibrate a threshold for an open search. **Leave-one-seed-out cross-validation
+covers 29 seeds across the four multi-seed profiles** (`CYP71F53_clade`,
+`CYP71_clan_decoy`, `CYP736_nonD_control`, `CYP93C`) and is `29/29` correct — but
+with a smallest margin of `184.5` bits, which says the groups are far apart
+rather than that the threshold is calibrated. **The `CYP736D` profile itself has
+one seed and is therefore not cross-validated at all**, and it supplies half of
+the discovery criterion; a profile built from one *Iris domestica* protein
+recovering two *Iris pallida* proteins at `>92%` identity is a weak test of it.
 
 → [`CYP71F/results/orth_r03_hmm_loocv.tsv`](CYP71F/results/orth_r03_hmm_loocv.tsv),
 [`CYP71F/results/orth_r03_hmm_benchmark_scores.tsv`](CYP71F/results/orth_r03_hmm_benchmark_scores.tsv) · tier `H`
@@ -133,7 +157,8 @@ criterion. And a profile built from one *Iris domestica* protein recovering two
 ### A shared motif in the rice CYPome: withdrawn by this repository
 
 `CYP93C` and `BcIFS` share an `SRS5`/`SRS6` `L–V–T` triad that same-substrate rice
-enzymes lack. A regex screen of **204 full-length rice CYPs** initially returned
+enzymes lack. A regex screen of the **204 rice CYPs retained as full-length
+(`450–600 aa`, heme motif) out of 385 `PF00067` sequences** initially returned
 one hit, `A0A0N7KM29` / `OsF5HL`. MSA verification at the true K-helix `EXXR`
 showed that protein carries a **37-residue internal deletion removing `EXXR` and
 all of `SRS5`**; the regex had matched the upstream J-helix `ELKR`. RefSeq
@@ -146,13 +171,18 @@ correction is in `PHASE-V/`.
 → [`PHASE-V/rice-lvt-audit.tsv`](PHASE-V/rice-lvt-audit.tsv),
 [`PHASE-V/rice-audit.md`](PHASE-V/rice-audit.md) · tier `H`
 
-### Models agree with the canonical geometry, and that agreement is not circular
+### AF3 models follow their canonical templates; none was shown `8E83`
 
 All **11 AlphaFold 3 Server jobs (55 models)** align closely to `5YLW` under the
 atlas core and diverge from `8E83` by `35.19°–45.73°` — including full-length
 `MtCYP93C20`, which is `99.80%` identical to `8E83` across the catalytic core.
-The check that makes this evidence rather than assumption: **all 11 jobs
-retrieved `5YLW`/`6VBY`/`6B82` as templates and zero retrieved `8E83`**.
+**Every job retrieved `5YLW`, `6VBY` or `6B82` among its templates and none
+retrieved `8E83`.**
+
+That rules out the models having copied `8E83`. It does not make them an
+independent test: a template-guided model given canonical templates is expected
+to return canonical geometry, so this panel cannot discriminate between the two
+readings of `8E83`, and the record says nothing about training exposure.
 
 → [`STR-R03/template_manifest.tsv`](STR-R03/template_manifest.tsv),
 [`COFOLD/af3_11panel_report.md`](COFOLD/af3_11panel_report.md) · tier `M2`
@@ -177,14 +207,20 @@ All four *Iris* accessions in that work are **unreleased on INSDC** — live `EN
   frame. "Unusual" is not "inactive" and not "specialized".
 - **Anything about reaction barriers.** No MD, no Compound I, no transition
   states. Boltz-2.1 co-folding elongates `Fe–Sγ` in **7 of 7 models**
-  (`3.006–3.059 Å`, about `0.7 Å` above both AF3 and the PDB median) because it
-  carries no explicit covalent restraint — a property of the method, not of the
-  enzymes, and a reason never to start MD from those coordinates.
-- **Whether a motif is functionally diagnostic.** `0/204` says rice lacks the
-  triad. It does not say the triad causes aryl migration.
-- **Anything below the model-noise floor.** AF3 and AlphaFold DB disagree with
-  each other by `12.5–25.0%` on `Distal_10A` composition; differences smaller
-  than that are not results.
+  (`3.006–3.059 Å`, about `0.7 Å` above both AF3 and the PDB median), consistent
+  with the absence of an explicit `Fe–Sγ` covalent restraint. Treat it as a
+  modelling artefact of this panel, not a property of the enzymes, and never
+  start MD from those coordinates.
+- **Whether a motif is functionally diagnostic.** `0/204` says the 204 retained
+  rice sequences lack the triad. It does not say the triad causes aryl
+  migration, and the 181 excluded sequences were not screened.
+- **What a small model-to-model difference means.** AF3 and AlphaFold DB
+  disagree with each other by `12.5–25.0%` on `Distal_10A` composition in the
+  paired controls. That is an observed range from one small panel, not a
+  calibrated noise floor; a difference of that size between two models should
+  not be read as a finding.
+- **Whether sulfate contributes in `8E83` itself.** The bound above comes from
+  other enzymes.
 - **The four unreleased *Iris* sequences.** Verified absent from INSDC, not
   inferred.
 - **Phylogenetic relationships at depth.** The trees here are Kimura-distance
@@ -204,11 +240,13 @@ break without noticing.
    onto `5YLW` chain A. `LANDSCAPE/D` uses two different frames and `NEXT-E` a
    third. `STR-R02`'s `3.56 Å` and `LANDSCAPE/D`'s `11.30 Å` are **not** on the
    same scale.
-2. **Alignment identities compare only at equal gap parameters.** Three settings
-   are in use — `−10/−0.5`, `−11/−1` (`MIN-R02`) and `−5/−0.5` (one script) —
-   across a hand-rolled stdlib aligner and Biopython's `PairwiseAligner`.
-   Aligned-column and aligned-residue identity also differ by 3–5 points on the
-   same pair.
+2. **Alignment identities compare only under one whole alignment policy.**
+   Backend, substitution matrix, gap penalties and identity denominator each
+   differ somewhere in the repository: a hand-rolled stdlib aligner and
+   Biopython's `PairwiseAligner`, both with BLOSUM62 at `−10/−0.5`; `−11/−1` in
+   `MIN-R02`; and one script (`STR-R03/crosswalk_8e83.py`) that scores
+   match/mismatch `2/−1` with no matrix. Aligned-column and aligned-residue
+   identity also differ by 3–5 points on the same pair.
 3. **Distributional figures are per-enzyme, best-resolution chain.** The atlas
    percentiles come from one representative chain per UniProt accession, chosen
    by resolution. Under a different representative rule the tails move
@@ -217,7 +255,7 @@ break without noticing.
    density · `E2` direct biochemical assay (`E2_in_vivo` whole-cell,
    `E2_partner` redox-partner-dependent) · `M2` computational model,
    hypothesis-generating and never catalytic proof · `H` homology or phylogeny
-   without individual assay. The tier is currently a column in only **7 of 79**
+   without individual assay. The tier is currently a column in only **5 of 79**
    data files; elsewhere it is in prose, where it cannot be filtered.
 
 ---
@@ -243,7 +281,7 @@ PHASE-V/      wwPDB density gate, 27-entry plant screen, rice CYP84A placement
 ACT/          active-site architecture proposal; naringenin atom map
 ACT-BENCH/    heme-aware docking/co-folding benchmark; R01 coordinate pre-audit
 proposals/    NEXT roadmap: 10 bundles, 60 tasks, with a crosswalk to the above
-docs/         the README claim audit
+docs/         the README claim audit and the script that re-derives its figures
 ```
 
 Directory names come from five parallel vocabularies — phases (I–V), packages
@@ -282,6 +320,9 @@ uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
 
 # the only tests
 python3 -m unittest discover -s PROFILE-R01/tests -v
+
+# re-derive the audited README figures from the committed tables (stdlib only)
+python docs/readme_claim_audit_checks.py
 ```
 
 On Windows PowerShell set `$env:PYTHONIOENCODING="utf-8"` first. Several commands
@@ -312,6 +353,6 @@ write into a top-level `results/`, which is not gitignored; do not commit it.
 
 Every quantitative claim above was re-derived from the committed data files and
 is logged, with its verdict and its bound, in
-[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). Four claims in the
-previous version of this README were narrowed or withdrawn there; the audit says
-which and why.
+[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). Nine claims in the
+previous version of this README were narrowed there; the audit says which and
+why, and lists the corrections made to its own first version.
