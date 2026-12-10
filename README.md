@@ -1,132 +1,359 @@
 # cyp736d-landscape
 
-Quantitative structural baseline (`STR-R01`, `STR-R02`) and evolutionary sequence audit (`MIN-R01`, `MIN-R02`) testing whether the displaced heme configuration reported in the legume isoflavone synthase crystal structure `CYP93C` (PDB `8E83`, *Medicago truncatula*) represents an exceptional outlier against the global experimental P450 PDB background, alongside an evolutionary sequence boundary audit of the convergently evolved monocot isoflavone synthase `CYP736D` (`BcIFS` / `WYV92565.1`, *Iris domestica*, formerly *Belamcanda chinensis*).
+A 2.00 Å crystal structure of the legume isoflavone synthase `CYP93C`
+(PDB [`8E83`](https://www.rcsb.org/structure/8E83), *Medicago truncatula*) shows
+a heme that is displaced and steeply tilted, with a long proximal `Fe–Sγ` bond.
+Two readings have been proposed: an evolved catalytic specialization for
+oxidative aryl migration, or a crystallization-induced inactive conformation
+associated with proximal sulfate. Both are plausible from one structure.
+
+**This repository does not settle that question. It builds the background the
+question needs** — how unusual `8E83` actually is against every comparable
+experimental P450 in the PDB, and what the sequence neighbourhood of the
+independently evolved monocot isoflavone synthase `CYP736D`
+(`BcIFS` / `WYV92565.1`, *Iris domestica*) looks like.
+
+Isoflavone biosynthesis via 1,2-aryl migration of flavanones arose at least
+three times: in legumes (`CYP93C`), in the iris family (`CYP736D`), and in wheat
+(`TaCYP71F53`). Flavanone 6-hydroxylases such as safflower `CtF6H` act on the
+same substrate without migrating the aryl group. That spread of outcomes over
+one substrate is what makes the comparison worth measuring rather than arguing.
 
 ---
 
-## Scientific Context
+## What was found, and how far each finding reaches
 
-Isoflavone biosynthesis via oxidative 1,2-aryl migration of flavanones evolved independently in legumes (`CYP93C`), monocots of the iris family (`CYP736D`, e.g., `BcIFS`), and wheat (`TaCYP71F53`), whereas flavanone 6-hydroxylases such as safflower `CtF6H` (`CYP706S4` / `CtCYP296`) act on the same flavanone substrate without aryl migration.
+Every number below carries the set it was computed over. Numbers from different
+sets are not interchangeable — see [Reading the numbers](#reading-the-numbers).
 
-The `2.00 Å` crystal structure of *Medicago truncatula* `CYP93C` (`8E83`) sparked a mechanistic debate (Wang vs. Poulos) over whether its displaced, tilted heme and elongated proximal `Fe–Sγ` bond reflect an evolved catalytic specialization for aryl migration or a crystallization-induced inactive conformation associated with proximal sulfate (`SO4`) binding. Rather than jumping directly to docking or molecular dynamics, Phases I and II establish the empirical structural background across experimental P450s and map the surrounding `CYP736` sequence space.
+### `8E83` is a geometric outlier, and the margin is large
+
+Superposing the 16-residue proximal Cys-loop + L-helix Cα core (`Cys-2 .. Cys+13`)
+onto canonical plant P450 `5YLW` chain A, across **511 heme chains from 279
+experimental PDB entries (≤ 2.8 Å)**, reduced to **159 non-redundant UniProt CYP
+enzymes** by keeping the best-resolution chain per enzyme and excluding `8E83`
+itself:
+
+| | background (n = 159 enzymes) | `8E83` chain A / B |
+|---|---|---|
+| heme tilt vs `5YLW` | median `6.8°`, p95 `13.8°`, **max `20.4°`** (`11.8°` among eukaryotes) | **`41.6°` / `41.3°`** |
+| Fe shift vs `5YLW` | p99 `1.15 Å`, **max `1.26 Å`** | **`3.56 Å` / `3.46 Å`** |
+| `Fe–Sγ` | p05 `2.215`, median `2.342`, p95 `2.511`, p99 `2.721 Å` | `2.561` / `2.622 Å` |
+
+The tilt and the Fe shift are the discriminating measurements: `8E83` is roughly
+twice the background maximum on tilt and `2.8×` on Fe displacement. The `Fe–Sγ`
+elongation is real but ordinary — it sits between p95 and p99, and the seven
+longest `Fe–Sγ` chains in the atlas (`2.707–2.956 Å`) all lack an explicit
+`_struct_conn FE–SG` link, which `8E83` has.
+
+→ [`STR-R02/str_r02_summary.md`](STR-R02/str_r02_summary.md),
+[`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv) · tier `E1`
+
+### Proximal sulfate moves the heme far less than `8E83` is displaced
+
+`8E83` has a sulfate hydrogen-bonded to the proximal Cys-loop in both chains, so
+the obvious alternative is that `SO4` causes the distortion. The atlas holds
+**11 enzymes crystallized both with and without proximal `SO4`**. Within each,
+taking the median with sulfate minus the median without:
+
+| paired effect of proximal `SO4` | median | range over the 11 enzymes | `8E83` chain A | background max (159 enzymes) |
+|---|---|---|---|---|
+| heme tilt vs `5YLW` | `+0.35°` | `−2.33°` to `+3.15°` | `41.6°` | `20.4°` |
+| Fe shift vs `5YLW` | `−0.008 Å` | `−0.079` to `+0.147 Å` | `3.56 Å` | `1.26 Å` |
+| `Fe–Sγ` | `−0.008 Å` | `−0.124` to `+0.086 Å` | `2.561 Å` | `2.803 Å` |
+
+In those enzymes sulfate tilted the heme by at most `3.15°` and moved Fe by at
+most `0.147 Å`. Across all 90 background chains with proximal sulfate, the
+largest tilt is `15.4°`.
+
+**This is a bound from 11 enzymes, not a demonstration that sulfate does
+nothing.** `8E83`'s own enzyme is not among the 11, the comparison is
+observational, and it cannot exclude sulfate acting together with something
+particular to `8E83`. The repository's signed-rank test on the `Fe–Sγ`
+differences (`p = 0.894`) agrees with the bound but a non-significant test on 11
+pairs does not show equivalence. The summary also reports an unpaired
+comparison of 15 `SO4` enzymes against 136 without; those groups **share 7
+enzymes**, so it is not a comparison of independent samples.
+
+→ [`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv),
+[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md) F4 and F10 · tier `E1`
+
+### The heme is where the density says it is
+
+Official wwPDB real-space density puts `8E83`'s heme at `RSCC 0.975 / 0.972`,
+`Cys449` at `0.969 / 0.931`, the proximal Cys-loop at mean `RSCC 0.947` with no
+chain A RSRZ outliers, and `A:SO4 601` at `0.980`. The entry is not uniformly
+clean — `11.16%` global RSRZ outliers, 12 unmodeled meander residues — but the
+atoms the argument depends on are resolved.
+
+That rules out a model-building error. It does not address whether the
+conformation is induced by crystallization: a well-ordered, crystal-specific
+conformation gives good density too.
+
+→ [`STR-R01/wwpdb_density_summary.md`](STR-R01/wwpdb_density_summary.md) · tier `E1`
+
+### How isolated `CYP736D` is depends entirely on which database you search
+
+This is the one place where two findings in this repository point in opposite
+directions, and the order matters.
+
+A ColabFold MMseqs2 search of UniRef100 returned **6,947 hits for `BcIFS`, of
+which the top 300 by E-value were exported**. Within those 300, the highest
+identity to `BcIFS` is **`49.7%`**, and nothing exceeds `50%`. On that evidence
+`CYP736D` looks like an isolated subfamily, with the `43–50%` band sitting at the
+family/subfamily boundary of
+[Nelson & Werck-Reichhart 2011](https://doi.org/10.1111/j.1365-313X.2011.04529.x).
+
+**A later live search of UniProtKB and NCBI found two public *Iris pallida*
+proteins at `92.61%` and `92.23%` identity to `BcIFS`**, conserving all `12/12`
+`BcIFS` active-site landmarks and the exact `T314`/`L375`/`I379` coordinates.
+
+The second result supersedes the first. `49.7%` describes that search, not the
+protein. **Why the first search missed the congeners is unresolved**: both
+*I. pallida* entries first became public in UniProtKB on `2024-11-27`, the build
+date of the database ColabFold searched is not exposed by its API, and the
+export kept the top 300 hits by E-value. A `92%` hit would have ranked first by
+E-value, so the cap alone is an unlikely cause; the cap does make every
+identity-threshold count from that search a lower bound. **Do not quote `49.7%`
+as the identity of `BcIFS`'s closest relative.** The two *I. pallida* proteins
+are `H`-tier: sequence homology with no individual enzymatic assay.
+
+→ [`CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`](CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv),
+[`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md) · tiers `H`, `E1`
+
+### `BcIFS` carries a rare pre-heme serine
+
+`WYV92565.1` (531 aa) has `SFGSGRRICIG` — `Ser456` where the heme-binding motif
+almost always has proline. Across the **236 motif-matching entries in a 250-entry
+UniProt `CYP736` set, 232 (98.3%) carry `Pro`**; the four exceptions are 2 Leu,
+1 Ser (*Picea glauca*) and 1 Ala (*Ziziphus jujuba*). Whether this matters
+catalytically is untested here.
+
+→ [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json) · tier `H`
+
+### A six-profile HMM screen flags the two *Iris* congeners and nothing else in its benchmark
+
+Six `pyhmmer` profiles were built and screened against 2,299 distinct sequences.
+Of the **2,269 held out of training, the two-stage `D_minus_nonD_bits > 0`
+criterion gives a positive margin to exactly two, the *I. pallida* proteins**
+(`+522.9` and `+521.9` bits). Of the other 2,267, 2,255 have a negative margin
+(largest `−17.1`) and 12 have none because one of the two profiles did not hit
+them.
+
+Three bounds on that result. **The two are sequence-assigned candidates, not
+verified positives**, and a closed benchmark with a 539-bit empty gap does not
+calibrate a threshold for an open search. **Leave-one-seed-out cross-validation
+covers 29 seeds across the four multi-seed profiles** (`CYP71F53_clade`,
+`CYP71_clan_decoy`, `CYP736_nonD_control`, `CYP93C`) and is `29/29` correct — but
+with a smallest margin of `184.5` bits, which says the groups are far apart
+rather than that the threshold is calibrated. **The `CYP736D` profile itself has
+one seed and is therefore not cross-validated at all**, and it supplies half of
+the discovery criterion; a profile built from one *Iris domestica* protein
+recovering two *Iris pallida* proteins at `>92%` identity is a weak test of it.
+
+→ [`CYP71F/results/orth_r03_hmm_loocv.tsv`](CYP71F/results/orth_r03_hmm_loocv.tsv),
+[`CYP71F/results/orth_r03_hmm_benchmark_scores.tsv`](CYP71F/results/orth_r03_hmm_benchmark_scores.tsv) · tier `H`
+
+### A shared motif in the rice CYPome: withdrawn by this repository
+
+`CYP93C` and `BcIFS` share an `SRS5`/`SRS6` `L–V–T` triad that same-substrate rice
+enzymes lack. A regex screen of the **204 rice CYPs retained as full-length
+(`450–600 aa`, heme motif) out of 385 `PF00067` sequences** initially returned
+one hit, `A0A0N7KM29` / `OsF5HL`. MSA verification at the true K-helix `EXXR`
+showed that protein carries a **37-residue internal deletion removing `EXXR` and
+all of `SRS5`**; the regex had matched the upstream J-helix `ELKR`. RefSeq
+`XP_015642625.2` restores the segment as `L–R–T`.
+
+Corrected result: **`0/204` true `L–V–T` triads**, with `8/204` accessions across
+`7` loci carrying a genuine `EXXR+8 = L`. The original call is in `NEXT-E/`; the
+correction is in `PHASE-V/`.
+
+→ [`PHASE-V/rice-lvt-audit.tsv`](PHASE-V/rice-lvt-audit.tsv),
+[`PHASE-V/rice-audit.md`](PHASE-V/rice-audit.md) · tier `H`
+
+### AF3 models follow their canonical templates; none was shown `8E83`
+
+All **11 AlphaFold 3 Server jobs (55 models)** align closely to `5YLW` under the
+atlas core and diverge from `8E83` by `35.19°–45.73°` — including full-length
+`MtCYP93C20`, which is `99.80%` identical to `8E83` across the catalytic core.
+**Every job retrieved `5YLW`, `6VBY` or `6B82` among its templates and none
+retrieved `8E83`.**
+
+That rules out the models having copied `8E83`. It does not make them an
+independent test: a template-guided model given canonical templates is expected
+to return canonical geometry, so this panel cannot discriminate between the two
+readings of `8E83`, and the record says nothing about training exposure.
+
+→ [`STR-R03/template_manifest.tsv`](STR-R03/template_manifest.tsv),
+[`COFOLD/af3_11panel_report.md`](COFOLD/af3_11panel_report.md) · tier `M2`
+
+### Published kinetics for a `CYP736D` enzyme
+
+`IgCYP736D1` is `(2S)`-naringenin selective, with reported `Km = 2.5 µM` and
+`Vmax = 18.7 mol/min/mol` total P450. **These are curated from
+[Akashi et al. 2026](https://doi.org/10.1093/pcp/pcag151), not measured here**,
+from the main text and Figs 1–6 only; Supplemental Data S1–S6 were not inspected.
+All four *Iris* accessions in that work are **unreleased on INSDC** — live `ENA
+404` / `NCBI 400` on `2026-12-09 UTC` — so their sequences cannot be checked.
+
+→ [`MECH/README.md`](MECH/README.md) · tier `E2`
 
 ---
 
-## Repository Structure
+## What this cannot tell you
+
+- **Whether `8E83`'s conformation is catalytically meaningful.** The atlas
+  establishes that it is unlike every other deposited P450 under one measurement
+  frame. "Unusual" is not "inactive" and not "specialized".
+- **Anything about reaction barriers.** No MD, no Compound I, no transition
+  states. Boltz-2.1 co-folding elongates `Fe–Sγ` in **7 of 7 models**
+  (`3.006–3.059 Å`, about `0.7 Å` above both AF3 and the PDB median), consistent
+  with the absence of an explicit `Fe–Sγ` covalent restraint. Treat it as a
+  modelling artefact of this panel, not a property of the enzymes, and never
+  start MD from those coordinates.
+- **Whether a motif is functionally diagnostic.** `0/204` says the 204 retained
+  rice sequences lack the triad. It does not say the triad causes aryl
+  migration, and the 181 excluded sequences were not screened.
+- **What a small model-to-model difference means.** AF3 and AlphaFold DB
+  disagree with each other by `12.5–25.0%` on `Distal_10A` composition in the
+  paired controls. That is an observed range from one small panel, not a
+  calibrated noise floor; a difference of that size between two models should
+  not be read as a finding.
+- **Whether sulfate contributes in `8E83` itself.** The bound above comes from
+  other enzymes.
+- **The four unreleased *Iris* sequences.** Verified absent from INSDC, not
+  inferred.
+- **Phylogenetic relationships at depth.** The trees here are Kimura-distance
+  neighbour-joining with 100 bootstraps, explicitly exploratory. The rice
+  `CYP84A` placement has deep inter-family splits at `17–58%` support and 14
+  Kimura-saturated pairs. ML (`IQ-TREE2`) is pending.
+
+---
+
+## Reading the numbers
+
+Four rules, each of which the repository currently depends on and a reader can
+break without noticing.
+
+1. **The superposition frame is part of the number.** `STR-R01`, `STR-R02` and
+   `STR-R03` measure tilt and Fe shift in the 16-residue `Cys-2 .. Cys+13` core
+   onto `5YLW` chain A. `LANDSCAPE/D` uses two different frames and `NEXT-E` a
+   third. `STR-R02`'s `3.56 Å` and `LANDSCAPE/D`'s `11.30 Å` are **not** on the
+   same scale.
+2. **Alignment identities compare only under one whole alignment policy.**
+   Backend, substitution matrix, gap penalties and identity denominator each
+   differ somewhere in the repository: a hand-rolled stdlib aligner and
+   Biopython's `PairwiseAligner`, both with BLOSUM62 at `−10/−0.5`; `−11/−1` in
+   `MIN-R02`; and one script (`STR-R03/crosswalk_8e83.py`) that scores
+   match/mismatch `2/−1` with no matrix. Aligned-column and aligned-residue
+   identity also differ by 3–5 points on the same pair.
+3. **Distributional figures are per-enzyme, best-resolution chain.** The atlas
+   percentiles come from one representative chain per UniProt accession, chosen
+   by resolution. Under a different representative rule the tails move
+   (`p95 Fe–Sγ` `2.511 → 2.525 Å`).
+4. **Evidence tier travels with the claim.** `E1` experimental structure or
+   density · `E2` direct biochemical assay (`E2_in_vivo` whole-cell,
+   `E2_partner` redox-partner-dependent) · `M2` computational model,
+   hypothesis-generating and never catalytic proof · `H` homology or phylogeny
+   without individual assay. When this was audited (`2026-12-10`) the tier was a
+   column in only **5 of 79** data files; elsewhere it is in prose, where it
+   cannot be filtered.
+
+---
+
+## What is here
 
 ```text
-STR-R01/   Reproducible structural audit of 8E83 vs. 5YLW, 4G46, 4G47, 7TEF, 1DT6
-STR-R02/   Global PDB P450 heme geometry atlas (511 chains / 279 PDBs / 159 non-redundant background CYPs)
-MIN-R01/    PF00067-validated functional seed panel across CYP736, CYP93C, and tracked external targets
-MIN-R02/    UniRef100 MMseqs2 homology search, top-4 P0 hit audit, pre-heme Ser456 & BLOSUM62 insertion scan
-SEED-R01/   CYP736D seed register tracking verified anchors, supplement-pending targets, and Akashi INSDC status
-STR-R03/    55-model AF3 Server heme-bound CYP panel, template manifest, propionate contacts & 8E83 crosswalk
-COFOLD/     Holo-AF3 global-core/IDR/pocket audit & 8-complex Boltz-2.1 ternary (+HEM + naringenin) panel
-proposals/  Consolidated NEXT convergence & metabolite-guided discovery roadmap (10 bundles, 60 tasks)
-NEXT-I-III/ Packages I-III evidence foundation: reaction assays, chemotaxonomic atlas & CYP736 snapshot audit
-NEXT-E/     Blind 3Di/SRS falsification pilot (25 structures), RICE-R02..R04 CYPome/pocket audit & Boltz-2.1 M2 comparison
-MECH/       Package VII: Akashi et al. 2026 IgCYP736D1 biochemical/kinetic curation & live INSDC accession audit
-CYP71F/     Package VIII: TaCYP71F53/TaCYP71C164 verification, exhaustive grass/Iridaceae screens, Kimura-NJ tree, UniRef100 curves & 6 HMMER3 profiles + LOOCV
-PHASE-V/    Packages X, XIII, XVI: wwPDB density/mmCIF Fe–Sγ audit, 27-entry plant screen, CYP736 panel, 26/26 verified references & rice CYP84A placement
+STR-R01/      8E83 vs 5YLW/4G46/4G47/7TEF/1DT6 structural audit; wwPDB density
+STR-R02/      the 511-chain / 279-entry / 159-enzyme heme geometry atlas
+STR-R03/      55-model AF3 heme-bound panel, templates, propionate contacts
+COFOLD/       holo-AF3 core/IDR/pocket audit; 8-complex Boltz-2.1 ternary panel
+MIN-R01/      PF00067-validated seed panel across CYP736, CYP93C and externals
+MIN-R02/      UniRef100 MMseqs2 search, top-4 audit, pre-heme Ser456 scan
+SEED-R01/     CYP736D seed register: verified anchors and pending targets
+SEED-R02/     live provenance for the nearest UniRef100 hits; OP413819 crosswalk
+PROFILE-R01/  fixed and iterative profile mining, baseline audit, unit tests
+LANDSCAPE/    B2 motif atlas · C monocot resource audit · D structural comparison
+NEXT-I-III/   reaction assays, chemotaxonomic atlas, CYP736 snapshot audit
+NEXT-E/       blind 3Di/SRS falsification pilot; rice CYPome screen; Boltz-2.1
+MECH/         Akashi 2026 IgCYP736D1 curation; live INSDC accession audit
+CYP71F/       TaCYP71F53 verification, grass/Iridaceae screens, NJ tree, 6 HMMs
+PHASE-V/      wwPDB density gate, 27-entry plant screen, rice CYP84A placement
+ACT/          active-site architecture proposal; naringenin atom map
+ACT-BENCH/    heme-aware docking/co-folding benchmark; R01 coordinate pre-audit
+proposals/    NEXT roadmap: 10 bundles, 60 tasks, with a crosswalk to the above
+docs/         the README claim audit and the script that re-derives its figures
 ```
 
-*(Raw `.cif` / `.cif.gz` coordinate files are excluded by `.gitignore` and fetched reproducibly from RCSB PDB.)*
+Directory names come from five parallel vocabularies — phases (I–V), packages
+(A, B, I–XVI), workstreams (B2, C, D), round codes (`STR-R01`, `ORTH-R03`, …) and
+roadmap bundles (`NEXT-A`…`NEXT-J`). A name may be a topic, a method round, a
+phase or a container.
+[`proposals/NEXT-existing-work-crosswalk.tsv`](proposals/NEXT-existing-work-crosswalk.tsv)
+maps between them; [`CLAUDE.md`](CLAUDE.md) records the rules that hold across
+them.
 
-### Evidence Tier Legend
-- **`E1`:** Experimental 3D structure / real-space electron density (e.g., PDB `8E83`, `5YLW`).
-- **`E2`:** Literature-curated direct biochemical/recombinant enzymatic assay (`E2_in_vivo` = whole-cell/plant bioconversion; `E2_partner` = required redox partner such as `LjCPR1`).
-- **`M2`:** Computational structural model (AF3 Server, AlphaFold DB v6, or Boltz-2.1 co-folding; hypothesis-generating, not catalytic proof).
-- **`H` / `H_function`:** Sequence homology / phylogenetic assignment without direct individual enzymatic assay proof.
-
----
-
-## Key Empirical Findings
-
-### 1. `STR-R01` — `8E83` vs. Canonical & Rebuttal References
-- **Extreme heme tilt and iron displacement relative to `5YLW`:** Superposing the conserved 16-residue proximal Cys-loop + L-helix `Cα` core (`Cys-2 .. Cys+13`) onto canonical plant P450 `5YLW` Chain A yields Fe shifts of `0.21–0.35 Å` and heme normal tilts of `3.3°–6.9°` across all reference structures (`4G46`, `4G47`, `7TEF`, and `3.00 Å` historical reference `1DT6`). In contrast, **`8E83` is shifted by `3.56 Å` (Chain A) / `3.46 Å` (Chain B) and tilted by `41.6°` (Chain A) / `41.3°` (Chain B)**, with its heme–L-helix angle dropping to `50.4° / 49.9°` (vs. `71.3°–85.0°` in references).
-- **Elongated proximal `Fe–Sγ` (`Cys449`) despite an explicit `_struct_conn` link:** `8E83` exhibits `Fe–Sγ = 2.561 Å` (Chain A) and `2.622 Å` (Chain B), compared with `2.288–2.394 Å` in `4G46`, `4G47`, `5YLW` (`2.343 Å`), and `7TEF` (`2.394 Å`), and `2.461 Å` in lower-resolution `1DT6` (`3.00 Å`). Iron is slightly displaced distally (`-0.087 / -0.080 Å`), whereas high-resolution references dome proximally (`+0.083` to `+0.238 Å`).
-- **Proximal `SO4 601` perturbation of `Arg446` and `Arg447`:** `SO4 601` directly H-bonds the proximal Cys-loop in both chains (`Arg447.NE → SO4 601.O4` at `2.72 Å`, `Gly443.N` at `2.76 Å`, `Gly445.N` at `2.83 Å`, `Arg446.N` at `2.97 Å` in Chain A; `Arg447.NE` at `2.63 Å` and `Arg446.NH1 → SO4 601.O3` at `3.08 Å` in Chain B). In Chain B (`Cα` RMSD vs. Chain A = `0.798 Å` across 456 `Cα`), `Arg446.NH1` swings away from heme propionate `O1D` (`2.65 Å` in Chain A → `5.49 Å` in Chain B), shifting D-propionate coordination onto backbone amides (`Leu439.N`, `Leu440.N`).
-- See [`STR-R01/str_r01_audit.md`](STR-R01/str_r01_audit.md) and [`STR-R01/str_r01_audit.json`](STR-R01/str_r01_audit.json).
-
-### 2. `STR-R02` — Global PDB P450 Heme Geometry Atlas
-- **Dataset:** **511 heme chains** across **279 experimental PDB entries** (≤ 2.8 Å; 3 of 282 selected entries lacked a canonical `HEM`–`CYS` pair and are logged in [`STR-R02/skipped_entries.json`](STR-R02/skipped_entries.json)), representing **159 non-redundant UniProt CYP enzymes** (excluding `8E83`, mapped strictly to the proximal `Cys` polymer chain/domain to eliminate redox-partner double-counting).
-- **Non-redundant background (`n = 159`, excluding `8E83`):**
-  - **`Fe–Sγ`:** `p05 = 2.215 Å` · `p25 = 2.300 Å` · **`Median = 2.342 Å`** · `p75 = 2.398 Å` · **`p95 = 2.511 Å`** · `p99 = 2.721 Å` (consistent across ≤ 2.0 Å, aqua-coordinated `Water (HOH)`, and eukaryotic subsets; notably, the top 7 longest `Fe–Sγ` chains in the atlas, `2.707–2.956 Å`, all lack an explicit `_struct_conn` `FE–SG` link).
-  - **Heme tilt vs. `5YLW`:** `p05 = 2.0°` · **`Median = 6.8°`** · `p95 = 13.8°` · `p99 = 18.6°` · **maximum outside `8E83` = `20.4°`** (`11.8°` among eukaryotic CYPs). **`8E83` (`41.6° / 41.3°`) and its Fe shift (`3.56 / 3.46 Å` vs. background `p99 = 1.15 Å`, max `1.24 Å`) are unmatched across the entire atlas.**
-- **Proximal `SO4` comparison (deduplicated & within-enzyme paired tests, excluding `8E83` and distal-`SO4` chains such as `1PHE`):**
-  - Per-UniProt deduplicated `SO4` near Cys-loop (`n = 15`) vs. no `SO4` (`n = 136`): median `Fe–Sγ` = **`2.302 Å`** vs. **`2.346 Å`** (Hodges–Lehmann Δ = `-0.034 Å`, 95% bootstrap CI `[-0.071, +0.037] Å`, two-sided Mann–Whitney U `p = 0.098`).
-  - Within-enzyme paired Wilcoxon signed-rank test (`n = 11` enzymes crystallized with both states): median Δ = **`-0.008 Å`** (`p = 0.894`).
-  - Thus, proximal `SO4` alone does not systematically stretch `Fe–Sγ` across unrelated P450s; the combined `41°` tilt, `3.5 Å` Fe shift, and `Arg446`–`SO4` swap in `8E83` remain globally unique in the PDB.
-- See [`STR-R02/str_r02_summary.md`](STR-R02/str_r02_summary.md) and [`STR-R02/str_r02_heme_atlas.csv`](STR-R02/str_r02_heme_atlas.csv).
-
-### 3. `MIN-R01` & `MIN-R02` — Validated Seed Panel & `CYP736D` (`BcIFS`) Sequence Boundary
-- **Validated seed library (`MIN-R01`):** `15` tracked entries in [`MIN-R01/min_r01_seed_manifest.csv`](MIN-R01/min_r01_seed_manifest.csv): `8` `MIN-R01`-verified full-length P450 seeds passing automated `FxxGxRxCxG`, `ExxR`, Pro-rich hinge, length (`450–560 aa`), and 100%-identity deduplication gates (including `WYV92565.1` `BcIFS` and `8E83`'s *M. truncatula* `A0A072UMR6` / `Q49BZ0`), `1` `CYP71F-R01`-verified seed (`TaCYP71F53`, `ON108661.1` / `UPL51477.1` / `A0A3B6N0J1`), `4` Akashi 2026 *Iris* accessions confirmed unreleased on INSDC (`AB538229`, `LC177363`, `LC942400`, `LC942401`, live ENA 404 / NCBI 400 on `2026-12-09 UTC`), and `2` external genome-locus targets (`LjCYP736A2`, `CtF6H`/`CtCYP296`).
-- **UniRef100 MMseqs2 (`6,947` hits) & Top-4 P0 audit:** Highest-identity hit to `WYV92565.1` (`BcIFS`, 531 aa) is `UPI00155A06C3` at **49.7% MMseqs2 identity** (rank #12 by E-value, `6.80e-139`; rank #1 by E-value is `A0A0G7ZNY2` at `5.79e-146`, `42.8%`). Recomputed with Needleman–Wunsch `BLOSUM62` affine-gap alignment, all four highest-identity hits (`UPI00155A06C3`, `UPI00155A9E82`, obsolete `A0A5B7AFN4` → UniParc `UPI0011B2A827`, and `A0A4S4E4Q8`) are **eudicots** (*Vitis riparia*, *Davidia involucrata*, *Camellia sinensis*) at `48.2–50.9%` aligned-column identity with canonical pre-heme `Pro` (`PFGSGRRGCPG` / `PFGAGRRGCPG`), Ala/Gly-rich I-helices (`AGSMDTSAT` / `AASMDTSAT` / `AASMDTSST`), and no `Gln/Glu` insertion. This `43–50%` gap matches the P450 Nomenclature Committee's family/subfamily boundary (`> 40%` family, `< 55%` subfamily).
-- **Rare pre-heme `Ser456` variant:** `WYV92565.1` carries **`SFGSGRRICIG`** (`Ser456`). Across `236` motif-matching entries in the 250-entry UniProt `CYP736` set, **232 / 236 (98.3%) carry `Pro`** (`2 Leu`, `1 Ser` in *Picea glauca* `A0A0G7ZP13` at `42.0%` BLOSUM62 aligned-column identity, `1 Ala` in *Ziziphus jujuba* `A0A6P6G882` at `44.8%`).
-- **Sequence-length differences (`BcIFS` vs. `CYP736A12` `A0A371G8U6`, `46.8%` BLOSUM62 aligned-column identity):** `WYV92565.1` has a **42-aa N-terminal leader** before `PLPPG` (residues `43–47`) and a polar/acidic `Gln/Glu`-rich internal region (`271–288`, containing `8-aa` `KQQQQHDR` and `4-aa` `GSVV` insertions).
-- See [`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md), [`MIN-R02/bcifs_mmseqs2.md`](MIN-R02/bcifs_mmseqs2.md), and [`MIN-R02/top4_hits_summary.json`](MIN-R02/top4_hits_summary.json).
-
-### 4. Phase III — `8E83` wwPDB Density (`E1`), Holo-AF3 55-Model Panel & Boltz-2.1 Ternary Co-Folding (`M2`)
-- **Official wwPDB real-space density (`E1`):** `8E83`'s displaced heme (`RSCC 0.975 / 0.972`, `B 24.1 / 33.8 Å²`), `Cys449` (`0.969 / 0.931`), proximal Cys-loop (`mean RSCC 0.947`, 0 Chain A RSRZ outliers), and `A:SO4 601` (`RSCC 0.980`) are well-resolved in `2.00 Å` density, alongside `11.16%` global RSRZ outliers, 12 unmodeled meander residues (`422–430`, `435–437`), and mobile Chain B `Arg446/447` (`B 58.6 / 69.7 Å²`) where `Arg446–O1D` lengthens to `5.49 Å`. See [`STR-R01/wwpdb_density_summary.md`](STR-R01/wwpdb_density_summary.md).
-- **Holo-AF3 55-model comparative panel (`M2`, template-guided):** All 11 AF3 Server jobs (`55` models) align closely to canonical `5YLW` under the `STR-R02` 16-residue core (`2.13°–9.09°` 5-model median tilt; `Fe–Sγ` median `2.218 Å`) and diverge from `8E83` (`35.19°–45.73°`), including full-length `MtCYP93C20` (`A0A072UMR6`, `99.80%` catalytic-core identity to `8E83` [`D265E`]; [`STR-R03/cyp93c20_8e83_crosswalk.tsv`](STR-R03/cyp93c20_8e83_crosswalk.tsv)). All 11 jobs retrieved `5YLW`/`6VBY`/`6B82` templates and zero retrieved `8E83` ([`STR-R03/template_manifest.tsv`](STR-R03/template_manifest.tsv)). See [`STR-R03/README.md`](STR-R03/README.md) (5-model medians) and [`COFOLD/af3_11panel_report.md`](COFOLD/af3_11panel_report.md) (`model_0` global-core & pocket motifs).
-- **Boltz-2.1 8-complex ternary co-folding (`M2`, `n = 1` per complex):** Monocot `BcIFS` (`C3 → Fe = 4.33 Å`, `Asp322–O7 2.42 Å`, `Leu391 3.43 Å`) and legume IFSs (`GeCYP93C2 C3 = 4.18 Å`, `Ser310.OG 3.10 Å` from `C4=O`; `MtCYP93C20 C2/C3 = 4.67/4.99 Å`, canonical `1.98°` tilt) present `C3/C2`, whereas within-family biphenyl-4-hydroxylase `SaCYP736A107` flips `(2S)`-naringenin to A-ring `C6` (`4.15 Å`, `C3 = 7.91 Å`). Static resting-state co-folding still places `(2R)`-naringenin in the distal pocket (`C3 = 3.95 Å`), establishing an explicit `M2` stereoselectivity boundary. See [`COFOLD/boltz21_8panel_report.md`](COFOLD/boltz21_8panel_report.md) and [`COFOLD/README.md`](COFOLD/README.md).
-
-### 5. Phase IV — `NEXT-E` Blind `3Di`/`SRS` Falsification Pilot & `NEXT-D` (`RICE-R02..R04`, `M2`)
-- **Blind `3Di` stop-go verdict:** Across `25` CYP structures (`17` newly fetched AlphaFold DB v6 + `8` local `PDB`/`AF3`, `97.5%` 3D-vs-MSA correspondence on `Distal_10A`), exact-state raw Foldseek `3Di` fails blind `5OHXS` (`EXXR+8`, `n = 8`, exact `3Di` `J = 0.3333`, Fisher `p = 0.214` vs. `AA` `J = 0.8333`, Fisher `p = 0.071`) determinant recovery (`#30–42/434`; matched `AFDB` `Distal_10A` residual `+0.005`) and faces a `12.5–25.0%` `AF3`-vs-`AFDB` `Distal_10A` source-noise floor, whereas 3D heme-centered `Distal_10A` masking paired with site-level `AA` and steric volume hits unique `#1/14`. See [`NEXT-E/README.md`](NEXT-E/README.md) and [`PHASE-V/structural-alphabet.md`](PHASE-V/structural-alphabet.md).
-- **`NEXT-D` (`RICE-R02..R04`) & matched Boltz-2.1 comparison (`M2`, `n = 1`):** Legume `CYP93C` and monocot `BcIFS` share a 2-lineage `SRS5`/`SRS6` `L–V–T` motif (`H`) absent in same-substrate rice `OsCYP93G1`/`OsCYP93G2` (`A–A–V`). Subsequent MSA K-helix verification in `PHASE-V/` revealed that `NEXT-E`'s sole regex `L–V–T` hit (`A0A0N7KM29` / `OsF5HL`) carries a `37`-aa internal K-helix/`SRS5` deletion (falsely matching upstream J-helix `ELKR`), establishing **`0/204` true `SRS5`/`SRS6` `L–V–T` triads** in the rice `UP000059680` CYPome. In unconstrained Boltz-2.1 (`+HEM +(2S)-NAR`, `0` clashes), `OsCYP93G1`/`OsCYP93G2` shift `C2` closer to Fe than `C3` (`Δ = −0.68/−0.69 Å`), opposite to `BcIFS` (`+0.73 Å`) and `GeCYP93C2` (`+0.09 Å`), while **7/7** Boltz-2.1 models (including `BcIFS + HEM`-only `STR-R03-FU04`) exhibit systematic axial `Fe–Sγ` elongation (`3.006–3.059 Å`), keeping `STR-R03-FU04/06` and `RICE-R03` `partial`.
-
-### 6. Phase V-A (`MECH/` & `CYP71F/`) — Packages VII & VIII: Akashi `IgCYP736D1` Kinetics, `TaCYP71F53` Clade & *Iris pallida* `CYP736D` Homologs
-- **Akashi et al. 2026 biochemical curation & live INSDC audit (`MECH/`):** Curated `IgCYP736D1` substrate specificity, stereoselectivity (`(2S)`-naringenin selective), apparent kinetics (`Km = 2.5 µM`, `Vmax = 18.7 mol/min/mol total P450`, `17.3–17.5×` `Vmax/Km` and `21.4 h` vs. `8.0 h` `30 °C` activity half-life over `GeCYP93C2`), and published `Ge→Ig` sequence correspondence (`S310→T314`, `L371→L375`, `K375→I379`). Live `MECH/fetch_accessions.py` (`2026-12-09 UTC`) verified `LjCPR1` (`AB433810.1` / `BAG68945.1`, `706 aa`) and confirmed all `4` *Iris* accessions (`AB538229`, `LC177363`, `LC942400`, `LC942401`) are unreleased on INSDC (ENA `404` / NCBI `400`). See [`MECH/README.md`](MECH/README.md).
-- **Wheat `TaCYP71F53` verification, exhaustive proteome screens, `6`-profile HMMER3 LOOCV & *Iris pallida* `CYP736D` discovery (`CYP71F/`):** Verified `TaCYP71F53` (`ON108661.1`/`UPL51477.1`/`A0A3B6N0J1`, `503 aa`) and `TaCYP71C164` (`ON108660.1`/`UPL51476.1`/`A0A3B6MZH3;A0A453M8T6`, `521 aa`). Exhaustive `BLOSUM62` screening across `2,561` unique full-length CYPs in `7` grass/Iridaceae taxon sets yields `42` wheat, `10` *Brachypodium*, `4` barley, and `0` rice/maize `>60%` `TaCYP71F53` hits (supported by a `27`-tip `100`-bootstrap rooted Kimura-NJ tree with *Aegilops tauschii* `A0A453M9E2` at `99.8%`), while discovering `2` public *Iris pallida* `CYP736D` homologs (`A0AAX6DNM9`/`KAJ6813203.1`, `92.61%`; `A0AAX6DNI0`/`KAJ6793392.1`, `92.23%`, **`H`-tier**) conserving all `12/12` `BcIFS` landmarks and exact `T314`/`L375`/`I379` coordinates. Across `6` `pyhmmer` profiles (`29/29 = 100.0%` multi-seed LOOCV), the two-stage `D_minus_nonD_bits > 0` criterion isolates exclusively those `2` *I. pallida* proteins (`+522.9` / `+521.9` bits; `0 / 2,267` held-out false positives). See [`CYP71F/README.md`](CYP71F/README.md).
-
-### 7. Phase V-B (`PHASE-V/`) — Packages X, XIII & XVI: Docking Density Gate, `CYP736` Panel & Rice `CYP84A` Reassessment
-- **Docking ligand-density qualification & `8X3E` replacement screen (Package X, `E1`):** Live wwPDB validation XML and mmCIF `Fe–Sγ` audit confirms `8X3E` (`A1L3H`, `RSCC = 0.485`, `RSR = 0.234`, `DCC_Rfree = 0.3166`, `3` clashes, `Fe–Sγ = 2.694 Å`) fails primary holdout qualification (stress-only), whereas `6A15` (`0.973`, `2.382 Å`), `3G5H` (`0.987`, `2.351 Å`), and `2VE3` Chain B (`0.989`, `2.313 Å` vs. Chain A `0.987`, `2.559 Å`) pass. Reproducible RCSB screening of all `27` Viridiplantae `PF00067`/`IPR001128` entries (`≤ 2.8 Å`) rejects `7CB9` (`CYP76AH1` + miltiradiene `J6C`, `RSCC = 0.574`, `6` clashes) and identifies `6J95` (*Arabidopsis* `CYP97A3` + retinal analog `RET`, `RSCC = 0.927`, `0` clashes, caveat: `Fe–Sγ = 2.581 Å`) as the sole WT plant monooxygenase candidate passing `RSCC ≥ 0.90`.
-- **`CYP736` neighborhood & `26/26` verified reference panel (Package XIII, `H`):** Reproducibly deduplicated `219`-sequence `CYP736`-heavy neighborhood (`216` UniProt + `8` curated seeds, `5` aliases retained in manifest, `66` retained species strings) plus live verification of `26/26` UniProt/NCBI reference targets (`25` exact organism matches + `1` accepted NCBI synonym `AAG44132.1` *Lathyrus oleraceus* = *Pisum sativum*, including `CYP92A6`, *I. pallida* `CYP736D` homologs, rice `CYP84A`/`CYP93G`, and Swiss-Prot non-`CYP71` outgroups `SlCYP85A1`/`CrCYP72A1`); `AB538229` and fern `CYP981F5` remain `manual_pending`.
-- **Rice `A0A0N7KM29` (`Os06g0349700` / `OsF5HL`) reassessment & exploratory placement (Package XVI, `H`):** Exact SHA-256 crosswalks and `pyfamsa` MSA show `A0A0N7KM29` (`529 aa`) matches Kim et al. (2006) cDNA `A1IGU8` and carries a `37`-aa internal K-helix/`SRS5` deletion (confirming `0/204` true rice `L–V–T` triads and `8/204` accessions / `7` loci with genuine `EXXR+8 = L`), while RefSeq `XP_015642625.2` (`514 aa`, `1 X`) restores `L–R–T`, `Q8GZY1` matches `A1IGU9` (`OsF5HL2`), and `Q109F2` matches `XP_015614553.1`. An exploratory `30`-tip `100`-bootstrap rooted Kimura-NJ tree groups `A0A0N7KM29` inside `CYP84A` (`100%` bootstrap; deep inter-family splits `17–58%`, `14` Kimura-saturated pairs, pending WS2 `IQ-TREE2` ML). See [`PHASE-V/README.md`](PHASE-V/README.md) and [`PHASE-V/structural-alphabet.md`](PHASE-V/structural-alphabet.md).
+Raw `.cif` / `.cif.gz` coordinates are gitignored and fetched reproducibly from
+RCSB.
 
 ---
 
 ## Reproduction
 
-Phase I–II scripts (`STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`) require **Python 3.10+ (standard library only)**; Phase III–V scripts (`STR-R01` density audit, `STR-R03`, `NEXT-E`, `MECH`, `CYP71F`, `PHASE-V`) run via `uv run` with PEP 723 inline dependencies.
+Two runtimes, and the split is not cosmetic. Phases I–II are **Python 3.10+,
+standard library only**; Phases III–V run under **`uv` with PEP 723 inline
+dependencies**.
 
 ```bash
-# 1. STR-R01: Download 6 reference mmCIFs and run structural audit
+# Phase I-II - stdlib only
 python STR-R01/audit_str_r01.py --download
+python STR-R02/fetch_atlas_metadata.py && python STR-R02/build_str_r02_atlas.py --download
+python MIN-R01/fetch_seeds.py && python MIN-R01/fetch_seed_fastas.py
+python MIN-R02/analyze_cyp736_boundary.py && python MIN-R02/investigate_top4_hits.py
 
-# 2. STR-R02: (Optional) Refresh RCSB metadata & entry selection, then build global atlas
-python STR-R02/fetch_atlas_metadata.py
-python STR-R02/build_str_r02_atlas.py --download
-
-# 3. MIN-R01: Refresh PF00067-filtered UniProt hits and validated seed FASTA/manifest
-python MIN-R01/fetch_seeds.py
-python MIN-R01/fetch_seed_fastas.py
-
-# 4. MIN-R02: Run BLOSUM62 pre-heme/insertion audit and top-4 hit resolution
-python MIN-R02/analyze_cyp736_boundary.py
-python MIN-R02/investigate_top4_hits.py
-
-# 5. Phase III: wwPDB density audit (8E83 vs. 5YLW) & STR-R03 55-model AF3 panel (requires uv + PEP 723)
-uv run STR-R01/audit_8e83_wwpdb_density.py --cache-dir STR-R01/wwpdb_validation --out-json STR-R01/wwpdb_density_audit_8e83_vs_5ylw.json
-uv run STR-R03/af3_heme_panel_audit.py --zip-dir /path/to/af3_zips --out-csv STR-R03/af3_heme_panel_metrics.csv --ref-5ylw STR-R01/structures/pdb_00005ylw.cif --ref-8e83 STR-R01/structures/pdb_00008e83.cif
-
-# 6. Phase IV: NEXT-E blind 3Di/SRS pilot, RICE-R02..R04 screen & Boltz-2.1 audit (see NEXT-E/README.md)
+# Phase III-V - uv + PEP 723
+uv run STR-R01/audit_8e83_wwpdb_density.py --cache-dir STR-R01/wwpdb_validation \
+  --out-json STR-R01/wwpdb_density_audit_8e83_vs_5ylw.json
 uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
-uv run NEXT-E/scripts/plot_next_e_summary.py --results-dir NEXT-E/results
-
-# 7. Phase V-A (Packages VII & VIII): MECH/ & CYP71F/ verification, exhaustive screening, HMMs & NJ tree
-uv run MECH/calculate_rates.py
-uv run MECH/fetch_accessions.py --out results/mech-accessions
-uv run CYP71F/scripts/fetch_cyp71f_r01.py
-uv run CYP71F/scripts/audit_cyp71f_inventory_and_taxa.py --base-dir .
+uv run MECH/calculate_rates.py && uv run MECH/fetch_accessions.py --out results/mech-accessions
 uv run CYP71F/scripts/build_package_viii_all.py --base-dir .
-uv run CYP71F/scripts/compute_mmseqs2_discovery_curves.py --base-dir .
-
-# 8. Phase V-B (Packages X, XIII & XVI): PHASE-V/ panels, reference retrieval, wwPDB/mmCIF audit & rice CYP84A placement
 uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
-uv run PHASE-V/fetch_reference.py --out results/phase-v/references --manifest-out PHASE-V/reference_retrieval_manifest.json
-uv run PHASE-V/audit_density_wwpdb.py --out-dir PHASE-V --cache-dir results/phase-v/wwpdb_cache
-uv run PHASE-V/rice_cyp84_placement_nj.py --ref-dir results/phase-v/references --out-dir PHASE-V
+
+# the only tests
+python3 -m unittest discover -s PROFILE-R01/tests -v
+
+# re-derive the audited README figures from the committed tables (stdlib only)
+python docs/readme_claim_audit_checks.py
 ```
 
-*(On Windows PowerShell, set `$env:PYTHONIOENCODING="utf-8"` before running.)*
+On Windows PowerShell set `$env:PYTHONIOENCODING="utf-8"` first. Several commands
+write into a top-level `results/`, which is not gitignored; do not commit it.
+
+---
+
+## Provenance
+
+- **Structural data:** RCSB PDB and wwPDB validation reports, retrieved live by
+  the audit scripts; entry selection is `PF00067`/`IPR001128`, `≤ 2.8 Å`.
+  3 of 282 selected entries lacked a canonical `HEM`–`CYS` pair and are logged
+  in [`STR-R02/skipped_entries.json`](STR-R02/skipped_entries.json).
+- **Sequence data:** UniProtKB, NCBI and UniRef100 via ColabFold MMseqs2. The
+  MMseqs2 export is capped at 300 hits by E-value and is saturated for `BcIFS`;
+  identity counts from it are lower bounds.
+- **Reference panel:** **26 of 28** targets in
+  [`PHASE-V/reference-targets.tsv`](PHASE-V/reference-targets.tsv) were verified
+  live against UniProt/NCBI, including one accepted NCBI synonym. The remaining
+  2 — `AB538229` and fern `CYP981F5` — are `manual_pending`.
+- **Models:** AlphaFold 3 Server, AlphaFold DB v6, Boltz-2.1. All `M2`; all
+  Boltz-2.1 ternary runs are `n = 1`.
+- **Literature:** curated with DOIs in
+  [`proposals/NEXT-literature.tsv`](proposals/NEXT-literature.tsv) and the
+  directory READMEs. No PDFs are redistributed.
+- **Retrieval dates** are recorded with HTTP status codes in the retrieval
+  manifests, because an absence is only evidence if it is dated.
+
+Every quantitative claim above was re-derived from the committed data files and
+is logged, with its verdict and its bound, in
+[`docs/readme-claim-audit.md`](docs/readme-claim-audit.md). Nine claims in the
+previous version of this README were narrowed there; the audit says which and
+why, and lists the corrections made to its own first version.
