@@ -34,6 +34,49 @@ ACT-R10: compare `BcIFS` to `A0A4S4E4Q8` (*Camellia sinensis*), resolved *Vitis*
 ACT-R11: explore existing mutagenesis, reciprocal substitutions and mechanistic alternatives computationally; no effect claim from static mutant models alone. Separate direct recognition from folding/assembly/heme effects. Prioritize smallest discriminating future experiments, subject to independent review.
 ACT-R12: only if earlier geometry is robust, investigate ensemble dynamics and contact persistence with validated heme-state force-field parameters, replicate trajectories and uncertainty. QM/MM mechanistic work is a separate scope; docking/MD cannot adjudicate electronic pathways.
 
+## ACT-R08 execution package — substrate-dependent reaction selectivity
+
+**Status: proposed; no new calculations or docking executed.** This extends ACT-R01–R08/R10–R11 and MECH, not a separate pipeline or task namespace. Preserve the MOD MS1–MS3 scaling gates and the deferred CHEM-INF/ESP-CYP computation scope. Literature curation and input audit can precede implementation; do not start new paid inference or scaled chemistry work without authorization.
+
+### Question and biochemical anchor
+
+Does the flavanone 5-OH affect productive geometry through an additional protein contact, intramolecular hydrogen bonding/conformer selection, or intrinsic reaction energetics? [Akashi et al. 2026](https://doi.org/10.1093/pcp/pcag151) report predominantly aryl migration from racemic naringenin and predominantly flavone from (2S)-liquiritigenin with IgCYP736D1; relative total specific activity is approximately comparable in those assay conditions. The pure (2S)-naringenin product fractions are not separately measured in that comparison. Do not transfer this phenotype to BcIFS: IgCYP736D1 AB538229 sequence remains unrecovered in the existing MECH audit. Check its release/assay construct before adding it. [MECH/substrate_assays.tsv](../MECH/substrate_assays.tsv) is the existing assay owner.
+
+### A. Matched receptor × ligand panel
+
+| Receptor | (2S)-naringenin | (2S)-liquiritigenin | Role |
+|---|---|---|---|
+| BcIFS WYV92565.1 | pilot | pilot | CYP736D hypothesis, not IgCYP736D1 substitute |
+| GeCYP93C2 Q9SXS3 | pilot | pilot | independently evolved legume IFS |
+| OsCYP93G1 Q0JFI2 | expansion | expansion | reported flavone synthase |
+| OsCYP93G2 Q5VRI5 | expansion | expansion | reported flavanone 2-hydroxylase |
+
+The rice controls have established naringenin reaction classes; check liquiritigenin assays separately and mark untested conditions unknown. Include (2R)-naringenin as a matched stereochemical sensitivity control for BcIFS (the reported IgCYP736D1 racemate depletion does not establish BcIFS inactivity or zero binding). Add IgCYP736D1 only after accession/construct/assay verification and explicit scope review. Existing COFOLD/NEXT-E models are M2 context; Boltz-2.1 Fe–S elongation disqualifies those coordinates as qualified receptors unless independently repaired and revalidated. Do not duplicate existing naringenin co-folding.
+
+Gate: use [PHASE-V/docking-run.md](../PHASE-V/docking-run.md) and ACT-BENCH-R01–05; freeze fourth eligible holdout before docking; pass 2CPP and original 3/4 valid top-5 holdout gate with plant and coupling controls as required by ACT-BENCH. Do not silently reduce denominator. Use ferric heme-preserving receptor preparation, two independently justified conventional receptor preparations per enzyme, identical within-receptor ligand preparation, pocket box, engine/settings, seed schedule and pose budget. Native pose oracle is benchmark-only; no product-informed pose selection. Use fixed seed runs (42,43,44; up to five ranked poses each) initially: 4 conditions × 2 preparations × 3 seeds = 24 docking runs (up to 120 poses); stereochemical control adds six runs (30 poses). Four rice conditions add 24 runs (120 poses) only after pilot QC and interpretability review. Total ceiling 54 target runs / 270 ranked poses, excluding separately registered benchmark. If an independent second receptor fails qualification, report incomplete rather than silently pool or substitute. Record actual runtime and failures. No new paid API jobs in this package.
+
+### B. Ligand-only chemistry, literature first
+
+Extend ACT-R02 atom mapping to stereochemically verified (2S)-liquiritigenin and (2R)-naringenin, shared scaffold atom IDs (including C2, both C3 H atoms, C4=O, O5 when present, O7, O4', B-ring ipso carbon), versioned structures, bond order, charge, protonation and tautomer assumptions. Before modeling, audit published 5-OH···O=C4 hydrogen bonds, flavanone conformations, B-ring torsions and carbon-centered radical energetics. Distinguish phenolic O–H antioxidant BDEs from C2–H/C3–H BDEs. Curate classical isotope-labeling and reaction-switching mutagenesis (Sawada studies), Wang et al. 2022 and Zhao et al. 2026 Supplementary Fig. 72; exact clone numbering and full supplement access remain unresolved.
+
+Conditional after infrastructure/chemistry approval: one matched ligand-only conformer workflow, using existing available software (e.g., RDKit ETKDG/MMFF94s), shared settings, explicit seeds, <=100 embeddings per substrate per seed for three seeds, symmetry-aware deduplication, record optimization failures and within-molecule relative energies. Compare O5···O4 carbonyl geometry when present, ring puckering and B-ring dihedrals, and pose strain relative to each ligand's own conformer minimum under the same method. These are sampled force-field conformers, not solution free-energy populations. No comparison of absolute force-field energies between different molecules. Check mirror stereochemical control and matched microstate/environment. ESP, C2/C3 BDE, spin density and rearrangement barriers remain literature questions here; new ESP/DFT/QM/MM calculations are deferred under MOD.
+
+### C. Orthogonal substrate perturbations
+
+Reuse MECH assay IDs AK-S01–08; enrich source provenance, stereochemistry, assay conditions, activity/product readouts, detection limits, evidence tier. Record pinocembrin (remove 4'-OH), eriodictyol (add 3'-OH), sakuranetin (7-O-methylation), hesperetin (add 3'-OH and 4'-O-methylation). Preserve RS versus 2S and ND versus zero. Review available CYP93C substrate specificity/kinetics and rice controls, and distinguish TaCYP71F53 artocarpanone A chemistry (related aryl migration, different substrate/product) from conventional IFS. Curate all now; no docking of these additional four compounds in the initial package. Use as prospective tests, not tuning targets; expansion requires a separately reviewed discriminating prediction and budget.
+
+### D. Matched interaction and geometry analysis
+
+Use ACT-R06/R07 contact schema, shared atom mappings and identical screening thresholds. Retain typed atom contacts (5-OH anchor, C4 carbonyl network, 7/4'-OH, aromatic/nonpolar wall), H-bond distances/angles where H available, C2/C3-to-Fe distances and signed difference, B-ring orientation relative to porphyrin and scaffold, conformer strain and pose clusters. Do not infer ferryl oxygen positions from Fe distances. For missing O5, label contact not applicable, not zero occupancy; compare common scaffold contacts separately. Use the same receptor coordinate frame, no ligand refit; distinguish within-receptor matched contrasts from across-enzyme alignments. Report top-ranked and alternative valid poses, run/preparation-level summaries and rank/cluster sensitivity; do not treat pose counts as independent biological replicates or docking scores as affinities. Show explicit failures and both agreement/disagreement. Map robust candidate contacts to existing ORTH-3WAY 12-landmark MSA and broader CYP736 controls (ACT-R10); verify alignment correspondence, account for gaps, retain H tier for unassayed homologs. ACT-R11 interprets existing mutagenesis without assuming an activity change proves a direct contact. No new mutant docking screen.
+
+### Decision criteria and deliverables
+
+- **Anchoring hypothesis:** a recurring 5-OH contact plus a consistent change in shared-scaffold orientation across independently prepared receptors supports a specific candidate network, not a demonstrated cause.
+- **Conformer hypothesis:** ligand-only geometry differs reproducibly and docked poses select different conformations; report method sensitivity, not thermodynamic populations.
+- **Electronic hypothesis:** indistinguishable or inconsistent qualified poses motivate further electronic literature/QM work; they do not prove electronic control or rule out dynamics.
+- **Null or failure:** no reproducible ligand contrast, benchmark failure, unsupported heme preparation, or unresolved assay identity is a valid result. Stop before expansion if the gate fails. Distinguish an inadequate model from a biological negative.
+- Preserve ACT-F02/F03/F05/F06/F08 outputs and existing contact/assay owners: one matched-condition manifest, one atom-resolved contact table, one compact ligand-comparison report with source/pose IDs and uncertainty, and a prioritized list of future discriminating tests. Keep raw pose archives outside Git with checksums. No new task namespace or result directory until execution is authorized; no MD, Compound I modeling, barriers, large screening, or parallel chemistry infrastructure.
+
 ## Contact screening definitions (initial, sensitivity required)
 | Type | Screening descriptor |
 | :--- | :--- |
