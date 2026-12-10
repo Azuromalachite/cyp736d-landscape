@@ -10,46 +10,16 @@ import argparse
 import json
 import pathlib
 import re
+import sys
 from typing import Dict, List, Tuple
 
 HERE = pathlib.Path(__file__).resolve().parent
+# Preserve the direct legacy script entry point.
+sys.path.insert(0, str(HERE.parent / "src"))
+from cyp_landscape.sequence import blosum62_score, nw_blosum62
+
 HEME_RE = re.compile(r"(.)F..G.R.C.G")
 I_HELIX_RE = re.compile(r"[AG][AGVILM][VILMASTF][DE][TS][TSALIVM]")
-
-# Standard NCBI BLOSUM62 substitution matrix (20 standard amino acids + fallback)
-_BLOSUM62_AA = "ARNDCQEGHILKMFPSTWYV"
-_BLOSUM62_ROWS = [
-    [ 4,-1,-2,-2, 0,-1,-1, 0,-2,-1,-1,-1,-1,-2,-1, 1, 0,-3,-2, 0],
-    [-1, 5, 0,-2,-3, 1, 0,-2, 0,-3,-2, 2,-1,-3,-2,-1,-1,-3,-2,-3],
-    [-2, 0, 6, 1,-3, 0, 0, 0, 1,-3,-3, 0,-2,-3,-2, 1, 0,-4,-2,-3],
-    [-2,-2, 1, 6,-3, 0, 2,-1,-1,-3,-4,-1,-3,-3,-1, 0,-1,-4,-3,-3],
-    [ 0,-3,-3,-3, 9,-3,-4,-3,-3,-1,-1,-3,-1,-2,-3,-1,-1,-2,-2,-1],
-    [-1, 1, 0, 0,-3, 5, 2,-2, 0,-3,-2, 1, 0,-3,-1, 0,-1,-2,-1,-2],
-    [-1, 0, 0, 2,-4, 2, 5,-2, 0,-3,-3, 1,-2,-3,-1, 0,-1,-3,-2,-2],
-    [ 0,-2, 0,-1,-3,-2,-2, 6,-2,-4,-4,-2,-3,-3,-2, 0,-2,-2,-3,-3],
-    [-2, 0, 1,-1,-3, 0, 0,-2, 8,-3,-3,-1,-2,-1,-2,-1,-2,-2, 2,-3],
-    [-1,-3,-3,-3,-1,-3,-3,-4,-3, 4, 2,-3, 1, 0,-3,-2,-1,-3,-1, 3],
-    [-1,-2,-3,-4,-1,-2,-3,-4,-3, 2, 4,-2, 2, 0,-3,-2,-1,-2,-1, 1],
-    [-1, 2, 0,-1,-3, 1, 1,-2,-1,-3,-2, 5,-1,-3,-1, 0,-1,-3,-2,-2],
-    [-1,-1,-2,-3,-1, 0,-2,-3,-2, 1, 2,-1, 5, 0,-2,-1,-1,-1,-1, 1],
-    [-2,-3,-3,-3,-2,-3,-3,-3,-1, 0, 0,-3, 0, 6,-4,-2,-2, 1, 3,-1],
-    [-1,-2,-2,-1,-3,-1,-1,-2,-2,-3,-3,-1,-2,-4, 7,-1,-1,-4,-3,-2],
-    [ 1,-1, 1, 0,-1, 0, 0, 0,-1,-2,-2, 0,-1,-2,-1, 4, 1,-3,-2,-2],
-    [ 0,-1, 0,-1,-1,-1,-1,-2,-2,-1,-1,-1,-1,-2,-1, 1, 5,-2,-2, 0],
-    [-3,-3,-4,-4,-2,-2,-3,-2,-2,-3,-2,-3,-1, 1,-4,-3,-2,11, 2,-3],
-    [-2,-2,-2,-3,-2,-1,-2,-3, 2,-1,-1,-2,-1, 3,-3,-2,-2, 2, 7,-1],
-    [ 0,-3,-3,-3,-1,-2,-2,-3,-3, 3, 1,-2, 1,-1,-2,-2, 0,-3,-1, 4],
-]
-_AA_IDX = {ch: i for i, ch in enumerate(_BLOSUM62_AA)}
-
-
-def blosum62_score(a: str, b: str) -> int:
-    ia = _AA_IDX.get(a)
-    ib = _AA_IDX.get(b)
-    if ia is None or ib is None:
-        return -1
-    return _BLOSUM62_ROWS[ia][ib]
-
 
 def read_fasta_first(path: pathlib.Path) -> Tuple[str, str]:
     header = ""
@@ -88,118 +58,6 @@ def read_fasta_all(path: pathlib.Path) -> Dict[str, str]:
     if cur_id is not None:
         seqs[cur_id] = "".join(buf)
     return seqs
-
-
-def nw_blosum62(seq1: str, seq2: str, gap_open: int = -11, gap_extend: int = -1) -> Dict:
-    """Needleman-Wunsch global alignment with affine gap penalties and BLOSUM62."""
-    n, m = len(seq1), len(seq2)
-    NEG = -10**9
-
-    # M[i][j]: aligned; X[i][j]: gap in seq2 (seq1[i-1] vs '-'); Y[i][j]: gap in seq1 ('-' vs seq2[j-1])
-    M = [[NEG] * (m + 1) for _ in range(n + 1)]
-    X = [[NEG] * (m + 1) for _ in range(n + 1)]
-    Y = [[NEG] * (m + 1) for _ in range(n + 1)]
-    tM = [[0] * (m + 1) for _ in range(n + 1)]
-    tX = [[0] * (m + 1) for _ in range(n + 1)]
-    tY = [[0] * (m + 1) for _ in range(n + 1)]
-
-    M[0][0] = 0
-    for i in range(1, n + 1):
-        X[i][0] = gap_open + (i - 1) * gap_extend
-        tX[i][0] = 1
-    for j in range(1, m + 1):
-        Y[0][j] = gap_open + (j - 1) * gap_extend
-        tY[0][j] = 2
-
-    s1_idx = [_AA_IDX.get(c, -1) for c in seq1]
-    s2_idx = [_AA_IDX.get(c, -1) for c in seq2]
-
-    for i in range(1, n + 1):
-        c1 = s1_idx[i - 1]
-        row_b = _BLOSUM62_ROWS[c1] if c1 >= 0 else None
-        Mi, Mi1 = M[i], M[i - 1]
-        Xi, Xi1 = X[i], X[i - 1]
-        Yi, Yi1 = Y[i], Y[i - 1]
-        tMi, tXi, tYi = tM[i], tX[i], tY[i]
-        for j in range(1, m + 1):
-            c2 = s2_idx[j - 1]
-            sc = row_b[c2] if (row_b is not None and c2 >= 0) else -1
-
-            # M[i][j]
-            v0, v1, v2 = Mi1[j - 1], Xi1[j - 1], Yi1[j - 1]
-            if v0 >= v1 and v0 >= v2:
-                Mi[j] = v0 + sc
-                tMi[j] = 0
-            elif v1 >= v2:
-                Mi[j] = v1 + sc
-                tMi[j] = 1
-            else:
-                Mi[j] = v2 + sc
-                tMi[j] = 2
-
-            # X[i][j] (gap in seq2)
-            o_x = Mi1[j] + gap_open
-            e_x = Xi1[j] + gap_extend
-            if o_x >= e_x:
-                Xi[j] = o_x
-                tXi[j] = 0
-            else:
-                Xi[j] = e_x
-                tXi[j] = 1
-
-            # Y[i][j] (gap in seq1)
-            o_y = Mi[j - 1] + gap_open
-            e_y = Yi[j - 1] + gap_extend
-            if o_y >= e_y:
-                Yi[j] = o_y
-                tYi[j] = 0
-            else:
-                Yi[j] = e_y
-                tYi[j] = 2
-
-    # Traceback
-    end_vals = (M[n][m], X[n][m], Y[n][m])
-    state = end_vals.index(max(end_vals))
-    best_score = end_vals[state]
-    aln1: List[str] = []
-    aln2: List[str] = []
-    i, j = n, m
-    while i > 0 or j > 0:
-        if state == 0:
-            prev = tM[i][j]
-            aln1.append(seq1[i - 1])
-            aln2.append(seq2[j - 1])
-            i -= 1
-            j -= 1
-            state = prev
-        elif state == 1:
-            prev = tX[i][j]
-            aln1.append(seq1[i - 1])
-            aln2.append("-")
-            i -= 1
-            state = prev
-        else:
-            prev = tY[i][j]
-            aln1.append("-")
-            aln2.append(seq2[j - 1])
-            j -= 1
-            state = prev
-
-    a1 = "".join(reversed(aln1))
-    a2 = "".join(reversed(aln2))
-    aligned_cols = sum(1 for x, y in zip(a1, a2) if x != "-" and y != "-")
-    matches = sum(1 for x, y in zip(a1, a2) if x == y and x != "-")
-    aln_len = len(a1)
-    return {
-        "score": best_score,
-        "aligned_cols": aligned_cols,
-        "alignment_len": aln_len,
-        "matches": matches,
-        "col_identity_pct": round(100.0 * matches / aligned_cols, 1) if aligned_cols else 0.0,
-        "global_identity_pct": round(100.0 * matches / aln_len, 1) if aln_len else 0.0,
-        "aln1": a1,
-        "aln2": a2,
-    }
 
 
 def extract_insertions_in_seq1(aln1: str, aln2: str, min_len: int = 4) -> List[Dict]:
