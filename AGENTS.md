@@ -36,9 +36,14 @@ Two Python runtimes are in use, and the split is not cosmetic:
 ```bash
 python STR-R01/audit_str_r01.py --download        # fastest structural signal
 uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
+PYTHONPATH=src python3 -m unittest discover -s tests -v   # src/cyp_landscape
 python3 -m unittest discover -s PROFILE-R01/tests -v
 python3 docs/readme_claim_audit_checks.py          # committed-table checks
+python3 MIN-R02/analyze_cyp736_boundary.py --out-json /tmp/r.json && cmp /tmp/r.json MIN-R02/cyp736_boundary_audit.json
 ```
+
+`.github/workflows/offline-regression.yml` runs these offline on every pull
+request; `docs/ms1-foundation.md` says what has moved into `src/cyp_landscape/`.
 
 The full command list is in `README.md` under Reproduction. On Windows
 PowerShell set `$env:PYTHONIOENCODING="utf-8"` first.
@@ -279,9 +284,6 @@ for migration gates.
 
 - Confirm and fix the broken `chemotaxonomy_atlas.tsv` link noted above when
   the intended target is verified.
-- Add root-anchored `/results/` to `.gitignore` (do not use unanchored
-  `results/`, which would ignore retained `CYP71F/results/`, `NEXT-E/results/`,
-  and `ORTH-3WAY/results/`).
 - Give `STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`, `SEED-R01`, `SEED-R02`,
   `ACT` and `ACT-BENCH` a `README.md` saying what question each answers.
 - Qualify heme-aware modeling before any multi-seed Boltz-2.1 follow-up;
