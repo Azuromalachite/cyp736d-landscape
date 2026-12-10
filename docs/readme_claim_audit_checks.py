@@ -3,26 +3,27 @@
 
 Standard library only. Reads committed result tables, recomputes each figure
 with code written independently of the analysis scripts, and exits 1 if any
-differs from the value the audit quotes, or from the value README.md states.
+differs from the value the audit quotes or (for entries in README_CLAIMS) from
+README.md.
 
     python docs/readme_claim_audit_checks.py
     python docs/readme_claim_audit_checks.py --readme path/to/another/README.md
 
-Three kinds of line are printed. "ok" / "FAIL" compare a figure derived from
-result tables that existed when the audit was written; a FAIL means the audit
-or the data is wrong. "ok README" / "FAIL README" then compare that derived
-figure with the number README.md prints, for the checks listed in
-README_CLAIMS; a FAIL means the README and the tables disagree, or the README
-no longer contains the sentence the check backs. "note" reports a count that is
-expected to move: files tracked in the whole repository (how many data files,
-which of them carry a tier column), and the numbers in the README that no
-check covers. A note does not fail the run: the count is dated, and the note
-says what it is now.
+Three line prefixes are printed (padded to four characters):
+- "ok  " / "FAIL": compare each table-derived figure against
+  docs/readme-claim-audit.md; a FAIL means the audit or data disagrees.
+- "ok   README" / "FAIL README": compare each derived figure listed in
+  README_CLAIMS against README.md; a FAIL means README.md disagrees or no
+  longer matches the excerpt uniquely.
+- "note": report non-failing counts — dated repository/coverage counts expected
+  to move (tracked data files, tier-column files, unchecked README numeric
+  tokens) plus the current README_CLAIMS coverage summary.
 
-Only the README sentences listed in README_CLAIMS are read. A number the
-README states that is not listed there is not checked by this script, however
-many checks pass.
+Only the README excerpts listed in README_CLAIMS are checked. Any other number
+in README.md is left unchecked regardless of how many checks pass.
 """
+import argparse
+import ast
 import csv
 import itertools
 import json
@@ -127,13 +128,13 @@ def sulfate():
     check("F4 enzymes with proximal SO4", len(loop), 15)
     check("F4 enzymes with no SO4", len(none), 136)
     check("F4 enzymes in both groups", len(in_loop & in_none), 7)
-    check("F4 Mann-Whitney p, groups as reported", round(mann_whitney_p(
-        [float(r["fe_sg_A"]) for r in loop], [float(r["fe_sg_A"]) for r in none]), 3), 0.097, 0.0015)
+    check("F4 Mann-Whitney p, groups as reported", mann_whitney_p(
+        [float(r["fe_sg_A"]) for r in loop], [float(r["fe_sg_A"]) for r in none]), 0.097, 0.0015)
     only, never = [r for r in loop if r["cyp_uniprot"] not in in_none], [r for r in none if r["cyp_uniprot"] not in in_loop]
     check("F4 disjoint groups, SO4-only", len(only), 8)
     check("F4 disjoint groups, never-SO4", len(never), 129)
-    check("F4 Mann-Whitney p, disjoint groups", round(mann_whitney_p(
-        [float(r["fe_sg_A"]) for r in only], [float(r["fe_sg_A"]) for r in never]), 3), 0.485, 0.0015)
+    check("F4 Mann-Whitney p, disjoint groups", mann_whitney_p(
+        [float(r["fe_sg_A"]) for r in only], [float(r["fe_sg_A"]) for r in never]), 0.485, 0.0015)
 
     target = {r["cyp_uniprot"] for r in rows if r["pdb_id"] == "8E83"}
     for key, label, tol, want in (
@@ -144,18 +145,18 @@ def sulfate():
         d = paired_differences(bg, key)
         check(f"F10 paired enzymes, {label}", len(d), 11)
         for name, got, exp in zip(("median", "min", "max"), (st.median(d.values()), min(d.values()), max(d.values())), want):
-            check(f"F10 paired {name}, {label}", round(got, 3), exp, tol)
+            check(f"F10 paired {name}, {label}", got, exp, tol)
         if key == "fe_sg_A":
-            check("F4 exact Wilcoxon p on paired Fe-Sg", round(wilcoxon_exact(list(d.values())), 3), 0.898, 0.0005)
+            check("F4 exact Wilcoxon p on paired Fe-Sg", wilcoxon_exact(list(d.values())), 0.898, 0.0005)
             check("F10 8E83's enzyme among the paired enzymes", bool(target & set(d)), False)
     background = dedup_by_uniprot(bg)
     check("C1 background enzymes", len(background), 159)
     for key, label, want in (("heme_tilt_vs_5ylw_deg", "tilt (deg)", 20.4), ("fe_shift_vs_5ylw_A", "Fe shift (A)", 1.256), ("fe_sg_A", "Fe-Sg (A)", 2.803)):
-        check(f"F10 background max, {label}", round(max(float(r[key]) for r in background if r[key]), 3), want, 0.05 if "tilt" in label else 0.0006)
+        check(f"F10 background max, {label}", max(float(r[key]) for r in background if r[key]), want, 0.05 if "tilt" in label else 0.0006)
     tilts = [float(r["heme_tilt_vs_5ylw_deg"]) for r in bg
              if true(r, "so4_near_cys_loop") and not true(r, "so4_distal") and r["heme_tilt_vs_5ylw_deg"]]
     check("F10 background chains with proximal SO4", len(tilts), 90)
-    check("F10 largest tilt among them (deg)", round(max(tilts), 1), 15.4, 0.05)
+    check("F10 largest tilt among them (deg)", max(tilts), 15.4, 0.05)
 
 
 # The files that carried a tier-valued column when the audit was written (F8).
@@ -225,15 +226,15 @@ def atlas_distribution():
     tilt = [float(r["heme_tilt_vs_5ylw_deg"]) for r in rep if r["heme_tilt_vs_5ylw_deg"]]
     shift = [float(r["fe_shift_vs_5ylw_A"]) for r in rep if r["fe_shift_vs_5ylw_A"]]
     for q, want in ((5, 2.215), (25, 2.300), (50, 2.342), (75, 2.398), (95, 2.511), (99, 2.721)):
-        check(f"F5 background Fe-Sg p{q:02d} (A)", round(percentile(fs, q), 3), want, 0.0006)
+        check(f"F5 background Fe-Sg p{q:02d} (A)", percentile(fs, q), want, 0.0006)
     for q, want in ((50, 6.8), (95, 13.8), (99, 18.6)):
-        check(f"F5 background tilt p{q} (deg)", round(percentile(tilt, q), 1), want, 0.051)
-    check("F5 eukaryote max tilt (deg)", round(max(float(r["heme_tilt_vs_5ylw_deg"]) for r in rep
-          if r["kingdom"] == "Eukaryote" and r["heme_tilt_vs_5ylw_deg"]), 1), 11.8, 0.051)
-    check("F6 background Fe shift p99 (A)", round(percentile(shift, 99), 2), 1.15, 0.0051)
+        check(f"F5 background tilt p{q} (deg)", percentile(tilt, q), want, 0.051)
+    check("F5 eukaryote max tilt (deg)", max(float(r["heme_tilt_vs_5ylw_deg"]) for r in rep
+          if r["kingdom"] == "Eukaryote" and r["heme_tilt_vs_5ylw_deg"]), 11.8, 0.051)
+    check("F6 background Fe shift p99 (A)", percentile(shift, 99), 1.15, 0.0051)
     target = {r["chain"]: r for r in rows if r["pdb_id"] == "8E83"}
-    check("C16 8E83 tilt / background max", round(float(target["A"]["heme_tilt_vs_5ylw_deg"]) / max(tilt), 2), 2.04, 0.006)
-    check("C16 8E83 Fe shift / background max", round(float(target["A"]["fe_shift_vs_5ylw_A"]) / max(shift), 2), 2.83, 0.006)
+    check("C16 8E83 tilt / background max", float(target["A"]["heme_tilt_vs_5ylw_deg"]) / max(tilt), 2.04, 0.006)
+    check("C16 8E83 Fe shift / background max", float(target["A"]["fe_shift_vs_5ylw_A"]) / max(shift), 2.83, 0.006)
 
     # F5: how far the tails move when another chain represents each enzyme.
     rules = {
@@ -254,11 +255,11 @@ def atlas_distribution():
         alt_tilt = [float(r["heme_tilt_vs_5ylw_deg"]) for r in alt if r["heme_tilt_vs_5ylw_deg"]]
         t99.append(percentile(alt_tilt, 99))
         tmax.append(max(alt_tilt))
-    check("F5 p95 Fe-Sg across five representative rules, low (A)", round(min(p95), 3), 2.511, 0.0006)
-    check("F5 p95 Fe-Sg across five representative rules, high (A)", round(max(p95), 3), 2.541, 0.0006)
-    check("F5 p99 tilt across five rules, low (deg)", round(min(t99), 1), 17.1, 0.051)
-    check("F5 p99 tilt across five rules, high (deg)", round(max(t99), 1), 18.6, 0.051)
-    check("F5 max tilt across five rules, low (deg)", round(min(tmax), 1), 19.0, 0.051)
+    check("F5 p95 Fe-Sg across five representative rules, low (A)", min(p95), 2.511, 0.0006)
+    check("F5 p95 Fe-Sg across five representative rules, high (A)", max(p95), 2.541, 0.0006)
+    check("F5 p99 tilt across five rules, low (deg)", min(t99), 17.1, 0.051)
+    check("F5 p99 tilt across five rules, high (deg)", max(t99), 18.6, 0.051)
+    check("F5 max tilt across five rules, low (deg)", min(tmax), 19.0, 0.051)
 
     longest = sorted((r for r in rows if r["fe_sg_A"]), key=lambda r: -float(r["fe_sg_A"]))[:7]
     check("C15 seven longest Fe-Sg, shortest of them (A)", float(longest[-1]["fe_sg_A"]), 2.707, 0.0006)
@@ -290,12 +291,15 @@ def sequence_claims():
     check("C18 UniProt CYP736 entries", j["uniprot_cyp736_total"], 250)
     check("C18 with a matching heme motif", j["uniprot_cyp736_motif_matched"], 236)
     check("C18 pre-heme residue counts", (counts["P"], counts["L"], counts["S"], counts["A"]), (232, 2, 1, 1))
-    check("C18 Pro share (%)", round(100 * counts["P"] / j["uniprot_cyp736_motif_matched"], 1), 98.3, 0.051)
+    check("C18 Pro share (%)", 100 * counts["P"] / j["uniprot_cyp736_motif_matched"], 98.3, 0.051)
     sample = read_json("MIN-R01/uniprot_cyp736_250.json")["results"]
     check("C18 entries in the stored set (the request cap)", len(sample), 250)
     check("C18 I. pallida homologs in the stored set", sum(e["accession"] in ("A0AAX6DNM9", "A0AAX6DNI0") for e in sample), 0)
     lm = {r["sequence_label"]: r for r in read_tsv("CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv")}
     pallida = [r for k, r in lm.items() if k.startswith("Iridaceae_")]
+    check("C6 I. pallida A0AAX6DNM9 identity to BcIFS (%)", float(lm["Iridaceae_A0AAX6DNM9"]["id_BcIFS_pct"]), 92.61, 0.006)
+    check("C6 I. pallida A0AAX6DNI0 identity to BcIFS (%)", float(lm["Iridaceae_A0AAX6DNI0"]["id_BcIFS_pct"]), 92.23, 0.006)
+    check("C6 I. pallida landmarks conserved (both)", min(int(r["landmarks_conserved_of_12"]) for r in pallida), 12)
     check("C18 I. pallida homologs with Ser at the pre-heme position", sum(r["Bc_S456"].startswith("S") for r in pallida), 2)
     check("C19 BcIFS T330/L391/I395 in I. pallida numbering", {(r["Bc_T330"], r["Bc_L391"], r["Bc_I395"]) for r in pallida},
           {("T314", "L375", "I379")})
@@ -315,8 +319,8 @@ def sequence_claims():
             if col != aligned:
                 gaps.append(100 * (aligned - col))
     check("C27 pairs reporting both identity metrics", len(gaps), 17)
-    check("C27 smallest gap between the metrics (points)", round(min(gaps), 1), 2.6, 0.051)
-    check("C27 largest gap (points)", round(max(gaps), 1), 5.8, 0.051)
+    check("C27 smallest gap between the metrics (points)", min(gaps), 2.6, 0.051)
+    check("C27 largest gap (points)", max(gaps), 5.8, 0.051)
 
 
 def model_claims():
@@ -329,14 +333,22 @@ def model_claims():
     check("C21 AF3 models", len(models), 55)
     check("C21 AF3 jobs", len(jobs), 11)
     med = [st.median(float(m["str02_heme_tilt_8E83_deg"]) for m in v) for v in jobs.values()]
-    check("C21 per-job median tilt vs 8E83, low (deg)", round(min(med), 2), 35.19, 0.006)
-    check("C21 per-job median tilt vs 8E83, high (deg)", round(max(med), 2), 45.73, 0.006)
+    check("C21 per-job median tilt vs 8E83, low (deg)", min(med), 35.19, 0.006)
+    check("C21 per-job median tilt vs 8E83, high (deg)", max(med), 45.73, 0.006)
     every = [float(m["str02_heme_tilt_8E83_deg"]) for m in models]
-    check("C21 all 55 models, low (deg)", round(min(every), 2), 35.00, 0.006)
-    check("C21 all 55 models, high (deg)", round(max(every), 2), 46.04, 0.006)
+    check("C21 all 55 models, low (deg)", min(every), 35.00, 0.006)
+    check("C21 all 55 models, high (deg)", max(every), 46.04, 0.006)
     af3_fes = st.median(float(m["fe_s_A"]) for m in models)
-    check("C23 AF3 median Fe-S (A)", round(af3_fes, 3), 2.218, 0.0006)
-    check("C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)", round(100 * 487 / 488, 2), 99.80, 0.006)
+    check("C23 AF3 median Fe-S (A)", af3_fes, 2.218, 0.0006)
+
+    cw = {r["field"]: r for r in read_tsv("STR-R03/cyp93c20_8e83_crosswalk.tsv")}
+    seq_len = int(cw["submitted_AF3_seq"]["metric"].split("=")[1])
+    subs = ast.literal_eval(cw["aligned_identity"]["detail"].split("=", 1)[1])
+    core_len = seq_len - 34
+    core_diffs = sum(1 for pos, *_ in subs if pos >= 35)
+    check("C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)", 100 * (core_len - core_diffs) / core_len, 99.80, 0.006)
+    m_cw = re.match(r"(\d+)/(\d+)", cw["aligned_identity"]["metric"])
+    check("C22 MtCYP93C20 vs 8E83 entity-1 crosswalk identity (%)", 100 * int(m_cw.group(1)) / int(m_cw.group(2)), 98.40, 0.006)
 
     next_e = read_json("NEXT-E/results/boltz21_rice_fu04_summary.json")
     boltz = {}
@@ -356,14 +368,17 @@ def model_claims():
     n_next_e = len(boltz)
     cofold = [float(x["fe_sg_A"]) for x in read_json("COFOLD/boltz21_8panel_summary.json")]
     values = sorted(set(boltz.values()) | set(cofold))
+    pdb_med = DERIVED["F5 background Fe-Sg p50 (A)"]
     check("C23 Boltz-2.1 models in the NEXT-E panel", n_next_e, 7)
     check("C23 Boltz-2.1 models in the COFOLD panel", len(cofold), 8)
     check("C23 COFOLD values also present in NEXT-E", len(set(cofold) & set(boltz.values())), 4)
     check("C23 distinct Boltz-2.1 Fe-Sg values across both panels", len(values), 11)
     check("C23 shortest Boltz-2.1 Fe-Sg (A)", values[0], 3.006, 1e-9)
     check("C23 longest Boltz-2.1 Fe-Sg (A)", values[-1], 3.059, 1e-9)
-    check("C23 Boltz minus PDB median 2.342, low (A)", round(values[0] - 2.342, 2), 0.66, 0.006)
-    check("C23 Boltz minus AF3 median, high (A)", round(values[-1] - af3_fes, 2), 0.84, 0.006)
+    check("C23 Boltz minus PDB median, low (A)", values[0] - pdb_med, 0.66, 0.006)
+    check("C23 Boltz minus PDB median, high (A)", values[-1] - pdb_med, 0.72, 0.006)
+    check("C23 Boltz minus AF3 median, low (A)", values[0] - af3_fes, 0.79, 0.006)
+    check("C23 Boltz minus AF3 median, high (A)", values[-1] - af3_fes, 0.84, 0.006)
 
     pilot = read_json("NEXT-E/results/next_e_pilot_summary.json")
     same = [x for x in pilot["sensitivity_apo_holo_xtal"] if x["s1"].split("_")[0] == x["s2"].split("_")[0]
@@ -404,6 +419,7 @@ def orth_3way():
     def cf_row(q, db, comp):
         return next(r for r in cf_curves if r["query"] == q and r["database"] == db and r["comparator"] == comp)
 
+    u_totals, e_totals = [], []
     for q, u_tot, e_tot, u60, u50, e60, e50 in (
         ("BcIFS_WYV92565", 6908, 6120, 0, 1, 0, 0),
         ("TaCYP71F53_ON108661", 7663, 6636, 73, 104, 11, 18),
@@ -411,12 +427,21 @@ def orth_3way():
     ):
         u_db = "ColabFold_UniRef_uncapped"
         e_db = "ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped"
-        check(f"C30 {q} ColabFold UniRef total E<=1e-5", int(cf_row(q, u_db, "no_id_filter")["hits_all_cov"]), u_tot)
-        check(f"C30 {q} ColabFold BFD/Env total E<=1e-5", int(cf_row(q, e_db, "no_id_filter")["hits_all_cov"]), e_tot)
+        u_got = int(cf_row(q, u_db, "no_id_filter")["hits_all_cov"])
+        e_got = int(cf_row(q, e_db, "no_id_filter")["hits_all_cov"])
+        u_totals.append(u_got)
+        e_totals.append(e_got)
+        check(f"C30 {q} ColabFold UniRef total E<=1e-5", u_got, u_tot)
+        check(f"C30 {q} ColabFold BFD/Env total E<=1e-5", e_got, e_tot)
         check(f"C30 {q} ColabFold UniRef >60% qcov>=80", int(cf_row(q, u_db, "gt_60pct")["hits_qcov_ge80"]), u60)
         check(f"C30 {q} ColabFold UniRef >50% qcov>=80", int(cf_row(q, u_db, "gt_50pct")["hits_qcov_ge80"]), u50)
         check(f"C30 {q} ColabFold BFD/Env >60% qcov>=80", int(cf_row(q, e_db, "gt_60pct")["hits_qcov_ge80"]), e60)
         check(f"C30 {q} ColabFold BFD/Env >50% qcov>=80", int(cf_row(q, e_db, "gt_50pct")["hits_qcov_ge80"]), e50)
+
+    check("C30 ColabFold UniRef total E<=1e-5, min across 3 queries", min(u_totals), 6437)
+    check("C30 ColabFold UniRef total E<=1e-5, max across 3 queries", max(u_totals), 7663)
+    check("C30 ColabFold BFD/Env total E<=1e-5, min across 3 queries", min(e_totals), 6120)
+    check("C30 ColabFold BFD/Env total E<=1e-5, max across 3 queries", max(e_totals), 7191)
 
     bc_cf = cf_sum["queries"]["BcIFS_WYV92565"]
     check("C30 BcIFS ColabFold UniRef max ID (%)", float(bc_cf["max_id_uniref_qcov50"]), 52.0, 1e-9)
@@ -428,12 +453,14 @@ def orth_3way():
     ge_e_ids = {h["target_id"].removeprefix("UniRef100_") for h in cf_sum["queries"]["GeCYP93C2_Q9SXS3"]["top10_env_by_id"]}
     check("F22 Q3HNP6 duplicated across GeCYP93C2 UniRef and BFD/Env", "Q3HNP6" in (ge_u_ids & ge_e_ids), True)
 
+    cnr_caps, cnr_bits = [], []
     for q, w70, w60, w50, org60, sp60, bits500 in (
         ("BcIFS_WYV92565", 2, 2, 3, 2, 2, 420.6),
         ("TaCYP71F53_ON108661", 8, 101, 177, 16, 15, 422.9),
         ("GeCYP93C2_Q9SXS3", 36, 36, 67, 27, 27, 431.4),
     ):
         hits = read_tsv(f"ORTH-3WAY/results/clustered_nr_hits_{q}.tsv")
+        cnr_caps.append(len(hits))
         check(f"C31 {q} clustered_nr returned hits (cap)", len(hits), 500)
         q80 = [h for h in hits if float(h["query_cov_pct"]) >= 80.0]
         check(f"C31 {q} clustered_nr >70% qcov>=80", sum(float(h["pct_identity"]) > 70.0 for h in q80), w70)
@@ -444,7 +471,9 @@ def orth_3way():
         species = {" ".join(o.split()[:2]) for o in orgs}
         check(f"C31 {q} clustered_nr >60% organism strings", len(orgs), org60)
         check(f"C31 {q} clustered_nr >60% distinct species", len(species), sp60)
-        check(f"F24 {q} clustered_nr rank-500 bit score", float(hits[-1]["bit_score"]), bits500, 0.05)
+        b500 = float(hits[-1]["bit_score"])
+        cnr_bits.append(b500)
+        check(f"F24 {q} clustered_nr rank-500 bit score", b500, bits500, 0.05)
         if q == "TaCYP71F53_ON108661":
             orgs70 = {h["organism"] for h in q80 if float(h["pct_identity"]) > 70.0}
             sp70 = {" ".join(o.split()[:2]) for o in orgs70}
@@ -461,10 +490,15 @@ def orth_3way():
             onk = next(h for h in hits if h["accession"] == "ONK66679")
             check("C33 BcIFS ONK66679 qcov (%)", float(onk["query_cov_pct"]), 83.62, 0.006)
 
+    check("C31 clustered_nr cap across all 3 queries", cnr_caps[0] if len(set(cnr_caps)) == 1 else -1, 500)
+    check("F24 clustered_nr rank-500 bit score, min across 3 queries", min(cnr_bits), 420.6, 0.05)
+    check("F24 clustered_nr rank-500 bit score, max across 3 queries", max(cnr_bits), 431.4, 0.05)
+
     lm = {r["accession"]: r for r in read_tsv("ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv")}
     check("C32 KAJ6793393.1 SHA-256 matches KAJ6813203.1",
           lm["KAJ6793393.1"]["sha256_12"] == lm["KAJ6813203.1"]["sha256_12"] == "e50d8d3d7739", True)
     check("C32 KAJ6793393.1 aligned-residue BLOSUM62 identity (%)", float(lm["KAJ6793393.1"]["blosum62_id_BcIFS_pct"]), 92.61, 0.006)
+    check("C32 KAJ6813203.1 aligned-residue BLOSUM62 identity (%)", float(lm["KAJ6813203.1"]["blosum62_id_BcIFS_pct"]), 92.61, 0.006)
     check("C32 KAJ6793393.1 landmarks conserved", int(lm["KAJ6793393.1"]["landmarks_conserved_of_12"]), 12)
     check("C33 ONK66679.1 SHA-256 matches A0A5P1EPE4",
           lm["ONK66679.1"]["sha256_12"] == lm["A0A5P1EPE4"]["sha256_12"] == "46bda5a1c1cc", True)
@@ -489,13 +523,14 @@ def each(sentence, *labels):
             for i, label in enumerate(labels) if label]
 
 
-# Which README sentence each check backs. A row is (check label, sentence): the
-# sentence is README prose as readme_text() normalises it, with {} where the
-# checked number stands and # for a neighbouring number. each() writes one row
-# per number of a sentence; None marks a number no check derives. A check that
-# is not named here has no README counterpart and is compared with the audit's
-# value only. A checked number is never written in a sentence, so it can be
-# corrected in the README or in the tables but not here.
+# Which README excerpt each check backs. A row is (check label, excerpt): the
+# excerpt is README prose as readme_text() normalizes it, with {} for each
+# checked number (multi-value tuple/list checks use one {} per element in order)
+# and # for a neighboring number skipped by this row. each() writes one row per
+# non-None label in an excerpt; None skips a position (either unchecked or
+# checked by an adjacent tuple row). Checked numbers are never hardcoded here;
+# each {} is compared against DERIVED[label], so README or table updates do not
+# require editing README_CLAIMS.
 ORTH_ROWS = (("BcIFS_WYV92565", "BcIFS (CYP736D)"), ("TaCYP71F53_ON108661", "TaCYP71F53 (CYP71F)"),
              ("GeCYP93C2_Q9SXS3", "GeCYP93C2 (CYP93C)"))
 README_CLAIMS = [
@@ -536,12 +571,16 @@ README_CLAIMS = [
           "C17 Cys-loop mean RSCC chain B"),
     *each("proximal SO4 601 | # | # |", "C17 proximal SO4 601 RSCC chain A", "C17 proximal SO4 601 RSCC chain B"),
     *each("#% global RSRZ outliers", "C17 global RSRZ outliers (%)"),
-    # How isolated CYP736D is. KAJ6793393.1 is the 92.61% I. pallida protein under its other accession (C32).
+    # How isolated CYP736D is (C6 from CYP71F; C30-C31 from ORTH-3WAY).
     *each("two public Iris pallida proteins at #% and #% identity to BcIFS, conserving all #/12",
-          "C32 KAJ6793393.1 aligned-residue BLOSUM62 identity (%)", None, "C32 KAJ6793393.1 landmarks conserved"),
+          "C6 I. pallida A0AAX6DNM9 identity to BcIFS (%)",
+          "C6 I. pallida A0AAX6DNI0 identity to BcIFS (%)",
+          "C6 I. pallida landmarks conserved (both)"),
     *each("#–# UniRef rows and #–# BFD/environmental rows",
-          "C30 GeCYP93C2_Q9SXS3 ColabFold UniRef total E<=1e-5", "C30 TaCYP71F53_ON108661 ColabFold UniRef total E<=1e-5",
-          "C30 BcIFS_WYV92565 ColabFold BFD/Env total E<=1e-5", "C30 GeCYP93C2_Q9SXS3 ColabFold BFD/Env total E<=1e-5"),
+          "C30 ColabFold UniRef total E<=1e-5, min across 3 queries",
+          "C30 ColabFold UniRef total E<=1e-5, max across 3 queries",
+          "C30 ColabFold BFD/Env total E<=1e-5, min across 3 queries",
+          "C30 ColabFold BFD/Env total E<=1e-5, max across 3 queries"),
     *(row for query, name in ORTH_ROWS for row in each(
         f"{name} | UniRef # / #; BFD/Env # / # | # / # / #",
         f"C30 {query} ColabFold UniRef >60% qcov>=80", f"C30 {query} ColabFold UniRef >50% qcov>=80",
@@ -558,11 +597,11 @@ README_CLAIMS = [
     *each("For TaCYP71F53, # clusters >70% span # Triticeae species (# NCBI organism strings",
           "C31 TaCYP71F53_ON108661 clustered_nr >70% qcov>=80", "F23 TaCYP71F53 >70% distinct species",
           "F23 TaCYP71F53 >70% organism strings"),
-    *(row for query, _ in ORTH_ROWS for sentence in ("nr_cluster_seq, top-# 90%-identity", "searches hit the #-cluster cap",
-                                                     "nr_cluster_seq, capped at # clusters")
-      for row in each(sentence, f"C31 {query} clustered_nr returned hits (cap)")),
-    *each("-cluster cap (#–# bits", "F24 BcIFS_WYV92565 clustered_nr rank-500 bit score",
-          "F24 GeCYP93C2_Q9SXS3 clustered_nr rank-500 bit score"),
+    *(row for sentence in ("nr_cluster_seq, top-# 90%-identity", "searches hit the #-cluster cap",
+                           "nr_cluster_seq, capped at # clusters")
+      for row in each(sentence, "C31 clustered_nr cap across all 3 queries")),
+    *each("-cluster cap (#–# bits", "F24 clustered_nr rank-500 bit score, min across 3 queries",
+          "F24 clustered_nr rank-500 bit score, max across 3 queries"),
     # Pre-heme serine
     *each("Across the # motif-matching entries among the first # results of a UniProt CYP736 text query, # (#%) carry Pro",
           "C18 with a matching heme motif", "C18 UniProt CYP736 entries", None, "C18 Pro share (%)"),
@@ -587,7 +626,7 @@ README_CLAIMS = [
     *each("Corrected result: #/204 true L–V–T triads, with #/204 accessions across # loci", "C20 verified L-V-T triads",
           "C20 accessions with a verified EXXR+8 = L", "C20 loci among them"),
     *each("#/204 says the 204 retained", "C20 verified L-V-T triads"),
-    # AF3 panel. The 99.80% check is arithmetic on 487 of 488, which no check reads from a table.
+    # AF3 panel (C22 derived from STR-R03/cyp93c20_8e83_crosswalk.tsv).
     *each("All # AlphaFold 3 Server jobs (# models, 5 per job)", "C21 AF3 jobs", "C21 AF3 models"),
     *each("per-job median tilt against 8E83 is #°–#° (#°–#° over all # models)",
           "C21 per-job median tilt vs 8E83, low (deg)", "C21 per-job median tilt vs 8E83, high (deg)",
@@ -596,14 +635,17 @@ README_CLAIMS = [
     # What this cannot tell you
     *each("in all # distinct models across its two panels (#–# Å: #–# Å above the PDB median and #–# Å above the AF3 median)",
           "C23 distinct Boltz-2.1 Fe-Sg values across both panels", "C23 shortest Boltz-2.1 Fe-Sg (A)",
-          "C23 longest Boltz-2.1 Fe-Sg (A)", "C23 Boltz minus PDB median 2.342, low (A)", None, None,
+          "C23 longest Boltz-2.1 Fe-Sg (A)", "C23 Boltz minus PDB median, low (A)",
+          "C23 Boltz minus PDB median, high (A)", "C23 Boltz minus AF3 median, low (A)",
           "C23 Boltz minus AF3 median, high (A)"),
     ("C24 positions whose 3Di state differs", "structural state at {} and {} of # distal positions"),
     *each("structural state at # and # of # distal positions", None, None, "C24 distal positions compared"),
     *each("deep inter-family splits at #–#% support", "C25 lowest clade support (%)", None),
     # Reading the numbers
     *each("differ by #–# points on the same pair", "C27 smallest gap between the metrics (points)", "C27 largest gap (points)"),
-    *each("is quoted at #%, #% and #%", "C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)", None, None),
+    *each("(MtCYP93C20 vs 8E83) is quoted at #%, #% and #%",
+          "C22 MtCYP93C20 vs 8E83 core identity, 487 of 488 (%)",
+          "C22 MtCYP93C20 vs 8E83 entity-1 crosswalk identity (%)", None),
     *each("p95 Fe–Sγ #–# Å, maximum tilt #°–#°", "F5 p95 Fe-Sg across five representative rules, low (A)",
           "F5 p95 Fe-Sg across five representative rules, high (A)", "F5 max tilt across five rules, low (deg)", None),
     *each("a column in only # of # data files", "F8 audited files that carry a tier-valued column", None),
@@ -619,76 +661,128 @@ README_CLAIMS = [
     *each("# of # selected entries lacked", "C28 entries skipped", "C28 entries selected"),
     *each("uses the first # results of a capped UniProt query", "C18 UniProt CYP736 entries"),
 ]
-# Numbers in the README that no row above covers, of all its numbers, when the mapping was written.
-README_UNCOVERED_WHEN_MAPPED = (141, 295)
+# Baseline (unchecked, total) numeric tokens in README.md when README_CLAIMS was updated (main at 675cf2df, 2026-12-10).
+README_UNCOVERED_WHEN_MAPPED = (137, 295)
 
-# A number as the README prints it: U+2212 or + for a sign, commas between thousands.
-NUMBER = r"(?<![\d.,])[+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d)"
-# A number for the coverage count: not part of an identifier (8E83, T330, p95), a date or an exponent.
-COUNTED = r"\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)?e-?\d+|(?P<n>(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?(?!\w))"
+# A number as README.md prints it: +, U+2212, or ASCII - for a sign; commas between thousands.
+NUMBER = r"(?<![\w.,])[+−-]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d|[.,]\d|[eE][+-]?\d)"
+# A numeric token for the coverage count: not part of an identifier (8E83, T330, p95), a date, or scientific notation (e.g. 1e-5).
+COUNTED = r"\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)?[eE][+-]?\d+|(?P<n>(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?(?!\w))"
 
 
 def readme_text(path):
     """The README as one line of prose, and the source line of each character.
 
-    Link targets, backticks, emphasis marks and ordered-list markers are
-    dropped and whitespace is collapsed, so a sentence reads the same wherever
-    the file wraps it and however it is marked up.
+    Markdown link targets, backticks, asterisks (*), and ordered-list markers
+    are dropped and whitespace is collapsed, so an excerpt reads the same
+    wherever lines wrap.
     """
+    raw_lines = path.read_text(encoding="utf-8").splitlines()
+    # Map every character of the joined raw text back to its 1-based line number,
+    # then strip markdown link targets across potential line wraps before splitting.
+    joined_chars, raw_line_of = [], []
+    for n, line in enumerate(raw_lines, 1):
+        line = re.sub(r"^\s*\d+\.\s", "", line)
+        joined_chars.append(line + "\n")
+        raw_line_of.extend([n] * (len(line) + 1))
+    joined = "".join(joined_chars)
+
+    # Remove ](url) spans while preserving character-to-line mapping.
+    cleaned_chars, cleaned_line_of = [], []
+    pos = 0
+    for m in re.finditer(r"\]\([^)]*\)", joined):
+        cleaned_chars.append(joined[pos:m.start()] + "]")
+        cleaned_line_of.extend(raw_line_of[pos:m.start() + 1])
+        pos = m.end()
+    cleaned_chars.append(joined[pos:])
+    cleaned_line_of.extend(raw_line_of[pos:])
+    cleaned = "".join(cleaned_chars)
+
     words, line_of = [], []
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        line = re.sub(r"^\s*\d+\.\s", "", re.sub(r"\]\([^)]*\)", "]", line))
-        for word in line.replace("`", "").replace("*", "").split():
-            words.append(word)
-            line_of += [n] * (len(word) + 1)
+    for m in re.finditer(r"\S+", cleaned):
+        w = m.group(0).replace("`", "").replace("*", "")
+        if not w:
+            continue
+        words.append(w)
+        ln = cleaned_line_of[m.start()]
+        line_of.extend([ln] * (len(w) + 1))
     return " ".join(words), line_of
 
 
 def agrees(stated, got):
-    """True if the README's number is the derived one at the precision the README prints it."""
+    """Return True if stated matches got at stated's printed precision."""
     if isinstance(got, bool) or not isinstance(got, (int, float)):
         return False
     if isinstance(got, int):
-        return stated.isdigit() and int(stated) == got
-    return abs(float(stated) - got) <= 0.5 * 10 ** -len(stated.partition(".")[2]) + 1e-9
+        return bool(re.fullmatch(r"[+-]?\d+", stated)) and int(stated) == got
+    decimals = len(stated.partition(".")[2])
+    # Reject dropping all decimal places on non-integer floats (e.g. 2.342 -> 2 or -0.008 -> 0).
+    if decimals == 0 and abs(got - round(got)) > 1e-6:
+        return False
+    return abs(float(stated) - got) <= 0.5 * 10 ** -decimals + 1e-9
 
 
-def readme_claims(path):
-    """Compare the figures derived above with what the README states (README_CLAIMS)."""
+def readme_claims(path, derived=None, claims=None, failed=None):
+    """Compare derived figures against what README.md states (README_CLAIMS)."""
+    derived = DERIVED if derived is None else derived
+    claims = README_CLAIMS if claims is None else claims
+    failed = FAILED if failed is None else failed
     text, line_of = readme_text(path)
     covered = []
-    for label, sentence in README_CLAIMS:
-        if label not in DERIVED:
+    for label, sentence in claims:
+        if label not in derived:
             print(f"FAIL README mapping names a check that did not run: {label}")
-            FAILED.append(f"README mapping: {label}")
+            failed.append(f"README mapping: {label}")
             continue
-        got = DERIVED[label]
+        got = derived[label]
         want = list(got) if isinstance(got, (tuple, list)) else [got]
         pattern = "".join(f"({NUMBER})" if part == "{}" else f"(?:{NUMBER})" if part == "#" else re.escape(part)
                           for part in re.split(r"(\{\}|#)", sentence))
         found = list(re.finditer(pattern, text))
         if not found:
-            print(f"FAIL README no longer has the sentence for {label}: {ascii(sentence)}")
-            FAILED.append(f"README: {label}")
-        for m in found:
-            stated = [g.replace(",", "").replace("−", "-") for g in m.groups()]
-            ok = len(stated) == len(want) and all(agrees(s, g) for s, g in zip(stated, want))
-            print(f"{'ok  ' if ok else 'FAIL'} README line {line_of[m.start(1)]} states {', '.join(stated)}: {label}"
-                  + ("" if ok else f"  (tables give {got})"))
-            if not ok:
-                FAILED.append(f"README: {label}")
-            covered += [m.span(i) for i in range(1, len(stated) + 1)]
+            print(f"FAIL README excerpt not found for {label}: {ascii(sentence)}")
+            failed.append(f"README: {label}")
+            continue
+        if len(found) > 1:
+            lines = ", ".join(str(line_of[m.start()]) for m in found)
+            print(f"FAIL README excerpt matched {len(found)} places (lines {lines}) for {label}: {ascii(sentence)}")
+            failed.append(f"README ambiguous: {label}")
+            continue
+        m = found[0]
+        if m.lastindex != len(want):
+            print(f"FAIL README placeholder count ({m.lastindex or 0}) != expected ({len(want)}) for {label}")
+            failed.append(f"README placeholders: {label}")
+            continue
+        stated = [g.replace(",", "").replace("−", "-") for g in m.groups()]
+        ok = all(agrees(s, g) for s, g in zip(stated, want))
+        print(f"{'ok  ' if ok else 'FAIL'} README line {line_of[m.start(1)]} states {', '.join(stated)}: {label}"
+              + ("" if ok else f"  (tables give {got})"))
+        if not ok:
+            failed.append(f"README: {label}")
+        covered += [m.span(i) for i in range(1, len(stated) + 1)]
     numbers = [m.span("n") for m in re.finditer(COUNTED, text) if m["n"]]
     uncovered = sum(not any(a <= start and end <= b for a, b in covered) for start, end in numbers)
     then = README_UNCOVERED_WHEN_MAPPED
-    print(f"note README sentences read: {len(README_CLAIMS)}, backed by {len({label for label, _ in README_CLAIMS})}"
-          f" of {len(DERIVED)} checks; the other checks have no README counterpart")
-    print(f"note README numbers covered by no check: {uncovered} of {len(numbers)} now, {then[0]} of {then[1]}"
-          " when the mapping was written (main at e0b0bae, 2026-12-10)")
+    n_mapped = len({label for label, _ in claims})
+    print(f"note README_CLAIMS entries: {len(claims)}, backed by {n_mapped} of {len(derived)} checks"
+          f" ({len(derived) - n_mapped} are audit-only or not mapped to README numerals)")
+    print(f"note unchecked README numeric tokens: {uncovered} of {len(numbers)} now, {then[0]} of {then[1]}"
+          " when the mapping was updated (main at 675cf2df, 2026-12-10)")
+    return uncovered, len(numbers)
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Re-derive [M] audit figures and verify mapped README.md claims.")
+    ap.add_argument("--readme", type=Path, default=ROOT / "README.md",
+                    help="Path to README.md to check against README_CLAIMS (default: repository README.md).")
+    return ap.parse_args(argv)
 
 
 if __name__ == "__main__":
-    readme = Path(sys.argv[sys.argv.index("--readme") + 1]) if "--readme" in sys.argv else ROOT / "README.md"
+    args = parse_args()
+    if not args.readme.is_file():
+        print(f"FAIL README file not found: {args.readme}")
+        sys.exit(1)
     atlas_distribution()
     sulfate()
     density()
@@ -697,6 +791,6 @@ if __name__ == "__main__":
     tiers()
     hmm_screen()
     orth_3way()
-    readme_claims(readme)
-    print(f"\n{len(FAILED)} mismatch(es)" if FAILED else "\nall figures reproduce, and the README agrees where README_CLAIMS reads it")
+    readme_claims(args.readme)
+    print(f"\n{len(FAILED)} failure(s)" if FAILED else "\nall figures reproduce, and README.md agrees on every entry in README_CLAIMS")
     sys.exit(1 if FAILED else 0)
