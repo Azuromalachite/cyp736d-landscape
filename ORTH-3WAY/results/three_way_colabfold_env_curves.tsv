@@ -1,0 +1,73 @@
+query	database	db_build_date	analysis_date_utc	evalue_cutoff	comparator	hits_all_cov	hits_qcov_ge50	hits_qcov_ge80	max_identity_in_bin	top3_targets_qcov80
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	3	0	0	56.40	
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	19	1	1	56.40	UniRef100_A0A5P1EPE4(52.00%)
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	1917	693	641	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	5218	3656	3272	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+BcIFS_WYV92565	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	6908	5006	4128	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	1	0	0	56.10	
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	8	0	0	56.10	
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	358	40	30	56.10	K4BSI1(45.10%); A0A2G5E543(44.20%); A0A2G5D864(44.10%)
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	2613	1372	1161	56.10	K4BSI1(45.10%); A0A2G5E543(44.20%); A0A2G5D864(44.10%)
+BcIFS_WYV92565	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	6120	2144	1683	56.10	K4BSI1(45.10%); A0A2G5E543(44.20%); A0A2G5D864(44.10%)
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	0	0	0	0.00	
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	4	0	0	56.40	
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	27	1	1	56.40	UniRef100_A0A5P1EPE4(52.00%)
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	2275	733	671	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	7831	5028	4433	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+BcIFS_WYV92565	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	13028	7150	5811	56.40	UniRef100_A0A5P1EPE4(52.00%); UniRef100_UPI00155A06C3(49.70%); UniRef100_A0A5C7HTY4(47.50%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	1	1	1	99.80	UniRef100_A0A453M9E2(99.80%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	13	11	9	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	115	95	73	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	138	116	91	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	197	134	104	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	2687	1331	1161	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	5498	3836	3370	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	7663	5671	4743	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	0	0	0	0.00	
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	5	1	1	73.10	M8A217(72.10%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	38	15	11	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	48	19	13	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	82	27	18	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	616	173	139	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	3077	1132	929	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	6636	2089	1672	73.10	M8A217(72.10%); A0A1D5ZAU0(69.60%); A0A1D6CM30(66.20%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	1	1	1	99.80	UniRef100_A0A453M9E2(99.80%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	18	12	10	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	153	110	84	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	186	135	104	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	279	161	122	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	3303	1504	1300	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	8575	4968	4299	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+TaCYP71F53_ON108661	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	14299	7760	6415	99.80	UniRef100_A0A453M9E2(99.80%); UniRef100_UPI000E7C81B1(80.60%); UniRef100_A0A8R7TJS8(78.40%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	3	2	1	100.00	UniRef100_Q9SXS3(100.00%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	41	25	22	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	43	26	23	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	47	28	24	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	89	46	41	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	1052	522	485	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	2913	1658	1529	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_UniRef_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	6437	4397	3735	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	1	1	0	91.50	
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	5	4	2	91.50	B5L5I1(83.80%); Q84QI4(79.20%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	5	4	2	91.50	B5L5I1(83.80%); Q84QI4(79.20%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	6	4	2	91.50	B5L5I1(83.80%); Q84QI4(79.20%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	14	6	4	91.50	B5L5I1(83.80%); Q84QI4(79.20%); A0A151TM94(53.50%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	207	35	31	91.50	B5L5I1(83.80%); Q84QI4(79.20%); A0A151TM94(53.50%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	1463	403	342	91.50	B5L5I1(83.80%); Q84QI4(79.20%); A0A151TM94(53.50%)
+GeCYP93C2_Q9SXS3	ColabFold_Env_BFD_MGnify30_MetaEuk30_SMAG30_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	7191	1866	1557	91.50	B5L5I1(83.80%); Q84QI4(79.20%); A0A151TM94(53.50%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_90pct	4	3	1	100.00	UniRef100_Q9SXS3(100.00%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_70pct	46	29	24	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_60pct	48	30	25	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_55pct	53	32	26	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_50pct	103	52	45	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_40pct	1259	557	516	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	gt_30pct	4376	2061	1871	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)
+GeCYP93C2_Q9SXS3	ColabFold_EnvPlusUniRef_Combined_uncapped	unexposed_by_colabfold_api	2026-12-09	1e-5	no_id_filter	13628	6263	5292	100.00	UniRef100_Q9SXS3(100.00%); UniRef100_A0A977P1H6(88.10%); UniRef100_A5LGW8(86.90%)

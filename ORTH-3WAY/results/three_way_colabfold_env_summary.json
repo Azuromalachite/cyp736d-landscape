@@ -1,0 +1,618 @@
+{
+  "analysis_date_utc": "2026-12-09",
+  "db_build_date": "unexposed_by_colabfold_api",
+  "method": "ColabFold_MMseqs2_mode_env_uncapped_A3M",
+  "databases": [
+    "uniref.a3m",
+    "bfd.mgnify30.metaeuk30.smag30.a3m"
+  ],
+  "evalue_cutoff": 1e-05,
+  "queries": {
+    "BcIFS_WYV92565": {
+      "length": 531,
+      "archive_members": [
+        "uniref.a3m",
+        "pdb70.m8",
+        "bfd.mgnify30.metaeuk30.smag30.a3m",
+        "msa.sh"
+      ],
+      "uniref_total_e1e5": 6908,
+      "env_total_e1e5": 6120,
+      "combined_total_e1e5": 13028,
+      "gt60_uniref_qcov80": 0,
+      "gt60_env_qcov80": 0,
+      "gt50_uniref_qcov80": 1,
+      "gt50_env_qcov80": 0,
+      "max_id_uniref_qcov50": 52.0,
+      "max_id_env_qcov50": 45.1,
+      "top10_uniref_by_id": [
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A5P1EPE4",
+          "bit_score": 366.0,
+          "pct_identity": 52.0,
+          "evalue": 3.298e-106,
+          "query_cov_pct": 83.8,
+          "aln_len": 433
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_UPI00155A06C3",
+          "bit_score": 462.0,
+          "pct_identity": 49.7,
+          "evalue": 6.8e-139,
+          "query_cov_pct": 91.34,
+          "aln_len": 472
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A200Q3J4",
+          "bit_score": 266.0,
+          "pct_identity": 49.6,
+          "evalue": 5.087e-72,
+          "query_cov_pct": 52.73,
+          "aln_len": 270
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A5P1ELZ0",
+          "bit_score": 359.0,
+          "pct_identity": 49.2,
+          "evalue": 1.67e-103,
+          "query_cov_pct": 77.59,
+          "aln_len": 398
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A7J6X985",
+          "bit_score": 257.0,
+          "pct_identity": 48.1,
+          "evalue": 8.17e-69,
+          "query_cov_pct": 51.6,
+          "aln_len": 264
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A2R6PGL7",
+          "bit_score": 288.0,
+          "pct_identity": 48.0,
+          "evalue": 1.605e-79,
+          "query_cov_pct": 58.19,
+          "aln_len": 296
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A5C7HTY4",
+          "bit_score": 393.0,
+          "pct_identity": 47.5,
+          "evalue": 2.804e-115,
+          "query_cov_pct": 82.11,
+          "aln_len": 422
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_UPI00155A9E82",
+          "bit_score": 460.0,
+          "pct_identity": 47.4,
+          "evalue": 1.739e-138,
+          "query_cov_pct": 93.79,
+          "aln_len": 485
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A5B7AFN4",
+          "bit_score": 451.0,
+          "pct_identity": 47.4,
+          "evalue": 4.338e-135,
+          "query_cov_pct": 91.53,
+          "aln_len": 472
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A2G5CBM9",
+          "bit_score": 448.0,
+          "pct_identity": 47.2,
+          "evalue": 2.834e-134,
+          "query_cov_pct": 91.9,
+          "aln_len": 473
+        }
+      ],
+      "top10_env_by_id": [
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "K4BSI1",
+          "bit_score": 359.0,
+          "pct_identity": 45.1,
+          "evalue": 8.684e-104,
+          "query_cov_pct": 90.77,
+          "aln_len": 472
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A2G5E543",
+          "bit_score": 349.0,
+          "pct_identity": 44.2,
+          "evalue": 2.076e-100,
+          "query_cov_pct": 93.6,
+          "aln_len": 484
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "MGYP000966980039",
+          "bit_score": 209.0,
+          "pct_identity": 44.2,
+          "evalue": 8.953e-53,
+          "query_cov_pct": 51.79,
+          "aln_len": 269
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A2G5D864",
+          "bit_score": 354.0,
+          "pct_identity": 44.1,
+          "evalue": 4.964e-102,
+          "query_cov_pct": 96.8,
+          "aln_len": 499
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "UniRef100_A0A2K3PI92",
+          "bit_score": 259.0,
+          "pct_identity": 43.9,
+          "evalue": 1.703e-69,
+          "query_cov_pct": 67.04,
+          "aln_len": 343
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1U7VH21",
+          "bit_score": 362.0,
+          "pct_identity": 43.8,
+          "evalue": 1.341e-104,
+          "query_cov_pct": 93.97,
+          "aln_len": 484
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "I1KT85",
+          "bit_score": 365.0,
+          "pct_identity": 43.3,
+          "evalue": 8.136e-106,
+          "query_cov_pct": 92.28,
+          "aln_len": 478
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "B9RLJ1",
+          "bit_score": 332.0,
+          "pct_identity": 43.3,
+          "evalue": 1.805e-94,
+          "query_cov_pct": 92.09,
+          "aln_len": 477
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1R3FUL4",
+          "bit_score": 243.0,
+          "pct_identity": 42.9,
+          "evalue": 3.653e-64,
+          "query_cov_pct": 66.1,
+          "aln_len": 341
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A2G2VG51",
+          "bit_score": 351.0,
+          "pct_identity": 42.7,
+          "evalue": 8.164e-101,
+          "query_cov_pct": 91.15,
+          "aln_len": 471
+        }
+      ]
+    },
+    "TaCYP71F53_ON108661": {
+      "length": 503,
+      "archive_members": [
+        "uniref.a3m",
+        "pdb70.m8",
+        "bfd.mgnify30.metaeuk30.smag30.a3m",
+        "msa.sh"
+      ],
+      "uniref_total_e1e5": 7663,
+      "env_total_e1e5": 6636,
+      "combined_total_e1e5": 14299,
+      "gt60_uniref_qcov80": 73,
+      "gt60_env_qcov80": 11,
+      "gt50_uniref_qcov80": 104,
+      "gt50_env_qcov80": 18,
+      "max_id_uniref_qcov50": 99.8,
+      "max_id_env_qcov50": 72.1,
+      "top10_uniref_by_id": [
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A453M9E2",
+          "bit_score": 525.0,
+          "pct_identity": 99.8,
+          "evalue": 3.706e-161,
+          "query_cov_pct": 100.0,
+          "aln_len": 503
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_UPI000E7C81B1",
+          "bit_score": 501.0,
+          "pct_identity": 80.6,
+          "evalue": 5.532e-153,
+          "query_cov_pct": 99.2,
+          "aln_len": 499
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A8R7TJS8",
+          "bit_score": 489.0,
+          "pct_identity": 78.4,
+          "evalue": 6.733e-149,
+          "query_cov_pct": 99.2,
+          "aln_len": 501
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_UPI000B46B1C8",
+          "bit_score": 499.0,
+          "pct_identity": 78.3,
+          "evalue": 3.631e-152,
+          "query_cov_pct": 99.2,
+          "aln_len": 498
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A3B6B023",
+          "bit_score": 362.0,
+          "pct_identity": 78.2,
+          "evalue": 2.734e-105,
+          "query_cov_pct": 76.14,
+          "aln_len": 385
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_N1QU40",
+          "bit_score": 398.0,
+          "pct_identity": 77.8,
+          "evalue": 1.715e-117,
+          "query_cov_pct": 81.51,
+          "aln_len": 409
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A453C850",
+          "bit_score": 263.0,
+          "pct_identity": 77.6,
+          "evalue": 3.549e-71,
+          "query_cov_pct": 59.05,
+          "aln_len": 299
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A1D5V062",
+          "bit_score": 485.0,
+          "pct_identity": 73.4,
+          "evalue": 1.548e-147,
+          "query_cov_pct": 99.2,
+          "aln_len": 499
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A3B6AR15",
+          "bit_score": 484.0,
+          "pct_identity": 72.6,
+          "evalue": 5.423e-147,
+          "query_cov_pct": 99.6,
+          "aln_len": 500
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_M8A217",
+          "bit_score": 356.0,
+          "pct_identity": 71.9,
+          "evalue": 4.012e-103,
+          "query_cov_pct": 81.51,
+          "aln_len": 379
+        }
+      ],
+      "top10_env_by_id": [
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "M8A217",
+          "bit_score": 279.0,
+          "pct_identity": 72.1,
+          "evalue": 7.959e-77,
+          "query_cov_pct": 81.31,
+          "aln_len": 378
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1D5ZAU0",
+          "bit_score": 362.0,
+          "pct_identity": 69.6,
+          "evalue": 3.62e-105,
+          "query_cov_pct": 98.81,
+          "aln_len": 490
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1D5ZAT9",
+          "bit_score": 207.0,
+          "pct_identity": 67.0,
+          "evalue": 2.091e-52,
+          "query_cov_pct": 65.81,
+          "aln_len": 324
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1D6CM30",
+          "bit_score": 364.0,
+          "pct_identity": 66.2,
+          "evalue": 5.572e-106,
+          "query_cov_pct": 98.81,
+          "aln_len": 498
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A287JS20",
+          "bit_score": 205.0,
+          "pct_identity": 65.5,
+          "evalue": 7.065e-52,
+          "query_cov_pct": 65.81,
+          "aln_len": 327
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1D6DCQ2",
+          "bit_score": 355.0,
+          "pct_identity": 65.3,
+          "evalue": 7.254e-103,
+          "query_cov_pct": 97.81,
+          "aln_len": 493
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "M8CX64",
+          "bit_score": 362.0,
+          "pct_identity": 65.0,
+          "evalue": 2.65e-105,
+          "query_cov_pct": 98.81,
+          "aln_len": 496
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "MGYP001021330760",
+          "bit_score": 192.0,
+          "pct_identity": 64.7,
+          "evalue": 2.148e-47,
+          "query_cov_pct": 57.26,
+          "aln_len": 289
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A287XSZ7",
+          "bit_score": 360.0,
+          "pct_identity": 64.0,
+          "evalue": 1.721e-104,
+          "query_cov_pct": 98.81,
+          "aln_len": 498
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "M8A760",
+          "bit_score": 321.0,
+          "pct_identity": 62.6,
+          "evalue": 5.725e-91,
+          "query_cov_pct": 87.28,
+          "aln_len": 441
+        }
+      ]
+    },
+    "GeCYP93C2_Q9SXS3": {
+      "length": 523,
+      "archive_members": [
+        "uniref.a3m",
+        "pdb70.m8",
+        "bfd.mgnify30.metaeuk30.smag30.a3m",
+        "msa.sh"
+      ],
+      "uniref_total_e1e5": 6437,
+      "env_total_e1e5": 7191,
+      "combined_total_e1e5": 13628,
+      "gt60_uniref_qcov80": 23,
+      "gt60_env_qcov80": 2,
+      "gt50_uniref_qcov80": 41,
+      "gt50_env_qcov80": 4,
+      "max_id_uniref_qcov50": 100.0,
+      "max_id_env_qcov50": 91.5,
+      "top10_uniref_by_id": [
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_Q9SXS3",
+          "bit_score": 560.0,
+          "pct_identity": 100.0,
+          "evalue": 6.283e-173,
+          "query_cov_pct": 100.0,
+          "aln_len": 523
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_Q3HNP6",
+          "bit_score": 281.0,
+          "pct_identity": 91.5,
+          "evalue": 3.26e-77,
+          "query_cov_pct": 58.7,
+          "aln_len": 307
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A977P1H6",
+          "bit_score": 518.0,
+          "pct_identity": 88.1,
+          "evalue": 1.268e-158,
+          "query_cov_pct": 100.0,
+          "aln_len": 525
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A5LGW8",
+          "bit_score": 520.0,
+          "pct_identity": 86.9,
+          "evalue": 4.949e-159,
+          "query_cov_pct": 100.0,
+          "aln_len": 522
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A1S2YI24",
+          "bit_score": 519.0,
+          "pct_identity": 86.9,
+          "evalue": 6.771e-159,
+          "query_cov_pct": 99.81,
+          "aln_len": 518
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A3Q7K757",
+          "bit_score": 523.0,
+          "pct_identity": 86.8,
+          "evalue": 4.027e-160,
+          "query_cov_pct": 100.0,
+          "aln_len": 524
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_K9JZ57",
+          "bit_score": 520.0,
+          "pct_identity": 86.7,
+          "evalue": 4.949e-159,
+          "query_cov_pct": 100.0,
+          "aln_len": 528
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_I3UI45",
+          "bit_score": 508.0,
+          "pct_identity": 86.6,
+          "evalue": 4.396e-155,
+          "query_cov_pct": 98.47,
+          "aln_len": 514
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A4D6L4F3",
+          "bit_score": 508.0,
+          "pct_identity": 86.4,
+          "evalue": 6.015e-155,
+          "query_cov_pct": 99.81,
+          "aln_len": 521
+        },
+        {
+          "db": "uniref",
+          "target_id": "UniRef100_A0A371EB20",
+          "bit_score": 513.0,
+          "pct_identity": 85.0,
+          "evalue": 7.467e-157,
+          "query_cov_pct": 99.81,
+          "aln_len": 523
+        }
+      ],
+      "top10_env_by_id": [
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "Q3HNP6",
+          "bit_score": 211.0,
+          "pct_identity": 91.5,
+          "evalue": 1.198e-53,
+          "query_cov_pct": 58.7,
+          "aln_len": 307
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "V7C662",
+          "bit_score": 286.0,
+          "pct_identity": 83.9,
+          "evalue": 7.752e-79,
+          "query_cov_pct": 77.63,
+          "aln_len": 404
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "B5L5I1",
+          "bit_score": 387.0,
+          "pct_identity": 83.8,
+          "evalue": 1.6e-113,
+          "query_cov_pct": 98.09,
+          "aln_len": 512
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "Q84QI4",
+          "bit_score": 370.0,
+          "pct_identity": 79.2,
+          "evalue": 1.066e-107,
+          "query_cov_pct": 99.81,
+          "aln_len": 524
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A151TM94",
+          "bit_score": 341.0,
+          "pct_identity": 53.5,
+          "evalue": 1.476e-97,
+          "query_cov_pct": 92.54,
+          "aln_len": 495
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A1Z2WUZ2",
+          "bit_score": 356.0,
+          "pct_identity": 51.3,
+          "evalue": 1.081e-102,
+          "query_cov_pct": 95.41,
+          "aln_len": 491
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "UniRef100_A0A396I5M2",
+          "bit_score": 170.0,
+          "pct_identity": 47.0,
+          "evalue": 4.953e-40,
+          "query_cov_pct": 62.14,
+          "aln_len": 321
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "UniRef100_A0A4D6MCH1",
+          "bit_score": 358.0,
+          "pct_identity": 45.3,
+          "evalue": 1.668e-103,
+          "query_cov_pct": 94.26,
+          "aln_len": 492
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A2G5ECH5",
+          "bit_score": 353.0,
+          "pct_identity": 45.2,
+          "evalue": 1.304e-101,
+          "query_cov_pct": 94.26,
+          "aln_len": 488
+        },
+        {
+          "db": "bfd.mgnify30.metaeuk30.smag30",
+          "target_id": "A0A2G5D4E5",
+          "bit_score": 273.0,
+          "pct_identity": 44.6,
+          "evalue": 1.516e-74,
+          "query_cov_pct": 74.19,
+          "aln_len": 380
+        }
+      ]
+    }
+  }
+}

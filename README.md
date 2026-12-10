@@ -118,18 +118,50 @@ identity-threshold count from that search a lower bound. **Do not quote `49.7%`
 as the identity of `BcIFS`'s closest relative.** The two *I. pallida* proteins
 are `H`-tier: sequence homology with no individual enzymatic assay.
 
+A **three-way follow-up (`ORTH-3WAY/`)** removed ColabFold's 300-hit export cap
+(`mode=env`: UniRef plus `BFD/MGnify30/MetaEuk30/SMAG30`, `13,028–14,299`
+uncapped hits at `E ≤ 1e-5` per query) and ran live 2026 NCBI `clustered_nr`
+(`nr_cluster_seq`, top-500 90%-identity clusters, `qcov ≥ 80%`) across all three
+convergent aryl-migration anchors:
+
+| `E2` anchor | ColabFold `mode=env` uncapped (`>60%` / `>50%`, `qcov ≥ 80%`) | Live 2026 NCBI `clustered_nr` (`>70%` / `>60%` / `>50%`, `qcov ≥ 80%`) | `>60%` taxonomic span (`clustered_nr`) |
+|---|---|---|---|
+| `BcIFS` (`CYP736D`) | `0` / `1` (`max 52.00%` UniRef, `45.10%` Env) | `2` / `2` / `3` | Iridaceae (`2` spp.: *Iris domestica*, *Iris pallida*) |
+| `TaCYP71F53` (`CYP71F`) | `84` / `122` (`73`+`11` `>60%`) | `8` / `101` / `177` | Pooideae grasses (`16` spp.; `4` Triticeae spp. `>70%`) |
+| `GeCYP93C2` (`CYP93C`) | `25` / `45` (`23`+`2` `>60%`) | `36` / `36` / `67` | Papilionoideae legumes (`27` spp.) |
+
+This separates the three families' radiations while confirming that `BcIFS`'s
+isolation outside Iridaceae holds even across uncapped environmental databases
+(`0` `>60%`) and live `clustered_nr` (`2` clusters `>60%`; SHA-256 verification
+confirms `KAJ6793393.1` is an exact protein duplicate of `KAJ6813203.1` /
+`A0AAX6DNM9`, so there are still two distinct public *I. pallida* `CYP736D`
+sequences). All three `clustered_nr` searches hit the 500-cluster cap at
+`E ≤ 1e-5`, so `>40%`/unfiltered counts are lower bounds; ColabFold's build date
+remains unexposed; all hits are `H`-tier homology only.
+
 → [`CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`](CYP71F/results/cyp71f_r05_iridaceae_cyp736d_landmarks.tsv),
+[`ORTH-3WAY/README.md`](ORTH-3WAY/README.md),
 [`MIN-R02/min_r02_summary.md`](MIN-R02/min_r02_summary.md) · tiers `H`, `E1`
 
-### `BcIFS` carries a rare pre-heme serine
+### `BcIFS` carries a rare pre-heme serine — also present in *Asparagus* (`Asparagales`)
 
 `WYV92565.1` (531 aa) has `SFGSGRRICIG` — `Ser456` where the heme-binding motif
 almost always has proline. Across the **236 motif-matching entries in a 250-entry
 UniProt `CYP736` set, 232 (98.3%) carry `Pro`**; the four exceptions are 2 Leu,
-1 Ser (*Picea glauca*) and 1 Ala (*Ziziphus jujuba*). Whether this matters
-catalytically is untested here.
+1 Ser (*Picea glauca*) and 1 Ala (*Ziziphus jujuba*).
 
-→ [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json) · tier `H`
+In `ORTH-3WAY/`, both uncapped ColabFold UniRef (`A0A5P1EPE4`) and live NCBI
+`clustered_nr` (`ONK66679.1`) independently converged on the same **471-aa
+*Asparagus officinalis* protein** (`sha256=46bda5a1c1cc`, `54.55%` global
+`BLOSUM62` identity to `BcIFS`, alongside paralog `XP_020270790.1` at `428 aa`,
+`52.10%`). Both *Asparagus* proteins (order Asparagales, sister family to
+Iridaceae) already conserve pre-heme `Ser` (`S368`/`S361`) and `I-helix`/`SRS6`
+`Thr` (`6/12` `BcIFS` landmarks) while lacking `BcIFS`'s `SRS2`/`SRS5` suite
+(`L222`, `L391–V394–I395`). Whether pre-heme `Ser` matters catalytically is
+untested here.
+
+→ [`MIN-R02/cyp736_boundary_audit.json`](MIN-R02/cyp736_boundary_audit.json),
+[`ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv`](ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv) · tier `H`
 
 ### A six-profile HMM screen flags the two *Iris* congeners and nothing else in its benchmark
 
@@ -279,6 +311,7 @@ NEXT-E/       blind 3Di/SRS falsification pilot; rice CYPome screen; Boltz-2.1
 MECH/         Akashi 2026 IgCYP736D1 curation; live INSDC accession audit
 CYP71F/       TaCYP71F53 verification, grass/Iridaceae screens, NJ tree, 6 HMMs
 PHASE-V/      wwPDB density gate, 27-entry plant screen, rice CYP84A placement
+ORTH-3WAY/    3-way uncapped ColabFold (mode=env) & live NCBI clustered_nr audit
 ACT/          active-site architecture proposal; naringenin atom map
 ACT-BENCH/    heme-aware docking/co-folding benchmark; R01 coordinate pre-audit
 proposals/    NEXT roadmap: 10 bundles, 60 tasks, with a crosswalk to the above
@@ -318,6 +351,9 @@ uv run NEXT-E/scripts/run_next_e_pilot.py --base-dir .
 uv run MECH/calculate_rates.py && uv run MECH/fetch_accessions.py --out results/mech-accessions
 uv run CYP71F/scripts/build_package_viii_all.py --base-dir .
 uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
+uv run ORTH-3WAY/scripts/run_colabfold_env_3way.py --base-dir . --out-dir ORTH-3WAY/results
+uv run ORTH-3WAY/scripts/run_clustered_nr_3way.py --base-dir . --out-dir ORTH-3WAY/results --email <your-email>
+uv run ORTH-3WAY/scripts/verify_asparagales_landmarks.py --base-dir . --out-dir ORTH-3WAY/results
 
 # the only tests
 python3 -m unittest discover -s PROFILE-R01/tests -v
@@ -337,9 +373,12 @@ write into a top-level `results/`, which is not gitignored; do not commit it.
   the audit scripts; entry selection is `PF00067`/`IPR001128`, `≤ 2.8 Å`.
   3 of 282 selected entries lacked a canonical `HEM`–`CYS` pair and are logged
   in [`STR-R02/skipped_entries.json`](STR-R02/skipped_entries.json).
-- **Sequence data:** UniProtKB, NCBI and UniRef100 via ColabFold MMseqs2. The
-  MMseqs2 export is capped at 300 hits by E-value and is saturated for `BcIFS`;
-  identity counts from it are lower bounds.
+- **Sequence data:** UniProtKB, NCBI (`clustered_nr` / `nr_cluster_seq`, capped
+  at 500 clusters at `E ≤ 1e-5` in `ORTH-3WAY/`), and UniRef/environmental
+  databases via ColabFold MMseqs2. The earlier `MIN-R02` MMseqs2 export is
+  capped at 300 hits by E-value and saturated for `BcIFS`; `ORTH-3WAY/` parses
+  the full uncapped `mode=env` A3M archives (`uniref.a3m` +
+  `bfd.mgnify30.metaeuk30.smag30.a3m`).
 - **Reference panel:** **26 of 28** targets in
   [`PHASE-V/reference-targets.tsv`](PHASE-V/reference-targets.tsv) were verified
   live against UniProt/NCBI, including one accepted NCBI synonym. The remaining
