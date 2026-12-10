@@ -16,12 +16,16 @@ inventory remains `MOD-R01` (see [`MOD-task-register.tsv`](MOD-task-register.tsv
 ## Decision and scope
 
 - **Priority:** Complete the P0 protein-infrastructure and minimal-governance
-  milestones (`M1`–`M3`: `MOD-R01`–`R08`, offline CI in `MOD-R12`, and core
+  milestones (`MS1`–`MS3`: `MOD-R01`–`R08`, offline CI in `MOD-R12`, and core
   governance contracts in `MOD-R14`/`R16`/`R17`/`R20`/`R25`) before scaling
-  proposed discovery expansions (Packages XVII–XIX).
+  proposed discovery expansions (e.g., scaled `CYP736D` discovery, catalytic
+  representation, and clan ML phylogeny in `proposals/NEXT-*`).
 - **Preservation:** Existing reports, results, scripts, task IDs, and evidence
-  tiers are unchanged by this proposal. Small independent audits and missing
-  source retrievals may continue; do not start another monolithic pipeline.
+  tiers are unchanged by this proposal. During active script migration,
+  preserve legacy entry points and output contracts until parity passes (or
+  explicitly review and document any intentional change). Small independent
+  audits and missing source retrievals may continue; do not start another
+  monolithic pipeline.
 - **Document ownership:** This file is the sole implementation roadmap. Root
   [`../AGENTS.md`](../AGENTS.md) owns operating guidance (imported by
   [`../CLAUDE.md`](../CLAUDE.md)); [`../docs/readme-claim-audit.md`](../docs/readme-claim-audit.md)
@@ -147,29 +151,29 @@ reproduction commands, and check for dangling links.
   signed Fe displacement. Never pool incompatible frames (`STR-R02` vs.
   `LANDSCAPE/D` vs. `NEXT-E`).
 - **Provenance and tiers:** Record config hash, input/output hashes, tool
-  versions, command, seed, execution status, and evidence tier (`E1`
-  experimental structure/density, `E2` direct assay, `M1` experimentally
-  restrained/validated model, `M2` unvalidated computational model, `H` homology
-  only, `U` unresolved/unverified).
+  versions, command, seed, execution status, and evidence tier using
+  [`../AGENTS.md`](../AGENTS.md)'s canonical tier list (`E1` experimental
+  structure/density, `E2` direct assay [`E2_in_vivo`, `E2_partner`], `M2`
+  computational model, `H` / `H_function` homology/phylogeny without assay).
 
 ---
 
 ## Migration sequence and milestones
 
-Implementation uses one non-colliding milestone sequence (**`M1`–`M5`**) for
+Implementation uses one non-colliding milestone sequence (**`MS1`–`MS5`**) for
 the active protein/structure refactor, plus clearly separated **deferred**
 tracks (`chemistry`, `esp`, `convergence`) so there is no collision with
-historical `Package A, B, I–XVI` names. See
+historical `Package A, B, I–XVI` names or evidence tiers. See
 [`MOD-task-register.tsv`](MOD-task-register.tsv) for the full task table.
 
 | Milestone / Track | Priority | Tasks | Goal & Exit Condition |
 |---|---|---|---|
-| **M1 — Foundation & Offline CI** | `P0` | `MOD-R01`–`R04`, `MOD-R07` (init), `MOD-R12` (offline CI), `MOD-R14`, `MOD-R16`, `MOD-R17`, `MOD-R20`, `MOD-R21` (`partial`), `MOD-R25` | Function inventory; minimal `pyproject.toml` + `src/cyp_landscape/{sequence,retrieval,registry}`; root `/results/` ignore; offline GitHub Actions running `docs/readme_claim_audit_checks.py` (`174` checks) + `PROFILE-R01/tests` (`8` tests). Split into narrow PRs (inventory → package/CI/sequence → retrieval). |
-| **M2 — Homolog Discovery** | `P0` | `MOD-R05`, `MOD-R07` (expand), `MOD-R08`, `MOD-R18`, `MOD-R19` | Migrate `CYP71F` Package VIII and `ORTH-3WAY` stages behind legacy-compatible wrappers; compare `PROFILE-R01` CLI HMMER vs. `pyhmmer` under matched inputs; add measurement-compatibility guards. |
-| **M3 — Phylogeny** | `P0` | `MOD-R06`, `MOD-R07` (expand) | Extract shared Kimura-NJ + bootstrap logic across `CYP71F` and `PHASE-V/rice_cyp84_placement_nj.py` with parity gates (`MOD-G05`, `MOD-G05b`); add versioned ML (`IQ-TREE2`) adapter separately. |
-| **M4 — Structure & Features** | `P1` | `MOD-R09`, `MOD-R10`, `MOD-R07` (expand) | Extract `STR-R01`/`R02`/`R03`/`LANDSCAPE/D`/`NEXT-E` mmCIF parsing, named superposition frames, and SRS/3Di/contact extractors. |
-| **M5 — Statistics, CI Polish & Deprecation** | `P1` | `MOD-R11`, `MOD-R12` (opt-in integration), `MOD-R13`, `MOD-R15`, `MOD-R22`–`R24` | Shared rank/resampling tests, opt-in integration CI, architecture dependency guard once modules exist, and deprecation of duplicate scripts only after verified parity. |
-| **Deferred — Chemistry / ESP / Convergence** | `P2` (unscheduled) | `CHEM-INF-R01`–`R12`, `ESP-CYP-R01`–`R09` | Not authorized for implementation until `M1`–`M3` succeed and a chemical workflow is explicitly approved (see deferred scope below). |
+| **MS1 — Foundation & Offline CI** | `P0` | `MOD-R01`–`R04`, `MOD-R07` (init), `MOD-R12` (offline CI), `MOD-R14`, `MOD-R16`, `MOD-R17`, `MOD-R20`, `MOD-R21` (`partial`), `MOD-R25` | Function inventory; minimal `pyproject.toml` + `src/cyp_landscape/{sequence,retrieval,registry}`; root `/results/` ignore; offline GitHub Actions running `docs/readme_claim_audit_checks.py` (must exit 0) + `PROFILE-R01/tests` (`8` tests). Split into narrow PRs (inventory → package/CI/sequence → retrieval). |
+| **MS2 — Homolog Discovery** | `P0` | `MOD-R05`, `MOD-R07` (expand), `MOD-R08`, `MOD-R18`, `MOD-R19` | Migrate `CYP71F` Package VIII and `ORTH-3WAY` stages behind legacy-compatible wrappers; compare `PROFILE-R01` CLI HMMER vs. `pyhmmer` under matched inputs; add measurement-compatibility guards and gate-specific assertions for every `G01`–`G03`/`G11`–`G12` baseline value. |
+| **MS3 — Phylogeny** | `P0` | `MOD-R06`, `MOD-R07` (expand) | Extract shared Kimura-NJ + bootstrap logic across `CYP71F` and `PHASE-V/rice_cyp84_placement_nj.py` with offline MSA replay gates (`MOD-G05`, `MOD-G05b`); add versioned ML (`IQ-TREE2`) adapter separately. |
+| **MS4 — Structure & Features** | `P1` | `MOD-R09`, `MOD-R10`, `MOD-R07` (expand) | Extract `STR-R01`/`R02`/`R03`/`LANDSCAPE/D`/`NEXT-E` mmCIF parsing, named superposition frames, and SRS/3Di/contact extractors. |
+| **MS5 — Statistics, CI Polish & Deprecation** | `P1` | `MOD-R11`, `MOD-R12` (opt-in integration), `MOD-R13`, `MOD-R15`, `MOD-R22`–`R24` | Shared rank/resampling tests (`MOD-G13`), opt-in integration CI, architecture dependency guard once modules exist, and deprecation of duplicate scripts only after verified parity. |
+| **Deferred — Chemistry / ESP / Convergence** | `P2` (unscheduled) | `CHEM-INF-R01`–`R12`, `ESP-CYP-R01`–`R09` | Not authorized for implementation until `MS1`–`MS3` succeed and a chemical workflow is explicitly approved (see deferred scope below). |
 
 Each implementation PR keeps a narrow diff, tests, a legacy-to-new entry-point
 crosswalk, explicit deviations (if any), and reproducible commands. Separate
@@ -179,31 +183,38 @@ refactor-only PRs from scientific corrections.
 
 ## Gates, parity classes, and P0 exit
 
-See [`MOD-regression-register.tsv`](MOD-regression-register.tsv) for all 14
-baseline gates (`MOD-G00`–`MOD-G12`, including `MOD-G05b`) and
+See [`MOD-regression-register.tsv`](MOD-regression-register.tsv) for all 15
+baseline gates (`MOD-G00`–`MOD-G13`, including `MOD-G05b`) and
 [`MOD-duplication-audit.tsv`](MOD-duplication-audit.tsv) for the targeted
 duplication inventory.
 
 To avoid deadlocking deprecation on unarchived live-API inputs, every gate is
 assigned one of three **replay classes**:
-1. **`offline_committed`:** All inputs are committed in Git; parity is exact
-   offline replay (`MOD-G00` claim checks + unit tests, `MOD-G06` rice audit,
-   `MOD-G09` `NEXT-E` summary, `MOD-G10` synthetic edge-case fixtures).
+1. **`offline_committed`:** All inputs required for replay are committed in Git
+   and run with the network disabled (`MOD-G00` audited README claims + unit
+   tests, `MOD-G05` `CYP71F` NJ from committed MSA, `MOD-G05b` `PHASE-V` NJ
+   from committed MSA, `MOD-G10` synthetic edge-case fixtures, and `MOD-G13`
+   `STR-R02` rank-test statistics from committed atlas CSV).
 2. **`refetchable_public`:** Immutable public coordinates/validation XMLs
    (`RCSB`/`wwPDB`) cached locally with checksums (`MOD-G07` `STR-R02` atlas).
-3. **`mutable_live_differential`:** Original raw live-API dumps (UniProt/NCBI
-   queries, ColabFold A3M tarballs, AF3 Server zips) were not committed in Git
-   (`MOD-G01`–`G05`, `MOD-G08`, `MOD-G11`–`G12`). Parity is established by:
-   (i) committed-table consistency (`MOD-G00`) + deterministic synthetic
-   fixtures (`MOD-G10`), **and** (ii) side-by-side differential execution of
-   the legacy script vs. the `src/cyp_landscape` implementation on a freshly
-   captured, checksum-pinned snapshot (documenting any upstream database drift
-   separately from code parity).
+3. **`mutable_live_differential`:** Original raw inputs (live UniProt/NCBI
+   queries, 8 unrecovered HMM seed sequences in `MOD-G04`, 204 rice sequences
+   in `MOD-G06`, AF3/AFDB coordinates in `MOD-G08`/`G09`, and ColabFold A3M
+   tarballs in `MOD-G11`/`G12`) are not committed in Git. Parity is established
+   by: (i) dedicated gate-specific table assertions in `MOD-R07` (note:
+   `MOD-G00` only guards the subset of figures asserted by
+   `docs/readme_claim_audit_checks.py` and does not yet cover all frozen values
+   in `G01`–`G03` or `KAJ6813203.1` in `G12`) + deterministic synthetic fixtures
+   (`MOD-G10`), **and** (ii) side-by-side differential execution of the legacy
+   script vs. the `src/cyp_landscape` implementation on a freshly captured,
+   checksum-pinned snapshot (documenting upstream database drift separately
+   from code parity).
 
-**P0 exit (`M1`–`M3`):** Passing offline CI (`MOD-G00` + unit/synthetic tests),
-reusable `sequence`/`retrieval`/`search`/`phylogeny` primitives, config-driven
-CLI for homolog discovery, parity or differential-parity evidence on `CYP71F`,
-`ORTH-3WAY`, and `PHASE-V` NJ, and zero unexplained scientific discrepancies.
+**P0 exit (`MS1`–`MS3`):** Passing offline CI (`MOD-G00` + unit/synthetic
+tests), reusable `sequence`/`retrieval`/`search`/`phylogeny` primitives,
+config-driven CLI for homolog discovery, offline MSA replay on `MOD-G05`/
+`MOD-G05b`, gate-specific assertions + differential-parity evidence on
+`CYP71F` and `ORTH-3WAY`, and zero unexplained scientific discrepancies.
 
 ---
 

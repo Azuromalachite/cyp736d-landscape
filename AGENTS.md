@@ -16,8 +16,10 @@ convergently evolved monocot IFS `CYP736D` (`BcIFS` / `WYV92565.1`,
 rice CYPome screens that test whether a shared motif is really shared.
 
 **Status: research code under active audit.** Correctness of the recorded
-numbers matters more than anything else here. There is no published stable API; preserve existing research entry points and
-output contracts during migration, or explicitly review and document changes.
+numbers matters more than anything else here. There is no API to keep stable
+and no downstream consumer: if a signature is wrong, change it. (During active
+script migration, see `proposals/MOD-modularization-roadmap.md` for entry-point
+compatibility rules.)
 
 ## Run it
 
@@ -127,8 +129,9 @@ parallel map here.
    is `M2` however precise it looks. As audited at `97d8302` (`2026-12-10`),
    the tier was a column in 5 of 79 data files (75 TSV + 4 CSV), under two
    names (`evidence_tier` ×4, and `evidence` in `MECH/accession_register.tsv`),
-   expanding to 6 of 86 after `ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv`
-   merged — when you touch one of those files, do not drop the column, and prefer
+   and `docs/readme_claim_audit_checks.py` reports any tier-column files added
+   since (including `ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv`) —
+   when you touch one of those files, do not drop the column, and prefer
    `evidence_tier`.
 7. **Ligand density qualifies a structure before it is docked into.** Package
    X exists because `8X3E` looked usable and was not (`RSCC = 0.485`,
@@ -232,7 +235,7 @@ the atlas, or evidence tiering invalidates figures quoted in `README.md`,
 in the relevant directory `README.md`, and often in a second directory that
 cited them. Search across the repository before assuming a figure lives in one
 place, update `docs/readme-claim-audit.md` as needed, and run
-`python docs/readme_claim_audit_checks.py` (`174` checks) before pushing.
+`python docs/readme_claim_audit_checks.py` (it must exit 0) before pushing.
 
 ## Operating scope and maintenance
 
@@ -260,8 +263,8 @@ place, update `docs/readme-claim-audit.md` as needed, and run
 The implementation roadmap lives in `proposals/MOD-modularization-roadmap.md`.
 It owns package naming (`src/cyp_landscape/`), registry, and migration order.
 `docs/readme-claim-audit.md` and `docs/readme_claim_audit_checks.py` (passes
-1–3, `C1–C33`, `174` executable checks) own the dated README claim audit, not
-another implementation queue. Keep legacy paths until parity is established.
+1–3, `C1–C33`; must exit 0) own the dated README claim audit, not another
+implementation queue. Keep legacy paths until parity is established.
 Any eventual path-only move should preserve bytes, references and reproduction
 commands and be reviewed separately. Do not create empty scaffold directories
 or duplicate reports.
