@@ -1,0 +1,47 @@
+task_id	priority	track	milestone	depends_on	status	deliverable	acceptance
+MOD-R01	P0	protein	M1	none	proposed	Repository inventory and semantic duplication audit	All 41+ Python entry points mapped to operations, input/output contracts, policies and migration targets
+MOD-R02	P0	protein	M1	MOD-R01	proposed	Shared src/cyp_landscape package and pyproject.toml	Importable minimal package with stdlib core + optional extras; explicit PEP 723 transition rule; legacy scripts still runnable
+MOD-R03	P0	protein	M1	MOD-R02	proposed	Database retrieval and cache adapters	Offline fixtures; query-keyed cache, HTTP status, UTC retrieval date and hash receipts; distinguish empty vs failed responses
+MOD-R04	P0	protein	M1	MOD-R02	proposed	Sequence IO, QC, alignment, identity and dedup	Named legacy policies (BLOSUM62 -10/-0.5 vs -11/-1), explicit aligned-residue vs column denominators, full SHA-256 and alias retention
+MOD-R05	P0	protein	M2	MOD-R03;MOD-R04;MOD-R14;MOD-R16;MOD-R17	proposed	Modular homolog search and competitive HMM pipeline	Migrate CYP71F Package VIII and merged ORTH-3WAY into callable stages with legacy-compatible wrappers; preserve archive separation, self-hit policy, cap floors and CLI vs PyHMMER distinctions
+MOD-R06	P0	protein	M3	MOD-R04	proposed	Shared MSA, NJ and ML phylogeny adapters	Preserve seeded Kimura-NJ output and rooting on CYP71F (MOD-G05) and PHASE-V (MOD-G05b); ML adapter separate and versioned
+MOD-R07	P0	governance	M1-M5	MOD-R02	proposed	Scientific regression suite, incrementally expanded	Offline fixtures, committed-table checks (MOD-G00) and differential legacy-vs-new parity per replay_class in MOD-regression-register.tsv
+MOD-R08	P0	protein	M2	MOD-R05	proposed	Config-driven workflows and CLI	Change seed/taxon/policy without code edits; stage selection and run provenance receipts
+MOD-R09	P1	structure	M4	MOD-R02;MOD-R07	proposed	Shared structural parsing and heme geometry	Named superposition frames (Cys-2..Cys+13 vs global-core), chain/altloc conventions preserved; STR-R02 atlas parity (MOD-G07) and synthetic geometry tests
+MOD-R10	P1	structure	M4	MOD-R09;MOD-R04	proposed	Shared SRS, 3Di and structural contact features	MSA-anchored landmarks, 3Di, pocket and contact features validated on MOD-G06 and MOD-G09 fixtures
+MOD-R11	P1	structure	M5	MOD-R07;MOD-R10	proposed	Shared statistics and convergence benchmarks	Units, exact rank/permutation definitions, pairing and multiple-testing rules explicit; zero scientific changes
+MOD-R12	P0	governance	M1;M5	MOD-R02	proposed	Offline CI and dependency management	M1: GitHub Actions offline suite running docs/readme_claim_audit_checks.py (174 checks) + PROFILE-R01/tests (8 tests) + unit tests; M5: opt-in integration CI and migration docs
+MOD-R13	P1	governance	M5	MOD-R05;MOD-R06;MOD-R09;MOD-R10;MOD-R11;MOD-R12	proposed	Legacy migration and deprecation	Every retired implementation has parity/differential-parity evidence and a compatible entry point or migration note; byte/link checks before any path-only move
+MOD-R14	P0	governance	M1	MOD-R01;MOD-R02	proposed	Canonical sequence, structure and reference identity registry	Start with first migrated workflow; alias-preserving crosswalk; zero duplicate canonical records
+MOD-R15	P1	governance	M5	MOD-R02	conditional	Architecture ownership and import-boundary guard	Document ownership now; add executable import check once src/cyp_landscape modules exist and planted violations can be tested
+MOD-R16	P0	governance	M1	MOD-R04	proposed	Executable QC and method policy configs	Zero silent defaults; preserve historical policies; single config consumed by code and tests
+MOD-R17	P0	governance	M1	MOD-R03	proposed	Source and artifact manifest contract	Pinned bytes, tool/DB versions, query scope, HTTP status and missing states validated by first consumer
+MOD-R18	P0	governance	M2	MOD-R16;MOD-R17	proposed	Measurement and comparison compatibility contracts	Refuse incompatible frame, denominator, cohort or backend comparisons; separate run identity from comparison key
+MOD-R19	P1	governance	M2	MOD-R07;MOD-R17	conditional	Claim verification integration	Reuse docs/readme_claim_audit_checks.py (passes 1-3, C1-C33, 174 checks); extend only for recurring quantitative claims with committed sources
+MOD-R20	P0	governance	M1-M5	MOD-R07	proposed	Independent oracles and planted-failure tests	Demonstrate that key regression and claim guards fail on scientifically meaningful perturbations
+MOD-R21	P0	governance	M1	none	partial	Lean canonical operating contract	AGENTS.md canonical and CLAUDE.md imports it (delivered in PR #14); remaining confirmatory checklist applied in first implementation PR
+MOD-R22	P1	governance	M5	MOD-R12	conditional	Resource-aware CI path filtering	Only after always-on offline CI is green; prove path filters cannot skip required checks
+MOD-R23	P1	governance	M5	MOD-R19	deferred	Generated claim/figure staleness checks	Only if repeated manual staleness recurs after MOD-G00 CI is active; one authoritative output
+MOD-R24	P1	governance	M5	MOD-R12	conditional	License, citation and release gate	Owner approves license and CITATION.cff; release automation deferred until an actual external release
+MOD-R25	P0	governance	M1	MOD-R21	proposed	Minimal repository hygiene and data boundary	Root-anchored /results/ in .gitignore; fix broken PHASE-V/rice-audit.md link; feature-branch PR checks for untracked/private inputs
+CHEM-INF-R01	P2	chemistry	deferred	none	deferred	Public chemical schema and code inventory	Use only public standards (ChEMBL/PubChem/CCD/Rhea); identify actual duplicate responsibilities once authorized
+CHEM-INF-R02	P2	chemistry	deferred	CHEM-INF-R01	deferred	Versioned chemical normalization comparison	Compare RDKit/ChEMBL standardization on small public flavanone fixtures; preserve raw inputs
+CHEM-INF-R03	P2	chemistry	deferred	CHEM-INF-R01	deferred	Entity, microstate and material contracts	Distinguish exact microstates, stereochemistry, racemates vs unspecified stereo, mixtures and aliases
+CHEM-INF-R04	P2	chemistry	deferred	CHEM-INF-R02;CHEM-INF-R03	deferred	Chemical validation and planted-defect fixtures	Positive and planted-defect cases verifying non-destructive normalization
+CHEM-INF-R05	P2	chemistry	deferred	CHEM-INF-R03	deferred	Atom and scaffold correspondence	Stable atom IDs and explicit ambiguous mapping without stereo loss
+CHEM-INF-R06	P2	chemistry	deferred	CHEM-INF-R03	deferred	Schema technology evaluation	Default to JSON Schema unless a concrete LinkML advantage is demonstrated
+CHEM-INF-R07	P2	chemistry	deferred	CHEM-INF-R04;CHEM-INF-R05	deferred	External chemical resource adapters	Only required public sources; pin responses and licenses
+CHEM-INF-R08	P2	chemistry	deferred	CHEM-INF-R04;CHEM-INF-R05	deferred	Reaction and family mappings	Balance reactions or mark incomplete; keep predicted atom maps distinct from curated maps
+CHEM-INF-R09	P2	chemistry	deferred	CHEM-INF-R03	deferred	Assay and observation contracts	Preserve source, conditions and qualifiers; non-detection distinct from untested
+CHEM-INF-R10	P2	esp	deferred	CHEM-INF-R04;CHEM-INF-R05	deferred	External ESP tool record adapter	Pin external ESP tool version, license, ensemble keys, geometry and validity; no copied quantum engine
+CHEM-INF-R11	P2	chemistry	deferred	CHEM-INF-R04;CHEM-INF-R05	deferred	Public chemical fixture regression gate	Small public flavanone/small-molecule fixture panel preserving existing IDs
+CHEM-INF-R12	P2	chemistry	deferred	CHEM-INF-R11	deferred	Separate library/release evaluation	Only after independent reuse is demonstrated and owner approves
+ESP-CYP-R01	P2	esp	deferred	CHEM-INF-R04;CHEM-INF-R05	deferred	Curate known CYP substrate structures	Use ACT/naringenin_atom_map.tsv and MECH/substrate_assays.tsv with verified stereo and qualifiers
+ESP-CYP-R02	P2	esp	deferred	ESP-CYP-R01;CHEM-INF-R10	deferred	Matched naringenin/liquiritigenin ESP pilot	Freeze method, sites, conformer ensemble and enantiomer mirror-control protocol before calculation
+ESP-CYP-R03	P2	esp	deferred	ESP-CYP-R02	deferred	5-OH electronic contrast	Quantify uncertainty and conformer sensitivity; unresolved is a valid stopping outcome
+ESP-CYP-R04	P2	esp	deferred	ESP-CYP-R03	deferred	Substrate electronic atlas	Proceed only if matched pilot passes pre-registered sensitivity criteria
+ESP-CYP-R05	P2	esp	deferred	ESP-CYP-R04;CHEM-INF-R09	deferred	Electronic descriptors vs observed selectivity	Exploratory small panel; no causal claim and no untested negatives
+ESP-CYP-R06	P2	convergence	deferred	ESP-CYP-R05;MOD-R10	deferred	Substrate-pocket complementarity	Requires qualified docking/co-folding poses and held-out evaluation
+ESP-CYP-R07	P2	structure	deferred	MOD-R09	deferred	Protein/heme field method qualification	Separate validated heme/protein electrostatics method; no unvalidated transition-metal assumption
+ESP-CYP-R08	P2	convergence	deferred	ESP-CYP-R07	deferred	Heme-centered field atlas	Only after physical and method qualification passes
+ESP-CYP-R09	P2	convergence	deferred	ESP-CYP-R06;ESP-CYP-R08	deferred	Phylogenetically controlled electronic convergence	Independent evolutionary origins and matched controls; no causal inference from ground-state descriptors

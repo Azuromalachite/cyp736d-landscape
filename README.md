@@ -365,7 +365,7 @@ Directory names come from five parallel vocabularies — phases (I–V), package
 roadmap bundles (`NEXT-A`…`NEXT-J`). A name may be a topic, a method round, a
 phase or a container.
 [`proposals/NEXT-existing-work-crosswalk.tsv`](proposals/NEXT-existing-work-crosswalk.tsv)
-maps between them; [`CLAUDE.md`](CLAUDE.md) records the rules that hold across
+maps between them; [`AGENTS.md`](AGENTS.md) records the rules that hold across
 them.
 
 Raw `.cif` / `.cif.gz` coordinates are gitignored and fetched reproducibly from
@@ -397,7 +397,7 @@ uv run ORTH-3WAY/scripts/run_colabfold_env_3way.py --base-dir . --out-dir ORTH-3
 uv run ORTH-3WAY/scripts/run_clustered_nr_3way.py --base-dir . --out-dir ORTH-3WAY/results --email <your-email>
 uv run ORTH-3WAY/scripts/verify_asparagales_landmarks.py --base-dir . --out-dir ORTH-3WAY/results
 
-# the only tests
+# existing unit tests
 python3 -m unittest discover -s PROFILE-R01/tests -v
 
 # re-derive the audited README figures from the committed tables (stdlib only)
