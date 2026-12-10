@@ -21,8 +21,12 @@ jobs:
       - name: Run offline regression suite
         run: |
           PYTHON="$(command -v python)"
-          sudo unshare --net -- "$PYTHON" -m unittest discover -s tests -v
-          sudo unshare --net -- "$PYTHON" -m unittest discover -s PROFILE-R01/tests -v
-          sudo unshare --net -- "$PYTHON" docs/readme_claim_audit_checks.py
-          sudo unshare --net -- "$PYTHON" PROFILE-R01/run_profiles.py --help
-          sudo unshare --net -- "$PYTHON" MIN-R02/analyze_cyp736_boundary.py --help
+          # Drop back to the checkout owner inside the isolated namespace.
+          # The claim checker invokes git ls-files; running as root would
+          # trip Git ownership checks on a normal runner checkout.
+          offline() { sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- "$PYTHON" "$@"; }
+          offline -m unittest discover -s tests -v
+          offline -m unittest discover -s PROFILE-R01/tests -v
+          offline docs/readme_claim_audit_checks.py
+          offline PROFILE-R01/run_profiles.py --help
+          offline MIN-R02/analyze_cyp736_boundary.py --help
