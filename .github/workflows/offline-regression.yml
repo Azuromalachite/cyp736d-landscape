@@ -30,3 +30,8 @@ jobs:
           offline docs/readme_claim_audit_checks.py
           offline PROFILE-R01/run_profiles.py --help
           offline MIN-R02/analyze_cyp736_boundary.py --help
+          # End-to-end replay of the migrated aligner on committed inputs: the
+          # unit tests exercise two matrix cells and no tie-breaking, so a
+          # changed score, tie-break or rounding only shows up here.
+          offline MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
+          cmp "$RUNNER_TEMP/min_r02_replay.json" MIN-R02/cyp736_boundary_audit.json

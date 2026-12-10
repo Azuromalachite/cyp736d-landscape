@@ -29,7 +29,14 @@ python3 -m unittest discover -s PROFILE-R01/tests -v
 python3 docs/readme_claim_audit_checks.py
 python3 PROFILE-R01/run_profiles.py --help
 python3 MIN-R02/analyze_cyp736_boundary.py --help
+python3 MIN-R02/analyze_cyp736_boundary.py --out-json /tmp/r.json
+cmp /tmp/r.json MIN-R02/cyp736_boundary_audit.json   # byte-identical replay
 ```
+
+The replay is the parity evidence for the moved aligner: the unit tests pin
+two BLOSUM62 cells and no tie-breaking, and in planted-error runs a changed
+matrix cell, either tie-break or the rounding of `col_identity_pct` passed every
+other offline check and failed only this comparison.
 
 The CI job installs the build tooling separately, then runs these tests in
 network namespaces. No search binaries, API calls or GPU are needed for the
