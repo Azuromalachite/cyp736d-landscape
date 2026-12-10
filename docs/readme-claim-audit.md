@@ -1,12 +1,14 @@
 # README claim audit
 
-Adversarial pass over every quantitative claim the top-level `README.md` makes,
-run before the README was rewritten and revised once after the audit itself was
-reviewed. Labels: `[V]` verified verbatim in the artifact, `[M]` measured
+Adversarial pass over every quantitative claim the top-level `README.md` makes.
+The first pass (C1–C14, F1–F13) was run against the README it replaced and
+revised once after the audit itself was reviewed. A second pass (C15–C29,
+F14–F21) covers the numbers in the rewritten README that the first pass never
+gave a row. Labels: `[V]` verified verbatim in the artifact, `[M]` measured
 independently here, `[L]` checked against a live external source, `[I]` inferred
 from verified facts, `[U]` not verifiable.
 
-The `[M]` figures in F4, F8, F10 and C8 are recomputed by
+Every `[M]` figure below is recomputed by
 [`readme_claim_audit_checks.py`](readme_claim_audit_checks.py), which exits
 non-zero if any differs from the value quoted here:
 
@@ -18,8 +20,8 @@ It reads `STR-R02/str_r02_heme_atlas.csv` and the other committed tables, and
 re-implements the repository's `dedup_by_uniprot` rule and both rank tests
 rather than importing them. Counts over the whole repository (F8) are dated:
 when later work adds data files the script prints a `note` with the current
-count instead of failing. The percentile figures in F5 and F6 were measured
-once by hand and are not in that script.
+count instead of failing. Figures marked `[V]` are read from the repository's
+own reports and were not recomputed.
 
 ---
 
@@ -36,6 +38,7 @@ than silently replaced, because three of them reached the README.
 | C8 permitted reading: "nothing held out scores positive"; verdict: "2 true positives" | The two contradicted each other. **Two** held-out sequences have a positive margin. They are sequence-assigned candidates, `H`-tier, not verified positives. | C8 |
 | F8: tier is a column in "7 of 79 data files, under three names" | **5 of 79, under two names.** The first count matched column headers containing a keyword, not columns holding tier values. | F8 |
 | C11 permitted reading: the AF3 panel's divergence from `8E83` "is not circular" | Too strong. Zero `8E83` templates excludes copying `8E83`. The panel is still guided by canonical templates. | F11 |
+| F5: under a first-chain rule "`p99` tilt `18.6° → 16.8°`" | **Withdrawn.** Not reproduced under any of five representative rules; `p99` tilt ranges `17.1°–18.6°`. The `p95 Fe–Sγ` shift (`2.511 → 2.525 Å`) does reproduce. Found in the second pass, when the hand measurement was scripted. | F5 |
 | C3: SUPPORTED, "`SO4` alone does not explain `8E83`" | The test had only been run on `Fe–Sγ`, the one measurement on which `8E83` is ordinary, and a non-significant test is not equivalence. Now measured on tilt and Fe shift and stated as a bound. | F10 |
 
 ---
@@ -61,6 +64,21 @@ column that decides the verdict.
 | C11 | All `11` AF3 jobs retrieved `5YLW`/`6VBY`/`6B82`, zero retrieved `8E83` | `STR-R03/template_manifest.tsv` | — | no model was shown `8E83`; the panel's canonical geometry is template-guided | that AF3 independently reproduces the canonical geometry; that the models are independent of canonical templates or of training exposure |
 | C12 | `IgCYP736D1` `Km = 2.5 µM`, `Vmax = 18.7` | Akashi et al. 2026 | literature curation | reported values from one publication | that these were measured here |
 | C13 | `8E83`'s heme and Cys-loop are well resolved (`RSCC 0.975 / 0.972`) | wwPDB validation report | — | the deposited model fits the density where the argument needs it | that the conformation is not induced by crystallization |
+| C15 | The seven longest `Fe–Sγ` chains (`2.707–2.956 Å`) lack a `_struct_conn FE–SG` link; `8E83` has one | `str_r02_heme_atlas.csv`, column `fe_sg_struct_conn` | sort all 511 chains by `Fe–Sγ` | the longest bonds in the atlas are unannotated ones; `8E83`'s is annotated in both chains | that an annotated link means the bond is chemically normal |
+| C16 | `8E83` is about twice the background maximum on tilt and `2.8×` on Fe shift | same | chain A value over the 159-enzyme maximum | `2.04×` and `2.83×` under the best-resolution rule | that the ratio is independent of the representative rule (F5) |
+| C17 | Cys449, the Cys-loop and the proximal sulfate are well resolved; `11.16%` RSRZ outliers; 12 unmodeled meander residues | `wwpdb_density_audit_8e83_vs_5ylw.json`, `cyp93c20_8e83_crosswalk.tsv` | — | chain A values as quoted; chain B is weaker at the loop and much weaker at the sulfate | that both chains support the proximal sulfate equally |
+| C18 | Pre-heme `Ser456` is rare: `232 / 236` motif-matching `CYP736` entries carry `Pro` | `cyp736_boundary_audit.json`, `MIN-R01/uniprot_cyp736_250.json` | first 250 results of a UniProt text query requested with `size=250`; 236 match the heme motif | rare within that capped sample | that the sample is every `CYP736` entry; that the serine is rare among `CYP736D` proteins |
+| C19 | The *I. pallida* proteins conserve "the exact `T314`/`L375`/`I379` coordinates" | `cyp71f_r05_iridaceae_cyp736d_landmarks.tsv`; Akashi et al. 2026 Fig 2a via `MECH/README.md` | 12-landmark alignment crosswalk | those are *I. pallida* residue numbers, equal to `BcIFS` `T330`/`L391`/`I395` | that `BcIFS` has a Thr at 314 |
+| C20 | A 37-residue deletion removes `EXXR` and `SRS5`; RefSeq restores `L–R–T`; `8/204` accessions at `7` loci | `rice-lvt-audit.tsv`, `rice-audit.md` | MSA at the K-helix `EXXR` | as stated; the RefSeq record is flagged low quality | that the RefSeq sequence is a verified protein |
+| C21 | All 11 AF3 jobs (55 models) diverge from `8E83` by `35.19°–45.73°` | `af3_heme_panel_metrics.csv` | median of 5 models per job, atlas core | the range of per-job medians | that it is the range over the 55 models |
+| C22 | `MtCYP93C20` is `99.80%` identical to `8E83` across the catalytic core | `cyp93c20_8e83_crosswalk.tsv` | residues `35–522`, tags excluded | 487 of 488, one substitution (`D265E`) | that the deposited construct is `99.80%` identical overall |
+| C23 | Boltz-2.1 elongates `Fe–Sγ` in `7 of 7` models (`3.006–3.059 Å`), about `0.7 Å` above AF3 and the PDB median | `boltz21_rice_fu04_summary.json`, `boltz21_8panel_summary.json` | — | every Boltz-2.1 model in either panel | that 7 is all of them; that the offset is the same against both references |
+| C24 | AF3 and AlphaFold DB disagree by `12.5–25.0%` on `Distal_10A` composition | `next_e_pilot_summary.json` | `3Di` state identity over 16 distal positions, two sequences | 2 and 4 of 16 positions differ in `3Di` state | that amino-acid composition differs; that the method is the only difference (one model has heme, the other does not) |
+| C25 | Trees are NJ with 100 bootstraps; deep splits at `17–58%`; 14 Kimura-saturated pairs | `rice_cyp84_placement_clades.tsv`, `PHASE-V/README.md` | — | as stated | that the placement is resolved at depth |
+| C26 | `STR-R02`'s `3.56 Å` and `LANDSCAPE/D`'s `11.30 Å` are not on the same scale | `str_r02_heme_atlas.csv`, `LANDSCAPE/D/README.md` | — | they cannot be compared | that only the frame differs: one is an Fe shift, the other a Cys-loop RMSD |
+| C27 | Aligned-column and aligned-residue identity differ by 3–5 points | `LANDSCAPE/B2/*_features_executed.tsv` | 17 pairs reporting both | the two differ by `2.6–5.8` points | — |
+| C28 | 3 of 282 selected entries were skipped; entries are `≤ 2.8 Å`; `8E83` is `2.00 Å` | `selected_entries.json`, `skipped_entries.json`, atlas | — | as stated | — |
+| C29 | Directory map counts: 55 AF3 models, 8 Boltz complexes, 27-entry plant screen, 6 HMMs, 10 bundles / 60 tasks, one test suite | the files named | row and file counts | as stated | — |
 | C14 | `2,561` unique full-length CYPs screened in 7 taxon sets | `cyp71f_r05_taxon_completeness.tsv`, `orth_r03_hmm_benchmark_scores.tsv` | per-set deduplication, then summed | 2,561 is the sum of seven per-set unique counts | that 2,561 distinct sequences were screened |
 
 ---
@@ -182,9 +200,12 @@ under `dedup_by_uniprot`, which keeps **one best-resolution chain per UniProt**,
 tie-broken by PDB id then chain (`build_str_r02_atlas.py:431`).
 
 `[V]` The README says only "non-redundant … mapped strictly to the proximal `Cys`
-polymer chain". `[M]` Under a different defensible rule — first chain per enzyme —
-`p95` `Fe–Sγ` moves `2.511 → 2.525 Å` and `p99` tilt `18.6° → 16.8°`. The `p95`
-figure is the one `8E83`'s `2.561 Å` is compared against.
+polymer chain". `[M]` Across five defensible representative rules (best
+resolution, first chain, last chain, worst resolution, best R-free) `p95`
+`Fe–Sγ` ranges `2.511–2.541 Å`, `p99` tilt `17.1°–18.6°` and the maximum tilt
+`19.0°–20.4°`. Under the first-chain rule `p95` `Fe–Sγ` is `2.525 Å`. The `p95`
+figure is the one `8E83`'s `2.561 Å` is compared against; it stays above `p95`
+under all five. `8E83`'s tilt is `2.0×–2.2×` the maximum under any of them.
 
 **Claim status C2: NARROWER CLAIM REQUIRED** — name the representative rule.
 
@@ -307,6 +328,121 @@ the two Iridaceae sets, one from UniProtKB and one from NCBI, overlap.
 **Claim status C14: NARROWER CLAIM REQUIRED** — `2,299` distinct sequences, or
 "2,561 summed over seven sets".
 
+### F14 — Density is quoted for the better chain only · **MEDIUM**
+
+`[V]` The README gives the Cys-loop as "mean `RSCC 0.947` with no chain A RSRZ
+outliers" and the proximal sulfate as "`A:SO4 601` at `0.980`". Both are chain A.
+`[M]` Chain B:
+
+| | chain A | chain B |
+|---|---|---|
+| heme `RSCC` | `0.975` | `0.972` |
+| `Cys449` `RSCC` | `0.969` | `0.931` |
+| Cys-loop mean `RSCC` (11 residues) | `0.947` | `0.922` |
+| Cys-loop RSRZ outliers | 0 | 1 (`Phe442`) |
+| proximal `SO4 601` `RSCC` | `0.980` | **`0.753`** |
+| residues unmodeled just upstream of the loop | 12 (`422–430`, `435–437`) | 10 (`421–430`) |
+
+`[V]` The repository's own density summary reports the asymmetry in a paragraph
+of its own. It was dropped on the way to the README, whose sulfate section says
+the sulfate is bound "in both chains".
+
+`[M]` The two chains have the same heme geometry: tilt `41.6°` and `41.3°`, Fe
+shift `3.56` and `3.46 Å`. `[I]` So the chain whose proximal sulfate is poorly
+supported by density shows the same displacement. That is an observation about
+one crystal, not a test: a low `RSCC` at full modeled occupancy can mean partial
+occupancy or disorder, and both chains sit in the same lattice.
+
+**Claim status C17: NARROWER CLAIM REQUIRED** — quote both chains.
+
+### F15 — The 250-entry `CYP736` set is a capped query · **MEDIUM**
+
+`[M]` `232 / 236` (`98.3%`), `2` Leu, `1` Ser and `1` Ala reproduce; the Ser and
+both Leu entries are *Picea glauca*, the Ala *Ziziphus jujuba*; `BcIFS`'s motif
+starts at residue 456.
+
+`[V]` The set is built by `MIN-R01/fetch_seeds.py` as
+`uniprot_search("CYP736 AND xref:pfam-PF00067", size=250)`, and `[M]` holds
+exactly 250 entries — the size of the request. It is the first 250 results of a
+text search, not every `CYP736` entry, and the README's "a 250-entry UniProt
+`CYP736` set" does not say so. `[L]` On `2026-12-10` (UniProt release `2026_04`)
+the wildcard form `CYP736* AND xref:pfam-PF00067` returned 662 entries and the
+query exactly as written returned none, so the stored set cannot be re-fetched
+with the committed command and its coverage of the family is unknown. This is
+the same kind of limit as the MMseqs2 export cap (F2), without a
+`hitlist_saturated` field to record it.
+
+`[M]` Neither *I. pallida* homolog is in the 250-entry file, and both carry Ser
+at the aligned position (`S440`). "Rare" therefore describes a capped sample of
+annotated `CYP736` entries; among the three public `CYP736D`-like sequences the
+serine is 3 of 3.
+
+**Claim status C18: NARROWER CLAIM REQUIRED** — "of the 236 motif-matching
+entries among the first 250 returned by a capped UniProt query".
+
+*Validation:* page through the full result set and recount.
+
+### F16 — `T314`/`L375`/`I379` are not `BcIFS` coordinates · **LOW**
+
+`[M]` In `BcIFS` numbering the three landmarks are `T330`, `L391`, `I395`. `T314`,
+`L375`, `I379` are the same positions in the *I. pallida* proteins, and `[V]`
+the numbering Akashi et al. give for `IgCYP736D1` against `GeCYP93C2` `S310`,
+`L371`, `K375`. The README sentence reads as though they were `BcIFS` residues.
+
+**Claim status C19: NARROWER CLAIM REQUIRED** — say whose numbering.
+
+### F17 — The AF3 range is a range of medians · **LOW**
+
+`[M]` 55 models in 11 jobs of 5. `35.19°–45.73°` is the range of the per-job
+median tilt against `8E83`; over all 55 models it is `35.00°–46.04°`. `[M]`
+`99.80%` is 487 of 488 over residues `35–522`, one substitution (`D265E`).
+
+**Claim status C21: NARROWER CLAIM REQUIRED. C22: SUPPORTED.**
+
+### F18 — "7 of 7" is one of two Boltz-2.1 panels · **LOW**
+
+`[M]` The 7 models are the `NEXT-E` panel (6 ternary, 1 heme-only). `COFOLD`
+holds 8 more, 4 of them the same predictions (identical values to three
+decimals). Across both: **11 distinct models, all `3.006–3.059 Å`.** `[M]` "About
+`0.7 Å` above both" covers two different offsets: `0.66–0.72 Å` above the PDB
+median (`2.342 Å`) and `0.79–0.84 Å` above the AF3 median (`2.218 Å`).
+
+**Claim status C23: NARROWER CLAIM REQUIRED** — 11 of 11, and each offset against
+its own reference.
+
+### F19 — "`12.5–25.0%` on `Distal_10A` composition" names the wrong quantity · **MEDIUM**
+
+`[M]` The figure is `1 −` identity of `3Di` structural-alphabet states over 16
+distal positions, for the two sequences modelled both ways (`GeCYP93C2` `0.875`,
+`MtCYP93C20` `0.750`): 2 and 4 of 16 positions. It is not amino-acid
+composition; the sequences are identical. `[V]` The two models also differ in
+ligand state: the AF3 models contain heme and the AlphaFold DB models do not,
+which `NEXT-E/README.md` itself labels "apo" vs "holo" and says needs matched
+controls.
+
+**Claim status C24: INADMISSIBLE as written** — the sentence names a different
+quantity from the one measured. Supported replacement (C24a): "for two
+sequences, a heme-bound AF3 model and a heme-free AlphaFold DB model differ in
+`3Di` state at 2 and 4 of 16 distal positions."
+
+### F20 — Two of the README's own reading rules were loosely worded · **LOW**
+
+`[V]` Rule 1 contrasts `3.56 Å` with `11.30 Å` as the same measurement in two
+frames. `[V]` `3.56 Å` is an Fe shift; `11.30 Å` is a proximal Cys-loop RMSD.
+They differ in quantity as well as frame. `[M]` Rule 2 says the two identity
+metrics differ by "3–5 points"; over the 17 pairs in `LANDSCAPE/B2` that report
+both, the gap is `2.6–5.8` points.
+
+**Claim status C26, C27: NARROWER CLAIM REQUIRED.**
+
+### F21 — The RefSeq record that "restores" the rice segment is flagged · **LOW**
+
+`[M]` 9 regex hits re-audited, 8 accessions with a verified `EXXR+8 = L` at 7
+loci, 0 `L–V–T`. `[V]` `XP_015642625.2` is annotated `LOW QUALITY PROTEIN` and
+its restored 37-residue segment ends in an undetermined residue (`X`).
+
+**Claim status C20: NARROWER CLAIM REQUIRED** — carry the flag.
+
 ---
 
 ## 3. Break manifest
@@ -320,6 +456,8 @@ repository.
 | Alignment stack | Phase II → III | stdlib Gotoh with BLOSUM62 (`−10/−0.5`, and `−11/−1` in `MIN-R02`) → Biopython `PairwiseAligner` with BLOSUM62 (`−10/−0.5`); `STR-R03/crosswalk_8e83.py` scores match `2` / mismatch `−1` with no matrix, gaps `−5/−0.5` | identity percentages compare only under one whole alignment policy, not one gap setting |
 | Identity metric | `LANDSCAPE/B2` onward | aligned-residue vs aligned-column identity | the two differ by 3–5 points on the same pair |
 | Search database | `MIN-R02` (ColabFold UniRef100, build date not exposed, export capped at 300) → `CYP71F-R05` (live 2026 UniProtKB/NCBI) | the `49.7%` vs `92.61%` reversal, F1 | the earlier search's conclusion does not survive the later one; the cause is unresolved |
+| One pair, three identities | `STR-R03`, `LANDSCAPE/D` | `MtCYP93C20` vs `8E83`: `99.80%` (488-residue core), `98.40%` (491 of 499, crosswalk aligner), `99.1%` (`LANDSCAPE/D`) | the denominator and aligner are part of the figure |
+| Model ligand state | `NEXT-E` | AF3 models are heme-bound, AlphaFold DB models heme-free | an AF3-vs-AlphaFold DB difference is not a pure method difference (F19) |
 | Rice `L–V–T` call | `NEXT-E` → `PHASE-V` | `1/204` regex hit → `0/204` verified | the earlier count was a regex false positive on a deleted helix |
 
 ---
@@ -342,6 +480,22 @@ repository.
 | C12 | SUPPORTED | with the DOI and the curation label (F9) |
 | C13 | SUPPORTED | model-to-density fit only (F12) |
 | C14 | NARROWER CLAIM REQUIRED | summed per-set counts (F13) |
+| C15 | SUPPORTED | `[M]` all seven lack the link; both `8E83` chains have it |
+| C16 | SUPPORTED | `[M]` `2.04×`, `2.83×`; `2.0×–2.2×` on tilt across five representative rules |
+| C17 | NARROWER CLAIM REQUIRED | chain A only; chain B sulfate `RSCC 0.753` (F14) |
+| C18 | NARROWER CLAIM REQUIRED | a capped sample of 250; both congeners share the serine (F15) |
+| C19 | NARROWER CLAIM REQUIRED | *I. pallida* numbering, not `BcIFS` (F16) |
+| C20 | NARROWER CLAIM REQUIRED | RefSeq record flagged low quality (F21) |
+| C21 | NARROWER CLAIM REQUIRED | range of per-job medians (F17) |
+| C22 | SUPPORTED | `[M]` 487 of 488 |
+| C23 | NARROWER CLAIM REQUIRED | 11 of 11 across two panels; two offsets (F18) |
+| C24 | INADMISSIBLE | names composition, measures `3Di` state; confounded with heme (F19) |
+| C24a | SUPPORTED | `[M]` 2 and 4 of 16 positions, two sequences, stated with the ligand difference |
+| C25 | SUPPORTED | `[M]` 8 clades at `17–58%`; the 14 saturated pairs are `[V]` only |
+| C26 | NARROWER CLAIM REQUIRED | different quantities, not only frames (F20) |
+| C27 | NARROWER CLAIM REQUIRED | `2.6–5.8` points over 17 pairs (F20) |
+| C28 | SUPPORTED | `[M]` 282 selected, 3 skipped, worst resolution `2.8 Å` |
+| C29 | SUPPORTED | `[M]` every count in the directory map |
 
 One question is **UNRESOLVED**: why the first search did not return the
 *I. pallida* proteins (F1). The README must not name a cause until it is.
@@ -365,7 +519,12 @@ The hardest correct decisions, checked rather than assumed:
   to `0.004` and `0.001` in `p`.
 - **The AF3 templates were recorded.** `[M]` Zero of 11 jobs retrieved `8E83`.
   Without the manifest F11 could not have been bounded at all.
-- **The truncation was recorded where it happened.** `hitlist_saturated`,
+- **The directory reports are more careful than the README was.** The density
+  summary reports the chain A / chain B asymmetry in its own paragraph, and
+  `NEXT-E/README.md` labels the AF3-vs-AlphaFold DB comparison "apo" vs "holo"
+  and asks for matched controls. Both second-pass findings F14 and F19 are
+  details lost in summarising, not errors in the analysis.
+- **The truncation was recorded where it happened** — for the MMseqs2 export. `hitlist_saturated`,
   `exported_hit_cap`, the caveat string and the unexposed build date are in the
   JSON. The limitation was known and logged; it only failed to propagate upward.
 - **`MECH/README.md` states what was not inspected.** Naming the uninspected
