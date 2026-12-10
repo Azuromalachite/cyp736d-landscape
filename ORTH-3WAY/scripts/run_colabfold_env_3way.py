@@ -41,17 +41,19 @@ def load_anchors(base: Path) -> dict[str, str]:
 
 def parse_a3m_text(text: str, q_len: int, db_tag: str):
     hits = []
-    for ln in text.splitlines():
+    skipped = 0
+    for ln in text.replace("\x00", "").splitlines():
         if not ln.startswith(">"):
             continue
-        parts = ln.strip().split()
+        raw = ln.strip()
+        parts = raw.split("\t") if "\t" in raw else raw.split()
         if len(parts) < 10:
             continue
         try:
             h = dict(zip(FASTA_COLS, parts))
             qs, qe = int(h["q_start"]), int(h["q_end"])
             ts, te = int(h["t_start"]), int(h["t_end"])
-            cov = min(100.0 * (qe - qs + 1) / q_len, 100.0) if (q_len > 0 and qe > qs) else 0.0
+            cov = min(100.0 * (qe - qs + 1) / q_len, 100.0) if (q_len > 0 and qe >= qs) else 0.0
             hits.append({
                 "db": db_tag,
                 "target_id": h["target"][1:],
@@ -59,16 +61,18 @@ def parse_a3m_text(text: str, q_len: int, db_tag: str):
                 "pct_identity": round(float(h["identity"]) * 100.0, 2),
                 "evalue": float(h["e_value"]),
                 "query_cov_pct": round(cov, 2),
-                "aln_len": (te - ts + 1) if te > ts else 0,
+                "target_span": (te - ts + 1) if te >= ts else 0,
             })
-        except Exception:
-            continue
+        except (ValueError, KeyError):
+            skipped += 1
+    if skipped:
+        print(f"[colabfold_env] warning: skipped {skipped} malformed A3M header(s) in {db_tag}")
     return hits
 
 
 def run_colabfold_env(name: str, seq: str, cache_dir: Path):
     tar_path = cache_dir / f"{name}_colabfold_env.tar.gz"
-    if not tar_path.is_file():
+    if not (tar_path.is_file() and tar_path.stat().st_size > 100):
         cache_dir.mkdir(parents=True, exist_ok=True)
         data = urllib.parse.urlencode({"q": f">{name}\n{seq}\n", "mode": "env"}).encode("ascii")
         req = urllib.request.Request(f"{COLABFOLD_HOST}/ticket/msa", data=data, headers={"User-Agent": "CYP736D-Landscape/1.0"})
@@ -97,21 +101,25 @@ def run_colabfold_env(name: str, seq: str, cache_dir: Path):
     with tarfile.open(tar_path, "r:gz") as tf:
         for m in tf.getmembers():
             members.append(m.name)
+            extracted = tf.extractfile(m)
+            if extracted is None:
+                continue
             if m.name.endswith("uniref.a3m"):
-                uniref_hits = parse_a3m_text(tf.extractfile(m).read().decode("utf-8", errors="replace"), len(seq), "uniref")
+                uniref_hits.extend(parse_a3m_text(extracted.read().decode("utf-8", errors="replace"), len(seq), "uniref"))
             elif m.name.endswith(".a3m") and "uniref" not in m.name:
-                env_hits.extend(parse_a3m_text(tf.extractfile(m).read().decode("utf-8", errors="replace"), len(seq), m.name.replace(".a3m", "")))
+                env_hits.extend(parse_a3m_text(extracted.read().decode("utf-8", errors="replace"), len(seq), m.name.replace(".a3m", "")))
     return uniref_hits, env_hits, members
 
 
 def main():
     default_base = Path(__file__).resolve().parents[2]
-    ap = argparse.ArgumentParser(description="Run uncapped ColabFold MMseqs2 (mode=env) 3-way discovery curves.")
+    ap = argparse.ArgumentParser(description="Run full-A3M ColabFold MMseqs2 (mode=env) 3-way discovery curves.")
     ap.add_argument("--base-dir", type=Path, default=default_base)
     ap.add_argument("--out-dir", type=Path, default=None)
-    ap.add_argument("--cache-dir", type=Path, default=Path("results/orth-3way/colabfold_env_cache"))
+    ap.add_argument("--cache-dir", type=Path, default=None)
     args = ap.parse_args()
     out_dir = args.out_dir or (args.base_dir / "ORTH-3WAY" / "results")
+    cache_dir = args.cache_dir or (args.base_dir / "results" / "orth-3way" / "colabfold_env_cache")
     out_dir.mkdir(parents=True, exist_ok=True)
     anchors = load_anchors(args.base_dir)
     run_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -120,14 +128,15 @@ def main():
     summary = {
         "analysis_date_utc": run_date,
         "db_build_date": "unexposed_by_colabfold_api",
-        "method": "ColabFold_MMseqs2_mode_env_uncapped_A3M",
+        "method": "ColabFold_MMseqs2_mode_env_full_A3M",
         "databases": ["uniref.a3m", "bfd.mgnify30.metaeuk30.smag30.a3m"],
         "evalue_cutoff": 1e-5,
+        "note": "Combined rows sum uniref.a3m + bfd/env rows without cross-archive deduplication; BFD includes UniProt accessions.",
         "queries": {},
     }
 
     for qname, seq in anchors.items():
-        uh, eh, members = run_colabfold_env(qname, seq, args.cache_dir)
+        uh, eh, members = run_colabfold_env(qname, seq, cache_dir)
         combined = uh + eh
         for db_label, hlist in [
             ("ColabFold_UniRef_uncapped", uh),

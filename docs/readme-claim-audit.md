@@ -4,7 +4,8 @@ Adversarial pass over every quantitative claim the top-level `README.md` makes.
 The first pass (C1–C14, F1–F13) was run against the README it replaced and
 revised once after the audit itself was reviewed. A second pass (C15–C29,
 F14–F21) covers the numbers in the rewritten README that the first pass never
-gave a row. Labels: `[V]` verified verbatim in the artifact, `[M]` measured
+gave a row. A third pass (C30–C33, F22–F25) covers the `ORTH-3WAY` three-way
+homology audit added in PR #17. Labels: `[V]` verified verbatim in the artifact, `[M]` measured
 independently here, `[L]` checked against a live external source, `[I]` inferred
 from verified facts, `[U]` not verifiable.
 
@@ -80,6 +81,10 @@ column that decides the verdict.
 | C28 | 3 of 282 selected entries were skipped; entries are `≤ 2.8 Å`; `8E83` is `2.00 Å` | `selected_entries.json`, `skipped_entries.json`, atlas | — | as stated | — |
 | C29 | Directory map counts: 55 AF3 models, 8 Boltz complexes, 27-entry plant screen, 6 HMMs, 10 bundles / 60 tasks, one test suite | the files named | row and file counts | as stated | — |
 | C14 | `2,561` unique full-length CYPs screened in 7 taxon sets | `cyp71f_r05_taxon_completeness.tsv`, `orth_r03_hmm_benchmark_scores.tsv` | per-set deduplication, then summed | 2,561 is the sum of seven per-set unique counts | that 2,561 distinct sequences were screened |
+| C30 | ColabFold `mode=env` full A3M counts across the three `E2` anchors (`BcIFS` 0/1 UniRef, 0/0 BFD/Env; `TaCYP71F53` 73/104, 11/18; `GeCYP93C2` 23/41, 2/4 at `>60%`/`>50%`, `qcov ≥ 80%`) | `three_way_colabfold_env_curves.tsv`, `three_way_colabfold_env_summary.json` | full parsing of `uniref.a3m` and `bfd.mgnify30.metaeuk30.smag30.a3m`, reported separately | per-archive counts without `MIN-R02`'s 300-hit export cap | that UniRef + BFD/Env sums (`84`, `25`, `13,028`) are deduplicated unique hits; that BFD/Env is purely metagenomic; that the server itself is uncapped |
+| C31 | NCBI `clustered_nr` (`nr_cluster_seq`, top-500 90%-clusters, `qcov ≥ 80%`): `BcIFS` 2/2/3 (`2` spp.), `TaCYP71F53` 8/101/177 (`15` spp., `16` organism strings; `3` spp. / `4` strings `>70%`), `GeCYP93C2` 36/36/67 (`27` spp.) | `clustered_nr_hits_{BcIFS,TaCYP71F53,GeCYP93C2}.tsv`, `three_way_clustered_nr_curves.tsv` | raw 500-hit QBLAST tables filtered by identity and `qcov ≥ 80%`, binomial species deduplicated | representative-cluster counts and species spans with self-hits and 500-cluster bit-score floors stated | that `BcIFS` has 2 non-self clusters `>60%`; that `>50%` counts are unaffected by the 500-cluster cap; that `H. vulgare` + `subsp. vulgare` are 2 species; that *Astragalus* passes `qcov ≥ 80%` |
+| C32 | `KAJ6793393.1` is identical to `KAJ6813203.1` / `A0AAX6DNM9` (`sha256_12 = e50d8d3d7739`, `92.61%`, `12/12` landmarks) | `asparagales_cyp736d_landmarks.tsv` | SHA-256 and Biopython global `BLOSUM62` (`−10/−0.5`) aligned-residue identity | 2 distinct public *I. pallida* `CYP736D` protein sequences across 3 GenBank records | that `92.61%` is gapped-column identity or matches `MIN-R02`'s `−11/−1` policy |
+| C33 | *Asparagus officinalis* `ONK66679.1` (`== A0A5P1EPE4`, `471 aa`, `54.55%`) and `XP_020270790.1` (`428 aa`, `52.10%`) share pre-heme `Ser` (`S368`/`S361`, `6/12` `BcIFS` landmarks) while lacking `SRS2`/`SRS5` | `asparagales_cyp736d_landmarks.tsv`, `clustered_nr_hits_BcIFS_WYV92565.tsv` | Biopython global `BLOSUM62` (`−10/−0.5`) aligned-residue identity over 440 / 428 pairs | two Asparagaceae (order Asparagales) sequences share pre-heme `Ser` plus 5 generic P450 residues (`GeCYP93C2` shares `7/12`) | that Asparagaceae is sister family to Iridaceae; that `6/12` are derived `BcIFS` landmarks; that ancestry vs. convergence is resolved |
 
 ---
 
@@ -443,6 +448,72 @@ its restored 37-residue segment ends in an undetermined residue (`X`).
 
 **Claim status C20: NARROWER CLAIM REQUIRED** — carry the flag.
 
+### F22 — ColabFold `UniRef + Env` combined counts double-count UniProt accessions · **HIGH**
+
+`[M]` `ORTH-3WAY/scripts/run_colabfold_env_3way.py` concatenates `uniref.a3m`
+and `bfd.mgnify30.metaeuk30.smag30.a3m` (`combined = uh + eh`) without
+deduplicating accessions across archives. `[M]` In
+`three_way_colabfold_env_summary.json`, `UniRef100_M8A217` and `M8A217`
+(`TaCYP71F53`, `>70%`, `qcov ≥ 80%`) and `UniRef100_Q3HNP6` and `Q3HNP6`
+(`GeCYP93C2`, `>90%`, `qcov ≥ 50%`) are counted twice, and 9/10 (`BcIFS`),
+9/10 (`TaCYP71F53`), and 10/10 (`GeCYP93C2`) of `top10_env_by_id` are UniProt
+accessions bundled in BFD rather than metagenomic `MGYP*` sequences. In
+addition, `BcIFS` has 0 self-hits in ColabFold UniRef while `TaCYP71F53`
+(`99.8%`) and `GeCYP93C2` (`100.0%`) include self/near-self hits.
+
+**Claim status C30: NARROWER CLAIM REQUIRED** — report `UniRef` and `BFD/Env`
+separately (not as deduplicated combined sums), drop "uncapped" for server-side
+MSA filtering, and disclose BFD UniProt content and self-hit asymmetry.
+
+### F23 — `TaCYP71F53` subspecies double-counting and absent *Astragalus* in `clustered_nr` · **MEDIUM**
+
+`[M]` Re-deriving organism counts from `clustered_nr_hits_TaCYP71F53_ON108661.tsv`
+shows `unique_orgs_qcov80` counts `Hordeum vulgare` and `Hordeum vulgare subsp.
+vulgare` as two separate entries: `>70%` spans **3** Triticeae species (4 NCBI
+organism strings), not 4 species, and `>60%` spans **15** Pooideae species (16
+organism strings), not 16 species. `[M]` In
+`clustered_nr_hits_GeCYP93C2_Q9SXS3.tsv`, *Astragalus* has zero entries at
+`qcov ≥ 80%` (both *A. mongholicus* hits have `qcov` `58.70%` and `64.63%`), so
+listing *Astragalus* under `>60%` (`qcov ≥ 80%`) was erroneous.
+
+**Claim status C31: NARROWER CLAIM REQUIRED** — report species vs. NCBI
+organism strings separately and drop *Astragalus* from `qcov ≥ 80%` examples.
+
+### F24 — `clustered_nr` 500-cluster cap sits 6.2 bits below `XP_020270790.1` and hides self-hit asymmetry · **MEDIUM**
+
+`[M]` All three `clustered_nr` searches saturate at 500 clusters ranked by bit
+score, placing the rank-500 floor at `420.6` bits (`E = 1.12e-138`) for `BcIFS`,
+`422.9` bits (`E = 8.79e-140`) for `TaCYP71F53`, and `431.4` bits (`E =
+1.03e-142`) for `GeCYP93C2`. `[M]` In `clustered_nr_hits_BcIFS_WYV92565.tsv`,
+`XP_020270790.1` (`428 aa`, `50.62%` ID, `qcov = 75.89%`) sits at rank 337
+(`426.8` bits — only `6.2` bits above rank 500), contradicting the earlier claim
+that `>50%` counts are unaffected by the cap. `[M]` `BcIFS` (`WYV92565.1`) and
+`TaCYP71F53` (`XP_044399918.1`) include their own `100.00%` self-clusters,
+whereas `GeCYP93C2` (*Glycyrrhiza echinata*) is collapsed under *Caragana
+arborescens* (`AEQ39026.1`, `90.84%`).
+
+**Claim status C31: NARROWER CLAIM REQUIRED** — state self-cluster inclusion,
+representative-only taxon understatement, and the rank-500 bit-score floor.
+
+### F25 — `asparagales_cyp736d_landmarks.tsv` identity denominator, taxonomy, and `7/12` baseline · **MEDIUM**
+
+`[M]` `verify_asparagales_landmarks.py` computes Biopython global `BLOSUM62`
+(`−10/−0.5`) **aligned-residue identity** (`matches / ungapped aligned pairs`),
+storing the denominator under column `aligned_cols` (`440` for 471-aa
+`ONK66679.1`, `428` for 428-aa `XP_020270790.1`). Calling `54.55%` and `52.10%`
+unqualified "global `BLOSUM62` identity" omits the policy and denominator (Rule
+2). `[M]` Of the `6/12` `BcIFS` landmarks matched by both *Asparagus* proteins,
+five (`D322`, `D329`, `T330`, `C464`, `T507`) are broadly conserved P450
+positions; the unrelated legume `GeCYP93C2` in the same TSV scores **`7/12`**.
+`[L]` Live sequence verification (`2026-12-10`) confirms both *Asparagus*
+proteins carry `SFGSGRRMCAG` (`S368`/`S361`) and canonical K-helix `ETLR`.
+Calling Asparagaceae the "sister family to Iridaceae" overstates APG IV
+taxonomy (both are in order Asparagales).
+
+**Claim status C32: SUPPORTED** (with alignment policy stated). **C33: NARROWER
+CLAIM REQUIRED** — state aligned-residue policy, the `GeCYP93C2` `7/12`
+baseline, and Asparagaceae as same order (not sister family).
+
 ---
 
 ## 3. Break manifest
@@ -496,6 +567,10 @@ repository.
 | C27 | NARROWER CLAIM REQUIRED | `2.6–5.8` points over 17 pairs (F20) |
 | C28 | SUPPORTED | `[M]` 282 selected, 3 skipped, worst resolution `2.8 Å` |
 | C29 | SUPPORTED | `[M]` every count in the directory map |
+| C30 | NARROWER CLAIM REQUIRED | `[M]` UniRef and BFD/Env must be reported separately; BFD includes UniProt IDs; self-hits asymmetric (F22) |
+| C31 | NARROWER CLAIM REQUIRED | `[M]` `TaCYP71F53` has 15/3 species (16/4 organism strings); no *Astragalus* at `qcov ≥ 80%`; 500-cluster floor `420.6–431.4` bits; self-clusters included (F23, F24) |
+| C32 | SUPPORTED | `[M]` `sha256_12 = e50d8d3d7739`, `92.61%` aligned-residue `BLOSUM62` (`−10/−0.5`), `12/12` landmarks |
+| C33 | NARROWER CLAIM REQUIRED | `[M]` aligned-residue denominator (`440`/`428`), `GeCYP93C2` `7/12` baseline, same order Asparagales not sister family (F25) |
 
 One question is **UNRESOLVED**: why the first search did not return the
 *I. pallida* proteins (F1). The README must not name a cause until it is.

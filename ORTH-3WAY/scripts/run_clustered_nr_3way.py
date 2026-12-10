@@ -75,6 +75,21 @@ def cancel_rid(rid: str):
         pass
 
 
+def merged_interval_len(intervals: list[tuple[int, int]]) -> int:
+    if not intervals:
+        return 0
+    ordered = sorted((min(a, b), max(a, b)) for a, b in intervals)
+    cur_s, cur_e = ordered[0]
+    total = 0
+    for s, e in ordered[1:]:
+        if s <= cur_e + 1:
+            cur_e = max(cur_e, e)
+        else:
+            total += cur_e - cur_s + 1
+            cur_s, cur_e = s, e
+    return total + (cur_e - cur_s + 1)
+
+
 def parse_blast_xml(xml_text: str):
     if not xml_text.strip():
         return 0, "nr_cluster_seq", []
@@ -87,7 +102,8 @@ def parse_blast_xml(xml_text: str):
         hit_id = hit.findtext("Hit_id", "")
         hdef = hit.findtext("Hit_def", "")
         hlen = int(hit.findtext("Hit_len", "0"))
-        m_org = re.findall(r"\[([^\[\]]+)\]", hdef)
+        primary_def = hdef.split(">", 1)[0]
+        m_org = re.findall(r"\[([^\[\]]+)\]", primary_def)
         org = m_org[-1] if m_org else "unknown"
         hsps = hit.findall(".//Hsp")
         if not hsps:
@@ -96,9 +112,12 @@ def parse_blast_xml(xml_text: str):
         ev = float(best.findtext("Hsp_evalue", "1.0"))
         bits = float(best.findtext("Hsp_bit-score", "0.0"))
         ident = int(best.findtext("Hsp_identity", "0"))
-        alen = int(best.findtext("Hsp_align-len", "1"))
-        qfrom = int(best.findtext("Hsp_query-from", "1"))
-        qto = int(best.findtext("Hsp_query-to", "1"))
+        alen = int(best.findtext("Hsp_align-len", "0"))
+        q_intervals = [
+            (int(hsp.findtext("Hsp_query-from", "1")), int(hsp.findtext("Hsp_query-to", "1")))
+            for hsp in hsps
+        ]
+        covered = merged_interval_len(q_intervals)
         hits.append({
             "accession": acc,
             "hit_id": hit_id,
@@ -106,10 +125,10 @@ def parse_blast_xml(xml_text: str):
             "hit_len": hlen,
             "evalue": ev,
             "bit_score": round(bits, 1),
-            "pct_identity": round(100.0 * ident / alen, 2),
+            "pct_identity": round(100.0 * ident / alen, 2) if alen > 0 else 0.0,
             "align_len": alen,
-            "query_cov_pct": round(100.0 * (qto - qfrom + 1) / qlen, 2) if qlen else 0.0,
-            "title": hdef.replace("\t", " ")[:120],
+            "query_cov_pct": round(100.0 * covered / qlen, 2) if qlen else 0.0,
+            "title": primary_def.replace("\t", " ")[:120],
         })
     return qlen, db_name, hits
 
@@ -119,27 +138,33 @@ def main():
     ap = argparse.ArgumentParser(description="Run live NCBI clustered_nr discovery curves for BcIFS, TaCYP71F53, and GeCYP93C2.")
     ap.add_argument("--base-dir", type=Path, default=default_base)
     ap.add_argument("--out-dir", type=Path, default=None)
-    ap.add_argument("--cache-dir", type=Path, default=Path("results/orth-3way/clustered_nr_xml"))
+    ap.add_argument("--cache-dir", type=Path, default=None)
     ap.add_argument("--hitlist-size", type=int, default=500)
     ap.add_argument("--email", type=str, default=os.environ.get("NCBI_EMAIL", ""), help="Contact email required by NCBI QBLAST policy when submitting uncached jobs")
     args = ap.parse_args()
     out_dir = args.out_dir or (args.base_dir / "ORTH-3WAY" / "results")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    args.cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_dir = args.cache_dir or (args.base_dir / "results" / "orth-3way" / "clustered_nr_xml")
     anchors = load_anchors(args.base_dir)
     run_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     rids = {}
     for qname, seq in anchors.items():
-        xml_p = args.cache_dir / f"clustered_nr_{qname}.xml"
-        if xml_p.is_file() and xml_p.stat().st_size > 100:
-            rids[qname] = ("CACHED", xml_p)
+        xml_p = cache_dir / f"clustered_nr_{qname}_cap{args.hitlist_size}.xml"
+        legacy_p = cache_dir / f"clustered_nr_{qname}.xml"
+        meta_p = xml_p.with_suffix(".meta.json")
+        if xml_p.is_file() and xml_p.stat().st_size > 20:
+            rid = json.loads(meta_p.read_text(encoding="utf-8")).get("rid", "CACHED") if meta_p.is_file() else "CACHED"
+            rids[qname] = (rid, xml_p)
+            continue
+        if args.hitlist_size == 500 and legacy_p.is_file() and legacy_p.stat().st_size > 20:
+            rids[qname] = ("CACHED", legacy_p)
             continue
         if not args.email:
             raise SystemExit("Pass --email <your-email> or set NCBI_EMAIL before submitting uncached NCBI QBLAST jobs.")
+        cache_dir.mkdir(parents=True, exist_ok=True)
         for attempt in range(1, 3):
-            rid, _ = submit_qblast(seq, email=args.email, db="nr_cluster_seq", hitlist_size=args.hitlist_size)
-            time.sleep(15)
+            rid, rtoe = submit_qblast(seq, email=args.email, db="nr_cluster_seq", hitlist_size=args.hitlist_size)
+            time.sleep(min(max(rtoe, 10), 60))
             t0 = time.time()
             got_it = False
             while time.time() - t0 < 240:
@@ -154,7 +179,8 @@ def main():
                         with urllib.request.urlopen(xreq, timeout=120) as xresp:
                             xml_p.write_text(xresp.read().decode("utf-8", errors="replace"), encoding="utf-8", newline="\n")
                     else:
-                        xml_p.write_text("", encoding="utf-8", newline="\n")
+                        xml_p.write_text("<BlastOutput><BlastOutput_query-len>0</BlastOutput_query-len><BlastOutput_db>nr_cluster_seq</BlastOutput_db></BlastOutput>\n", encoding="utf-8", newline="\n")
+                    meta_p.write_text(json.dumps({"rid": rid, "query_date_utc": run_date, "hitlist_size": args.hitlist_size}, indent=2) + "\n", encoding="utf-8", newline="\n")
                     rids[qname] = (rid, xml_p)
                     got_it = True
                     break
@@ -168,6 +194,7 @@ def main():
             time.sleep(10)
         else:
             raise TimeoutError(f"Timed out waiting for clustered_nr {qname}")
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     curve_rows = []
     summary = {

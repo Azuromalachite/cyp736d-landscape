@@ -4,7 +4,7 @@
 #     "biopython",
 # ]
 # ///
-"""ORTH-3WAY: Verify 12 BcIFS landmarks across Iridaceae (Iris domestica + 3 Iris pallida paralogs) and Asparagales stepping-stone hits (Asparagus officinalis)."""
+"""ORTH-3WAY: Verify 12 BcIFS landmarks across Iridaceae (Iris domestica + 2 distinct Iris pallida sequences across 3 GenBank records), Asparagus officinalis hits, and GeCYP93C2 baseline."""
 
 import argparse
 import csv
@@ -32,9 +32,32 @@ TARGETS = [
 ]
 
 
-def fetch_seq(acc: str, db: str, cache_dir: Path) -> str:
+def load_local_seeds(base_dir: Path) -> dict[str, str]:
+    seed_fa = base_dir / "MIN-R01" / "min_r01_curated_seeds.fasta"
+    if not seed_fa.is_file():
+        return {}
+    cur, records = None, {}
+    for ln in seed_fa.read_text(encoding="utf-8").splitlines():
+        if ln.startswith(">"):
+            cur = ln[1:].strip()
+            records[cur] = []
+        elif cur:
+            records[cur].append(ln.strip())
+    seqs = {k: "".join(v).upper().rstrip("*") for k, v in records.items()}
+    out = {}
+    for acc in ("WYV92565.1", "Q9SXS3"):
+        key = acc.split(".")[0]
+        hit = next((v for k, v in seqs.items() if key in k), None)
+        if hit:
+            out[acc] = hit
+    return out
+
+
+def fetch_seq(acc: str, db: str, cache_dir: Path, local_seeds: dict[str, str]) -> str:
+    if acc in local_seeds:
+        return local_seeds[acc]
     cpath = cache_dir / f"{acc}.fasta"
-    if not cpath.is_file():
+    if not (cpath.is_file() and cpath.stat().st_size > 20):
         cache_dir.mkdir(parents=True, exist_ok=True)
         url = (
             f"https://rest.uniprot.org/uniprotkb/{acc}.fasta"
@@ -44,20 +67,30 @@ def fetch_seq(acc: str, db: str, cache_dir: Path) -> str:
         req = urllib.request.Request(url, headers={"User-Agent": "CYP736D-Landscape/1.0"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             txt = resp.read().decode("utf-8").replace("\r\n", "\n")
+        if not txt.lstrip().startswith(">"):
+            raise RuntimeError(f"Expected FASTA payload for {acc} from {db}, got: {txt[:120]!r}")
         cpath.write_text(txt, encoding="utf-8", newline="\n")
         time.sleep(0.35)
-    ls = cpath.read_text(encoding="utf-8").strip().splitlines()
-    return "".join(ls[1:]).upper().rstrip("*")
+    lines = cpath.read_text(encoding="utf-8").strip().splitlines()
+    if not lines or not lines[0].startswith(">"):
+        raise RuntimeError(f"Corrupt cached FASTA at {cpath}")
+    seq_parts = []
+    for ln in lines[1:]:
+        if ln.startswith(">"):
+            break
+        seq_parts.append(ln.strip())
+    return "".join(seq_parts).upper().rstrip("*")
 
 
 def main():
     default_base = Path(__file__).resolve().parents[2]
-    ap = argparse.ArgumentParser(description="Verify 12 BcIFS landmarks across Iridaceae and Asparagales stepping-stone hits.")
+    ap = argparse.ArgumentParser(description="Verify 12 BcIFS landmarks across Iridaceae, Asparagus officinalis, and GeCYP93C2 baseline.")
     ap.add_argument("--base-dir", type=Path, default=default_base)
     ap.add_argument("--out-dir", type=Path, default=None)
-    ap.add_argument("--cache-dir", type=Path, default=Path("results/orth-3way/landmark_fastas"))
+    ap.add_argument("--cache-dir", type=Path, default=None)
     args = ap.parse_args()
     out_dir = args.out_dir or (args.base_dir / "ORTH-3WAY" / "results")
+    cache_dir = args.cache_dir or (args.base_dir / "results" / "orth-3way" / "landmark_fastas")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     aligner = PairwiseAligner()
@@ -66,7 +99,8 @@ def main():
     aligner.open_gap_score = -10.0
     aligner.extend_gap_score = -0.5
 
-    seqs = {acc: fetch_seq(acc, db, args.cache_dir) for _, acc, db, _, _, _ in TARGETS}
+    local_seeds = load_local_seeds(args.base_dir)
+    seqs = {acc: fetch_seq(acc, db, cache_dir, local_seeds) for _, acc, db, _, _, _ in TARGETS}
     bcifs = seqs["WYV92565.1"]
 
     rows = []
