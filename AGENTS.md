@@ -13,7 +13,7 @@ A structural and sequence audit around one question: is the displaced heme in le
 Four runtime classes are tracked in [`contracts/studies.json`](contracts/studies.json):
 - **Standard library only (`Python 3.10+`):** `STR-R02`, `MIN-R01`, `SEED-R02`, `PROFILE-R01`, `NEXT-I-III`, `ACT-BENCH`, `src/cyp_landscape/`, `tools/`, `tests/`, and `docs/readme_claim_audit_checks.py`.
 - **`uv run` + PEP 723 `# /// script`:** `STR-R03`, `MECH`, `CYP71F`, `ORTH-3WAY`, `PHASE-V`, `NEXT-E`, and `ACT`.
-- **Mixed:** `STR-R01` (stdlib + PEP 723 `audit_8e83_wwpdb_density.py`), `MIN-R02` (stdlib + PEP 723 `genome_pilot/`), and `LANDSCAPE` (`B2`/`C` stdlib; `D/compare_models.py` requires `numpy`).
+- **Mixed:** `STR-R01` (stdlib + PEP 723 `audit_8e83_wwpdb_density.py`), `MIN-R02` (stdlib + PEP 723 `genome_pilot/`), `LANDSCAPE` (`B2`/`C` stdlib; `D/compare_models.py` requires `numpy`), and `ACBC` (`audit_atlas.py` stdlib; `audit_coordinates.py` PEP 723).
 - **Data/summary only (0 Python scripts):** `COFOLD`, `SEED-R01`.
 
 ```bash

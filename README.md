@@ -340,6 +340,7 @@ break without noticing.
 ```text
 STR-R01/      8E83 vs 5YLW/4G46/4G47/7TEF/1DT6 structural audit; wwPDB density
 STR-R02/      the 511-chain / 279-entry / 159-enzyme heme geometry atlas
+ACBC/         experimental heme geometry, sulfate contacts, and crystal packing
 STR-R03/      55-model AF3 heme-bound panel, templates, propionate contacts
 COFOLD/       holo-AF3 core/IDR/pocket audit; 8-complex Boltz-2.1 ternary panel
 MIN-R01/      PF00067-validated seed panel across CYP736, CYP93C and externals
