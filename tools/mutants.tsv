@@ -1,0 +1,16 @@
+name	file	test_file	original	mutant
+seq_sha256_drops_last_char	src/cyp_landscape/sequence.py	tests/test_sequence.py	return hashlib.sha256(sequence.encode("utf-8")).hexdigest()	return hashlib.sha256(sequence[:-1].encode("utf-8")).hexdigest()
+fasta_duplicate_id_bypass	src/cyp_landscape/sequence.py	tests/test_sequence.py	if not records or len({r[0] for r in records}) != len(records):	if not records:
+fasta_alphabet_check_bypass	src/cyp_landscape/sequence.py	tests/test_sequence.py	if not seq or not re.fullmatch("[ACDEFGHIKLMNPQRSTVWYBXZJUO]+", seq):	if not seq:
+nw_gap_open_wrong_default	src/cyp_landscape/sequence.py	tests/test_sequence.py	def nw_blosum62(seq1: str, seq2: str, gap_open: int = -11, gap_extend: int = -1) -> Dict:	def nw_blosum62(seq1: str, seq2: str, gap_open: int = -10, gap_extend: int = -1) -> Dict:
+nw_gap_extend_wrong_default	src/cyp_landscape/sequence.py	tests/test_sequence.py	def nw_blosum62(seq1: str, seq2: str, gap_open: int = -11, gap_extend: int = -1) -> Dict:	def nw_blosum62(seq1: str, seq2: str, gap_open: int = -11, gap_extend: int = -2) -> Dict:
+double_gap_check_bypass	src/cyp_landscape/sequence.py	tests/test_sequence.py	if any(x == y == "-" for x, y in zip(aln1, aln2)):	if False:
+identity_denominator_swap	src/cyp_landscape/sequence.py	tests/test_sequence.py	key = "identity_residues" if policy.denominator == "ungapped_pairs" else "identity_columns"	key = "identity_columns"
+unsupported_policy_bypass	src/cyp_landscape/sequence.py	tests/test_sequence.py	if policy not in (MIN_R02_RESIDUES, MIN_R02_COLUMNS):	if False:
+deleted_landmark_not_none	src/cyp_landscape/sequence.py	tests/test_sequence.py	return None if y == "-" else (j, y)	return (j, y)
+dedup_drops_aliases	src/cyp_landscape/registry.py	tests/test_sequence.py	aliases[seen[key][0]].append(name)	pass
+agrees_accepts_bool	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	if isinstance(got, bool) or not isinstance(got, (int, float)):	if not isinstance(got, (int, float)):
+agrees_drops_decimal_floor	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	if decimals == 0 and abs(got - round(got)) > 1e-6:	if False:
+agrees_tolerance_too_loose	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	return abs(float(stated) - got) <= 0.5 * 10 ** -decimals + 1e-9	return abs(float(stated) - got) <= 5.0 * 10 ** -decimals + 1e-9
+readme_claims_drop_missing_fail	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	failed.append(f"README mapping: {label}")	pass
+readme_claims_skip_ambiguous	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	if len(found) > 1:	if False:

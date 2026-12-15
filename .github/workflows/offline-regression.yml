@@ -40,6 +40,8 @@ jobs:
           offline -I -X utf8 tools/check_repo.py --self-test
           offline -I -X utf8 tools/check_local_main_guard.py
           offline -I -X utf8 tools/check_local_main_guard.py --self-test
+          offline -I -X utf8 tools/check_mutants.py
+          offline -I -X utf8 tools/check_mutants.py --self-test
           offline -m unittest discover -s tests -v
           offline -m unittest discover -s PROFILE-R01/tests -v
           offline docs/readme_claim_audit_checks.py
@@ -67,6 +69,7 @@ jobs:
         run: |
           # Deliberately omit -X utf8 on unit tests and MIN-R02 replay so any
           # missing explicit encoding= fails under native Windows locale.
+          python -I -X utf8 tools/check_repo.py
           python -I -X utf8 tools/check_local_main_guard.py
           PYTHONPATH=src python -m unittest discover -s tests -v
           PYTHONPATH=src python -m unittest discover -s PROFILE-R01/tests -v

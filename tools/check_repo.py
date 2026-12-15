@@ -473,6 +473,186 @@ def check_structured_files(blobs: dict[str, bytes]) -> CheckResult:
     return res
 
 
+STUDIES_CONTRACT = "contracts/studies.json"
+VALID_STUDY_STATUSES = frozenset({"completed", "partial", "proposed", "deferred"})
+VALID_EVIDENCE_TIERS = frozenset({"E1", "E2", "E2_in_vivo", "E2_partner", "M2", "H", "H_function"})
+VALID_RUNTIMES = frozenset({"stdlib", "uv_pep723", "mixed", "data_only"})
+VALID_MIGRATION_STATUSES = frozenset({"unmigrated", "partial", "migrated"})
+STUDY_ALLOWED_KEYS = frozenset({
+    "id", "dir", "phase_or_program", "status", "evidence_tiers",
+    "runtime", "entry_doc", "migration_status", "shared_owners",
+})
+
+
+def _extract_cyp_landscape_imports(src: str, filename: str) -> set[str]:
+    """Return `src/cyp_landscape/<mod>.py` paths imported via AST from `cyp_landscape`."""
+    found: set[str] = set()
+    try:
+        tree = ast.parse(src, filename=filename)
+    except SyntaxError:
+        return found
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            if node.module.startswith("cyp_landscape."):
+                mod = node.module.split(".")[1]
+                found.add(f"src/cyp_landscape/{mod}.py")
+            elif node.module == "cyp_landscape":
+                for alias in node.names:
+                    found.add(f"src/cyp_landscape/{alias.name}.py")
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.startswith("cyp_landscape."):
+                    mod = alias.name.split(".")[1]
+                    found.add(f"src/cyp_landscape/{mod}.py")
+    return found
+
+
+def check_study_registry_contract(blobs: dict[str, bytes]) -> CheckResult:
+    """Validate contracts/studies.json against tracked dirs, PEP 723 headers, and AST imports."""
+    res = CheckResult("study_registry_contract", unit="registry entries")
+    raw = blobs.get(STUDIES_CONTRACT)
+    if raw is None:
+        res.fail(f"missing tracked {STUDIES_CONTRACT}")
+        return res
+    try:
+        doc = json.loads(raw.decode("utf-8"), parse_constant=_reject_json_constant)
+    except Exception as exc:
+        res.fail(f"{STUDIES_CONTRACT}: invalid JSON ({exc})")
+        return res
+
+    sv = doc.get("schema_version") if isinstance(doc, dict) else None
+    if not isinstance(doc, dict) or type(sv) is not int or sv != 1:
+        res.fail(f"{STUDIES_CONTRACT}: schema_version must be integer 1")
+        return res
+    infra = doc.get("infrastructure_dirs")
+    studies = doc.get("studies")
+    if not isinstance(infra, list) or not isinstance(studies, list) or not studies:
+        res.fail(f"{STUDIES_CONTRACT}: infrastructure_dirs and non-empty studies lists required")
+        return res
+
+    banned_roots = {p.rstrip("/") for p in BANNED_ROOT_PREFIXES}
+    forbidden_top = banned_roots | BANNED_ANY_DEPTH_DIRS
+    tracked_top_dirs = {p.split("/", 1)[0] for p in blobs if "/" in p} - banned_roots
+
+    infra_set: set[str] = set()
+    for idx, d in enumerate(infra):
+        if not isinstance(d, str) or not d or "/" in d or d in (".", ".."):
+            res.fail(f"{STUDIES_CONTRACT}: infrastructure_dirs[{idx}] invalid single-segment name {d!r}")
+            continue
+        if d in infra_set:
+            res.fail(f"{STUDIES_CONTRACT}: duplicate infrastructure_dir {d!r}")
+            continue
+        if d.lower() in forbidden_top:
+            res.fail(f"{STUDIES_CONTRACT}: forbidden directory {d!r} cannot be listed in infrastructure_dirs")
+            continue
+        infra_set.add(d)
+    for d in sorted(infra_set - tracked_top_dirs):
+        res.fail(f"{STUDIES_CONTRACT}: phantom infrastructure_dir `{d}` has no tracked files")
+
+    seen_ids: set[str] = set()
+    study_dirs: set[str] = set()
+
+    for idx, entry in enumerate(studies):
+        res.scope += 1
+        if not isinstance(entry, dict):
+            res.fail(f"{STUDIES_CONTRACT}: studies[{idx}] must be object")
+            continue
+        extra_keys = set(entry.keys()) - STUDY_ALLOWED_KEYS
+        if extra_keys:
+            res.fail(f"{STUDIES_CONTRACT}: studies[{idx}] unexpected keys {sorted(extra_keys)}")
+        sid = entry.get("id")
+        sdir = entry.get("dir")
+        if not isinstance(sid, str) or not sid:
+            res.fail(f"{STUDIES_CONTRACT}: studies[{idx}] missing id")
+            sid = f"studies[{idx}]"
+        elif sid in seen_ids:
+            res.fail(f"{STUDIES_CONTRACT}: duplicate study id {sid!r}")
+        else:
+            seen_ids.add(sid)
+
+        valid_sdir = isinstance(sdir, str) and bool(sdir) and "/" not in sdir and sdir not in (".", "..")
+        if not valid_sdir:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} invalid single-segment dir {sdir!r}")
+        elif sdir in study_dirs or sdir in infra_set or sdir.lower() in forbidden_top:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} duplicate/overlapping/forbidden dir {sdir!r}")
+        else:
+            study_dirs.add(sdir)
+
+        prog = entry.get("phase_or_program")
+        if not isinstance(prog, str) or not prog.strip():
+            res.fail(f"{STUDIES_CONTRACT}: {sid} missing phase_or_program")
+        st = entry.get("status")
+        if not isinstance(st, str) or st not in VALID_STUDY_STATUSES:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} invalid status {st!r}")
+        tiers = entry.get("evidence_tiers")
+        if (
+            not isinstance(tiers, list)
+            or not tiers
+            or any(not isinstance(t, str) or t not in VALID_EVIDENCE_TIERS for t in tiers)
+            or len(set(tiers)) != len(tiers)
+        ):
+            res.fail(f"{STUDIES_CONTRACT}: {sid} invalid or duplicate evidence_tiers {tiers!r}")
+        rt = entry.get("runtime")
+        if not isinstance(rt, str) or rt not in VALID_RUNTIMES:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} invalid runtime {rt!r}")
+        ms = entry.get("migration_status")
+        if not isinstance(ms, str) or ms not in VALID_MIGRATION_STATUSES:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} invalid migration_status {ms!r}")
+
+        entry_doc = entry.get("entry_doc")
+        if not isinstance(entry_doc, str) or entry_doc not in blobs:
+            res.fail(f"{STUDIES_CONTRACT}: {sid} entry_doc not tracked: {entry_doc!r}")
+        elif valid_sdir and not entry_doc.startswith(f"{sdir}/"):
+            res.fail(f"{STUDIES_CONTRACT}: {sid} entry_doc {entry_doc!r} must live inside `{sdir}/`")
+
+        owners = entry.get("shared_owners")
+        declared_owners: set[str] = set()
+        if not isinstance(owners, list) or any(not isinstance(o, str) for o in owners):
+            res.fail(f"{STUDIES_CONTRACT}: {sid} shared_owners must be list of strings")
+        else:
+            for o in owners:
+                if o in declared_owners:
+                    res.fail(f"{STUDIES_CONTRACT}: {sid} duplicate shared_owner {o!r}")
+                elif not (o.startswith("src/cyp_landscape/") and o.endswith(".py") and o in blobs):
+                    res.fail(f"{STUDIES_CONTRACT}: {sid} shared_owner must be tracked under src/cyp_landscape/*.py: {o!r}")
+                else:
+                    declared_owners.add(o)
+            if ms == "unmigrated" and declared_owners:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} migration_status is unmigrated but shared_owners is non-empty")
+            if ms in ("partial", "migrated") and not declared_owners:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} migration_status is {ms!r} but shared_owners is empty")
+
+        # Cross-check runtime and shared_owners against tracked `<sdir>/**/*.py` blobs
+        if valid_sdir and sdir in tracked_top_dirs:
+            study_pys = {p: d for p, d in blobs.items() if p.startswith(f"{sdir}/") and p.lower().endswith(".py")}
+            pep_count = 0
+            actual_imports: set[str] = set()
+            for p, d in study_pys.items():
+                txt = d.decode("utf-8", errors="replace")
+                if "# /// script" in txt:
+                    pep_count += 1
+                actual_imports |= {imp for imp in _extract_cyp_landscape_imports(txt, p) if imp in blobs}
+            if rt == "data_only" and study_pys:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} declared data_only but tracks {len(study_pys)} .py file(s)")
+            elif rt in ("stdlib", "uv_pep723", "mixed") and not study_pys:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} declared runtime={rt!r} but tracks 0 .py files")
+            elif rt == "stdlib" and pep_count > 0:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} declared stdlib but has {pep_count} PEP 723 script(s)")
+            elif rt == "uv_pep723" and pep_count == 0:
+                res.fail(f"{STUDIES_CONTRACT}: {sid} declared uv_pep723 but has 0 PEP 723 scripts")
+            if isinstance(owners, list) and actual_imports != declared_owners:
+                res.fail(
+                    f"{STUDIES_CONTRACT}: {sid} shared_owners {sorted(declared_owners)} != AST imports {sorted(actual_imports)}"
+                )
+
+    registered_dirs = infra_set | study_dirs
+    for d in sorted(tracked_top_dirs - registered_dirs):
+        res.fail(f"{STUDIES_CONTRACT}: unregistered top-level tracked directory `{d}`")
+    for d in sorted(study_dirs - tracked_top_dirs):
+        res.fail(f"{STUDIES_CONTRACT}: registered study directory `{d}` has no tracked files")
+    return res
+
+
 def run_checks_on_state(blobs: dict[str, bytes], modes: dict[str, str]) -> list[CheckResult]:
     return [
         check_gitattributes_and_lf(blobs, modes),
@@ -481,6 +661,7 @@ def run_checks_on_state(blobs: dict[str, bytes], modes: dict[str, str]) -> list[
         check_markdown_links(blobs),
         check_data_boundary_hygiene(blobs),
         check_structured_files(blobs),
+        check_study_registry_contract(blobs),
     ]
 
 
@@ -509,13 +690,20 @@ def clean_fixture_state() -> tuple[dict[str, bytes], dict[str, str]]:
         "data/table.tsv": b"a\tb\n1\t2\n",
         "data/table.csv": b"a,b\n1,2\n",
         "pyproject.toml": b'[project]\nname = "demo"\nversion = "0.1.0"\n',
+        "src/cyp_landscape/sequence.py": b"def helper():\n    return 1\n",
+        "contracts/studies.json": (
+            b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src"], '
+            b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+            b'"evidence_tiers": ["H"], "runtime": "data_only", "entry_doc": "data/meta.json", '
+            b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+        ),
     }
     modes = {p: ("100755" if p.startswith(".githooks/") else "100644") for p in blobs}
     return blobs, modes
 
 
 def run_self_test() -> int:
-    """Verify clean baseline + 19 planted defects (in-memory + real Git index integration)."""
+    """Verify clean baseline + all planted defects (in-memory + real Git index integration)."""
     base_blobs, base_modes = clean_fixture_state()
     base_bad = [r for r in run_checks_on_state(base_blobs, base_modes) if r.findings]
     if base_bad:
@@ -539,11 +727,84 @@ def run_self_test() -> int:
         ("broken_md_link", "markdown_links", {"README.md": b"See [missing](docs/nope.md).\n"}, {}),
         ("broken_link_after_4tick_fence", "markdown_links", {"docs/guide.md": b"````md\n```\ncode\n```\n````\n[missing](nope.md)\n"}, {}),
         ("banned_cif", "data_boundary_hygiene", {"model.cif": b"data_demo\n"}, {"model.cif": "100644"}),
-        ("banned_nested_structures", "data_boundary_hygiene", {"STR-R01/structures/x.txt": b"x\n"}, {"STR-R01/structures/x.txt": "100644"}),
+        ("banned_nested_structures", "data_boundary_hygiene", {"data/structures/x.txt": b"x\n"}, {"data/structures/x.txt": "100644"}),
         ("banned_results_prefix", "data_boundary_hygiene", {"results/out.tsv": b"a\tb\n1\t2\n"}, {"results/out.tsv": "100644"}),
         ("malformed_json_nan", "structured_files", {"data/meta.json": b'{"v": NaN}\n'}, {}),
         ("ragged_tsv", "structured_files", {"data/table.tsv": b"a\tb\n1\t2\t3\n"}, {}),
         ("ragged_csv", "structured_files", {"data/table.csv": b"a,b\n1,2,3\n"}, {}),
+        ("unregistered_top_dir", "study_registry_contract", {"mystery/note.txt": b"hi\n"}, {"mystery/note.txt": "100644"}),
+        (
+            "bad_study_status",
+            "study_registry_contract",
+            {
+                "contracts/studies.json": (
+                    b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src"], '
+                    b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "pending", '
+                    b'"evidence_tiers": ["H"], "runtime": "data_only", "entry_doc": "data/meta.json", '
+                    b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+                )
+            },
+            {},
+        ),
+        (
+            "results_in_infra_dirs",
+            "study_registry_contract",
+            {
+                "contracts/studies.json": (
+                    b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src", "results"], '
+                    b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+                    b'"evidence_tiers": ["H"], "runtime": "data_only", "entry_doc": "data/meta.json", '
+                    b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+                )
+            },
+            {},
+        ),
+        (
+            "phantom_infra_dir",
+            "study_registry_contract",
+            {
+                "contracts/studies.json": (
+                    b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src", "ghost"], '
+                    b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+                    b'"evidence_tiers": ["H"], "runtime": "data_only", "entry_doc": "data/meta.json", '
+                    b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+                )
+            },
+            {},
+        ),
+        (
+            "entry_doc_outside_study_dir",
+            "study_registry_contract",
+            {
+                "contracts/studies.json": (
+                    b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src"], '
+                    b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+                    b'"evidence_tiers": ["H"], "runtime": "data_only", "entry_doc": "README.md", '
+                    b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+                )
+            },
+            {},
+        ),
+        (
+            "data_only_with_py_script",
+            "study_registry_contract",
+            {"data/run.py": b"x = 1\n"},
+            {"data/run.py": "100644"},
+        ),
+        (
+            "shared_owners_import_mismatch",
+            "study_registry_contract",
+            {
+                "data/run.py": b"from cyp_landscape.sequence import helper\n",
+                "contracts/studies.json": (
+                    b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src"], '
+                    b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+                    b'"evidence_tiers": ["H"], "runtime": "stdlib", "entry_doc": "data/meta.json", '
+                    b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+                ),
+            },
+            {"data/run.py": "100644"},
+        ),
     ]
 
     for case_name, expected_check, blob_muts, mode_muts in cases:
