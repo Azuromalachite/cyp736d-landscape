@@ -97,7 +97,7 @@ class ContractsAndSchemasTests(unittest.TestCase):
         doc = json.loads((REPO / "contracts" / "studies.json").read_text(encoding="utf-8"))
         self.assertEqual(type(doc["schema_version"]), int)
         self.assertEqual(doc["schema_version"], 1)
-        self.assertEqual(len(doc["studies"]), 18)
+        self.assertEqual(len(doc["studies"]), 19)
         ids = [s["id"] for s in doc["studies"]]
         self.assertEqual(len(ids), len(set(ids)))
 

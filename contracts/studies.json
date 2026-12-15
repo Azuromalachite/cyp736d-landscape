@@ -213,6 +213,17 @@
       "entry_doc": "ACT-BENCH/bench_r01_report.md",
       "migration_status": "unmigrated",
       "shared_owners": []
+    },
+    {
+      "id": "ACBC",
+      "dir": "ACBC",
+      "phase_or_program": "Phase V / ACBC-R01-07 Experimental P450 Heme & Crystal-Packing Audit",
+      "status": "completed",
+      "evidence_tiers": ["E1"],
+      "runtime": "mixed",
+      "entry_doc": "ACBC/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
     }
   ]
 }
