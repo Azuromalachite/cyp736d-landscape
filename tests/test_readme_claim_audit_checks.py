@@ -103,6 +103,7 @@ class TestReadmeClaimAuditChecks(unittest.TestCase):
             [sys.executable, str(SCRIPT), "--readme", str(ROOT / "DOES_NOT_EXIST.md")],
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         self.assertEqual(res.returncode, 1)
         self.assertIn("README file not found", res.stdout)

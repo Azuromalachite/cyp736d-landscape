@@ -1,14 +1,26 @@
 name: Offline scientific regression
+
+# No `paths:` filter, on purpose: a path-filtered workflow stays silent on PRs
+# outside its filter, and silence reads as green.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+# Cancel superseded PR runs while preserving every post-merge run on main.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   offline:
+    name: ubuntu / python 3.11 (network-isolated)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,13 +30,16 @@ jobs:
         run: python -m pip install 'setuptools>=61' wheel
       - name: Install package without dependency resolution
         run: python -m pip install --no-index --no-deps --no-build-isolation .
-      - name: Run offline regression suite
+      - name: Run offline regression suite and self-testing repo guards
         run: |
           PYTHON="$(command -v python)"
-          # Drop back to the checkout owner inside the isolated namespace.
-          # The claim checker invokes git ls-files; running as root would
-          # trip Git ownership checks on a normal runner checkout.
-          offline() { sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- "$PYTHON" "$@"; }
+          # Drop back to the checkout owner inside the isolated namespace and
+          # explicitly re-inject HOME + PYTHONIOENCODING across sudo env_reset.
+          offline() { sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups -- env HOME="$HOME" PYTHONIOENCODING=utf-8 "$PYTHON" "$@"; }
+          offline -I -X utf8 tools/check_repo.py
+          offline -I -X utf8 tools/check_repo.py --self-test
+          offline -I -X utf8 tools/check_local_main_guard.py
+          offline -I -X utf8 tools/check_local_main_guard.py --self-test
           offline -m unittest discover -s tests -v
           offline -m unittest discover -s PROFILE-R01/tests -v
           offline docs/readme_claim_audit_checks.py
@@ -35,3 +50,26 @@ jobs:
           # changed score, tie-break or rounding only shows up here.
           offline MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
           cmp "$RUNNER_TEMP/min_r02_replay.json" MIN-R02/cyp736_boundary_audit.json
+
+  windows-guards:
+    name: windows / python 3.12 (native locale, hooks, and MIN-R02 replay)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Windows hook, native-locale unit tests, and MIN-R02 replay
+        run: |
+          # Deliberately omit -X utf8 on unit tests and MIN-R02 replay so any
+          # missing explicit encoding= fails under native Windows locale.
+          python -I -X utf8 tools/check_local_main_guard.py
+          PYTHONPATH=src python -m unittest discover -s tests -v
+          PYTHONPATH=src python -m unittest discover -s PROFILE-R01/tests -v
+          python docs/readme_claim_audit_checks.py
+          python MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
+          python -c 'import pathlib, sys; a=pathlib.Path("MIN-R02/cyp736_boundary_audit.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/min_r02_replay.json"
