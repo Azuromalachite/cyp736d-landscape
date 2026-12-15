@@ -1,0 +1,35 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf whitespace=-blank-at-eol
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.toml text eol=lf
+*.fasta text eol=lf
+*.hmm text eol=lf
+*.nwk text eol=lf
+*.svg text eol=lf
+uv.lock text eol=lf
+.githooks/* text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.tar binary
+*.tgz binary
+*.bz2 binary
+*.xz binary
+*.h5 binary
+*.hdf5 binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary

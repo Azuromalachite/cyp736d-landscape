@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "note": "Canonical registry of top-level study directories in cyp736d-landscape. Validated against tracked Git index paths, PEP 723 script headers, and AST cyp_landscape imports by tools/check_repo.py. `entry_doc` points to the primary README or summary/manifest file until ADR-04 READMEs land.",
+  "infrastructure_dirs": [
+    ".githooks",
+    ".github",
+    "contracts",
+    "docs",
+    "proposals",
+    "schemas",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "studies": [
+    {
+      "id": "STR-R01",
+      "dir": "STR-R01",
+      "phase_or_program": "Phase I / Structural",
+      "status": "completed",
+      "evidence_tiers": ["E1"],
+      "runtime": "mixed",
+      "entry_doc": "STR-R01/str_r01_audit.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "STR-R02",
+      "dir": "STR-R02",
+      "phase_or_program": "Phase I / Structural Atlas",
+      "status": "completed",
+      "evidence_tiers": ["E1"],
+      "runtime": "stdlib",
+      "entry_doc": "STR-R02/str_r02_summary.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "STR-R03",
+      "dir": "STR-R03",
+      "phase_or_program": "Phase III / AF3 Heme Panel",
+      "status": "partial",
+      "evidence_tiers": ["E1", "M2"],
+      "runtime": "uv_pep723",
+      "entry_doc": "STR-R03/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "MIN-R01",
+      "dir": "MIN-R01",
+      "phase_or_program": "Phase I / CYP736 Seed Audit",
+      "status": "completed",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "stdlib",
+      "entry_doc": "MIN-R01/min_r01_seed_manifest.csv",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "MIN-R02",
+      "dir": "MIN-R02",
+      "phase_or_program": "Phase II / CYP736 Boundary & Iris TSA Pilot",
+      "status": "partial",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "mixed",
+      "entry_doc": "MIN-R02/min_r02_summary.md",
+      "migration_status": "partial",
+      "shared_owners": ["src/cyp_landscape/sequence.py"]
+    },
+    {
+      "id": "SEED-R01",
+      "dir": "SEED-R01",
+      "phase_or_program": "Phase II / Package A Seeds",
+      "status": "partial",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "data_only",
+      "entry_doc": "SEED-R01/package_a_report.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "SEED-R02",
+      "dir": "SEED-R02",
+      "phase_or_program": "Phase II / Independent Seed Expansion",
+      "status": "partial",
+      "evidence_tiers": ["H"],
+      "runtime": "stdlib",
+      "entry_doc": "SEED-R02/provenance_summary.json",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "PROFILE-R01",
+      "dir": "PROFILE-R01",
+      "phase_or_program": "Phase II / Competitive HMM Profiles",
+      "status": "partial",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "stdlib",
+      "entry_doc": "PROFILE-R01/README.md",
+      "migration_status": "partial",
+      "shared_owners": [
+        "src/cyp_landscape/sequence.py",
+        "src/cyp_landscape/registry.py"
+      ]
+    },
+    {
+      "id": "LANDSCAPE",
+      "dir": "LANDSCAPE",
+      "phase_or_program": "Phase II / Workstreams B2-C-D",
+      "status": "partial",
+      "evidence_tiers": ["E1", "M2", "H"],
+      "runtime": "mixed",
+      "entry_doc": "LANDSCAPE/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "COFOLD",
+      "dir": "COFOLD",
+      "phase_or_program": "Phase III / AF3 & Boltz-2.1 Panels",
+      "status": "partial",
+      "evidence_tiers": ["M2"],
+      "runtime": "data_only",
+      "entry_doc": "COFOLD/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "MECH",
+      "dir": "MECH",
+      "phase_or_program": "Phase III / Mechanistic & Assay Curation",
+      "status": "partial",
+      "evidence_tiers": ["E2", "E2_in_vivo", "E2_partner", "H", "H_function"],
+      "runtime": "uv_pep723",
+      "entry_doc": "MECH/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "CYP71F",
+      "dir": "CYP71F",
+      "phase_or_program": "Phase IV / Package VIII Orthology & HMM",
+      "status": "partial",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "uv_pep723",
+      "entry_doc": "CYP71F/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "ORTH-3WAY",
+      "dir": "ORTH-3WAY",
+      "phase_or_program": "Phase V / 3-Way Homology & Landmarks",
+      "status": "completed",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "uv_pep723",
+      "entry_doc": "ORTH-3WAY/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "PHASE-V",
+      "dir": "PHASE-V",
+      "phase_or_program": "Phase V / Rice Audit, Density & Phylogeny",
+      "status": "partial",
+      "evidence_tiers": ["E1", "E2", "M2", "H"],
+      "runtime": "uv_pep723",
+      "entry_doc": "PHASE-V/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "NEXT-I-III",
+      "dir": "NEXT-I-III",
+      "phase_or_program": "Phase IV / Packages I-III Audit",
+      "status": "partial",
+      "evidence_tiers": ["E2", "H"],
+      "runtime": "stdlib",
+      "entry_doc": "NEXT-I-III/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "NEXT-E",
+      "dir": "NEXT-E",
+      "phase_or_program": "Phase IV-V / Functional-Group Convergence",
+      "status": "partial",
+      "evidence_tiers": ["E1", "E2", "M2", "H"],
+      "runtime": "uv_pep723",
+      "entry_doc": "NEXT-E/README.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "ACT",
+      "dir": "ACT",
+      "phase_or_program": "Phase V / Active-Site, Ligand & PandaMap Pilots",
+      "status": "partial",
+      "evidence_tiers": ["E1", "E2", "M2"],
+      "runtime": "uv_pep723",
+      "entry_doc": "ACT/act_f03_f06_visualization_pilot.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    },
+    {
+      "id": "ACT-BENCH",
+      "dir": "ACT-BENCH",
+      "phase_or_program": "Phase V / P450 Complex Benchmark Pre-Audit",
+      "status": "partial",
+      "evidence_tiers": ["E1"],
+      "runtime": "stdlib",
+      "entry_doc": "ACT-BENCH/bench_r01_report.md",
+      "migration_status": "unmigrated",
+      "shared_owners": []
+    }
+  ]
+}

@@ -358,7 +358,12 @@ ORTH-3WAY/    three-way full-A3M ColabFold (mode=env) and NCBI clustered_nr audi
 ACT/          active-site architecture proposal; naringenin atom map
 ACT-BENCH/    heme-aware docking/co-folding benchmark; R01 coordinate pre-audit
 proposals/    NEXT roadmap: 10 bundles, 60 tasks, with a crosswalk to the above
-docs/         the README claim audit and the script that re-derives its figures
+docs/         README claim audit script, MS1 notes, ADRs, and lane rules
+src/          shared stdlib package (`cyp_landscape`)
+tests/        unit tests for `src/cyp_landscape`, guards, contracts, and claim audit
+tools/        self-testing repo, hook, and mutation guards
+contracts/    machine-checked study directory registry (`studies.json`)
+schemas/      Draft 2020-12 JSON schemas for run receipts and source manifests
 ```
 
 Directory names come from five parallel vocabularies — phases (I–V), packages
@@ -409,8 +414,9 @@ python3 MIN-R02/analyze_cyp736_boundary.py --out-json /tmp/r.json && cmp /tmp/r.
 python docs/readme_claim_audit_checks.py
 ```
 
-On Windows PowerShell set `$env:PYTHONIOENCODING="utf-8"` first. Several commands
-write into a top-level `results/`, which is not gitignored; do not commit it.
+On Windows PowerShell set `$env:PYTHONIOENCODING="utf-8"` first. Root-anchored
+`/results/` is gitignored and rejected by `tools/check_repo.py`; do not commit
+scratch outputs.
 
 ---
 
