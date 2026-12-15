@@ -49,9 +49,17 @@ The full command list is in `README.md` under Reproduction. On Windows
 PowerShell set `$env:PYTHONIOENCODING="utf-8"` first.
 
 Scripts write generated files **beside themselves** in most directories, and
-into `results/` in `CYP71F/`, `NEXT-E/`, and `ORTH-3WAY/`. Several documented
-commands write to a top-level `results/` that `.gitignore` does not cover, so a
-clean reproduction leaves an untracked tree. Do not commit it.
+into `results/` in `CYP71F/`, `NEXT-E/`, and `ORTH-3WAY/`. Root-anchored
+`/results/` is ignored in `.gitignore` and rejected by `tools/check_repo.py`;
+never commit scratch outputs.
+
+Local protected-branch hooks live in `.githooks/` (opt-in per clone, verified
+in CI):
+
+```bash
+git config core.hooksPath .githooks
+python3 -I -X utf8 tools/check_local_main_guard.py --check-config
+```
 
 ## Five vocabularies, one repository
 
@@ -229,9 +237,9 @@ will look. These are the ones with teeth:
    earlier copy stayed in another. This is what the duplicate-FASTA problem
    in Invariant 3 will cause again.
 
-`PHASE-V/rice-audit.md` links `../NEXT-I-III/chemotaxonomy_atlas.tsv`, which
-does not exist and never has in this history. `NEXT-I-III/metabolites.tsv`
-looks like the intended target; confirm before repointing it.
+`PHASE-V/rice-audit.md` originally linked a nonexistent
+`../NEXT-I-III/chemotaxonomy_atlas.tsv`; this link was fixed to point to
+`../NEXT-I-III/rice_genistein.tsv` and is now guarded by `tools/check_repo.py`.
 
 ## If you change a number
 
@@ -282,8 +290,6 @@ for migration gates.
 
 ## Existing follow-up candidates (not automatic authorization)
 
-- Confirm and fix the broken `chemotaxonomy_atlas.tsv` link noted above when
-  the intended target is verified.
 - Give `STR-R01`, `STR-R02`, `MIN-R01`, `MIN-R02`, `SEED-R01`, `SEED-R02`,
   `ACT` and `ACT-BENCH` a `README.md` saying what question each answers.
 - Qualify heme-aware modeling before any multi-seed Boltz-2.1 follow-up;

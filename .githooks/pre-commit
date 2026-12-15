@@ -1,0 +1,39 @@
+#!/bin/sh
+# Refuse a commit that would land directly on a protected branch.
+#
+# Scope: Git invokes this hook for `git commit` and `git commit --amend` only.
+# It does NOT run for `git merge`, `git rebase`, `git cherry-pick`, or
+# `git revert`; `.githooks/pre-push` is the backstop that inspects final remote
+# refs for every route. Use `git commit --no-verify` only for deliberate
+# overrides.
+
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null)
+
+# A detached HEAD is normal during interactive rebase, bisect, or SHA checkout.
+if [ -z "$branch" ]; then
+    exit 0
+fi
+
+case "$branch" in
+main | master)
+    printf '%s\n' \
+        "" \
+        "  pre-commit: refusing to commit directly on '$branch'." \
+        "" \
+        "  Direct commits to $branch bypass independent review, and concurrent" \
+        "  sessions should use separate feature branches or worktrees." \
+        "" \
+        "  Move your staged changes to a branch:" \
+        "" \
+        "      git switch -c <branch-name>" \
+        "      git commit" \
+        "" \
+        "  To override intentionally (e.g., a trivial typo fix):" \
+        "" \
+        "      git commit --no-verify" \
+        "" >&2
+    exit 1
+    ;;
+esac
+
+exit 0

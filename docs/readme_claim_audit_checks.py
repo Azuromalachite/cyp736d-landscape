@@ -172,7 +172,7 @@ AUDITED_DATA_FILES = 79
 
 def tiers():
     vocab = {"E1", "E2", "E2_in_vivo", "E2_partner", "M1", "M2", "H", "H_function", "U"}
-    files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "*.tsv", "*.csv"], text=True).split()
+    files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "*.tsv", "*.csv"], text=True, encoding="utf-8").split()
     hits = set()
     for f in files:
         with open(ROOT / f, encoding="utf-8", errors="replace", newline="") as fh:
@@ -393,7 +393,7 @@ def model_claims():
     check("C25 lowest clade support (%)", support[0], 17.0, 1e-9)
     check("C25 clades at or below 58% support", sum(v <= 58 for v in support), 8)
     check("C29 HMM profiles tracked", len(subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "*.hmm"], text=True).split()), 6)
+        ["git", "-C", str(ROOT), "ls-files", "*.hmm"], text=True, encoding="utf-8").split()), 6)
     check("C29 NEXT bundles", len(read_tsv("proposals/NEXT-bundle-register.tsv")), 10)
     check("C29 NEXT tasks", len(read_tsv("proposals/NEXT-task-register.tsv")), 60)
     check("C29 plant replacement screen entries", len(read_tsv("PHASE-V/plant_p450_replacement_screen.tsv")), 27)
