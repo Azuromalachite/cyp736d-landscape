@@ -70,6 +70,19 @@ class RepoGuardsUnitTests(unittest.TestCase):
         res = {r.name: r for r in check_repo.run_checks_on_state(blobs, modes)}
         self.assertEqual(len(res["markdown_links"].findings), 1)
 
+    def test_study_registry_rejects_phantom_infra_and_import_mismatch(self) -> None:
+        blobs, modes = check_repo.clean_fixture_state()
+        blobs["data/run.py"] = b"from cyp_landscape.sequence import helper\n"
+        modes["data/run.py"] = "100644"
+        blobs["contracts/studies.json"] = (
+            b'{"schema_version": 1, "infrastructure_dirs": [".githooks", "contracts", "docs", "pkg", "src", "ghost"], '
+            b'"studies": [{"id": "DATA", "dir": "data", "phase_or_program": "Demo", "status": "completed", '
+            b'"evidence_tiers": ["H"], "runtime": "stdlib", "entry_doc": "README.md", '
+            b'"migration_status": "unmigrated", "shared_owners": []}]}\n'
+        )
+        res = {r.name: r for r in check_repo.run_checks_on_state(blobs, modes)}
+        self.assertGreaterEqual(len(res["study_registry_contract"].findings), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
