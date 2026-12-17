@@ -13,8 +13,8 @@ Here, I combine comparative structural analysis with phylogenetic reconstruction
 Across 511 P450 chains from 279 experimental structures, MtCYP93C20 exhibited exceptional heme tilt (41.3–41.6°) and iron displacement (3.46–3.56 Å), exceeding the respective maxima of 20.4° and 1.26 Å among 159 non-redundant reference enzymes.
 Paired comparisons of 11 P450s crystallized both with and without proximal sulfate revealed substantially smaller changes in heme geometry, suggesting that sulfate binding alone may be insufficient to explain the pronounced heme displacement in MtCYP93C20.
 Structural models of the independently evolved Iris isoflavone synthase BcIFS (CYP736D),<sup>3</sup> generated using AlphaFold 3 and Boltz-2.1, predicted a canonical proximal heme-binding loop alongside substantial sequence divergence in the distal substrate-binding pocket.
-To trace the evolutionary history of CYP736D, I reconstructed ancestral sequences across 261 taxa.
-Serine at position 456 (S456), near the conserved heme-ligating cysteine, was already present in a common ancestor of several Asparagales families (posterior probability 0.989), whereas substitutions shaping the distal substrate binding pocket emerged later in the Iris lineage.
+To trace the evolutionary history of CYP736D, I reconstructed ancestral sequences across 261 plant P450s from 86 species.
+Serine at position 456 (S456), near the conserved heme-ligating cysteine, was already present in a common ancestor of Asparagaceae and Iridaceae (posterior probability 0.989), whereas substitutions shaping the distal substrate binding pocket emerged later in the Iris lineage.
 These findings suggest that convergence in catalytic function does not necessarily require convergence in active-site architecture, highlighting the evolutionary versatility of the cytochrome P450 fold.
 
 **Keywords:** Cytochrome P450; isoflavone synthase; 1,2-aryl migration; convergent evolution; ancestral sequence reconstruction
