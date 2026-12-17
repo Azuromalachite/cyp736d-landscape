@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Build the 261-taxon expanded MAFFT + IQ-TREE2 ML/ASR phylogeny (Q.PLANT+I+R7)."""
+"""Build the 261-taxon expanded MAFFT + IQ-TREE 3.1.4 ML/ASR phylogeny (Q.PLANT+I+R7)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--out-dir", type=pathlib.Path,
                     default=pathlib.Path("PHASE-V/ml_expanded"),
                     help="Output directory for alignment and IQ-TREE2 outputs.")
-    ap.add_argument("--iqtree-bin", default="iqtree2", help="IQ-TREE binary name or path.")
+    ap.add_argument("--iqtree-bin", default="iqtree3", help="IQ-TREE 3 binary name or path (executed with IQ-TREE 3.1.4).")
     ap.add_argument("--threads", type=int, default=24, help="CPU threads for MAFFT and IQ-TREE.")
     ap.add_argument("--seed", type=int, default=20261217, help="Random seed for IQ-TREE.")
     return ap.parse_args()

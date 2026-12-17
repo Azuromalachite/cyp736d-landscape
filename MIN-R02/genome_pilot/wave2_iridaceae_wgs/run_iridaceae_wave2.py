@@ -14,6 +14,7 @@ import csv
 import pathlib
 import re
 import subprocess
+import tempfile
 import time
 from Bio import SeqIO
 import pyfamsa
@@ -42,13 +43,13 @@ QUERY_IDS = [
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--query-source-fasta", type=pathlib.Path,
-                    default=pathlib.Path("PHASE-V/ml_expanded/expanded_combined.fasta"),
+                    default=pathlib.Path("MIN-R02/genome_pilot/wave2_iridaceae_wgs/miniprot_queries.faa"),
                     help="FASTA containing the 5 reference query proteins.")
     ap.add_argument("--out-dir", type=pathlib.Path,
                     default=pathlib.Path("MIN-R02/genome_pilot/wave2_iridaceae_wgs"),
                     help="Output directory for manifests, candidate TSVs, and FASTAs.")
     ap.add_argument("--cache-dir", type=pathlib.Path,
-                    default=pathlib.Path("/tmp/iridaceae_wgs_cache"),
+                    default=pathlib.Path(tempfile.gettempdir()) / "iridaceae_wgs_cache",
                     help="Temporary scratch directory for downloaded .fna.gz genomes (deleted per genome).")
     ap.add_argument("--threads", type=int, default=20, help="CPU threads for miniprot.")
     return ap.parse_args()
@@ -136,19 +137,26 @@ def main() -> None:
                         m_id = re.search(r"Identity=([0-9.]+)", attrs)
                         m_fs = re.search(r"Frameshift=(\d+)", attrs)
                         m_st = re.search(r"StopCodon=(\d+)", attrs)
+                        internal_stops = cur_sta.rstrip("*").count("*")
                         hits.append({
                             "ctg": cols[0], "start": int(cols[3]), "end": int(cols[4]), "strand": cols[6],
                             "query": cur_paf[0] if cur_paf else "?",
                             "mp_id": float(m_id.group(1)) if m_id else 0.0,
                             "frameshifts": int(m_fs.group(1)) if m_fs else cur_sta.count("!"),
-                            "stops": int(m_st.group(1)) if m_st else cur_sta.count("*"),
+                            "stops": int(m_st.group(1)) if m_st else internal_stops,
+                            "internal_stops": internal_stops,
                             "sta": cur_sta,
                         })
 
-            hits.sort(key=lambda h: (h["ctg"], h["start"]))
+            hits.sort(key=lambda h: (h["ctg"], h["strand"], h["start"]))
             loci = []
             for h in hits:
-                if loci and loci[-1]["ctg"] == h["ctg"] and h["start"] <= loci[-1]["end"] + 200:
+                if (
+                    loci
+                    and loci[-1]["ctg"] == h["ctg"]
+                    and loci[-1]["strand"] == h["strand"]
+                    and h["start"] <= loci[-1]["end"] + 200
+                ):
                     if h["mp_id"] * len(h["sta"]) > loci[-1]["mp_id"] * len(loci[-1]["sta"]):
                         loci[-1] = h
                 else:
@@ -182,6 +190,7 @@ def main() -> None:
                     "V326": sc["V326"], "F327": sc["F327"], "D329": sc["D329"], "T330": sc["T330"],
                     "L391": sc["L391"], "V394": sc["V394"], "I395": sc["I395"],
                     "S456": sc["S456"], "C464": sc["C464"], "T507": sc["T507"],
+                    "evidence_tier": "H",
                 })
                 clean_seq = re.sub(r"[^A-Za-z]", "", h["sta"].upper())
                 fasta_entries.append((locus_id, f"{org} ({clade}) {h['ctg']}:{h['start']}-{h['end']}({h['strand']}) bc={sc['bc_pid']}% onk={sc['onk_pid']}% motif={motif}", clean_seq))

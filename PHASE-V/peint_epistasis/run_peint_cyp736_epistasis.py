@@ -1,12 +1,9 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = [
-#   "numpy>=1.26",
-#   "torch>=2.4",
-#   "fair-esm>=2.0.0",
-# ]
-# ///
-"""PEINT (peint.ckpt, vep.ckpt) and base ESM-2 150M site-456 / Step-2 epistasis pilot."""
+"""PEINT (peint.ckpt, vep.ckpt) and base ESM-2 150M site-456 / Step-2 epistasis pilot.
+
+Requires an external GPU environment (e.g., WS2 `peint_ws2`) with `torch>=2.4`,
+`fair-esm>=2.0.0`, and `peint==0.1.0` (pinned Zenodo tag `zenodo-23315010` +
+`peint_checkpoints.tar.zst` containing `peint.ckpt` and `vep.ckpt`) installed.
+"""
 
 from __future__ import annotations
 

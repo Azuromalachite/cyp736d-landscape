@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import pathlib
 import matplotlib
 matplotlib.use("Agg")
@@ -30,6 +31,8 @@ def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--in-tsv", type=pathlib.Path,
                     default=pathlib.Path("PHASE-V/ml_expanded/ml_expanded_12landmarks.tsv"))
+    ap.add_argument("--peint-json", type=pathlib.Path,
+                    default=pathlib.Path("PHASE-V/peint_epistasis/peint_epistasis_summary.json"))
     ap.add_argument("--out-svg", type=pathlib.Path,
                     default=pathlib.Path("PHASE-V/ml_expanded/bcifs_12landmark_matrix.svg"))
     ap.add_argument("--out-png", type=pathlib.Path, default=None)
@@ -72,7 +75,7 @@ def main() -> None:
         get_row("GeCYP93C2_legume_IFS",   "GeCYP93C2",             f"{float(rows_by_label['GeCYP93C2_legume_IFS']['aligned_residue_id_BcIFS_pct']):.1f}% id (Fabaceae; convergent IFS)", False),
     ]
 
-    plt.rcParams.update({"font.family": "Arial", "svg.fonttype": "none", "text.color": "#202E32"})
+    plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans", "sans-serif"], "svg.fonttype": "none", "text.color": "#202E32"})
     fig, ax = plt.subplots(figsize=(16.0 / 2.54, 7.0 / 2.54), dpi=300, facecolor="#FFFFFF")
     ax.set_facecolor("#FFFFFF")
     ax.set_xlim(0, 16.0)
@@ -148,12 +151,21 @@ def main() -> None:
             ax.text(x_match, y, match_str, fontsize=6.9, fontweight="bold", color=ink, ha="center", va="center")
             y -= seq_step
 
+    esm_label = "Derived Limniris Y456"
+    if args.peint_json.is_file():
+        pdata = json.loads(args.peint_json.read_text(encoding="utf-8"))
+        esm = pdata.get("site456_scan", {}).get("esm2_150m_masked_marginal", {})
+        y_vs_p = [v["deltas"]["Y"] - v["deltas"]["P"] for v in esm.values() if "deltas" in v]
+        if y_vs_p:
+            lo, hi = max(y_vs_p), min(y_vs_p)
+            esm_label = f"Derived Limniris Y456 (ESM-2: {lo:.1f} to {hi:.1f} nats vs. P456)"
+
     y_leg = 0.22
     for lx, fc, ec, lw, ltxt in [
         (0.35, cons_bg, "none", 0.0, "Conserved with BcIFS"),
         (3.25, sub_bg,  "#CBD5D0", 0.6, "Substituted"),
-        (5.25, "#FFFFFF", cons_fg, 1.0, "Pre-heme site 456 (P→S→P/T)"),
-        (9.25, y456_bg, y456_edge, 1.15, "Derived Limniris Y456 (ESM-2: −7.6 to −8.6 nats vs. P456)"),
+        (5.25, "#FFFFFF", cons_fg, 1.0, "Pre-heme site 456 (S/T/P)"),
+        (9.05, y456_bg, y456_edge, 1.15, esm_label),
     ]:
         ax.add_patch(FancyBboxPatch((lx, y_leg - 0.085), 0.19, 0.17,
                                     boxstyle="round,pad=0.0,rounding_size=0.04",
@@ -161,7 +173,7 @@ def main() -> None:
         ax.text(lx + 0.28, y_leg, ltxt, fontsize=6.0, color=muted, va="center", ha="left")
 
     args.out_svg.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.out_svg, facecolor="#FFFFFF")
+    fig.savefig(args.out_svg, facecolor="#FFFFFF", metadata={"Date": None})
     if args.out_png is not None:
         fig.savefig(args.out_png, dpi=300, facecolor="#FFFFFF")
     plt.close(fig)
