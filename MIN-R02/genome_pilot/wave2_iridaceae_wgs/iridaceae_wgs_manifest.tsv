@@ -1,0 +1,9 @@
+accession	organism	clade	dl_s	mp_s	raw_loci	cyp736_loci	s456_loci	vf_loci	lvi_loci	top_hit
+GCA_056904815.1	Tigridia tuitensis	Iridoideae:Tigridieae	98.6	6.2	20	8	0	0	0	WGS_GCA_056904815.1_17 (bc=52.91%, onk=50.0%, slf=54.85%, GG|DS|GLV|TCT, len=206, stop=0, fs=0)
+GCA_025631175.1	Iris virginica	Iridoideae:Irideae	240.9	4.2	17	2	0	0	0	WGS_GCA_025631175.1_10 (bc=44.47%, onk=42.69%, slf=48.89%, GS|DT|ALL|PCV, len=498, stop=0, fs=0)
+GCA_056593135.1	Trimezia candida	Iridoideae:Trimezieae	384.8	6.7	7	1	0	0	0	WGS_GCA_056593135.1_05 (bc=46.07%, onk=47.55%, slf=49.68%, GG|DS|GLV|TCT, len=471, stop=0, fs=0)
+GCA_051016665.1	Eleutherine latifolia	Iridoideae:Tigridieae	54.9	11.0	17	1	1	0	0	WGS_GCA_051016665.1_12 (bc=57.64%, onk=61.77%, slf=85.22%, AS|DT|SLF|SCT, len=495, stop=0, fs=0)
+GCA_051253715.1	Nemastylis tenuis	Iridoideae:Tigridieae	119.4	11.1	12	1	0	0	0	WGS_GCA_051253715.1_02 (bc=56.25%, onk=60.61%, slf=80.64%, AS|DT|SLF|TCT, len=501, stop=0, fs=0)
+GCA_056523705.1	Herbertia lahue	Iridoideae:Tigridieae	169.8	11.2	11	1	1	0	0	WGS_GCA_056523705.1_07 (bc=54.82%, onk=60.66%, slf=82.04%, AS|DT|SLF|SCT, len=501, stop=0, fs=0)
+GCA_966184185.1	Crocus tommasinianus	Crocoideae	620.0	17.5	26	1	0	0	0	WGS_GCA_966184185.1_26 (bc=55.01%, onk=56.26%, slf=70.43%, AS|DP|SLF|PCT, len=502, stop=0, fs=0)
+GCA_036927545.1	Iris macrosiphon	Iridoideae:Irideae	446.7	28.9	14	3	1	2	2	WGS_GCA_036927545.1_03 (bc=54.55%, onk=59.77%, slf=83.88%, AS|DT|SLF|SCT, len=526, stop=0, fs=1)
