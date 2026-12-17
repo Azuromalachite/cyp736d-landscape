@@ -191,12 +191,24 @@ def _packing_sources(model, row, frame, sulfates):
     return chain, sources
 
 
+def clear_ncs_images(structure):
+    """Return a copy with non-crystallographic symmetry (_struct_ncs_oper) stripped so
+    NeighborSearch.cell.images contains only true crystallographic space-group operations."""
+    if len(structure.ncs) == 0:
+        return structure
+    clean = structure.clone()
+    clean.ncs.clear()
+    clean.setup_cell_images()
+    return clean
+
+
 def packing(structure, row, frame, sulfates):
     if not structure.cell.is_crystal():
         return []
-    model = structure[0]
+    clean = clear_ncs_images(structure)
+    model = clean[0]
     chain, sources = _packing_sources(model, row, frame, sulfates)
-    search = gemmi.NeighborSearch(model, structure.cell, PACKING_CUTOFF).populate(include_h=False)
+    search = gemmi.NeighborSearch(model, clean.cell, PACKING_CUTOFF).populate(include_h=False)
     records = []
     for kind, source, atom in sources:
         for mark in search.find_atoms(atom.pos, atom.altloc, radius=PACKING_CUTOFF):
@@ -204,7 +216,7 @@ def packing(structure, row, frame, sulfates):
             if (neighbor.residue.entity_type != gemmi.EntityType.Polymer
                 or neighbor.atom.altloc not in ("\x00", "A") or neighbor.atom.occ <= 0):
                 continue
-            image = structure.cell.find_nearest_pbc_image(atom.pos, neighbor.atom.pos, mark.image_idx)
+            image = clean.cell.find_nearest_pbc_image(atom.pos, neighbor.atom.pos, mark.image_idx)
             # Exclude contacts with the host polymer chain in the same ASU (chain.name == cys_chain).
             if (image.same_asu() and neighbor.chain.name == chain.name) or image.dist() > PACKING_CUTOFF:
                 continue

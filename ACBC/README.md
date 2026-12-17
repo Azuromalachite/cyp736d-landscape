@@ -38,7 +38,7 @@ rotation: Cys−2…+13 (atlas frame), +3…+14 (L-helix region), and −4…+14
 (extended proximal core). We compared both `8E83` chains with all 509 background
 chains in each frame (table reports the conservative minimum `min(8E83 A, 8E83 B)`
 so any margin above background holds for both chains individually; per-chain `5YLW`
-16-Cα values are `41.26°` / `3.459 Å` for A and `41.58°` / `3.557 Å` for B).
+16-Cα values are `41.58°` / `3.557 Å` for A and `41.26°` / `3.459 Å` for B).
 
 | Reference | Window | Background max tilt | Smaller 8E83 tilt (`min(A,B)`) | Background max Fe shift | Smaller 8E83 Fe shift (`min(A,B)`) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -136,6 +136,27 @@ the rest of the lattice unresolved. `audit_coordinates.py` cross-checks
 of crystallographic symmetry operations and `[-1, 0, 1]^3` neighboring unit cells
 (`packing_explicit_symmetry()`) and requires exact contact-identity parity.
 
+## ACBC-R04b · Background crystal-packing rate & `8E83` Chain-B extended lattice (`E1`)
+
+To resolve the two open boundaries left by `ACBC-R04` above (background rate of proximal packing across canonical P450s, and whether `8E83` Chain B receives indirect packing contacts just outside `Cys−5…+2`), [`audit_packing_background.py`](audit_packing_background.py) audits all `511` chains across all `279` `STR-R02` entries cryptographically verified (`279/279` SHA-256 match) against [`coordinate_manifest.tsv`](coordinate_manifest.tsv) ([`packing_background_511.tsv`](packing_background_511.tsv), [`packing_background_summary.json`](packing_background_summary.json)). Non-crystallographic symmetry (`_struct_ncs_oper`) images are cleared inside `audit_coordinates.clear_ncs_images()` before populating `gemmi.NeighborSearch` (`8` entries affected: `2C6H`, `2WHW`, `2WI9`, `2Y5N`, `4YT3`, `5FYF`, `7F3H`, `8HG9`, preventing `5FYF` NCS self-superposition artifacts), and **all `509/509` crystal chains** (`is_crystal = 1`, including both `8E83` chains and `5NCB A`) match an independent NumPy-vectorized explicit-symmetry oracle with **`0` mismatches**. Crystal-packing background rates exclude `8E83` (`2` chains), cryo-EM non-crystal entry `9WUK` (`2` chains, `O08394`, `is_crystal = 0`), and `5NCB A` (`1` unaligned crystal chain), leaving **`506` aligned crystal background chains** (`8` chains from `3EJB`, `3N9Y`, `3W9C`, `5GXG` lack `cyp_uniprot` and are excluded from enzyme-level counts, leaving **`157` best-resolution crystal UniProt enzyme representatives**). All `proximal-Arg` counts below are scoped specifically to **Cys-loop `Arg` residues (`Cys−5…+2`)** searched by `audit_coordinates.packing()`; Mann-Whitney `p`-values use the two-sided continuity-corrected normal approximation with tie correction (`mann_whitney_u_normal_approx`).
+
+| Stratum (`STR-R02` 16-Cα frame, crystal background only, excluding `8E83`, cryo-EM `9WUK`, and unaligned `5NCB A`) | Packed / Total (`%`) | Median tilt: packed vs. unpacked | Max tilt: packed vs. unpacked | Tilt `p` | Median Fe shift: packed vs. unpacked | Fe-shift `p` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All crystal chains (`n = 506`, clustered), any proximal packing (`≤ 4.0 Å`) | `196 / 506` (`38.74%`) | `6.96°` vs. `6.42°` | `16.01°` vs. `20.35°` | `0.0989` | `0.499` vs. `0.449 Å` | `0.0043`* |
+| All crystal chains (`n = 506`, clustered), symmetry-mate packing (`≤ 4.0 Å`) | `145 / 506` (`28.66%`) | `6.74°` vs. `6.73°` | `15.90°` vs. `20.35°` | `0.7395` | `0.480` vs. `0.468 Å` | `0.4126` |
+| All crystal chains (`n = 506`, clustered), Cys-loop Arg packing (`≤ 4.0 Å`) | `21 / 506` (`4.15%`) | `6.20°` vs. `6.79°` | `14.95°` vs. `20.35°` | `0.2554` | `0.537` vs. `0.465 Å` | `0.3640` |
+| Best-res crystal enzyme reps (`n = 157`), any proximal packing | `64 / 157` (`40.76%`) | `6.83°` vs. `6.84°` | `15.90°` vs. `20.35°` | `0.3189` | `0.448` vs. `0.489 Å` | `0.1758` |
+| Best-res crystal enzyme reps (`n = 157`), Cys-loop Arg packing | `11 / 157` (`7.01%`) | `6.13°` vs. `6.84°` | `8.29°` vs. `20.35°` | `0.1596` | `0.537` vs. `0.469 Å` | `0.7053` |
+
+\*The unclustered chain-level Fe-shift `p = 0.0043` (`+0.050 Å`) is enzyme-clustered/pseudoreplicated (e.g., heavily multi-chain entries) and **reverses sign** after best-resolution enzyme deduplication (`n = 157`, `0.448` vs. `0.489 Å`, `p = 0.1758`).
+
+- **Within-enzyme paired packed minus unpacked crystal controls (entry-median collapsed, curbing multi-chain pseudoreplication; note a single multi-chain entry with both packed and unpacked chains, e.g. `4L6G`, can contribute to both arms):**
+  - Any proximal packing (`n = 32` paired enzymes): median `Δtilt = +0.08°` (`-13.49°` to `+1.72°`, Wilcoxon `p = 0.5685`), median `ΔFe = +0.024 Å` (`-0.538` to `+0.259 Å`, `p = 0.1038`).
+  - Cys-loop Arg packing (`n = 7` paired enzymes): median `Δtilt = +0.07°` (`-13.49°` to `+1.36°`, exact Wilcoxon `p = 0.9375`), median `ΔFe = +0.028 Å` (`-0.538` to `+0.069 Å`, `p = 0.7812`).
+- **`8E83` Chain A vs. Chain B extended proximal lattice (`Cys−15…+20`, full heme, proximal `SO4 601`; polymer water bridges `≤ 3.5 Å`):**
+  - **Chain A (`Cys449`)** receives **`55` direct symmetry-mate contacts `≤ 4.0 Å`** (`44` pre-loop `−15…−6` including `Leu440.O–Gly479.N 2.769 Å`, `Phe442`, `Gly443`, `Leu439`, `Thr438`; `10` Cys-loop `−5…+2` including `Arg447` & `Met448`; `1` `SO4 601`; `233` total contacts at `≤ 5.0 Å`: `197` pre-loop, `33` Cys-loop, `3` `SO4 601`) plus **`2` polar single-water polymer symmetry bridges `≤ 3.5 Å`** (`A:PHE442.O–HOH833–GLY476.O` and `A:SO4601.O3–HOH834–GLY479.O`, both `1_455`).
+  - **Chain B (`Cys449`)** has **`0` direct external contacts `≤ 4.0 Å`**, **`0` at `≤ 5.0 Å`**, and **`0` polar single-water polymer bridges `≤ 3.5 Å`** across the entire `Cys−15…+20` + heme + `SO4 601` window; its closest symmetry-mate atom is **`7.768 Å`** away (`B:GLN468.NE2` [offset `+19`] ↔ `B:LYS405.O`, `2_555`) and its closest ASU Chain-A atom is **`8.874 Å`** away (`B:HEM600.CMA` ↔ `A:PHE44.CE1`). Despite having zero local proximal packing, Chain B retains virtually the same extreme displacement (`41.26°` / `3.459 Å`, only `0.32°` / `0.098 Å` below Chain A's `41.58°` / `3.557 Å`, and still `2.03×` tilt / `2.75×` Fe-shift above the crystal background maximum `20.35°` / `1.256 Å`). **Confounder caveat:** Although deposited `8E83.cif.gz` records `0` `_refine_ls_restr_ncs` / `_struct_ncs_oper` entries, Chain A and Chain B share **`109` ASU dimer residue pairs `≤ 4.0 Å`** (and Chain B has `30` distant whole-chain symmetry-mate residue pairs elsewhere on the chain), so Chain B is not an independent crystallization replicate of Chain A; allosteric A–B dimer coupling and solution/catalytic activity remain outside the scope of static crystal coordinates.
+
 ## ACBC-R06 and R07 · Variation within enzymes and matched controls
 
 Within each entry (excluding `8E83`, and excluding 4 entries with blank
@@ -180,12 +201,16 @@ Use the existing [STR-R02 full-atlas download routine](../STR-R02/build_str_r02_
 (`--download`), or place the RCSB compressed mmCIF for every entry in the atlas
 in a cache as `PDBID.cif.gz` or `pdb_0000pdbid.cif.gz`. The
 [coordinate manifest](coordinate_manifest.tsv) records SHA-256 hashes of all 279
-compressed RCSB files retrieved on `2026-12-15` (HTTP 200). The scripts write
-raw tables to the ignored `results/` directory.
+compressed RCSB files retrieved on `2026-12-15` (HTTP 200). `audit_atlas.py` and
+`audit_coordinates.py` write raw replay tables to the ignored `results/` directory,
+while `audit_packing_background.py` writes the compact committed `ACBC-R04b` summary
+tables (`packing_background_511.tsv`, `packing_background_summary.json`) directly to
+`--out-dir ACBC` (pass `--out-dir results/acbc_packing` for scratch replays).
 
 ```bash
 python ACBC/audit_atlas.py --out-dir results/acbc
 uv run ACBC/audit_coordinates.py --structures-dir structures --out-dir results/acbc --verify-manifest ACBC/coordinate_manifest.tsv
+uv run ACBC/audit_packing_background.py --structures-dir structures --verify-manifest ACBC/coordinate_manifest.tsv --out-dir ACBC
 python -m unittest discover -s tests -p "test_acbc.py" -v
 ```
 

@@ -21,7 +21,7 @@ Snapshot date: `2026-12-09 UTC`. Builds on [`../MIN-R01/`](../MIN-R01/), [`../NE
 - **Critical sequence-model correction ([`rice_cyp84_crosswalk.tsv`](rice_cyp84_crosswalk.tsv), [`rice-lvt-audit.tsv`](rice-lvt-audit.tsv), [`rice-audit.md`](rice-audit.md)):**
   - UniProt `A0A0N7KM29` (`Os06g0349700`, `529 aa`, `sha256=18c8bb00c5c7`) is `100%` SHA-256 identical to Kim et al. (2006) `OsF5HL` cDNA `A1IGU8`, and **both carry a `37`-aa internal deletion removing canonical K-helix `EXXR` and all of `SRS5`**.
   - Consequently, `NEXT-E`'s `L–V–T` call on `A0A0N7KM29` was a **regex false positive on upstream J-helix `ELKR`** (`L392`/`V395` + `SRS6` `T`). RefSeq `XP_015642625.2` (`514 aa`, `LOW QUALITY PROTEIN`, `1` internal `X`, `477` shared aligned columns at `100.00%`) restores those `37` residues as `EVLR` → **`L–R–T`** (not `L–V–T`).
-  - Re-auditing all `9` regex `EXXR+8 = L` rice hits by `pyfamsa` MSA at true K-helix `EXXR` establishes **`0/204` true `SRS5/SRS6` `L–V–T` triads** and **`8/204` accessions (`7` unique loci**, flagging duplicate locus `Os04g0180400` on `Q7X7X4`/`A0A0P0W708`) with genuine `EXXR+8 = L`.
+  - Re-auditing all `9` regex-flagged `EXXR+8 = L` rice hits by `pyfamsa` MSA at true K-helix `EXXR` ([`rice-lvt-audit.tsv`](rice-lvt-audit.tsv)) establishes **`0/204` true `SRS5/SRS6` `L–V–T` triads** and **`8/9` regex-flagged accessions (`7` unique loci**, flagging duplicate locus `Os04g0180400` on `Q7X7X4`/`A0A0P0W708`) with genuine `EXXR+8 = L`. Extending the `pyfamsa` MSA (including `5YLW`) to **all `385/385` `UP000059680` `PF00067` entries** ([`audit_rice_385_msa.py`](audit_rice_385_msa.py) → [`rice_385_msa_audit.tsv`](rice_385_msa_audit.tsv), [`rice_385_retrieval_manifest.tsv`](rice_385_retrieval_manifest.tsv)) confirms **`0/293` evaluable (`0/385` total) `L–V–T` triads**, recovers `2` regex false negatives inside the `204` (`10/204` across `9` loci) plus `8/181` excluded entries (`18/385`, `16` unique loci), and finds `24` `EXXR`+`C464`-verified `S456=S` entries (plus `1` `EXXR`-less fragment `Q0DRM0`), none carrying `L–V–T`.
   - Exact SHA-256 crosswalks confirm `Q8GZY1` (`Os03g0112900`, `519 aa`) matches `A1IGU9` (`OsF5HL2`), and `Q109F2` (`Os10g0512400`, `530 aa`) matches `XP_015614553.1` (`64.91%` to `AtCYP84A1`, `55.72%` global `BLOSUM62` to `A0A0N7KM29`).
 - **Competition ranks ([`rice-anchor-ranks.tsv`](rice-anchor-ranks.tsv), [`rice-candidates.tsv`](rice-candidates.tsv)):** Across `204` full-length rice CYPs in [`../NEXT-E/results/rice_cypome_anchor_screen.tsv`](../NEXT-E/results/rice_cypome_anchor_screen.tsv), `A0A0N7KM29` ranks `6/204` vs. `BcIFS` (`40.78%`), `50/204` vs. `GeCYP93C2` (`34.81%`), and `97/204` vs. `TaCYP71F53` (`33.33%`).
 - **Exploratory `30`-tip `100`-bootstrap rooted Kimura-NJ placement ([`rice_cyp84_placement_nj.py`](rice_cyp84_placement_nj.py) → [`rice_cyp84_placement_nj_boot100.nwk`](rice_cyp84_placement_nj_boot100.nwk), [`rice_cyp84_placement_clades.tsv`](rice_cyp84_placement_clades.tsv)):** Built from `25` verified non-redundant references (`A1IGU8` excluded as exact duplicate of `A0A0N7KM29`) plus `5` `CYP736A/B/C/E` representatives from `cyp736_neighborhood.fasta` (`pyfamsa` MSA, `726` cols, rooted on `SlCYP85A1` + `CrCYP72A1`; `99%` bootstrap for the `28`-tip `CYP71` clan):
@@ -49,11 +49,12 @@ See [`structural-alphabet.md`](structural-alphabet.md). Clarifies the `NEXT-E` `
 
 ## Status & Reproduction
 
-Full file inventory with separate deliverable vs. package statuses in [`manifest.tsv`](manifest.tsv). Package statuses: **Package X (`partial`)**, **Package XIII (`partial`)**, **Package XVI (`partial`)**. All four scripts carry PEP 723 inline dependencies:
+Full file inventory with separate deliverable vs. package statuses in [`manifest.tsv`](manifest.tsv). Package statuses: **Package X (`partial`)**, **Package XIII (`partial`)**, **Package XVI (`partial`)**. All five scripts carry PEP 723 inline dependencies:
 
 ```bash
 uv run PHASE-V/build_phase_v_panels.py --base-dir . --out-dir PHASE-V
 uv run PHASE-V/fetch_reference.py --out results/phase-v/references --manifest-out PHASE-V/reference_retrieval_manifest.json
 uv run PHASE-V/audit_density_wwpdb.py --out-dir PHASE-V --cache-dir results/phase-v/wwpdb_cache
 uv run PHASE-V/rice_cyp84_placement_nj.py --ref-dir results/phase-v/references --out-dir PHASE-V
+uv run PHASE-V/audit_rice_385_msa.py --repo-root . --uniprot-tsv results/phase-v/rice_up000059680_pf00067.tsv --download --out-tsv PHASE-V/rice_385_msa_audit.tsv --manifest-out PHASE-V/rice_385_retrieval_manifest.tsv
 ```

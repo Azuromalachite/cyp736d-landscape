@@ -1,6 +1,6 @@
 # GENOME — Taxonomy-Guided Nucleotide Discovery (`GENOME-R01–R06`)
 
-**Status: `partial`** — Bounded *Iris* (`txid26378`) nuclear annotation coverage audit and 6-archive local Transcriptome Shotgun Assembly (TSA) pilot (`GENOME-R02` `completed`; `GENOME-R01`, `GENOME-R04`, `GENOME-R06` `partial`; `2026-12-10 UTC`, see [`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)); local Whole-Genome Shotgun (WGS) splice-aware `miniprot` reconstruction (`GENOME-R03`), Iridaceae/Asparagaceae expansion, and rooted maximum-likelihood (ML) phylogeny (`GENOME-R05`) remain `proposed` (gated by [`MOD` MS1–MS3](MOD-modularization-roadmap.md)).
+**Status: `partial`** — Bounded *Iris* (`txid26378`) nuclear annotation coverage audit, 6-archive *Iris* + Stage 2 *Freesia* (`GIYA01`, Crocoideae) local Transcriptome Shotgun Assembly (TSA) scans, and 5-species *Iris* pre-heme codon audit (`GENOME-R02` `completed`; `GENOME-R01`, `GENOME-R04`, `GENOME-R06` `partial`; `2026-12-10` / `2026-12-17 UTC`, see [`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)); local Whole-Genome Shotgun (WGS) splice-aware `miniprot` reconstruction (`GENOME-R03`), Iridaceae/Asparagaceae WGS expansion, and rooted maximum-likelihood (ML) phylogeny (`GENOME-R05`) remain `proposed` (gated by [`MOD` MS1–MS3](MOD-modularization-roadmap.md)).
 
 Extends [`MIN-R02`](../MIN-R02/min_r02_summary.md) Phase II rather than establishing a parallel discovery pipeline. [`ORTH-3WAY`](../ORTH-3WAY/README.md) superseded the earlier protein-only identity ceiling: two distinct *Iris pallida* proteins (`KAJ6813203.1`, `KAJ6793392.1`) exceed 92% aligned-residue identity to `BcIFS`, while *Asparagus* candidates (`ONK66679.1`, `XP_020270790.1`) retain pre-heme Ser (`S456`) with divergent Substrate Recognition Site 5 (`SRS5`) residues (`N–I–F` and `S–M–F`, respectively).
 
@@ -11,7 +11,7 @@ Extends [`MIN-R02`](../MIN-R02/min_r02_summary.md) Phase II rather than establis
 | Stage | NCBI taxon (include descendants) | TaxID | Priority | Status |
 |---|---|---:|---|---|
 | 1 | *Iris* | 26378 | P0 | `partial` (coverage audit + 6/6 TSA `completed`; WGS `miniprot` `proposed`) |
-| 2 | Iridaceae (expand beyond *Iris*) | 26339 | P0 | `partial` (coverage audit `completed`: 48/49 unannotated; 7th TSA `GIYA01` & WGS `proposed`) |
+| 2 | Iridaceae (expand beyond *Iris*) | 26339 | P0 | `partial` (coverage audit `completed`: 48/49 unannotated; 7th TSA `GIYA01` *Freesia* `completed` — 0 `CYP736D`/0 `S456=S`; WGS `proposed`) |
 | 3 | Asparagaceae | 40552 | P0 | `proposed` (assembly/TSA counts audited) |
 | 4 | Asparagales (remaining families) | 73496 | P1 | `proposed` (assembly/TSA counts audited) |
 | 5 | Liliopsida | 4447 | P2, review before launch | `proposed` |
@@ -29,9 +29,9 @@ Start with `BcIFS` + canonical seed in *Iris* WGS/TSA (4 jobs), then test the ot
 | ID | Priority | Status | Deliverable / acceptance |
 |---|---|---|---|
 | `GENOME-R01` | P0 | `partial` | Taxonomy-filtered WGS TBLASTN / local assembly search with project coverage audit (`completed`) and known annotated WGS locus recovery (`proposed` until local `miniprot` is available) |
-| `GENOME-R02` | P0 | `completed` | *Iris* 6-archive TSA scan (`901,030` transcripts, `1,176,880` open reading frames [ORFs] `≥ 120 aa`) with BioProject/assembler/platform metadata and ORF verification ([`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)) |
+| `GENOME-R02` | P0 | `completed` | *Iris* 6-archive TSA scan (`901,030` transcripts, `1,176,880` open reading frames [ORFs] `≥ 120 aa`) + Stage 2 *Freesia* `GIYA01` Crocoideae TSA scan (`43,697` transcripts, `27,926` ORFs `≥ 120 aa`; `0` `CYP736D`/`0` `S456=S`, single-organ corm caveat) with BioProject/assembler/platform metadata and ORF/codon verification ([`MIN-R02/genome_pilot/README.md`](../MIN-R02/genome_pilot/README.md)) |
 | `GENOME-R03` | P0 | `proposed` | Reconstruct WGS candidate loci using splice-aware [miniprot](https://doi.org/10.1093/bioinformatics/btad014); record assembly/contig version, strand, coordinates, exon boundaries, translated coding sequence (CDS), gaps, frameshifts/stops and partial status |
-| `GENOME-R04` | P0 | `partial` | Extend the existing `ORTH-3WAY` 12-landmark comparison (+ `F117/F129` = 14 landmarks) by multiple sequence alignment (MSA; `pyfamsa`); *Iris* TSA 49-ORF (`47`-transcript) MSA crosswalk `completed`; WGS/Iridaceae expansion `proposed` |
+| `GENOME-R04` | P0 | `partial` | Extend the existing `ORTH-3WAY` 12-landmark comparison (+ `F117/F129` = 14 landmarks) by multiple sequence alignment (MSA; `pyfamsa`); *Iris* TSA 49-ORF (`47`-transcript) + *Freesia* `GIYA01` MSA crosswalks `completed`; WGS expansion `proposed` |
 | `GENOME-R05` | P1 | `proposed` | Add qualified candidates to the existing MSA/ML phylogeny plan, with support and sampling/duplication uncertainty |
 | `GENOME-R06` | P1 | `partial` | Compare WGS/TSA recoveries against versioned protein resources, separating locus, transcript, sequence (`37` unique / `25` non-subsumed) and species counts (*Iris* TSA comparison `completed`; WGS comparison `proposed`) |
 

@@ -1,0 +1,414 @@
+{
+  "evidence_tier": "E1",
+  "total_chains": 511,
+  "bg_chains_total": 509,
+  "bg_chains_crystal_aligned": 506,
+  "n_non_crystal_excluded": 2,
+  "non_crystal_excluded_chains": [
+    "9WUK:A",
+    "9WUK:B"
+  ],
+  "n_unaligned_excluded": 1,
+  "unaligned_excluded_chains": [
+    "5NCB:A"
+  ],
+  "n_blank_uniprot_crystal_chains": 8,
+  "n_crystal_uniprot_enzymes": 157,
+  "chain_level": {
+    "any_prox_packing": {
+      "label": "bg_crystal_chains_any_packing",
+      "n_pos": 196,
+      "n_neg": 310,
+      "pct_pos": 38.74,
+      "pos_tilt_med": 6.96,
+      "pos_tilt_max": 16.01,
+      "neg_tilt_med": 6.415,
+      "neg_tilt_max": 20.35,
+      "mw_p_tilt": 0.0989,
+      "pos_fe_med": 0.4985,
+      "pos_fe_max": 1.256,
+      "neg_fe_med": 0.449,
+      "neg_fe_max": 1.235,
+      "mw_p_fe": 0.0043
+    },
+    "sym_mate_packing": {
+      "label": "bg_crystal_chains_sym_mate",
+      "n_pos": 145,
+      "n_neg": 361,
+      "pct_pos": 28.66,
+      "pos_tilt_med": 6.74,
+      "pos_tilt_max": 15.9,
+      "neg_tilt_med": 6.73,
+      "neg_tilt_max": 20.35,
+      "mw_p_tilt": 0.7395,
+      "pos_fe_med": 0.48,
+      "pos_fe_max": 1.191,
+      "neg_fe_med": 0.468,
+      "neg_fe_max": 1.256,
+      "mw_p_fe": 0.4126
+    },
+    "cysloop_arg_packing": {
+      "label": "bg_crystal_chains_cysloop_arg",
+      "n_pos": 21,
+      "n_neg": 485,
+      "pct_pos": 4.15,
+      "pos_tilt_med": 6.2,
+      "pos_tilt_max": 14.95,
+      "neg_tilt_med": 6.79,
+      "neg_tilt_max": 20.35,
+      "mw_p_tilt": 0.2554,
+      "pos_fe_med": 0.537,
+      "pos_fe_max": 1.256,
+      "neg_fe_med": 0.465,
+      "neg_fe_max": 1.235,
+      "mw_p_fe": 0.364
+    }
+  },
+  "enzyme_rep_crystal": {
+    "any_prox_packing": {
+      "label": "rep_crystal_any_packing",
+      "n_pos": 64,
+      "n_neg": 93,
+      "pct_pos": 40.76,
+      "pos_tilt_med": 6.825,
+      "pos_tilt_max": 15.9,
+      "neg_tilt_med": 6.84,
+      "neg_tilt_max": 20.35,
+      "mw_p_tilt": 0.3189,
+      "pos_fe_med": 0.448,
+      "pos_fe_max": 1.256,
+      "neg_fe_med": 0.489,
+      "neg_fe_max": 1.235,
+      "mw_p_fe": 0.1758
+    },
+    "cysloop_arg_packing": {
+      "label": "rep_crystal_cysloop_arg",
+      "n_pos": 11,
+      "n_neg": 146,
+      "pct_pos": 7.01,
+      "pos_tilt_med": 6.13,
+      "pos_tilt_max": 8.29,
+      "neg_tilt_med": 6.835,
+      "neg_tilt_max": 20.35,
+      "mw_p_tilt": 0.1596,
+      "pos_fe_med": 0.537,
+      "pos_fe_max": 1.256,
+      "neg_fe_med": 0.4685,
+      "neg_fe_max": 1.235,
+      "mw_p_fe": 0.7053
+    }
+  },
+  "within_enzyme_paired_any_packing": {
+    "n_enzymes": 32,
+    "median_delta_tilt_deg": 0.08,
+    "min_delta_tilt_deg": -13.49,
+    "max_delta_tilt_deg": 1.72,
+    "wilcoxon_p_tilt": 0.5685,
+    "median_delta_fe_A": 0.0244,
+    "min_delta_fe_A": -0.538,
+    "max_delta_fe_A": 0.259,
+    "wilcoxon_p_fe": 0.1038
+  },
+  "within_enzyme_paired_cysloop_arg_packing": {
+    "n_enzymes": 7,
+    "median_delta_tilt_deg": 0.07,
+    "min_delta_tilt_deg": -13.49,
+    "max_delta_tilt_deg": 1.36,
+    "wilcoxon_p_tilt": 0.9375,
+    "median_delta_fe_A": 0.028,
+    "min_delta_fe_A": -0.538,
+    "max_delta_fe_A": 0.069,
+    "wilcoxon_p_fe": 0.7812
+  },
+  "elapsed_sec": 88.7,
+  "manifest_verified": true,
+  "manifest_entries_checked": 279,
+  "ncs_cleared_pdbs": [
+    "2C6H",
+    "2WHW",
+    "2WI9",
+    "2Y5N",
+    "4YT3",
+    "5FYF",
+    "7F3H",
+    "8HG9"
+  ],
+  "oracle_checked_chains": 509,
+  "oracle_mismatches": 0,
+  "extended_8e83": {
+    "ncs_restraint_metadata": {
+      "refine_ls_restr_ncs_rows": 0,
+      "struct_ncs_oper_rows": 0,
+      "struct_ncs_dom_rows": 0
+    },
+    "A": {
+      "cys_resnum": 449,
+      "ext_contacts_4_0A_count": 55,
+      "ext_contacts_4_0A_by_zone": {
+        "cys_loop(-5..+2)": 10,
+        "pre_loop(-15..-6)": 44,
+        "sulfate": 1
+      },
+      "ext_contacts_5_0A_count": 233,
+      "ext_contacts_5_0A_by_zone": {
+        "cys_loop(-5..+2)": 33,
+        "pre_loop(-15..-6)": 197,
+        "sulfate": 3
+      },
+      "closest_asu_other_chain": {
+        "zone": "heme_full",
+        "cys_offset": 0,
+        "src_res": "A:HEM600",
+        "src_atom": "CMA",
+        "nb_res": "B:PHE44",
+        "nb_atom": "CE2",
+        "category": "asu_other_chain",
+        "sym_code": "1_555",
+        "dist_A": 8.679
+      },
+      "closest_symmetry_mate": {
+        "zone": "pre_loop(-15..-6)",
+        "cys_offset": -9,
+        "src_res": "A:LEU440",
+        "src_atom": "O",
+        "nb_res": "A:GLY479",
+        "nb_atom": "N",
+        "category": "symmetry_mate",
+        "sym_code": "1_455",
+        "dist_A": 2.769
+      },
+      "water_bridges_3_5A_polymer_count": 2,
+      "water_bridges_3_5A_polymer": [
+        {
+          "zone": "pre_loop(-15..-6)",
+          "src_res": "A:PHE442",
+          "src_atom": "O",
+          "water": "A:HOH833",
+          "d_src_w": 2.872,
+          "w_sym": "1_555",
+          "partner_res": "A:GLY476",
+          "partner_atom": "O",
+          "d_w_partner": 3.455,
+          "partner_category": "symmetry_mate",
+          "partner_sym_in_src_frame": "1_455"
+        },
+        {
+          "zone": "sulfate",
+          "src_res": "A:SO4601",
+          "src_atom": "O3",
+          "water": "A:HOH834",
+          "d_src_w": 2.879,
+          "w_sym": "1_555",
+          "partner_res": "A:GLY479",
+          "partner_atom": "O",
+          "d_w_partner": 3.459,
+          "partner_category": "symmetry_mate",
+          "partner_sym_in_src_frame": "1_455"
+        }
+      ],
+      "whole_chain_asu_res_pairs_4_0A": 109,
+      "whole_chain_sym_res_pairs_4_0A": 76,
+      "ext_contacts_4_0A_top15": [
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -9,
+          "src_res": "A:LEU440",
+          "src_atom": "O",
+          "nb_res": "A:GLY479",
+          "nb_atom": "N",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 2.769
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -2,
+          "src_res": "A:ARG447",
+          "src_atom": "NH2",
+          "nb_res": "A:GLN171",
+          "nb_atom": "NE2",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 2.991
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -2,
+          "src_res": "A:ARG447",
+          "src_atom": "NH2",
+          "nb_res": "A:GLN170",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.021
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -7,
+          "src_res": "A:PHE442",
+          "src_atom": "N",
+          "nb_res": "A:GLY476",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.166
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -2,
+          "src_res": "A:ARG447",
+          "src_atom": "NH1",
+          "nb_res": "A:GLN170",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.192
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -7,
+          "src_res": "A:PHE442",
+          "src_atom": "CE1",
+          "nb_res": "A:GLN170",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.25
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -9,
+          "src_res": "A:LEU440",
+          "src_atom": "O",
+          "nb_res": "A:HIS478",
+          "nb_atom": "C",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.258
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -11,
+          "src_res": "A:THR438",
+          "src_atom": "O",
+          "nb_res": "A:HIS478",
+          "nb_atom": "CB",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.292
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -7,
+          "src_res": "A:PHE442",
+          "src_atom": "N",
+          "nb_res": "A:GLY479",
+          "nb_atom": "N",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.323
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -1,
+          "src_res": "A:MET448",
+          "src_atom": "CE",
+          "nb_res": "A:GLN171",
+          "nb_atom": "NE2",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.327
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -10,
+          "src_res": "A:LEU439",
+          "src_atom": "O",
+          "nb_res": "A:GLN477",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.337
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -6,
+          "src_res": "A:GLY443",
+          "src_atom": "O",
+          "nb_res": "A:GLN171",
+          "nb_atom": "OE1",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.35
+        },
+        {
+          "zone": "pre_loop(-15..-6)",
+          "cys_offset": -9,
+          "src_res": "A:LEU440",
+          "src_atom": "O",
+          "nb_res": "A:HIS478",
+          "nb_atom": "CA",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.351
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -2,
+          "src_res": "A:ARG447",
+          "src_atom": "NH1",
+          "nb_res": "A:THR169",
+          "nb_atom": "O",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.352
+        },
+        {
+          "zone": "cys_loop(-5..+2)",
+          "cys_offset": -2,
+          "src_res": "A:ARG447",
+          "src_atom": "NH1",
+          "nb_res": "A:GLN170",
+          "nb_atom": "CB",
+          "category": "symmetry_mate",
+          "sym_code": "1_455",
+          "dist_A": 3.404
+        }
+      ]
+    },
+    "B": {
+      "cys_resnum": 449,
+      "ext_contacts_4_0A_count": 0,
+      "ext_contacts_4_0A_by_zone": {},
+      "ext_contacts_5_0A_count": 0,
+      "ext_contacts_5_0A_by_zone": {},
+      "closest_asu_other_chain": {
+        "zone": "heme_full",
+        "cys_offset": 0,
+        "src_res": "B:HEM600",
+        "src_atom": "CMA",
+        "nb_res": "A:PHE44",
+        "nb_atom": "CE1",
+        "category": "asu_other_chain",
+        "sym_code": "1_555",
+        "dist_A": 8.874
+      },
+      "closest_symmetry_mate": {
+        "zone": "post_l(+15..+20)",
+        "cys_offset": 19,
+        "src_res": "B:GLN468",
+        "src_atom": "NE2",
+        "nb_res": "B:LYS405",
+        "nb_atom": "O",
+        "category": "symmetry_mate",
+        "sym_code": "2_555",
+        "dist_A": 7.768
+      },
+      "water_bridges_3_5A_polymer_count": 0,
+      "water_bridges_3_5A_polymer": [],
+      "whole_chain_asu_res_pairs_4_0A": 109,
+      "whole_chain_sym_res_pairs_4_0A": 30,
+      "ext_contacts_4_0A_top15": []
+    }
+  }
+}

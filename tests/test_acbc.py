@@ -168,7 +168,15 @@ class TestAcbcAtlasOffline(unittest.TestCase):
         self.assertEqual(len(seen_pdb), 279)
 
         # 3. Strict LF hygiene on all committed ACBC files
-        for rel in ("README.md", "audit_atlas.py", "audit_coordinates.py", "coordinate_manifest.tsv"):
+        for rel in (
+            "README.md",
+            "audit_atlas.py",
+            "audit_coordinates.py",
+            "audit_packing_background.py",
+            "coordinate_manifest.tsv",
+            "packing_background_511.tsv",
+            "packing_background_summary.json",
+        ):
             self.assertNotIn(b"\r\n", (ACBC_DIR / rel).read_bytes(), f"CRLF found in ACBC/{rel}")
 
 
@@ -253,6 +261,132 @@ class TestAcbcCoordinatesSynthetic(unittest.TestCase):
         self.assertTrue(all(r[5] == "symmetry_mate" for r in p_ns))
         self.assertTrue(any(r[0] == "loop" and r[3] == "A:GLN50" and r[6] == "1_455" for r in p_ns))
         self.assertTrue(any(r[0] == "propionate" and r[1] == "H:HEM600" and r[3] == "A:GLN50" and r[6] == "1_455" for r in p_ns))
+
+    def test_ncs_operator_cleared_in_packing_and_matches_fast_oracle(self):
+        import gemmi
+        import audit_coordinates as ac
+        import audit_packing_background as apb
+
+        st = gemmi.Structure()
+        st.cell = gemmi.UnitCell(40.0, 40.0, 40.0, 90.0, 90.0, 90.0)
+        st.spacegroup_hm = "P 1"
+        model = gemmi.Model("1")
+        ch_a = gemmi.Chain("A")
+        res_cys = gemmi.Residue()
+        res_cys.name = "CYS"
+        res_cys.seqid = gemmi.SeqId("10")
+        res_cys.entity_type = gemmi.EntityType.Polymer
+        a_sg = gemmi.Atom()
+        a_sg.name = "SG"
+        a_sg.element = gemmi.Element("S")
+        a_sg.pos = gemmi.Position(10.0, 10.0, 10.0)
+        res_cys.add_atom(a_sg)
+        ch_a.add_residue(res_cys)
+
+        res_arg = gemmi.Residue()
+        res_arg.name = "ARG"
+        res_arg.seqid = gemmi.SeqId("100")
+        res_arg.entity_type = gemmi.EntityType.Polymer
+        a_o = gemmi.Atom()
+        a_o.name = "O"
+        a_o.element = gemmi.Element("O")
+        a_o.pos = gemmi.Position(20.0, 10.0, 10.0)  # 10 A away in ASU and >= 30 A across P1 cell
+        res_arg.add_atom(a_o)
+        ch_a.add_residue(res_arg)
+        model.add_chain(ch_a)
+        st.add_model(model)
+
+        # Inject a non-crystallographic symmetry operator translating x by -8.5 A (so ARG100 O lands 1.5 A from CYS10 SG)
+        ncs_op = gemmi.NcsOp()
+        ncs_op.id = "1"
+        ncs_op.given = False
+        ncs_op.tr.vec.x = -8.5
+        st.ncs.append(ncs_op)
+        st.setup_cell_images()
+        self.assertGreater(len(st.cell.images), 0)
+
+        row = {"chain": "A", "cys_chain": "A"}
+        res_hem = gemmi.Residue()
+        res_hem.name = "HEM"
+        res_hem.seqid = gemmi.SeqId("600")
+        frame = (res_hem, {}, 10, None, None, {})
+
+        # ac.packing() must strip NCS images without mutating caller's structure and report 0 false-positive contacts
+        p_ns = ac.packing(st, row, frame, [])
+        p_ex = ac.packing_explicit_symmetry(st, row, frame, [])
+        p_fast = apb.packing_explicit_symmetry_fast(st, row, frame, [])
+        self.assertEqual(p_ns, [])
+        self.assertEqual(p_ex, [])
+        self.assertEqual(p_fast, [])
+        self.assertEqual(len(st.ncs), 1)
+
+    def test_water_bridge_two_op_pbc_composition(self):
+        import gemmi
+        import audit_packing_background as apb
+
+        st = gemmi.Structure()
+        st.cell = gemmi.UnitCell(20.0, 20.0, 20.0, 90.0, 90.0, 90.0)
+        st.spacegroup_hm = "P 1"
+        model = gemmi.Model("1")
+        ch_a = gemmi.Chain("A")
+
+        # Source polar atom on Chain A at x=1.0
+        res_src = gemmi.Residue()
+        res_src.name = "PHE"
+        res_src.seqid = gemmi.SeqId("10")
+        res_src.entity_type = gemmi.EntityType.Polymer
+        a_src = gemmi.Atom()
+        a_src.name = "O"
+        a_src.element = gemmi.Element("O")
+        a_src.pos = gemmi.Position(1.0, 10.0, 10.0)
+        res_src.add_atom(a_src)
+        ch_a.add_residue(res_src)
+
+        # Polymer partner on Chain A at x=17.0 -> its 1_455 image is at x=-3.0 (2.0 A from 1_455 water at x=-1.0!)
+        res_part = gemmi.Residue()
+        res_part.name = "GLY"
+        res_part.seqid = gemmi.SeqId("50")
+        res_part.entity_type = gemmi.EntityType.Polymer
+        a_part = gemmi.Atom()
+        a_part.name = "O"
+        a_part.element = gemmi.Element("O")
+        a_part.pos = gemmi.Position(17.0, 10.0, 10.0)
+        res_part.add_atom(a_part)
+        ch_a.add_residue(res_part)
+
+        # ASU water at x=19.0 -> its 1_455 copy sits at x=-1.0 (2.0 A from source at x=1.0 AND 2.0 A from 1_455 partner at x=-3.0!)
+        res_hoh = gemmi.Residue()
+        res_hoh.name = "HOH"
+        res_hoh.seqid = gemmi.SeqId("801")
+        res_hoh.entity_type = gemmi.EntityType.Water
+        a_hoh = gemmi.Atom()
+        a_hoh.name = "O"
+        a_hoh.element = gemmi.Element("O")
+        a_hoh.pos = gemmi.Position(19.0, 10.0, 10.0)
+        res_hoh.add_atom(a_hoh)
+        ch_a.add_residue(res_hoh)
+
+        # Same-ASU internal polymer atom at x=2.5 (1.5 A from source, 3.5 A from water copy -> must NOT be counted as external bridge!)
+        res_self = gemmi.Residue()
+        res_self.name = "ALA"
+        res_self.seqid = gemmi.SeqId("11")
+        res_self.entity_type = gemmi.EntityType.Polymer
+        a_self = gemmi.Atom()
+        a_self.name = "N"
+        a_self.element = gemmi.Element("N")
+        a_self.pos = gemmi.Position(2.0, 10.0, 10.0)
+        res_self.add_atom(a_self)
+        ch_a.add_residue(res_self)
+
+        model.add_chain(ch_a)
+        st.add_model(model)
+
+        bridges = apb.find_polymer_water_bridges(st, "A", [("pre_loop(-15..-6)", -7, "A:PHE10", a_src)], cutoff_A=3.5)
+        self.assertEqual(len(bridges), 1)
+        self.assertEqual(bridges[0]["partner_res"], "A:GLY50")
+        self.assertEqual(bridges[0]["w_sym"], "1_455")
+        self.assertEqual(bridges[0]["partner_category"], "symmetry_mate")
+        self.assertEqual(bridges[0]["partner_sym_in_src_frame"], "1_455")
 
 
 if __name__ == "__main__":
