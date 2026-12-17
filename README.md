@@ -230,10 +230,15 @@ flags `LOW QUALITY PROTEIN` and whose restored segment ends in an undetermined
 residue.
 
 Corrected result: **`0/204` true `L–V–T` triads**, with `8/204` accessions across
-`7` loci carrying a genuine `EXXR+8 = L`. The original call is in `NEXT-E/`; the
-correction is in `PHASE-V/`.
+`7` loci carrying a genuine `EXXR+8 = L` among the `9` regex-flagged hits
+(`PHASE-V/rice-lvt-audit.tsv`). Extending the `pyfamsa` MSA (including `5YLW`) to
+all `385` `UP000059680` `PF00067` entries (`2026-12-17 UTC`) confirms **`0/293`
+evaluable (`0/385` total)** `L–V–T` triads and recovers `10/204` (`9` loci) +
+`8/181` = `18/385` (`16` loci) with verified `EXXR+8 = L`. The original call is in
+`NEXT-E/`; the correction and full-proteome closure are in `PHASE-V/`.
 
 → [`PHASE-V/rice-lvt-audit.tsv`](PHASE-V/rice-lvt-audit.tsv),
+[`PHASE-V/rice_385_msa_audit.tsv`](PHASE-V/rice_385_msa_audit.tsv),
 [`PHASE-V/rice-audit.md`](PHASE-V/rice-audit.md) · tier `H`
 
 ### AF3 models follow their canonical templates; none was shown `8E83`
@@ -280,8 +285,10 @@ All four *Iris* accessions in that work are **unreleased on INSDC** — live `EN
   these panels, not a property of the enzymes, and never start MD from those
   coordinates.
 - **Whether a motif is functionally diagnostic.** `0/204` says the 204 retained
-  rice sequences lack the triad. It does not say the triad causes aryl
-  migration, and the 181 excluded sequences were not screened.
+  rice sequences lack the triad (and the full-385 `pyfamsa` MSA in
+  `PHASE-V/rice_385_msa_audit.tsv` closes the 181 excluded entries to `0/293`
+  evaluable / `0/385` total, with `92` fragments missing `EXXR` or `SRS5`/`SRS6`).
+  It does not say the triad causes aryl migration.
 - **What a small model-to-model difference means.** For the two sequences
   modelled both ways, a heme-bound AF3 model and a heme-free AlphaFold DB model
   of the same protein differ in `3Di` structural state at 2 and 4 of 16 distal
