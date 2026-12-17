@@ -48,7 +48,7 @@ python3 -I -X utf8 tools/check_local_main_guard.py --check-config
 ## Known artefacts & deliberately absent claims
 
 - **Known artefacts (details in [`docs/decisions.md`](docs/decisions.md) ADR-02):** Boltz-2.1 elongates `Fe–Sγ` (`3.006–3.059 Å`) across all 11 models (never initialize MD from these coordinates); Boltz-2.1 ternary runs are `n = 1`; AF3 vs. AFDB `3Di` differences (`12.5–25.0%`) are ligand-confounded.
-- **No `8E83` mechanism verdict**, **no MD / Compound I / reaction barriers**, and **no ML phylogeny yet** (current trees are exploratory Kimura-NJ; `IQ-TREE2` ML awaits `WS2`).
+- **No `8E83` mechanism verdict** and **no MD / Compound I / reaction barriers**. The earlier `30`-tip Kimura-NJ trees remain exploratory, while the `261`-taxon WS2 rooted `IQ-TREE2` `Q.PLANT+I+R7` ML + ASR tree is now executed under `PHASE-V/ml_expanded/` (`H` tier, never catalytic proof).
 - **Four unreleased INSDC *Iris* accessions (`AB538229`, `LC177363`, `LC942400`, `LC942401`)** remain `manual_pending` (`ENA 404 / NCBI 400`, `2026-12-09 UTC`). Never infer their sequences or equate TSA hits (e.g. `GIQU01046142.1`) to them.
 - **External compute / paid APIs:** Never trigger paid cloud/API runs or bulk genome downloads without explicit user authorization.
 

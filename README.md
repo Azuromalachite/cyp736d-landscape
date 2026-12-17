@@ -270,6 +270,16 @@ All four *Iris* accessions in that work are **unreleased on INSDC** — live `EN
 
 → [`MECH/README.md`](MECH/README.md) · tier `E2`
 
+### Expanded Asparagales/Iridaceae phylogenomics, 261-taxon ML/ASR, and PLM site-456 audit
+
+Expanding beyond the `7/7` public Iridaceae TSAs (`6` *Iris* + `1` *Freesia* `GIYA01`), WS2 mining of **`16` non-Iridaceae Asparagales TSAs** (`4` families) and **`8` unannotated Iridaceae WGS assemblies** (`miniprot 0.18-r281` + `pyfamsa` MSA), combined with a **`261`-taxon rooted `IQ-TREE2` `Q.PLANT+I+R7` ML + ASR phylogeny** (`LogL = −95,260.01`, rooted on `SlCYP85A1` + `CrCYP72A1`), resolves a two-step evolutionary trajectory (`H` tier):
+
+- **Step 1 (`Asparagales18` `Node6`, `100/100` `SH-aLRT/UFBoot`, `S456 PP = 0.989`, `M222 PP = 0.964`):** Pre-heme `P456 → S456` on an `M222 / AS|DT|SLF` scaffold arose deep in core Asparagales — recovered in Asparagaceae (*Asparagus*, *Lomandra* `449 aa`, *Yucca*, *Cordyline*), Asphodelaceae (*Aloe vera* `AS|DT|SLF`), and non-*Iris* Iridoideae Tigridieae (`99.9/100`: intact `495–501 aa` loci in *Eleutherine latifolia* `85.22%` and *Herbertia lahue* `82.04%` to *Iris* `SLF` with `S456`, and *Nemastylis tenuis* `80.64%` with `T456`). Chromosome-level *Crocus tommasinianus* (Crocoideae, `502 aa`, `70.43%` to *Iris* `SLF`) nests inside `Iridaceae_SLF + Crocus` (`Node251`, `99.7/100`, ancestral `S456 PP = 0.993`), indicating secondary `S456 → P456` reversion.
+- **Step 2 (`Iris_CYP736D` `Node5`, `67.6/99`):** Distal active-site remodeling (`M222L` `PP = 0.990`, `V326–F327` `0.996–0.999`, `L391–V394–I395` `0.984–0.997`) arose specifically in *Iris* while retaining `S456` (`PP = 0.996`), splitting into bearded/*Pardanthopsis* `S456` (`94.5/100`) and subgenus *Limniris* `Y456` (`Node259`, `99.7/100`, `Y456 PP = 1.000`, independently confirmed by an intact `23 kb` inverted-tandem `509 aa` pair in *Iris macrosiphon* `GCA_036927545.1` at `82.09%` to `BcIFS`, `11/12` landmarks conserved).
+- **PEINT / `ESM-2 150M` epistasis & site-456 scan (`M2` tier):** Evolutionary transition models (`peint.ckpt`, `vep.ckpt`, `t = 0.1–1.0`) detect negligible epistatic coupling between site `456` and Step-2 distal substitutions (`|ΔΔlogP| ≤ 0.0002` per site), while base `ESM-2 150M` flags `Y456` as a strong superfamily outlier (`−7.64` to `−8.64` nats vs. `P456` across all four orthologs).
+
+→ [`MIN-R02/genome_pilot/README.md`](MIN-R02/genome_pilot/README.md), [`PHASE-V/README.md`](PHASE-V/README.md), [`PHASE-V/ml_expanded/ml_expanded_focal_asr.tsv`](PHASE-V/ml_expanded/ml_expanded_focal_asr.tsv), [`PHASE-V/peint_epistasis/peint_epistasis_summary.json`](PHASE-V/peint_epistasis/peint_epistasis_summary.json) · tiers `H`, `M2`
+
 ---
 
 ## What this cannot tell you

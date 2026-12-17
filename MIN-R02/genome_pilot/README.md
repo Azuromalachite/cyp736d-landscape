@@ -48,11 +48,41 @@ To test whether `CYP736D` (`S456=S` + `SRS5 = L–V–I`) or the 3-species *Iris
 
 - **Result (`H` tier):** **`0` `CYP736D`-level (`≥ 55%` `BcIFS`) hits and `0` MSA-verified `S456=S` transcripts** detected (`83` `BcIFS`, `83` `KAJ6813203.1`, `81` `ONK66679.1`, `85` `CYP736A12` `phmmer` hits `E ≤ 1e-5`; `31` pooled ORFs with bitscore `≥ 160.0`).
 - **Closest *Freesia* transcripts (`2` audited rows meeting `BcIFS ≥ 45%` or `ONK66679 ≥ 48%` or `CYP736A12 ≥ 50%` or `S456=S`):** `GIYA01001212.1` (`321 aa` non-Met partial inside a `4,845 nt` transcript, `47.34%` id / `60.08%` qcov to `BcIFS`, `47.47%` id / `67.09%` qcov to `ONK66679.1`, `EXXR=ESLR`, `GM|DT|GLL|PCT`) and `GIYA01042149.1` (`241 aa` non-Met partial inside a `2,195 nt` transcript, `45.58%` id / `42.56%` qcov to `BcIFS`, `42.42%` id / `49.04%` qcov to `ONK66679.1`, `EXXR=ETLR`, `AG|ET|GLL|PCT`). Both carry canonical **`P456`**.
-- **Scope & power caveat:** `GIYA01` is a single-organ corm transcriptome (`43,697` unigenes) with shallow/fragmented CYP recovery (`83` `phmmer` hits vs. `173–1,638` in *Iris*; both closest hits are truncated non-Met partials, including a `4,845 nt` transcript yielding only a `321 aa` ORF, consistent with partial assembly/intron retention), and even `2/5` *Iris* TSAs did not express the `S456=S / S–L–F` paralog group. Non-detection in *Freesia* corms therefore does **not** prove genomic absence in Crocoideae; WGS `miniprot` screening across non-*Iris* Iridaceae assemblies (`GENOME-R03`) remains required before claiming genus-*Iris* restriction.
+- **Scope & power caveat:** `GIYA01` is a single-organ corm transcriptome (`43,697` unigenes) with shallow/fragmented CYP recovery (`83` `phmmer` hits vs. `173–1,638` in *Iris*; both closest hits are truncated non-Met partials, including a `4,845 nt` transcript yielding only a `321 aa` ORF, consistent with partial assembly/intron retention), and even `2/5` *Iris* TSAs did not express the `S456=S / S–L–F` paralog group. Non-detection in *Freesia* corms therefore does **not** prove genomic absence in Crocoideae; Stage 3 WGS `miniprot` screening across non-*Iris* Iridaceae assemblies (`GENOME-R03`, Section 5 below) directly addresses this gap.
 
 ---
 
-## 4. Reproduction
+## 4. Wave 1 Non-*Iris* Asparagales TSA Sweep (`16` Genera, `4` Families)
+
+Executed on WS2 (`2026-12-17 UTC`, live `HTTP 200` for all `16/16` TSA archives; [`wave1_asparagales/asparagales_wave1_manifest.tsv`](wave1_asparagales/asparagales_wave1_manifest.tsv), [`wave1_asparagales/asparagales_wave1_candidates.tsv`](wave1_asparagales/asparagales_wave1_candidates.tsv), [`wave1_asparagales/asparagales_wave1_s456_and_top.fasta`](wave1_asparagales/asparagales_wave1_s456_and_top.fasta)) using the 4-seed `pyhmmer` + `pyfamsa` MSA pipeline (`evidence_tier = H`):
+
+- **Asparagaceae (`6` TSAs across `4` subfamilies):** Step-1 `AS|DT|SLF|SCT` (`S456=S`) extends well beyond *Asparagus* (`Asparagoideae`) into **`Lomandroideae`** (*Lomandra longifolia* `GFBB01022026.1`, `449 aa`, `52.69%` to `BcIFS` / `62.65%` to `ONK66679.1`, `AS|DT|SLF|SCT`; *Cordyline australis* `GFHQ01000906.1`, `130 aa` partial, `74.62%` to `ONK66679.1`, `AS|DT|ALF|---`) and **`Agavoideae`** (*Yucca gloriosa* `GFHP01031893.1`, `176 aa` partial, `78.74%` to `ONK66679.1`, `--|--|SLF|SCT`).
+- **Asphodelaceae (`2` *Aloe vera* TSAs):** *Aloe vera* `GFOB01102989.1` (**full-length `523 aa`**, `55.10%` to `BcIFS` / `60.92%` to `ONK66679.1`, **`AS|DT|SLF|TCT`**) and `GFQR01077606.1` (`162 aa` partial, `62.5%` to `BcIFS` / `70.0%` to `ONK66679.1`, `AS|DT|SLF|TL-`) show the `AS|DT|SLF` scaffold extends into sister family Asphodelaceae (with `T456`, matching *Nemastylis*).
+- **Amaryllidaceae (`4` TSAs) & Orchidaceae (`4` TSAs):** `0` `CYP736`-level Step-1 or Step-2 hits (`S456=S` transcripts at `31–39%` identity belong to distant non-`CYP736` clan-71 P450s).
+- **Step-2 (`V326–F327` + `L391–V394–I395`):** **`0/16`** across all non-Iridaceae Asparagales TSAs.
+
+---
+
+## 5. Wave 2 Unannotated Iridaceae WGS `miniprot` Sweep (`8` Genomes, `GENOME-R03`)
+
+Executed on WS2 (`2026-12-17 UTC`, `miniprot 0.18-r281 --gff --trans`, `20` CPUs, 5-protein query panel `BcIFS`, *Iris* `GGPC01006300.1`, *Asparagus* `ONK66679.1`, canonical `P456` `CYP736` `A0A0E3SY51`, and `GeCYP93C2` outgroup + `pyfamsa` MSA verification; [`wave2_iridaceae_wgs/run_iridaceae_wave2.py`](wave2_iridaceae_wgs/run_iridaceae_wave2.py), [`wave2_iridaceae_wgs/iridaceae_wgs_manifest.tsv`](wave2_iridaceae_wgs/iridaceae_wgs_manifest.tsv), [`wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.tsv`](wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.tsv), [`wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.faa`](wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.faa)). Combined with all `7/7` public NCBI Iridaceae TSAs (`6` *Iris* + `1` *Freesia*), this covers every Iridaceae subfamily and tribe with public assembled sequence data (`Crocoideae`, `Iridoideae: Irideae`, `Trimezieae`, `Tigridieae`; `evidence_tier = H`):
+
+| Assembly (`clade`) | `CYP736` Loci | `S456=S` | `VF` / `LVI` | Top Intact Genomic Locus (`pyfamsa` MSA vs. `BcIFS` / `Iris SLF`) |
+|---|---:|---:|---:|---|
+| `GCA_051016665.1` *Eleutherine latifolia* (`Tigridieae`) | `1` | `1` | `0 / 0` | `WGS_GCA_051016665.1_12` (`495 aa`, `0` internal stops, `0` fs, **`85.22%`** to *Iris* `SLF`, **`AS\|DT\|SLF\|SCT`**) |
+| `GCA_056523705.1` *Herbertia lahue* (`Tigridieae`) | `1` | `1` | `0 / 0` | `WGS_GCA_056523705.1_07` (`501 aa`, `0` stops, `0` fs, **`82.04%`** to *Iris* `SLF`, **`AS\|DT\|SLF\|SCT`**) |
+| `GCA_051253715.1` *Nemastylis tenuis* (`Tigridieae`) | `1` | `0` | `0 / 0` | `WGS_GCA_051253715.1_02` (`501 aa`, `0` stops, `0` fs, **`80.64%`** to *Iris* `SLF`, **`AS\|DT\|SLF\|TCT`**, `S→T456`) |
+| `GCA_056904815.1` *Tigridia tuitensis* (`Tigridieae`) | `8` | `0` | `0 / 0` | `206–209 aa` partial copies (`GG\|DS\|GLV\|TCT`, `AG\|DT\|TLP\|PCT`) |
+| `GCA_056593135.1` *Trimezia candida* (`Trimezieae`) | `1` | `0` | `0 / 0` | `WGS_GCA_056593135.1_05` (`471 aa`, `GG\|DS\|GLV\|TCT`) |
+| `GCA_966184185.1` *Crocus tommasinianus* (`Crocoideae`, Chr) | `1` | `0` | `0 / 0` | `WGS_GCA_966184185.1_26` (`502 aa`, `0` stops, `0` fs, **`70.43%`** to *Iris* `SLF`, **`AS\|DP\|SLF\|PCT`** — secondary `S→P456` reversion) |
+| `GCA_025631175.1` *Iris virginica* (`Irideae`, `3.2 kb` N50) | `2` | `0` | `0 / 0` | `498 aa` canonical `P456` `CYP736` loci (`GS\|DT\|ALL\|PCV`, `AS\|ET\|GLL\|PCV`; fragmented draft skim) |
+| `GCA_036927545.1` *Iris macrosiphon* (`Irideae`, subg. *Limniris*, `1.72 Mb` N50) | `3` | `1` | **`2 / 2`** | Step-1 `_03` (`526 aa`, scaffold `...004.1`, `83.88%` to *Iris* `SLF`, `AS\|DT\|SLF\|SCT`) **+** **`23 kb` inverted-tandem Step-2 pair `_12` & `_13`** (`509 aa` coding + terminal stop at pos `510`, `0` internal stops, `0` fs, scaffold `...016.1`, **`82.09%`** to `BcIFS`, **`VF\|DT\|LVI\|YCT`**, `RFLYFGSGRRMCVG`) |
+
+- **Independent genomic confirmation of subgenus *Limniris* `Y456`:** The intact inverted-tandem `509 aa` pair in Californian *I. macrosiphon* (`GCA_036927545.1`, `VF|DT|LVI|YCT`, `11/12` landmarks identical to `BcIFS`, differing only at `S456→Y456`) independently reproduces *I. pseudacorus* `GKZS01012360.1`, refuting a single-contig TSA sequencing-artifact explanation for `Y456`.
+
+---
+
+## 6. Reproduction
 
 ```bash
 # Local 6-archive Iris TSA scan + pyfamsa MSA (~8.4 min on 4 CPUs with cached .fsa_nt.gz;

@@ -1,13 +1,27 @@
-import csv, pathlib, re, subprocess
+# /// script
+# requires-python = ">=3.10"
+# dependencies = []
+# ///
+"""Build the 261-taxon expanded MAFFT + IQ-TREE2 ML/ASR phylogeny (Q.PLANT+I+R7)."""
 
-def read_fasta(path):
-    seqs = {}
-    cur = None
-    buf = []
-    with open(path, encoding="utf-8", errors="replace") as fh:
+from __future__ import annotations
+
+import argparse
+import csv
+import pathlib
+import re
+import subprocess
+
+
+def read_fasta(path: pathlib.Path) -> dict[str, str]:
+    seqs: dict[str, str] = {}
+    cur: str | None = None
+    buf: list[str] = []
+    with path.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
             line = line.strip()
-            if not line: continue
+            if not line:
+                continue
             if line.startswith(">"):
                 if cur is not None:
                     seqs[cur] = "".join(buf)
@@ -19,85 +33,67 @@ def read_fasta(path):
             seqs[cur] = "".join(buf)
     return seqs
 
-BASE_DIR = pathlib.Path.home() / "cyp736d-landscape" / "results"
-OUT_DIR = BASE_DIR / "phase-v-ml-expanded"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# 1. Load 250-taxon base panel
-base_faa = BASE_DIR / "phase-v-ml" / "cyp736_iris_rice_combined.fasta"
-seqs = {k: re.sub(r"[^A-Za-z]", "", v.upper()) for k, v in read_fasta(base_faa).items()}
-n_base = len(seqs)
+def parse_args() -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--base-fasta", type=pathlib.Path, required=True,
+                    help="250-taxon base CYP736 + reference FASTA.")
+    ap.add_argument("--wave2-dir", type=pathlib.Path,
+                    default=pathlib.Path("MIN-R02/genome_pilot/wave2_iridaceae_wgs"),
+                    help="Wave 2 Iridaceae WGS output directory.")
+    ap.add_argument("--out-dir", type=pathlib.Path,
+                    default=pathlib.Path("PHASE-V/ml_expanded"),
+                    help="Output directory for alignment and IQ-TREE2 outputs.")
+    ap.add_argument("--iqtree-bin", default="iqtree2", help="IQ-TREE binary name or path.")
+    ap.add_argument("--threads", type=int, default=24, help="CPU threads for MAFFT and IQ-TREE.")
+    ap.add_argument("--seed", type=int, default=20261217, help="Random seed for IQ-TREE.")
+    return ap.parse_args()
 
-# 2. Add non-redundant Wave 2 Iridaceae WGS loci (>=200 aa, dedup identical seqs per species)
-w2_faa = read_fasta(BASE_DIR / "iridaceae_wave2" / "iridaceae_wgs_cyp736_candidates.faa")
-w2_meta = {}
-with (BASE_DIR / "iridaceae_wave2" / "iridaceae_wgs_cyp736_candidates.tsv").open(encoding="utf-8") as fh:
-    for row in csv.DictReader(fh, delimiter="\t"):
-        w2_meta[row["locus_id"]] = row
 
-added_w2 = []
-seen_w2_seqs = set()
-for lid, raw_s in w2_faa.items():
-    m = w2_meta.get(lid, {})
-    s = re.sub(r"[^A-Za-z]", "", raw_s.upper())
-    org = m.get("organism", "").replace(" ", "_")
-    if len(s) >= 200 and (org, s) not in seen_w2_seqs:
-        seen_w2_seqs.add((org, s))
-        tag = f"{lid}_{org}"
-        seqs[tag] = s
-        added_w2.append((tag, len(s), m.get("motif", ""), m.get("bc_pid", ""), m.get("slf_pid", "")))
+def main() -> None:
+    args = parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
 
-# 3. Add Wave 1 Asparagales TSA CYP736-clade hits (>=50% to BcIFS or ONK, >=130 aa)
-added_w1 = []
-w1_dir = BASE_DIR / "genome-wave1-asparagales"
-w1_seq_map = {}
-for fp in list(w1_dir.glob("*.faa")) + list(w1_dir.glob("*.fasta")):
-    for k, v in read_fasta(fp).items():
-        w1_seq_map[k] = re.sub(r"[^A-Za-z]", "", v.upper())
+    seqs = {k: re.sub(r"[^A-Za-z]", "", v.upper()) for k, v in read_fasta(args.base_fasta).items()}
+    n_base = len(seqs)
 
-w1_tsvs = [p for p in w1_dir.glob("*.tsv") if "cand" in p.name.lower() or "msa" in p.name.lower()]
-for tsv in w1_tsvs:
-    with tsv.open(encoding="utf-8") as fh:
+    w2_faa = read_fasta(args.wave2_dir / "iridaceae_wgs_cyp736_candidates.faa")
+    w2_meta: dict[str, dict[str, str]] = {}
+    with (args.wave2_dir / "iridaceae_wgs_cyp736_candidates.tsv").open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            vals = {k.lower(): v for k, v in row.items()}
-            bc = float(vals.get("bc_pid") or vals.get("pid_bcifs") or vals.get("bcifs_pid") or vals.get("id_bcifs") or 0)
-            onk = float(vals.get("onk_pid") or vals.get("pid_onk") or vals.get("onk66679_pid") or vals.get("id_onk") or 0)
-            if max(bc, onk) >= 50.0:
-                cid = vals.get("seq_id") or vals.get("orf_id") or vals.get("transcript_id") or vals.get("candidate_id") or vals.get("hit_id") or ""
-                sp = (vals.get("species") or vals.get("organism") or vals.get("tsa") or "W1").replace(" ", "_").replace("(", "").replace(")", "")
-                raw_s = vals.get("sequence") or vals.get("aa_seq") or w1_seq_map.get(cid, "")
-                if not raw_s and cid:
-                    for k, v in w1_seq_map.items():
-                        if cid in k or k in cid:
-                            raw_s = v; break
-                clean_s = re.sub(r"[^A-Za-z]", "", raw_s.upper())
-                if len(clean_s) >= 130:
-                    safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", f"W1_{sp}_{cid}")
-                    if safe_id not in seqs:
-                        seqs[safe_id] = clean_s
-                        added_w1.append((safe_id, len(clean_s), bc, onk))
+            w2_meta[row["locus_id"]] = row
 
-comb_faa = OUT_DIR / "expanded_combined.fasta"
-with comb_faa.open("w", encoding="utf-8") as fh:
-    for k, v in seqs.items():
-        fh.write(f">{k}\n{v}\n")
+    added_w2 = []
+    seen_w2_seqs: set[tuple[str, str]] = set()
+    for lid, raw_s in w2_faa.items():
+        m = w2_meta.get(lid, {})
+        s = re.sub(r"[^A-Za-z]", "", raw_s.upper())
+        org = m.get("organism", "").replace(" ", "_")
+        if len(s) >= 200 and (org, s) not in seen_w2_seqs:
+            seen_w2_seqs.add((org, s))
+            tag = f"{lid}_{org}"
+            seqs[tag] = s
+            added_w2.append(tag)
 
-print(f"[INFO] Combined panel: base={n_base} + wave2={len(added_w2)} + wave1={len(added_w1)} = {len(seqs)} taxa", flush=True)
-for x in added_w2: print("  +W2:", x, flush=True)
-for x in added_w1: print("  +W1:", x, flush=True)
+    comb_faa = args.out_dir / "expanded_combined.fasta"
+    with comb_faa.open("w", encoding="utf-8", newline="\n") as fh:
+        for k, v in seqs.items():
+            fh.write(f">{k}\n{v}\n")
 
-aln_faa = OUT_DIR / "expanded_full.aln.fasta"
-print("[INFO] Running MAFFT --auto --thread 24...", flush=True)
-with aln_faa.open("w", encoding="utf-8") as out_fh:
-    subprocess.run(["mafft", "--auto", "--thread", "24", str(comb_faa)], stdout=out_fh, check=True)
+    print(f"[INFO] Combined panel: base={n_base} + wave2={len(added_w2)} = {len(seqs)} taxa", flush=True)
+    aln_faa = args.out_dir / "expanded_full.aln.fasta"
+    with aln_faa.open("w", encoding="utf-8", newline="\n") as out_fh:
+        subprocess.run(["mafft", "--auto", "--thread", str(args.threads), str(comb_faa)], stdout=out_fh, check=True)
 
-prefix = OUT_DIR / "ml_expanded"
-print("[INFO] Running IQ-TREE2 -m Q.PLANT+I+R7 -bb 1000 -alrt 1000 -asr -nt 24...", flush=True)
-subprocess.run([
-    "iqtree2", "-s", str(aln_faa),
-    "-m", "Q.PLANT+I+R7",
-    "-bb", "1000", "-alrt", "1000", "-asr",
-    "-nt", "24", "-seed", "20261217",
-    "-pre", str(prefix), "-redo"
-], check=True)
-print("[DONE] Expanded ML + ASR complete!", flush=True)
+    prefix = args.out_dir / "ml_expanded"
+    subprocess.run([
+        args.iqtree_bin, "-s", str(aln_faa),
+        "-m", "Q.PLANT+I+R7",
+        "-bb", "1000", "-alrt", "1000", "-asr",
+        "-nt", str(args.threads), "-seed", str(args.seed),
+        "-pre", str(prefix), "-redo",
+    ], check=True)
+
+
+if __name__ == "__main__":
+    main()
