@@ -1,0 +1,26 @@
+tsa_project	species	family	transcript_acc	frame	nt_len	aa_len	starts_M	seq_sha256_12	bc_id	bc_qcov	onk_id	onk_qcov	a12_id	msa_exxr	msa_exxr_ok	msa_s456_ok	motif_IH_SRS5_Heme_S6	evidence_tier
+GFBB01	Lomandra longifolia	Asparagaceae:Lomandroideae	gb|GFBB01022026.1|	+3	1475	449	0	dca4a316984e	52.69	83.99	62.65	91.51	48.5	ETLR	1	1	AS|DT|SLF|SCT	H
+GFOB01	Aloe vera (GFOB01)	Asphodelaceae:Asphodeloideae	GFOB01023254.1	-3	1046	203	0	ef0ed3355156	46.53	38.04	44.0	42.46	47.29	ETFR	1	1	AG|DT|ALL|SCT	H
+GFBB01	Lomandra longifolia	Asparagaceae:Lomandroideae	gb|GFBB01013875.1|	-3	1521	488	0	ea0bfa4da662	43.83	91.53	50.58	91.08	40.67	EALR	1	1	AA|EA|AIF|SCV	H
+GJHX01	Phalaenopsis aphrodite	Orchidaceae	GJHX01099672.1	+1	1554	517	1	d837bd56e887	38.96	93.79	37.59	88.11	39.38	ESLR	1	1	AG|DT|ALL|SCT	H
+GJHX01	Phalaenopsis aphrodite	Orchidaceae	GJHX01119336.1	+1	1245	414	1	9166ff67b61e	37.53	74.76	37.0	84.93	38.64	ETLR	1	1	GG|DT|GLV|SCT	H
+GJHX01	Phalaenopsis aphrodite	Orchidaceae	GJHX01110025.1	+1	1137	378	1	58bcc93db72f	35.28	71.0	36.16	65.18	42.9	ETLR	1	1	AG|DT|GL-|SCS	H
+GEZV01	Dendrobium catenatum	Orchidaceae	gb|GEZV01043664.1|	+1	1535	486	0	0e64021a3386	35.15	83.05	32.56	91.3	36.03	EAFR	1	1	AT|DN|ANV|SCD	H
+GHMJ01	Allium cepa	Amaryllidaceae:Allioideae	GHMJ01146925.1	+2	1770	511	1	f02a23b78116	35.03	92.47	36.79	90.02	36.48	ETLR	1	1	GG|ET|LLL|SCS	H
+GFOB01	Aloe vera (GFOB01)	Asphodelaceae:Asphodeloideae	GFOB01014620.1	-3	1821	514	1	98ecfe679253	34.67	93.97	35.05	90.87	35.52	ETLR	1	1	AG|DT|ALI|SCT	H
+GJHX01	Phalaenopsis aphrodite	Orchidaceae	GJHX01066639.1	+3	885	285	0	37dfe55ac772	33.81	52.92	35.56	57.32	41.49	ETLR	1	1	AG|DT|GLL|SCS	H
+GJHX01	Phalaenopsis aphrodite	Orchidaceae	GJHX01049959.1	+3	1200	362	0	6d7d909ed5f0	33.81	66.29	34.2	73.25	36.07	ETLR	1	1	AG|DT|GLL|SCV	H
+GFBB01	Lomandra longifolia	Asparagaceae:Lomandroideae	gb|GFBB01005901.1|	+3	1400	463	0	a30c09a621fb	33.48	84.37	35.38	90.02	35.29	EALR	1	1	AG|DT|GLV|SCT	H
+GALD01	Agapanthus praecox	Amaryllidaceae:Agapanthoideae	GALD01069534.1	+3	1670	517	1	f9f2461ebc71	31.03	92.84	33.03	91.93	29.48	EILR	1	1	AT|DN|TNL|SCT	H
+GFHP01	Yucca gloriosa	Asparagaceae:Agavoideae	GFHP01031893.1	+1	552	176	1	aae88b7fe3f5	66.48	33.15	78.74	36.94	52.84	ETLG	0	0	--|--|SLF|SCT	H
+GFHQ01	Cordyline australis	Asparagaceae:Lomandroideae	GFHQ01000906.1	+1	390	130	0	bbabfe740635	63.08	24.48	74.62	27.6	51.54	ETLR	1	0	AS|DT|ALF|---	H
+GFQR01	Aloe vera (GFQR01)	Asphodelaceae:Asphodeloideae	GFQR01077606.1	+1	1650	162	0	cd9f7c5bf026	62.5	30.13	70.0	33.97	50.62	ETLR	1	0	AS|DT|SLF|TL-	H
+GFOB01	Aloe vera (GFOB01)	Asphodelaceae:Asphodeloideae	GFOB01072758.1	-3	2067	224	0	4fce439a5082	60.63	41.62	69.55	46.71	52.7	ETLR	1	0	AS|DT|SLF|TCT	H
+GFHP01	Yucca gloriosa	Asparagaceae:Agavoideae	GFHP01031111.1	+3	823	228	0	4083974e03ba	57.02	42.94	59.73	47.98	52.63	ESLR	1	0	GS|ET|ILF|PCT	H
+GFOB01	Aloe vera (GFOB01)	Asphodelaceae:Asphodeloideae	GFOB01102989.1	-3	1986	523	1	3a47b0356ee7	55.1	96.05	60.92	92.36	50.4	ETLR	1	0	AS|DT|SLF|TCT	H
+GFHP01	Yucca gloriosa	Asparagaceae:Agavoideae	GFHP01004329.1	-2	862	248	0	27b60b982862	54.84	46.7	56.38	51.59	50.2	ESFR	1	0	GT|DT|GVF|PCS	H
+GFQR01	Aloe vera (GFQR01)	Asphodelaceae:Asphodeloideae	GFQR01021727.1	+1	1569	461	1	c5ec55c93593	54.57	84.56	59.47	79.62	49.31	ETLR	1	0	AS|DT|SLF|TL-	H
+GFBB01	Lomandra longifolia	Asparagaceae:Lomandroideae	gb|GFBB01000197.1|	+2	1099	235	0	5e947c993af2	53.68	43.5	48.91	48.62	54.11	ETLR	1	0	GG|ET|ILL|PCT	H
+GHMN01	Scilla peruviana	Asparagaceae:Scilloideae	GHMN01012462.1	+2	1629	221	0	7df4c04caf75	51.58	41.62	54.34	46.5	52.04	ETLR	1	0	GS|DS|ALV|PCT	H
+GFOB01	Aloe vera (GFOB01)	Asphodelaceae:Asphodeloideae	GFOB01065948.1	-3	1810	209	0	bc7de5559dbd	50.24	38.61	50.25	43.1	56.1	ETLR	1	0	GG|ET|ILL|PCT	H
+GFQR01	Aloe vera (GFQR01)	Asphodelaceae:Asphodeloideae	GFQR01021364.1	-1	1014	209	0	a7de6ab26644	50.24	38.61	50.25	43.1	56.1	ETLR	1	0	GG|ET|ILL|PCT	H

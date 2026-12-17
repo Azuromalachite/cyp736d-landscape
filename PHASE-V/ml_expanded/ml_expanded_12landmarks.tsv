@@ -1,0 +1,15 @@
+label	seq_id	clade	aligned_residue_id_BcIFS_pct	match_of_12	Bc_222	Bc_322	Bc_326	Bc_327	Bc_329	Bc_330	Bc_391	Bc_394	Bc_395	Bc_456	Bc_464	Bc_507	evidence_tier
+BcIFS_I_domestica	WYV92565.1	Iris_CYP736D_Step2	100.00	12	L	D	V	F	D	T	L	V	I	S	C	T	H
+I_pallida	A0AAX6DNM9	Iris_CYP736D_Step2	92.59	12	L	D	V	F	D	T	L	V	I	S	C	T	H
+I_germanica	TSA_GIQU01046142.1	Iris_CYP736D_Step2	92.47	12	L	D	V	F	D	T	L	V	I	S	C	T	H
+I_dichotoma	TSA_GJFB01046870.1	Iris_CYP736D_Step2	99.81	12	L	D	V	F	D	T	L	V	I	S	C	T	H
+I_macrosiphon_Limniris	WGS_GCA_036927545.1_12_Iris_macrosiphon	Iris_Limniris_Y456	82.41	11	L	D	V	F	D	T	L	V	I	Y	C	T	H
+I_pseudacorus_Limniris	TSA_GKZS01012360.1	Iris_Limniris_Y456	80.65	11	L	D	V	F	D	T	L	V	I	Y	C	T	H
+I_domestica_SLF	TSA_GGPC01006300.1	Iris_Step1_SLF	55.34	6	M	D	A	S	D	T	S	L	F	S	C	T	H
+I_macrosiphon_SLF	WGS_GCA_036927545.1_03_Iris_macrosiphon	Iris_Step1_SLF	55.34	6	M	D	A	S	D	T	S	L	F	S	C	T	H
+Eleutherine_latifolia	WGS_GCA_051016665.1_12_Eleutherine_latifolia	Tigridieae_Step1_SLF	56.01	6	M	D	A	S	D	T	S	L	F	S	C	T	H
+Herbertia_lahue	WGS_GCA_056523705.1_07_Herbertia_lahue	Tigridieae_Step1_SLF	54.77	6	M	D	A	S	D	T	S	L	F	S	C	T	H
+Nemastylis_tenuis	WGS_GCA_051253715.1_02_Nemastylis_tenuis	Tigridieae_Step1_SLF	55.78	5	M	D	A	S	D	T	S	L	F	T	C	T	H
+Crocus_tommasinianus	WGS_GCA_966184185.1_26_Crocus_tommasinianus	Crocoideae_P456_rev	55.33	4	M	D	A	S	D	P	S	L	F	P	C	T	H
+Asparagus_officinalis	ONK66679.1	Asparagaceae_Step1	53.41	6	M	D	A	S	D	T	N	I	F	S	C	T	H
+GeCYP93C2_legume_IFS	Q9SXS3	Legume_CYP93C_IFS	35.60	7	L	D	A	G	D	S	L	V	K	P	C	T	H
