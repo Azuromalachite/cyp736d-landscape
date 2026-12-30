@@ -48,7 +48,23 @@ def atom_rows(path):
     return found
 
 
-def coordinate_metrics(atoms, mapping):
+def c2_configuration(atoms, ids):
+    # Naringenin-specific priorities: O1 > aromatic C1p > C3 > implicit H.
+    center = atoms[ids["C2"]][3]
+    def unit(name):
+        point = atoms[ids[name]][3]
+        length = math.dist(point, center)
+        if length == 0:
+            raise ValueError("coincident C2 substituent")
+        return tuple((x-y)/length for x, y in zip(point, center))
+    (a, b1, c), (d, e, f), (g, h, i) = map(unit, ("O1", "C1p", "C3"))
+    volume = a*(e*i-f*h) - b1*(d*i-f*g) + c*(d*h-e*g)
+    if not math.isfinite(volume) or abs(volume) < 0.1:
+        raise ValueError("ambiguous C2 handedness")
+    return "S" if volume > 0 else "R"
+
+
+def coordinate_metrics(atoms, mapping, case):
     """Independent coordinate replay using reviewed atom_site.id crosswalk."""
     ids = mapping["ligand"]
     if set(ids) != b.ATOMS or len(set(ids.values())) != len(b.ATOMS):
@@ -57,6 +73,19 @@ def coordinate_metrics(atoms, mapping):
     if fe[0][1] != "HEM" or fe[1] != "FE" or sg[0][1] != "CYS" or sg[1:3] != ("S", "SG"):
         raise ValueError("HEM Fe or Cys SG identity")
     group = atoms[ids["C2"]][0]
+    # label_seq_id must use the full-length numbering of this panel.
+    chains = mapping["identity"]
+    for key in ("protein_chain", "heme_chain", "ligand_chain", "ligand_comp"):
+        value = chains[key]
+        if not isinstance(value, str) or not value.strip() or value in (".", "?"):
+            raise ValueError("missing chain or component identity")
+    if (sg[0] != (chains["protein_chain"], "CYS", case["axial_cys"][3:])
+            or fe[0][0] != chains["heme_chain"]
+            or group[:2] != (chains["ligand_chain"], chains["ligand_comp"])
+            or len({sg[0][0], fe[0][0], group[0]}) != 3):
+        raise ValueError("chain, component or axial residue mismatch")
+    if c2_configuration(atoms, ids) != case["expected_cip"]:
+        raise ValueError("wrong C2 configuration")
     heavy = {i for i, a in atoms.items() if a[0] == group and a[1] not in ("H", "D")}
     if heavy != set(ids.values()):
         raise ValueError("must map one complete ligand copy")
@@ -115,9 +144,9 @@ def verify(root, adapter):
                 or metrics["adapter_sha256"] != digest):
             raise ValueError("duplicate archive or mismatched provenance: " + key)
         seen.add(sha)
-        distances, sg = coordinate_metrics(atom_rows(source), mapping)
+        distances, sg = coordinate_metrics(atom_rows(source), mapping, case)
         verify_case(case, metrics, distances, sg)
-        receipts[key] = dict(model_sha256=sha, **{name+"_sha256": hashlib.sha256(
+        receipts[key] = dict(identity=mapping["identity"], model_sha256=sha, **{name+"_sha256": hashlib.sha256(
             (folder / (name+".json")).read_bytes()).hexdigest() for name in ("mapping", "metrics")})
     return dict(adapter_sha256=digest, panel=b.DIGEST, cases=receipts)
 

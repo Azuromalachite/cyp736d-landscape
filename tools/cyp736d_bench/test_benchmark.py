@@ -9,10 +9,24 @@ from pathlib import Path
 import benchmark as b
 
 
+IDENTITY = dict(protein_chain="A", heme_chain="B", ligand_chain="L", ligand_comp="LIG")
+
+
+def fake_check(adapter_hash):
+    return dict(panel=b.DIGEST, adapter_sha256=adapter_hash, cases={
+        k: dict(identity=IDENTITY, model_sha256=b.fingerprint(k), mapping_sha256="c"*64,
+                metrics_sha256="d"*64) for k in b.panel()})
+
+
 class Audit(unittest.TestCase):
     def setUp(self):
         self.data = b.panel()
         self.rows = list(b.plan(self.data))
+        self.checked = fake_check("a"*64)
+        self.checked.update(timeout_s=100, builds={k: hashlib.sha256(k.encode()).hexdigest()
+                                                    for k in b.ARMS},
+                            live={k: dict(identity=IDENTITY, input_sha256=hashlib.sha256(k.encode()).hexdigest())
+                                  for k in self.data})
         for row in self.rows:
             case = self.data[row["case"]]
             pose = case["pose"]
@@ -30,8 +44,22 @@ class Audit(unittest.TestCase):
                        status="completed", metrics=m,
                        elapsed_s=2 if row["arm"] == "reference" else 1)
 
+            row.update(preflight_sha256=b.fingerprint(self.checked), timeout_s=100,
+                       model_sha256=b.fingerprint([row["case"], row["seed"], row["arm"]]),
+                       mapping_sha256="d"*64)
+            for key in ("case", "seed", "arm", "input_sha256", "build_sha256",
+                        "adapter_sha256", "model_sha256", "mapping_sha256"):
+                m[key] = row[key]
+        self.clock()
+
+    def clock(self):
+        for i, row in enumerate(self.rows):
+            start = i*101*10**9
+            ns = round(row["elapsed_s"]*1e9)
+            row.update(start_ns=start, end_ns=start+ns, elapsed_s=ns/1e9)
+
     def score(self):
-        return b.score(self.rows, self.data)
+        return b.score(self.rows, self.data, self.checked)
 
     def test_replay(self):
         expected = Path(__file__).with_name("baseline.json").read_text(encoding="utf-8")
@@ -89,8 +117,7 @@ class Audit(unittest.TestCase):
             self.score()
 
     @unittest.skipUnless(Path("/bin/sh").exists(), "POSIX adapter")
-    @patch("archive_check.verify", side_effect=lambda root, adapter: {
-        "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()})
+    @patch("archive_check.verify", side_effect=lambda root, adapter: fake_check(hashlib.sha256(adapter.read_bytes()).hexdigest()))
     def test_cpu_runner(self, check):
         import tempfile
         import run_pairs
@@ -98,14 +125,33 @@ class Audit(unittest.TestCase):
             root = Path(tmp)
             for row in self.rows:
                 (root / (row["case"] + ".json")).write_text(
-                    json.dumps(row["metrics"]), encoding="utf-8")
+                    json.dumps(dict(row["metrics"], identity=IDENTITY)), encoding="utf-8")
             for arm in b.ARMS:
                 (root / arm).write_text(arm, encoding="utf-8")
             adapter = root / "adapter"
-            adapter.write_text('#!/bin/sh\ncp "$2" "$4/metrics.json"\n', encoding="utf-8")
+            adapter.write_text("""#!/usr/bin/env python3
+import hashlib, json, sys
+from pathlib import Path
+exe, src, seed, out = map(Path, sys.argv[1:])
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+model = out / "model.cif"
+mapping = out / "mapping.json"
+model.write_text(str(out), encoding="utf-8")
+mapping.write_text("{}", encoding="utf-8")
+m = json.loads(src.read_text(encoding="utf-8"))
+m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(model),
+         input_sha256=digest(src), build_sha256=digest(exe), mapping_sha256=digest(mapping),
+         adapter_sha256=digest(Path(sys.argv[0])))
+(out/"metrics.json").write_text(json.dumps(m), encoding="utf-8")
+""", encoding="utf-8")
             adapter.chmod(0o700)
             out = root / "out"
-            report = run_pairs.run(root, adapter, out, 10, root)
+            with patch("run_pairs.validate_model"):
+                report = run_pairs.run(root, adapter, out, 10, root)
+                (out / "0" / "metrics.json").write_text("{}", encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    run_pairs.replay(out / "attempts.json", self.data)
             self.assertTrue(report["all_pairs_same_class"])
             rows = json.loads((out / "attempts.json").read_text(encoding="utf-8"))
             self.assertEqual(len(rows), 64)
@@ -121,6 +167,7 @@ class Audit(unittest.TestCase):
         for penalty in (1.1, 1.2, 1.5, 2):
             for i, row in enumerate(self.rows):
                 row["elapsed_s"] = 1 if i % 2 else penalty
+            self.clock()
             report = self.score()
             self.assertAlmostEqual(report["median_case_speedup"], 1)
             order = report["cases"][b.WT]["speedup_by_first_arm"]
@@ -128,9 +175,11 @@ class Audit(unittest.TestCase):
             self.assertAlmostEqual(order["candidate"], 1/penalty)
         for i, row in enumerate(self.rows):
             row["elapsed_s"] = i+1
+        self.clock()
         forward = self.score()["median_case_speedup"]
         for row in self.rows:
             row["elapsed_s"] = 1 / row["elapsed_s"]
+        self.clock()
         self.assertAlmostEqual(forward*self.score()["median_case_speedup"], 1)
 
     def test_shared_control_collapse(self):
@@ -152,7 +201,7 @@ class Audit(unittest.TestCase):
                            ("invalid_metrics", True), ("adapter_sha256", "b"*64),
                            ("adapter_sha256", None), ("seed", 101.0)):
             with self.subTest(key=key), self.assertRaises(ValueError):
-                b.score([dict(self.rows[0], **{key: value}), *self.rows[1:]], self.data)
+                b.score([dict(self.rows[0], **{key: value}), *self.rows[1:]], self.data, self.checked)
 
     def test_invalid_export(self):
         self.rows[0].update(status="failed", metrics=None, invalid_metrics=True)
@@ -189,8 +238,7 @@ class Audit(unittest.TestCase):
             row["metrics"]["clashes_lt2A"] = 1
         self.assertIsNone(self.score()["median_case_speedup"])
 
-    @patch("archive_check.verify", side_effect=lambda root, adapter: {
-        "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()})
+    @patch("archive_check.verify", side_effect=lambda root, adapter: fake_check(hashlib.sha256(adapter.read_bytes()).hexdigest()))
     def test_launch_and_timeout(self, check):
         import tempfile
         import run_pairs
@@ -199,7 +247,7 @@ class Audit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
-                (root / (k + ".json" if k in self.data else k)).write_text(k, encoding="utf-8")
+                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(dict(key=k, identity=IDENTITY)), encoding="utf-8")
             for error, status in ((KeyboardInterrupt(), "interrupted"),
                                   (PermissionError(), "launch_failed"),
                                   (subprocess.TimeoutExpired("x", 1), "timed_out")):
@@ -210,7 +258,7 @@ class Audit(unittest.TestCase):
                 self.assertEqual(rows[0]["status"], status)
                 self.assertIsNone(rows[1]["status"])
                 with self.assertRaises(ValueError):
-                    b.score(rows, self.data)
+                    b.score(rows, self.data, b.read_json(out/"preflight.json"))
 
     def test_archive_required(self):
         import tempfile
@@ -218,7 +266,7 @@ class Audit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
-                (root / (k + ".json" if k in self.data else k)).write_text(k, encoding="utf-8")
+                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(dict(key=k, identity=IDENTITY)), encoding="utf-8")
             with patch("run_pairs.subprocess.run") as launch, self.assertRaises(FileNotFoundError):
                 run_pairs.run(root, root/"adapter", root/"out", 1, root/"absent")
             launch.assert_not_called()
@@ -247,6 +295,7 @@ class Audit(unittest.TestCase):
 
     def test_sensitivity(self):
         self.rows[0]["elapsed_s"] = 8
+        self.clock()
         self.rows[0]["metrics"]["clashes_lt2A"] = 1
         result = self.score()
         wt = result["cases"][b.WT]
@@ -276,18 +325,25 @@ class Audit(unittest.TestCase):
                  "C7-C8 C8-C9 C2-C1p C1p-C2p C2p-C3p C3p-C4p C4p-C5p C5p-C6p "
                  "C6p-C1p C4-O4 C5-O5 C7-O7 C4p-O4p")
         idx = {k: str(i+1) for i, k in enumerate(xy)}
-        mapping = dict(ligand=idx, fe="21", sg="22",
+        identity = dict(protein_chain="A", heme_chain="B", ligand_chain="L", ligand_comp="LIG")
+        mapping = dict(identity=identity, ligand=idx, fe="21", sg="22",
                        bonds=[[idx[k] for k in e.split("-")] for e in edges.split()])
         fields = "id label_asym_id label_comp_id label_seq_id type_symbol label_atom_id Cartn_x Cartn_y Cartn_z"
         lines = ["data_fixture", "loop_", *["_atom_site."+k for k in fields.split()]]
-        lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} 0" for k, (x, y) in xy.items()]
+        lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} {-0.4 if k == 'C2' else 0}" for k, (x, y) in xy.items()]
         lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7"]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "model.cif"
             path.write_text("\n".join(lines), encoding="utf-8")
             atoms = ac.atom_rows(path)
-            d, sg = ac.coordinate_metrics(atoms, mapping)
+            d, sg = ac.coordinate_metrics(atoms, mapping, self.data[b.WT])
             self.assertEqual((min(d, key=d.get), d["C3"], sg), ("C3", 4, 3))
+            for before, after in [("CYS 464", "CYS 100"), ("A CYS", "Z CYS"),
+                                  ("L LIG", "L XXX"), ("-0.4", "0"), ("-0.4", "0.4")]:
+                with self.subTest(change=after), self.assertRaises(ValueError):
+                    path.write_text("\n".join(lines).replace(before, after), encoding="utf-8")
+                    ac.coordinate_metrics(ac.atom_rows(path), mapping, self.data[b.WT])
+            path.write_text("\n".join(lines), encoding="utf-8")
             # Exercise the positive archive path against a synthetic reference only.
             adapter = Path(tmp) / "adapter"
             adapter.write_bytes(b"fixture")
@@ -305,6 +361,14 @@ class Audit(unittest.TestCase):
             pose = {a+"_to_Fe_A": d[a] for a in ("C2", "C3", "C1p", "O4p", "O7")}
             pose.update(closest_dist_A=4, closest_atom_to_Fe="C3", cip_3D="S", clashes_lt2A=0)
             case = dict(self.data[b.WT], prediction_id="synthetic", pose=pose, fe_sg_A=sg)
+            import run_pairs
+            row = dict(metrics=m, model_sha256=sha,
+                       mapping_sha256=run_pairs.digest(folder/"mapping.json"))
+            run_pairs.validate_model(folder, case, row, identity)
+            with self.assertRaises(ValueError):
+                run_pairs.validate_model(folder, case, row, dict(identity, protein_chain="Z"))
+            with self.assertRaises(ValueError):
+                run_pairs.validate_model(folder, case, dict(row, model_sha256="0"*64), identity)
             with patch("benchmark.panel", return_value={b.WT: case}):
                 self.assertIn(b.WT, ac.verify(Path(tmp), adapter)["cases"])
                 model.write_bytes(model.read_bytes()+b"\n")
@@ -312,7 +376,73 @@ class Audit(unittest.TestCase):
                     ac.verify(Path(tmp), adapter)
             idx["C2"], idx["C3"] = idx["C3"], idx["C2"]
             with self.assertRaises(ValueError):
-                ac.coordinate_metrics(atoms, mapping)
+                ac.coordinate_metrics(atoms, mapping, self.data[b.WT])
             path.write_text("\n".join(lines + [lines[-1]]), encoding="utf-8")
             with self.assertRaises(ValueError):
                 ac.atom_rows(path)
+
+    def test_provenance_conflicts(self):
+        for field, bad in (("seed", 999), ("arm", "candidate"), ("case", "WRONG"),
+                           ("build_sha256", "b"*64), ("input_sha256", "b"*64),
+                           ("adapter_sha256", "b"*64), ("model_sha256", "b"*64),
+                           ("mapping_sha256", "b"*64)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                rows = [dict(self.rows[0], metrics=dict(self.rows[0]["metrics"], **{field: bad})),
+                        *self.rows[1:]]
+                b.score(rows, self.data, self.checked)
+
+    def test_preflight_changes(self):
+        with self.assertRaises(ValueError):
+            b.score(self.rows, self.data, dict(self.checked, panel="0"*64))
+        self.checked["cases"][b.WT]["metrics_sha256"] = "f"*64
+        with self.assertRaises(ValueError):
+            self.score()
+
+    def test_clock_rejections(self):
+        for changes in (dict(start_ns=0, end_ns=10**9), dict(timeout_s=0.01),
+                        dict(timeout_s=101), dict(end_ns=0), dict(elapsed_s=0.1),
+                        dict(status="timed_out", metrics=None, returncode=None)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                rows = self.rows.copy()
+                rows[1] = dict(rows[1], **changes)
+                b.score(rows, self.data, self.checked)
+
+    def test_reuse_boundaries(self):
+        def reuse(index, sha):
+            self.rows[index]["model_sha256"] = sha
+            self.rows[index]["metrics"]["model_sha256"] = sha
+        sha = self.rows[0]["model_sha256"]
+        reuse(1, sha)
+        self.assertEqual(self.score()["cases"][b.WT]["paired_identity_seeds"], [101])
+        reuse(2, sha)
+        with self.assertRaises(ValueError):
+            self.score()
+        reuse(2, self.checked["cases"][b.WT]["model_sha256"])
+        with self.assertRaises(ValueError):
+            self.score()
+
+    def test_subthreshold_signed_shift(self):
+        for row in self.rows:
+            if row["arm"] == "candidate":
+                row["metrics"]["fe_sg_A"] += 0.15
+        result = self.score()
+        self.assertTrue(result["review_required"])
+        self.assertIsNone(result["median_case_speedup"])
+        self.assertEqual(result["timing_only_speedup"], 2)
+        for case in result["cases"].values():
+            self.assertEqual(case["systematic_A"], {"fe_sg_A": 0.15})
+            self.assertFalse(case["geometry_alerts"])
+
+    def test_peripheral_atom(self):
+        self.rows[1]["metrics"]["atom_to_Fe_A"]["C10"] += 20
+        result = self.score()
+        self.assertEqual(result["cases"][b.WT]["geometry_alerts"], [[101, ["C10_to_Fe_A"]]])
+        self.assertTrue(result["review_required"])
+
+    def test_c2_handedness(self):
+        ids = {k: k for k in ("C2", "O1", "C1p", "C3")}
+        points = {"C2": (0, 0, 0), "O1": (1, 0, 0), "C1p": (0, 1, 0)}
+        for z, label in ((1, "S"), (-1, "R")):
+            points["C3"] = (0, 0, z)
+            self.assertEqual(ac.c2_configuration({k: (None, None, None, v)
+                                                   for k, v in points.items()}, ids), label)

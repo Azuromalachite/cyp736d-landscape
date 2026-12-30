@@ -21,7 +21,7 @@ All eight match intended stereochemistry and report zero clashes. Fe–Sγ spans
 
 ## Reproduce from the repository root
 
-Python 3.10+ standard library. The runner test uses a POSIX shell and copies synthetic receipts. No network or prediction is involved in these checks.
+Python 3.10+ standard library. The POSIX runner test uses a synthetic Python exporter. No network or prediction is involved in these checks.
 
 ```sh
 B=tools/cyp736d_bench
@@ -61,27 +61,46 @@ Set ARCHIVES to a local directory outside Git. For each of the eight baseline ke
 - mapping.json contains prediction_id from the panel, model_sha256 of the exact file, fe and sg as string atom_site.id values for HEM iron and the mapped axial Cys sulfur, ligand as an object from each of the 20 canonical names to a unique string atom_site.id, and bonds as a list of 22 pairs of ligand atom IDs from the reviewed source chemical graph. Review the source mapping, chain, residue numbering and symmetry choices independently. Avoid assigning atom names by proximity to Fe. The check compares elements, copy membership, graph adjacency and a provisional 1.0–1.9 Å mapped bond sanity interval. It cannot resolve symmetry-equivalent labels.
 - metrics.json is produced by the actual adapter's extraction path from this archive without inference. Include model_sha256 and adapter_sha256 of the executable as well as the live metric fields. Do not backfill missing distances from summaries. Inspect extraction logs and check external dependency hashes. A recorded digest alone cannot authenticate an archive or prove execution.
 
-The checker independently recomputes all 20 Fe distances and Fe–Sγ, checks the nearest atom and compares five named distances, nearest distance and Fe–Sγ to the hosted panel at 0.001 Å precision. It checks exported CIP, axial Cys and clashes against the published labels. Independent calculation of chirality and clash exclusions remains the reviewer's responsibility. The runner repeats this check before starting an adapter and saves preflight.json. Missing or conflicting inputs block the run.
+The checker independently recomputes all 20 Fe distances and Fe–Sγ, checks the nearest atom and compares five named distances, nearest distance and Fe–Sγ to the hosted panel at 0.001 Å precision. It checks exported CIP, axial Cys and clashes against the published labels. It independently checks C2 handedness. Verify clash exclusions and atom mapping separately. The runner repeats this check before starting an adapter and saves preflight.json. Missing or conflicting inputs block the run.
 
 The [WT geometry summary](../../COFOLD/bcifs_wt_geometry_qc.json) agrees with the panel for four of five shared ligand distances and Fe–Sγ. C2–Fe is 5.059 Å there and 5.060 Å in the panel. Keep both records. The panel remains the frozen replay reference. Resolve any mismatch against the original coordinates before timing. The extra WT summary covers 12 of 20 heavy atoms. No complete coordinate replay is claimed by the summary checks or synthetic tests.
 
 The runner writes attempts.json by atomic replacement before and after each launch. A running row after an abrupt stop has unknown outcome. A caught keyboard interrupt during execution records interrupted. Retain partial runs and logs separately. Do not resume in place, drop rows or pool restarts.
+
+## Identity and replay contract
+
+Use fresh manifests and receipts for this version. The CLI commands above are unchanged. Each archive mapping and each live CASE.json must have an identity object with protein_chain, heme_chain, ligand_chain and ligand_comp as strings. Use label_asym_id and label_comp_id from reviewed source records, with three distinct chains and full-length label_seq_id for Cys. Pin the intended live identities before generation. Live mapping.json uses the same identity and crosswalk format as archived mappings. Live outputs can use different chain names from the archive. Wrong chain, axial residue, component or copy membership blocks validation. Check the identity declaration against independent metadata because coordinates alone cannot establish a manifest's origin.
+
+For mapped naringenin, compute the signed determinant of the unit directions from C2 to O1, C1p and C3 in that order. These are the first three priorities with implicit H last. Positive gives S, negative R. Hold absolute values below 0.1 as a provisional near-planarity screen. This check assumes the declared chemical graph and does not generalize to arbitrary ligands.
+
+Every successful adapter invocation must export model.cif, mapping.json and metrics.json into its own output directory. Include the following additional fields in metrics.json.
+
+- case and arm are the input manifest stem and executable basename. seed is the supplied integer. Record actual invocation metadata.
+- input_sha256, build_sha256 and adapter_sha256 cover the exact bytes of the manifest, executable and adapter. model_sha256 and mapping_sha256 cover the two output files. Use lowercase hex. No circular hashes are required.
+
+The runner pins the archive report, declared identities, timeout and build and manifest hashes in preflight.json. Each row binds the canonical JSON digest of that record. Keep the entire local output directory for replay. The score CLI validates preflight.json and reopens completed model, mapping and metric files. It independently recomputes distances and checks identities after the timed adapter exits. Those additional checks are excluded from adapter time. Standalone in-memory score tests exercise receipt logic only. Digests detect inconsistent records, but do not establish that a binary performed inference or used a seed. Retain logs and inspect them.
+
+Monotonic start and end times are integer nanoseconds from one run. Require ordered, nonoverlapping intervals, matching elapsed seconds and one positive frozen timeout. An overrun or timeout stops collection and makes the schedule unscoreable. An invalid export counts as a failure. Reject exact archive reuse and byte-identical models across cases or seeds. Identical model bytes within a matched arm pair are reported in paired_identity_seeds and require provenance inspection. Review repeated deterministic outputs before attempting another run. Never edit a receipt to avoid a hold.
 
 ## Timing and scientific review
 
 For each case take the median of log(reference seconds) minus log(candidate seconds) across paired completions. Exponentiate for the case ratio. For the aggregate exponentiate the median of all eight case log medians. Above 1 means faster. Check speedup_by_first_arm for order sensitivity. With a twofold first-position penalty on identical builds, the four ratios are 2, 0.5, 0.5 and 2. Their arithmetic median is 1.25 while the log estimator gives 1. This balance does not remove arbitrary thermal or cache drift. Four seeds do not provide four independent targets.
 
 - timing_only_speedup requires 32 completed pairs. It includes quality holds. Per-case partial timings remain descriptive. median_case_speedup additionally requires a clean scientific comparison. Always inspect per-case regressions.
-- Hold CIP or axial Cys mismatches, nonzero clashes, ambiguous nearest atoms, nearest Fe distances below 2 Å or Fe–Sγ outside 1.8–3.5 Å. Flag a paired absolute change of at least 0.200 Å in C3–Fe, C2–Fe or Fe–Sγ after rounding each measurement to the nearest 0.001 Å. These are provisional pilot review triggers to catch large changes, not validated physical bounds or equivalence margins. Check smaller systematic shifts manually. Review the cutoffs before collecting data and version any changes.
+- Hold CIP or axial Cys mismatches, nonzero clashes, ambiguous nearest atoms, nearest Fe distances below 2 Å or Fe–Sγ outside 1.8–3.5 Å. Flag a paired absolute change of at least 0.200 Å in any of the 20 ligand–Fe distances or Fe–Sγ after rounding each measurement to the nearest 0.001 Å. These are provisional pilot review triggers to catch large changes, not validated physical bounds or equivalence margins. Check smaller systematic shifts manually. Review the cutoffs before collecting data and version any changes.
 - paired_changes rows give seed, reference and candidate classes, then candidate minus reference C3–Fe, C2–Fe and Fe–Sγ in Å. Count exact atom matches separately from broad C2/C3 matches. Other atom identities remain distinct. all_pairs_same_class measures only this broad agreement on all 32 eligible pairs.
 - controls_preserved requires WT (2S) in C2/C3 and Sa in C6 for every arm and seed. This checks retention of the hosted contrast, not experimental correctness. The mirror is a CIP check, with no required pose inversion. review_required is true on any missing pair, quality hold, loss of contrast, exact atom change or flagged geometry shift. Even a clean run does not establish biological equivalence or warrant automatic deployment.
 
 ## CPU regression evidence
 
-Synthetic tests cover reciprocal timing and first-position penalties of 10%, 20%, 50% and 100%, shared control collapse, inconsistent hashes or exit metadata, invalid exports, impossible atoms, ties, geometry drift, all-clash panels, launch errors and timeouts. The POSIX exercise copies artificial fixtures for 64 slots. No local model inference or hardware performance is claimed.
+Synthetic tests cover reciprocal timing and first-position penalties of 10%, 20%, 50% and 100%, shared control collapse, inconsistent hashes or exit metadata, invalid exports, impossible atoms, ties, geometry drift, all-clash panels, launch errors and timeouts. The POSIX exercise runs a synthetic exporter for 64 slots with the coordinate validator mocked. Separate synthetic coordinate tests exercise the validator. No local model inference or hardware performance is claimed.
 
 ## Sensitivity outputs
 
 For each case timing_sensitivity contains the observed paired speedup range and the range of medians after omitting one completed seed pair at a time. case_sensitivity repeats this over the eight case log medians only on a complete panel. Fewer than two observations yield null. These are descriptive sensitivity ranges, not confidence intervals. Report speedup_by_first_arm with them.
 
 qc_eligible_speedup uses only pairs passing both single-arm quality screens, including discordant calls. Always report eligible out of four alongside completed_pairs and all failures, since conditioning can favor the faster arm. nearest_margins_A gives seed, arm, derived winner and gap to second place on completed pairs. near_ties flags gaps up to 0.100 Å for inspection, including the stricter 0.001 Å ambiguity holds. The 0.100 Å screen is exploratory and does not change eligibility. Tied winners are ordered lexically for display only.
+
+## Signed displacement review
+
+signed_deltas_mA contains candidate minus reference differences in thousandths of an Å, in paired_changes seed order. The comparison uses independently rounded milliångström measurements. A change of at least 200 in magnitude flags one pair. systematic_A reports the signed median in Å for any field with all four eligible differences at least +100 or all at most −100. Either flag requires review and suppresses the clean speedup. A uniform +0.150 Å Fe–Sγ change therefore triggers review without crossing the individual threshold. This provisional screen is descriptive. Inspect smaller shifts, control contrasts and symmetry-equivalent B-ring label swaps independently. No archive or GPU result follows from the synthetic checks.

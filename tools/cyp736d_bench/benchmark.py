@@ -117,7 +117,51 @@ def sensitivity(logs):
                 leave_one_out=[min(loo), max(loo)])
 
 
-def score(rows, data):
+def fingerprint(value):
+    encoded = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def digest_ok(value):
+    return isinstance(value, str) and bool(re.fullmatch("[0-9a-f]{64}", value))
+
+
+def check_preflight(record, data):
+    cases = record["cases"]
+    if (record["panel"] != DIGEST or set(cases) != set(data)
+            or not digest_ok(record["adapter_sha256"])
+            or len({c["model_sha256"] for c in cases.values()}) != len(data)):
+        raise ValueError("incomplete archive check")
+    if (set(record["live"]) != set(data) or set(record["builds"]) != set(ARMS)
+            or not positive(record["timeout_s"])):
+        raise ValueError("incomplete run inputs")
+    for entry in [*cases.values(), *record["live"].values()]:
+        identity = entry["identity"]
+        if not all(isinstance(identity.get(k), str) and identity[k].strip()
+                   and identity[k] not in (".", "?") for k in
+                   ("protein_chain", "heme_chain", "ligand_chain", "ligand_comp")):
+            raise ValueError("invalid copy identity")
+    for case in cases.values():
+        if not all(digest_ok(case[k+"_sha256"]) for k in ("model", "mapping", "metrics")):
+            raise ValueError("incomplete archive hashes")
+    return fingerprint(record)
+
+
+def check_output(row):
+    m = row["metrics"]
+    for k in ("case", "seed", "arm", "input_sha256", "build_sha256", "adapter_sha256",
+              "model_sha256", "mapping_sha256"):
+        if type(m[k]) is not type(row[k]) or m[k] != row[k]:
+            raise ValueError("output provenance mismatch: " + k)
+    if not all(digest_ok(row[k]) for k in ("model_sha256", "mapping_sha256")):
+        raise ValueError("invalid output digest")
+
+
+def score(rows, data, preflight):
+    pin = check_preflight(preflight, data)
+    previous_end = 0
+    outputs = {}
+    archived = {v["model_sha256"] for v in preflight["cases"].values()}
     schedule = list(plan(data))
     if len(rows) != len(schedule):
         raise ValueError("retain all attempts, including failures")
@@ -133,9 +177,24 @@ def score(rows, data):
             if not isinstance(h, str) or not re.fullmatch("[0-9a-f]{64}", h) or registry.setdefault(index, h) != h:
                 raise ValueError(field)
         validate_exit(row)
+        start, end, limit = row["start_ns"], row["end_ns"], row["timeout_s"]
+        if (row["preflight_sha256"] != pin or row["adapter_sha256"] != preflight["adapter_sha256"]
+                or row["input_sha256"] != preflight["live"][k]["input_sha256"]
+                or row["build_sha256"] != preflight["builds"][a]
+                or not positive(limit) or limit != preflight["timeout_s"]
+                or type(start) is not int or type(end) is not int or start < previous_end
+                or end <= start or row["elapsed_s"] != (end-start)/1e9
+                or row["status"] == "timed_out" or row["elapsed_s"] > limit):
+            raise ValueError("invalid chronology, deadline or preflight")
+        previous_end = end
         if not positive(row["elapsed_s"]):
             raise ValueError("elapsed_s")
         if row["status"] == "completed":
+            check_output(row)
+            model = row["model_sha256"]
+            if model in archived or (model in outputs and outputs[model][:2] != (k, s)):
+                raise ValueError("model reused across inputs, seeds or archives")
+            outputs.setdefault(model, (k, s, a))
             label = decision(row["metrics"], data[k])
         elif row["status"] in ("failed", "timed_out", "oom") and row["metrics"] is None:
             label = "failure"
@@ -156,6 +215,7 @@ def score(rows, data):
     for k in data:
         logs, exact, broad, changes, holds, shifts = [], [], [], [], [], []
         eligible_logs, margins, near_ties = [], [], []
+        drifts, identical = [], []
         order = {a: [] for a in ARMS}
         for s in SEEDS:
             pair = pairs[k, s]
@@ -166,6 +226,8 @@ def score(rows, data):
             log_ratio = math.log(r["elapsed_s"]) - math.log(c["elapsed_s"])
             logs.append(log_ratio)
             order[next(iter(pair))].append(log_ratio)
+            if r["model_sha256"] == c["model_sha256"]:
+                identical.append(s)
             for arm in ARMS:
                 atom, gap = nearest(pair[arm][0]["metrics"]["atom_to_Fe_A"])
                 margins.append([s, arm, atom, round(gap, 6)])
@@ -179,12 +241,25 @@ def score(rows, data):
             exact.append(m["closest_atom_to_Fe"] == n["closest_atom_to_Fe"])
             broad.append(x == y)
             changes.append([s, x, y, *[round(n[f] - m[f], 5) for f in DISTANCES]])
-            fields = [f for f in DISTANCES if abs(round(n[f]*1000) - round(m[f]*1000)) >= SHIFT_MA]
+            def distances(metrics):
+                return {**{a+"_to_Fe_A": v for a, v in metrics["atom_to_Fe_A"].items()},
+                        "fe_sg_A": metrics["fe_sg_A"]}
+            left, right = distances(m), distances(n)
+            delta = {f: round(right[f]*1000) - round(left[f]*1000) for f in sorted(left)}
+            drifts.append(delta)
+            fields = [f for f, v in delta.items() if abs(v) >= SHIFT_MA]
             if fields:
                 shifts.append([s, fields])
         if len(logs) == len(SEEDS):
             case_logs.append(median(logs))
-        result[k] = dict(completed_pairs=len(logs), median_speedup=speed(logs),
+        systematic = {}
+        if len(drifts) == len(SEEDS):
+            for field in drifts[0]:
+                values = [d[field] for d in drifts]
+                if min(values) >= 100 or max(values) <= -100:
+                    systematic[field] = median(values)/1000
+        result[k] = dict(systematic_A=systematic, paired_identity_seeds=identical,
+                         signed_deltas_mA=drifts, completed_pairs=len(logs), median_speedup=speed(logs),
                          speedup_by_first_arm={a: speed(v) for a, v in order.items()},
                          timing_sensitivity=sensitivity(logs),
                          qc_eligible_speedup=speed(eligible_logs),
@@ -194,6 +269,7 @@ def score(rows, data):
     complete = len(case_logs) == len(data)
     same = all(v["broad"] == len(SEEDS) for v in result.values())
     clean = same and preserved and all(v["exact"] == len(SEEDS) and not v["geometry_alerts"]
+                                       and not v["systematic_A"]
                                        for v in result.values())
     return dict(evidence_tier="M2", cases=result, controls=controls,
                 controls_preserved=preserved, all_pairs_same_class=same,
@@ -213,7 +289,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data = panel()
     if args.score:
-        output = score(read_json(args.score), data)
+        from run_pairs import replay
+        output = replay(args.score, data)
     elif args.plan:
         output = list(plan(data))
     else:
