@@ -1,0 +1,946 @@
+{
+  "audit_target": "PHASE-V/ml_expanded/expanded_combined.fasta",
+  "diversity": {
+    "expanded_253_zero_flags_genus": {
+      "distinct": 58,
+      "hhi": 0.056195222546829356,
+      "inverse_simpson": 17.79510703363914,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.16205533596837945
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.1067193675889328
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.05138339920948617
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.05138339920948617
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.043478260869565216
+        },
+        {
+          "count": 10,
+          "label": "Iris",
+          "share": 0.039525691699604744
+        }
+      ],
+      "n": 253,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 37.932563319539256,
+          "sd": 2.7221526805946543,
+          "variance": 7.410115216468661
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 46.086089858445646,
+          "sd": 2.52328330694941,
+          "variance": 6.366958647129551
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 52.3964548710836,
+          "sd": 1.9905276012369253,
+          "variance": 3.962200131286028
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.414552563594007,
+          "sd": 1.9695570730310767,
+          "variance": 3.879155063926742
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 25.8521977212897,
+          "sd": 2.4964286181829434,
+          "variance": 6.2321558456828
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 115,
+      "top6_share": 0.45454545454545453
+    },
+    "expanded_254_clean_sequence_qc_genus": {
+      "distinct": 59,
+      "hhi": 0.05576911153822307,
+      "inverse_simpson": 17.93107281823235,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.16141732283464566
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.1062992125984252
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.051181102362204724
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.051181102362204724
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.04330708661417323
+        },
+        {
+          "count": 10,
+          "label": "Iris",
+          "share": 0.03937007874015748
+        }
+      ],
+      "n": 254,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.25065683947989,
+          "sd": 2.750885900946112,
+          "variance": 7.567373240024103
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 46.59330429923797,
+          "sd": 2.5624324994260395,
+          "variance": 6.566060314114779
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 53.093731996469565,
+          "sd": 2.034970236522688,
+          "variance": 4.141103863533205
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.467083769839775,
+          "sd": 1.9725232851294323,
+          "variance": 3.890848110377808
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 25.987097910307675,
+          "sd": 2.5088042129967243,
+          "variance": 6.294098579150114
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 115,
+      "top6_share": 0.452755905511811
+    },
+    "expanded_257_len_ge_450_genus": {
+      "distinct": 59,
+      "hhi": 0.05551938712168238,
+      "inverse_simpson": 18.01172620670848,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.15953307392996108
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.10505836575875487
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.05058365758754864
+        },
+        {
+          "count": 13,
+          "label": "Iris",
+          "share": 0.05058365758754864
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.05058365758754864
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.042801556420233464
+        }
+      ],
+      "n": 257,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.02654730136773,
+          "sd": 2.75666418691822,
+          "variance": 7.59919743943749
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 46.3389410099163,
+          "sd": 2.577209158756345,
+          "variance": 6.642007047977588
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 52.81693651493653,
+          "sd": 2.071464662642409,
+          "variance": 4.29096584857623
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.42679831203914,
+          "sd": 1.9711518042616676,
+          "variance": 3.8854394354440274
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 25.85528768974612,
+          "sd": 2.5108844344998253,
+          "variance": 6.3045406434135085
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 118,
+      "top6_share": 0.4591439688715953
+    },
+    "expanded_260_excluding_synonym_row_genus": {
+      "distinct": 59,
+      "hhi": 0.05473372781065089,
+      "inverse_simpson": 18.27027027027027,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.1576923076923077
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.10384615384615385
+        },
+        {
+          "count": 14,
+          "label": "Iris",
+          "share": 0.05384615384615385
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.05
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.05
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.04230769230769231
+        }
+      ],
+      "n": 260,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.27686071265783,
+          "sd": 2.75376533019835,
+          "variance": 7.583223493802428
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 46.57826366645698,
+          "sd": 2.5575500974067933,
+          "variance": 6.541062500745497
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 52.90080930788686,
+          "sd": 2.055043007701243,
+          "variance": 4.223201763501772
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.49301762236032,
+          "sd": 1.9729102887920005,
+          "variance": 3.892375007621335
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 25.996662543464872,
+          "sd": 2.5177925867917095,
+          "variance": 6.339279510103289
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 119,
+      "top6_share": 0.4576923076923077
+    },
+    "expanded_260_non_disputed_genus": {
+      "distinct": 60,
+      "hhi": 0.054349112426035504,
+      "inverse_simpson": 18.399564507348938,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.1576923076923077
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.10384615384615385
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.05
+        },
+        {
+          "count": 13,
+          "label": "Iris",
+          "share": 0.05
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.05
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.04230769230769231
+        }
+      ],
+      "n": 260,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.6608718989779,
+          "sd": 2.779663475226674,
+          "variance": 7.72652903550923
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 47.15518126131806,
+          "sd": 2.5913990723772797,
+          "variance": 6.715349152317826
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 53.67004007569329,
+          "sd": 2.0881791247931876,
+          "variance": 4.360492057222043
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.562861223143862,
+          "sd": 1.9753446531371595,
+          "variance": 3.9019864986775645
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 26.177267438964968,
+          "sd": 2.52843249602529,
+          "variance": 6.39297088695668
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 118,
+      "top6_share": 0.45384615384615384
+    },
+    "expanded_261_genus_pisum_relabeled": {
+      "distinct": 60,
+      "hhi": 0.05432979551092908,
+      "inverse_simpson": 18.406106457714134,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.15708812260536398
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.10344827586206896
+        },
+        {
+          "count": 14,
+          "label": "Iris",
+          "share": 0.05363984674329502
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.04980842911877394
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.04980842911877394
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.0421455938697318
+        }
+      ],
+      "n": 261,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.5848949476119,
+          "sd": 2.781603914119124,
+          "variance": 7.73732033504283
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 47.070875260322,
+          "sd": 2.5962646371646527,
+          "variance": 6.740590066191706
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 53.58033987955759,
+          "sd": 2.0994666595016582,
+          "variance": 4.407760254359052
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.543905870373123,
+          "sd": 1.9756588771368748,
+          "variance": 3.9032279988097374
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 26.127327316893542,
+          "sd": 2.5295802858380494,
+          "variance": 6.398776422500507
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 119,
+      "top6_share": 0.4559386973180077
+    },
+    "expanded_261_genus_raw": {
+      "distinct": 60,
+      "hhi": 0.05432979551092908,
+      "inverse_simpson": 18.406106457714134,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.15708812260536398
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.10344827586206896
+        },
+        {
+          "count": 14,
+          "label": "Iris",
+          "share": 0.05363984674329502
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.04980842911877394
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.04980842911877394
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.0421455938697318
+        }
+      ],
+      "n": 261,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 38.5848949476119,
+          "sd": 2.781603914119124,
+          "variance": 7.73732033504283
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 47.070875260322,
+          "sd": 2.5962646371646527,
+          "variance": 6.740590066191706
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 53.58033987955759,
+          "sd": 2.0994666595016582,
+          "variance": 4.407760254359052
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 16.543905870373123,
+          "sd": 1.9756588771368748,
+          "variance": 3.9032279988097374
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 26.127327316893542,
+          "sd": 2.5295802858380494,
+          "variance": 6.398776422500507
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 119,
+      "top6_share": 0.4559386973180077
+    },
+    "expanded_261_organism_pisum_relabeled": {
+      "distinct": 88,
+      "hhi": 0.020125952349495747,
+      "inverse_simpson": 49.68708971553611,
+      "largest_six": [
+        {
+          "count": 12,
+          "label": "Gossypium hirsutum",
+          "share": 0.04597701149425287
+        },
+        {
+          "count": 11,
+          "label": "Picea glauca",
+          "share": 0.0421455938697318
+        },
+        {
+          "count": 10,
+          "label": "Nicotiana attenuata",
+          "share": 0.038314176245210725
+        },
+        {
+          "count": 9,
+          "label": "Momordica charantia",
+          "share": 0.034482758620689655
+        },
+        {
+          "count": 9,
+          "label": "Oryza sativa",
+          "share": 0.034482758620689655
+        },
+        {
+          "count": 9,
+          "label": "Trifolium repens",
+          "share": 0.034482758620689655
+        }
+      ],
+      "n": 261,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 55.275065945008116,
+          "sd": 3.1297382452612093,
+          "variance": 9.795261483850714
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 68.5661733817944,
+          "sd": 3.013269685520452,
+          "variance": 9.079794197676524
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 78.52395670612029,
+          "sd": 2.4570818688309553,
+          "variance": 6.037251310137819
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 20.839689155386253,
+          "sd": 1.6615892105022716,
+          "variance": 2.760878704457562
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 35.524434143472966,
+          "sd": 2.5411628259631143,
+          "variance": 6.45750850805684
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 60,
+      "top6_share": 0.22988505747126436
+    },
+    "expanded_261_organism_raw": {
+      "distinct": 88,
+      "hhi": 0.020125952349495747,
+      "inverse_simpson": 49.68708971553611,
+      "largest_six": [
+        {
+          "count": 12,
+          "label": "Gossypium hirsutum",
+          "share": 0.04597701149425287
+        },
+        {
+          "count": 11,
+          "label": "Picea glauca",
+          "share": 0.0421455938697318
+        },
+        {
+          "count": 10,
+          "label": "Nicotiana attenuata",
+          "share": 0.038314176245210725
+        },
+        {
+          "count": 9,
+          "label": "Momordica charantia",
+          "share": 0.034482758620689655
+        },
+        {
+          "count": 9,
+          "label": "Oryza sativa",
+          "share": 0.034482758620689655
+        },
+        {
+          "count": 9,
+          "label": "Trifolium repens",
+          "share": 0.034482758620689655
+        }
+      ],
+      "n": 261,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 55.275065945008116,
+          "sd": 3.1297382452612093,
+          "variance": 9.795261483850714
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 68.5661733817944,
+          "sd": 3.013269685520452,
+          "variance": 9.079794197676524
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 78.52395670612029,
+          "sd": 2.4570818688309553,
+          "variance": 6.037251310137819
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 20.839689155386253,
+          "sd": 1.6615892105022716,
+          "variance": 2.760878704457562
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 35.524434143472966,
+          "sd": 2.5411628259631143,
+          "variance": 6.45750850805684
+        }
+      },
+      "tied_at_sixth": [],
+      "top6_count": 60,
+      "top6_share": 0.22988505747126436
+    },
+    "neighborhood_219_genus": {
+      "distinct": 44,
+      "hhi": 0.07070327974812868,
+      "inverse_simpson": 14.143615452668831,
+      "largest_six": [
+        {
+          "count": 41,
+          "label": "Trifolium",
+          "share": 0.1872146118721461
+        },
+        {
+          "count": 27,
+          "label": "Gossypium",
+          "share": 0.1232876712328767
+        },
+        {
+          "count": 13,
+          "label": "Cucurbita",
+          "share": 0.0593607305936073
+        },
+        {
+          "count": 13,
+          "label": "Nicotiana",
+          "share": 0.0593607305936073
+        },
+        {
+          "count": 11,
+          "label": "Picea",
+          "share": 0.0502283105022831
+        },
+        {
+          "count": 9,
+          "label": "Momordica",
+          "share": 0.0410958904109589
+        }
+      ],
+      "n": 219,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 32.75451268622995,
+          "sd": 2.2736388029568233,
+          "variance": 5.169433406310937
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 38.62019876750596,
+          "sd": 1.8681504607256307,
+          "variance": 3.4899861439093867
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 42.72558241097269,
+          "sd": 1.0427978029588094,
+          "variance": 1.08742725785572
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 15.124504274808888,
+          "sd": 1.931492606198668,
+          "variance": 3.7306636878001225
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 23.148607303202457,
+          "sd": 2.303936809840845,
+          "variance": 5.308124823739608
+        }
+      },
+      "tied_at_sixth": [
+        "Momordica",
+        "Prunus"
+      ],
+      "top6_count": 114,
+      "top6_share": 0.5205479452054794
+    },
+    "neighborhood_219_organism": {
+      "distinct": 66,
+      "hhi": 0.025583286420216424,
+      "inverse_simpson": 39.0880195599022,
+      "largest_six": [
+        {
+          "count": 12,
+          "label": "Gossypium hirsutum",
+          "share": 0.0547945205479452
+        },
+        {
+          "count": 11,
+          "label": "Picea glauca",
+          "share": 0.0502283105022831
+        },
+        {
+          "count": 10,
+          "label": "Nicotiana attenuata",
+          "share": 0.045662100456621
+        },
+        {
+          "count": 9,
+          "label": "Momordica charantia",
+          "share": 0.0410958904109589
+        },
+        {
+          "count": 9,
+          "label": "Trifolium repens",
+          "share": 0.0410958904109589
+        },
+        {
+          "count": 8,
+          "label": "Cucurbita moschata",
+          "share": 0.0365296803652968
+        }
+      ],
+      "n": 219,
+      "rarefaction": {
+        "100": {
+          "draw_size": 100,
+          "expected": 47.67679172800119,
+          "sd": 2.6894474339996566,
+          "variance": 7.233127500247338
+        },
+        "150": {
+          "draw_size": 150,
+          "expected": 57.06413828073956,
+          "sd": 2.307063789575474,
+          "variance": 5.3225433291703474
+        },
+        "200": {
+          "draw_size": 200,
+          "expected": 63.83477775075513,
+          "sd": 1.3219836031751762,
+          "variance": 1.7476406470640218
+        },
+        "25": {
+          "draw_size": 25,
+          "expected": 19.80252997496725,
+          "sd": 1.7279171644238873,
+          "variance": 2.9856977271106873
+        },
+        "50": {
+          "draw_size": 50,
+          "expected": 32.40866438870385,
+          "sd": 2.4470139380425984,
+          "variance": 5.987877212974746
+        }
+      },
+      "tied_at_sixth": [
+        "Cucurbita moschata",
+        "Prunus avium"
+      ],
+      "top6_count": 59,
+      "top6_share": 0.2694063926940639
+    }
+  },
+  "input_files_sha256": {
+    "MIN-R02/genome_pilot/iris_tsa_cyp736_candidates_msa.tsv": "6ab40b8a6ba244eee526c45bc26afe750db6d429dca918be14c5d9b547110a6c",
+    "MIN-R02/genome_pilot/wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.faa": "22adf4c1d8f0d376d1ba25acee8e4d40578da7c894093dd759d9cd9bc68c8fdf",
+    "MIN-R02/genome_pilot/wave2_iridaceae_wgs/iridaceae_wgs_cyp736_candidates.tsv": "3d1ca68f43f92f0b9cff88423e62a8d1abbc67efa92c80592eadc208c2cd4a38",
+    "ORTH-3WAY/results/asparagales_cyp736d_landmarks.tsv": "abffc3eb6e8af23de93ae0e97fc37142b25ede4cb9423f2c37409eb4ce908e8c",
+    "PHASE-V/cyp736_neighborhood.fasta": "efb4b544e94033423e771e1076a53769e12610c30f95419e5560415c8199a8c1",
+    "PHASE-V/ml_expanded/expanded_combined.fasta": "039706645dd05726ef4c2ffd6ecd1bc346d39ac18d59c989addbdd8dc10e2b26",
+    "PHASE-V/neighborhood_manifest.tsv": "f77b7a65c3a211e0296c9052ff7d8e1bb20f61cc250abd81aa0122658045e1d8",
+    "PHASE-V/reference-targets.tsv": "33e70b11e3f3d72c79e0b3573a6ee1514e5fa7d5252284820b5c5b1892ce873a",
+    "PHASE-V/reference_retrieval_manifest.json": "b4add02ada97f115a6c91d8587f55a74a16d10c567c427b23cab14527e2c7b20"
+  },
+  "length_summary": {
+    "additions_42_max_aa": 552,
+    "additions_42_min_aa": 206,
+    "all_261_max_aa": 552,
+    "all_261_min_aa": 206,
+    "len_lt_450_symmetric_check": {
+      "additions_42": 4,
+      "neighborhood_219": 0,
+      "seq_ids": [
+        "XP_020270790.1",
+        "TSA_GKZS01012360.1",
+        "WGS_GCA_056904815.1_09_Tigridia_tuitensis",
+        "WGS_GCA_056904815.1_17_Tigridia_tuitensis"
+      ],
+      "total": 4
+    },
+    "neighborhood_219_max_aa": 539,
+    "neighborhood_219_min_aa": 455
+  },
+  "output_tsv_sha256": "e1753d9dec01f39dc18ac789e26d214708a264ac3c0354da85f936ee6eed01c7",
+  "panel_counts": {
+    "additions_42": 42,
+    "by_cohort": {
+      "iris_tsa": 7,
+      "neighborhood": 219,
+      "orth_3way_asparagus": 2,
+      "reference": 22,
+      "wave2_iridaceae_wgs": 11
+    },
+    "by_verification_mode": {
+      "exact_sha256": 252,
+      "exact_sha256_12": 8,
+      "suffix_offset_35_sha256_12_match": 1
+    },
+    "disputed_count": 1,
+    "neighborhood_219": 219,
+    "total": 261,
+    "unique_sequences": 261,
+    "unresolved_count": 0,
+    "verified_exact_count": 260
+  },
+  "processing_disputes": [
+    {
+      "n_terminal_prefix_aa": "MYVPIYCVSIRVIIHSFLLSSSPSVRPSIRSNRSI",
+      "offset_aa": 35,
+      "organism": "Iris germanica",
+      "panel_aa_len": 552,
+      "panel_sha256": "c06768e8449d4b7ec02754f5ac3acd8bb960db9a718b03716645dc7ca841525b",
+      "panel_sha256_12": "c06768e8449d",
+      "seq_id": "TSA_GIQU01019354.1",
+      "source_accession": "GIQU01019354.1",
+      "source_manifest_aa_len": 517,
+      "source_manifest_raw_orf_sha256_12": "74e7753c0238",
+      "source_manifest_seq_sha256_12": "f5e6ef1b89af",
+      "suffix_sha256": "f5e6ef1b89af755c0f178cdf2b6db302a38b5f2f6164a79e18602821e579f2dd",
+      "suffix_sha256_12": "f5e6ef1b89af",
+      "trimmed_start_aa": "MSSEFVIVLI"
+    }
+  ],
+  "qc_flags": {
+    "counts": {
+      "frameshift_source": 1,
+      "internal_stop_source": 1,
+      "len_lt_450": 4,
+      "processing_offset_35_dispute": 1,
+      "taxonomy_synonym_pisum_lathyrus": 1,
+      "tsa_partial": 1
+    },
+    "rows_with_any_flag": 8,
+    "rows_with_any_sequence_qc_flag": 7,
+    "seq_ids_by_flag": {
+      "frameshift_source": [
+        "WGS_GCA_036927545.1_03_Iris_macrosiphon"
+      ],
+      "internal_stop_source": [
+        "WGS_GCA_036927545.1_12_Iris_macrosiphon"
+      ],
+      "len_lt_450": [
+        "XP_020270790.1",
+        "TSA_GKZS01012360.1",
+        "WGS_GCA_056904815.1_09_Tigridia_tuitensis",
+        "WGS_GCA_056904815.1_17_Tigridia_tuitensis"
+      ],
+      "processing_offset_35_dispute": [
+        "TSA_GIQU01019354.1"
+      ],
+      "taxonomy_synonym_pisum_lathyrus": [
+        "AAG44132.1"
+      ],
+      "tsa_partial": [
+        "TSA_GKZS01012360.1"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "taxonomy_synonym_sensitivity": {
+    "clean_sequence_qc_distinct_genera_254": 59,
+    "excluding_synonym_row_distinct_genera_260": 59,
+    "flagged_records": [
+      {
+        "header": ">AAG44132.1 cytochrome P450 [Lathyrus oleraceus]",
+        "matched_organism_term": "Lathyrus oleraceus",
+        "reference_targets_expected_organism": "Pisum sativum|Lathyrus oleraceus",
+        "seq_id": "AAG44132.1",
+        "source_label": "CYP92A6"
+      }
+    ],
+    "genera_dropped_by_clean_sequence_qc": [
+      "Tigridia"
+    ],
+    "genera_dropped_by_len_ge_450": [
+      "Tigridia"
+    ],
+    "len_ge_450_distinct_genera_257": 59,
+    "note": "AAG44132.1 is the sole Pisum/Lathyrus record in the 261-taxon panel (0 other Pisum, 0 other Lathyrus). Relabeling Lathyrus oleraceus to Pisum sativum preserves 60 genera and identical diversity metrics; excluding AAG44132.1 yields 59 genera (n=260), and applying the symmetric len>=450 or clean-sequence-QC filter removes both short Tigridia tuitensis loci (209 aa, 206 aa), reducing distinct genera from 60 to 59.",
+    "other_lathyrus_rows_in_panel": 0,
+    "other_pisum_rows_in_panel": 0,
+    "raw_distinct_genera_261": 60,
+    "relabeled_pisum_distinct_genera_261": 60,
+    "zero_flags_distinct_genera_253": 58
+  }
+}

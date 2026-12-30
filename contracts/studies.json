@@ -167,8 +167,11 @@
       "evidence_tiers": ["E1", "E2", "M2", "H"],
       "runtime": "uv_pep723",
       "entry_doc": "PHASE-V/README.md",
-      "migration_status": "unmigrated",
-      "shared_owners": []
+      "migration_status": "partial",
+      "shared_owners": [
+        "src/cyp_landscape/provenance.py",
+        "src/cyp_landscape/sequence.py"
+      ]
     },
     {
       "id": "NEXT-I-III",
