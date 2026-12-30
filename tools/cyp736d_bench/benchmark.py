@@ -22,6 +22,23 @@ DISTANCES = ("C3_to_Fe_A", "C2_to_Fe_A", "fe_sg_A")
 SHIFT_MA = 200
 
 
+def read_json(path):
+    def unique(pairs):
+        out = dict(pairs)
+        if len(out) != len(pairs):
+            raise ValueError("duplicate JSON key")
+        return out
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def nearest(distances):
+    if (not isinstance(distances, dict) or set(distances) != ATOMS
+            or not all(positive(v) for v in distances.values())):
+        raise ValueError("expected 20 mapped ligand heavy atoms")
+    first, second = sorted(distances, key=lambda k: (distances[k], k))[:2]
+    return first, distances[second] - distances[first]
+
+
 def panel():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     if hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() != DIGEST:
@@ -56,9 +73,7 @@ def decision(m, case):
         raise ValueError("bad clash count")
     atom = m["closest_atom_to_Fe"]
     distances = m["atom_to_Fe_A"]
-    if (not isinstance(distances, dict) or set(distances) != ATOMS
-            or not all(positive(v) for v in distances.values())):
-        raise ValueError("expected 20 mapped ligand heavy atoms")
+    winner, gap = nearest(distances)
     if (atom not in ATOMS or distances[atom] != min(distances.values())
             or any(distances[a] != m[a + "_to_Fe_A"] for a in ("C2", "C3"))):
         raise ValueError("inconsistent nearest atom or distance")
@@ -67,12 +82,12 @@ def decision(m, case):
     if (m["cip_3D"] != case["expected_cip"] or m["clashes_lt2A"]
             or m["axial_cys"] != case["axial_cys"]):
         return "qc_hold"
-    first, second = sorted(distances.values())[:2]
-    if second - first <= 0.0010000001:
+    first = distances[winner]
+    if gap <= 0.0010000001:
         return "ambiguous"
     if not 1.8 <= m["fe_sg_A"] <= 3.5 or first < 2:
         return "geometry_hold"
-    return "C2/C3" if atom in ("C2", "C3") else atom
+    return "C2/C3" if winner in ("C2", "C3") else winner
 
 
 def validate_exit(row):
@@ -91,6 +106,15 @@ def validate_exit(row):
 
 def speed(logs):
     return math.exp(median(logs)) if logs else None
+
+
+def sensitivity(logs):
+    # Descriptive spread only. Four seeds do not support precise uncertainty limits.
+    if len(logs) < 2:
+        return None
+    loo = [speed(logs[:i] + logs[i+1:]) for i in range(len(logs))]
+    return dict(range=[math.exp(min(logs)), math.exp(max(logs))],
+                leave_one_out=[min(loo), max(loo)])
 
 
 def score(rows, data):
@@ -131,6 +155,7 @@ def score(rows, data):
     result, case_logs = {}, []
     for k in data:
         logs, exact, broad, changes, holds, shifts = [], [], [], [], [], []
+        eligible_logs, margins, near_ties = [], [], []
         order = {a: [] for a in ARMS}
         for s in SEEDS:
             pair = pairs[k, s]
@@ -141,9 +166,15 @@ def score(rows, data):
             log_ratio = math.log(r["elapsed_s"]) - math.log(c["elapsed_s"])
             logs.append(log_ratio)
             order[next(iter(pair))].append(log_ratio)
+            for arm in ARMS:
+                atom, gap = nearest(pair[arm][0]["metrics"]["atom_to_Fe_A"])
+                margins.append([s, arm, atom, round(gap, 6)])
+                if gap <= 0.1000000001:
+                    near_ties.append([s, arm])
             if {x, y} & {"qc_hold", "ambiguous", "geometry_hold"}:
                 holds.append([s, x, y])
                 continue
+            eligible_logs.append(log_ratio)
             m, n = r["metrics"], c["metrics"]
             exact.append(m["closest_atom_to_Fe"] == n["closest_atom_to_Fe"])
             broad.append(x == y)
@@ -155,6 +186,9 @@ def score(rows, data):
             case_logs.append(median(logs))
         result[k] = dict(completed_pairs=len(logs), median_speedup=speed(logs),
                          speedup_by_first_arm={a: speed(v) for a, v in order.items()},
+                         timing_sensitivity=sensitivity(logs),
+                         qc_eligible_speedup=speed(eligible_logs),
+                         nearest_margins_A=margins, near_ties=near_ties,
                          eligible=len(broad), exact=sum(exact), broad=sum(broad),
                          holds=holds, paired_changes=changes, geometry_alerts=shifts)
     complete = len(case_logs) == len(data)
@@ -164,6 +198,7 @@ def score(rows, data):
     return dict(evidence_tier="M2", cases=result, controls=controls,
                 controls_preserved=preserved, all_pairs_same_class=same,
                 review_required=not clean,
+                case_sensitivity=sensitivity(case_logs) if complete else None,
                 timing_only_speedup=speed(case_logs) if complete else None,
                 median_case_speedup=speed(case_logs) if clean else None,
                 failures={a: sum(r["status"] != "completed" for r in rows if r["arm"] == a)
@@ -178,7 +213,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data = panel()
     if args.score:
-        output = score(json.loads(args.score.read_text(encoding="utf-8")), data)
+        output = score(read_json(args.score), data)
     elif args.plan:
         output = list(plan(data))
     else:

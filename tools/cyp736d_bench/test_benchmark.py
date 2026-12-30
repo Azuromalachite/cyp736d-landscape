@@ -2,6 +2,8 @@
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
+import archive_check as ac
 from pathlib import Path
 
 import benchmark as b
@@ -87,7 +89,9 @@ class Audit(unittest.TestCase):
             self.score()
 
     @unittest.skipUnless(Path("/bin/sh").exists(), "POSIX adapter")
-    def test_cpu_runner(self):
+    @patch("archive_check.verify", side_effect=lambda root, adapter: {
+        "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()})
+    def test_cpu_runner(self, check):
         import tempfile
         import run_pairs
         with tempfile.TemporaryDirectory() as tmp:
@@ -101,12 +105,12 @@ class Audit(unittest.TestCase):
             adapter.write_text('#!/bin/sh\ncp "$2" "$4/metrics.json"\n', encoding="utf-8")
             adapter.chmod(0o700)
             out = root / "out"
-            report = run_pairs.run(root, adapter, out, 10)
+            report = run_pairs.run(root, adapter, out, 10, root)
             self.assertTrue(report["all_pairs_same_class"])
             rows = json.loads((out / "attempts.json").read_text(encoding="utf-8"))
             self.assertEqual(len(rows), 64)
             with self.assertRaises(FileExistsError):
-                run_pairs.run(root, adapter, out, 10)
+                run_pairs.run(root, adapter, out, 10, root)
 
     def test_table(self):
         doc = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
@@ -185,7 +189,9 @@ class Audit(unittest.TestCase):
             row["metrics"]["clashes_lt2A"] = 1
         self.assertIsNone(self.score()["median_case_speedup"])
 
-    def test_launch_and_timeout(self):
+    @patch("archive_check.verify", side_effect=lambda root, adapter: {
+        "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()})
+    def test_launch_and_timeout(self, check):
         import tempfile
         import run_pairs
         from unittest.mock import patch
@@ -194,13 +200,119 @@ class Audit(unittest.TestCase):
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
                 (root / (k + ".json" if k in self.data else k)).write_text(k, encoding="utf-8")
-            for error, status in ((PermissionError(), "launch_failed"),
+            for error, status in ((KeyboardInterrupt(), "interrupted"),
+                                  (PermissionError(), "launch_failed"),
                                   (subprocess.TimeoutExpired("x", 1), "timed_out")):
                 out = root / status
-                with patch("run_pairs.subprocess.run", side_effect=error), self.assertRaises(RuntimeError):
-                    run_pairs.run(root, root/"adapter", out, 1)
+                with patch("run_pairs.subprocess.run", side_effect=error), self.assertRaises(KeyboardInterrupt if status == "interrupted" else RuntimeError):
+                    run_pairs.run(root, root/"adapter", out, 1, root)
                 rows = json.loads((out/"attempts.json").read_text(encoding="utf-8"))
                 self.assertEqual(rows[0]["status"], status)
                 self.assertIsNone(rows[1]["status"])
                 with self.assertRaises(ValueError):
                     b.score(rows, self.data)
+
+    def test_archive_required(self):
+        import tempfile
+        import run_pairs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for k in [*self.data, *b.ARMS, "adapter"]:
+                (root / (k + ".json" if k in self.data else k)).write_text(k, encoding="utf-8")
+            with patch("run_pairs.subprocess.run") as launch, self.assertRaises(FileNotFoundError):
+                run_pairs.run(root, root/"adapter", root/"out", 1, root/"absent")
+            launch.assert_not_called()
+
+    def test_summary_crosscheck(self):
+        detail = b.read_json(b.SOURCE.with_name("bcifs_wt_geometry_qc.json"))
+        fields = detail["naringenin_analysis"]["reactive_atom_distances"]
+        observed = {k.split()[0].replace("'", "p"): v["dist_to_Fe_A"] for k, v in fields.items()}
+        pose = self.data[b.WT]["pose"]
+        diff = {k: round(1000*(v-pose[k+"_to_Fe_A"])) for k, v in observed.items()
+                if k+"_to_Fe_A" in pose}
+        self.assertEqual(diff, {"C2": -1, "C3": 0, "C1p": 0, "O4p": 0, "O7": 0})
+        self.assertEqual(detail["heme_qc"]["fe_sg_dist"], self.data[b.WT]["fe_sg_A"])
+
+    def test_archive_summary_fields(self):
+        for row in self.rows[::8]:
+            case = self.data[row["case"]]
+            m = row["metrics"]
+            for k in ("C1p", "O4p", "O7"):
+                m["atom_to_Fe_A"][k] = case["pose"][k+"_to_Fe_A"]
+            distances = m["atom_to_Fe_A"].copy()
+            ac.verify_case(case, m, distances, m["fe_sg_A"])
+            distances["C10"] += 0.01
+            with self.assertRaises(ValueError):
+                ac.verify_case(case, m, distances, m["fe_sg_A"])
+
+    def test_sensitivity(self):
+        self.rows[0]["elapsed_s"] = 8
+        self.rows[0]["metrics"]["clashes_lt2A"] = 1
+        result = self.score()
+        wt = result["cases"][b.WT]
+        self.assertEqual(wt["qc_eligible_speedup"], 2)
+        self.assertEqual(wt["eligible"], 3)
+        self.assertAlmostEqual(wt["timing_sensitivity"]["range"][1], 8)
+        self.assertEqual(wt["timing_sensitivity"]["leave_one_out"], [2, 2])
+        self.assertEqual(len(result["cases"]["gecyp93c2_hem_2s_nar"]["near_ties"]), 8)
+
+    def test_duplicate_keys(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.json"
+            path.write_text('{"C2":4,"C2":5}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                b.read_json(path)
+
+    def test_mapped_coordinates(self):
+        import tempfile
+        # Topology fixture in arbitrary planar coordinates, never a model prediction.
+        xy = {"O1": (0, 0), "C2": (1, 0), "C3": (1, 1), "C4": (0, 2),
+              "C10": (-1, 2), "C9": (-1, 1), "C5": (-2, 3), "C6": (-3, 3),
+              "C7": (-3, 2), "C8": (-2, 1), "O4": (0, 3), "O5": (-2, 4),
+              "O7": (-4, 2), "C1p": (2, 0), "C2p": (3, 0), "C3p": (4, -1),
+              "C4p": (4, -2), "C5p": (3, -2), "C6p": (2, -1), "O4p": (5, -2)}
+        edges = ("O1-C2 C2-C3 C3-C4 C4-C10 C10-C9 C9-O1 C10-C5 C5-C6 C6-C7 "
+                 "C7-C8 C8-C9 C2-C1p C1p-C2p C2p-C3p C3p-C4p C4p-C5p C5p-C6p "
+                 "C6p-C1p C4-O4 C5-O5 C7-O7 C4p-O4p")
+        idx = {k: str(i+1) for i, k in enumerate(xy)}
+        mapping = dict(ligand=idx, fe="21", sg="22",
+                       bonds=[[idx[k] for k in e.split("-")] for e in edges.split()])
+        fields = "id label_asym_id label_comp_id label_seq_id type_symbol label_atom_id Cartn_x Cartn_y Cartn_z"
+        lines = ["data_fixture", "loop_", *["_atom_site."+k for k in fields.split()]]
+        lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} 0" for k, (x, y) in xy.items()]
+        lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "model.cif"
+            path.write_text("\n".join(lines), encoding="utf-8")
+            atoms = ac.atom_rows(path)
+            d, sg = ac.coordinate_metrics(atoms, mapping)
+            self.assertEqual((min(d, key=d.get), d["C3"], sg), ("C3", 4, 3))
+            # Exercise the positive archive path against a synthetic reference only.
+            adapter = Path(tmp) / "adapter"
+            adapter.write_bytes(b"fixture")
+            folder = Path(tmp) / b.WT
+            folder.mkdir()
+            model = folder / "model.cif"
+            model.write_bytes(path.read_bytes())
+            sha = hashlib.sha256(model.read_bytes()).hexdigest()
+            mapping.update(prediction_id="synthetic", model_sha256=sha)
+            (folder/"mapping.json").write_text(json.dumps(mapping), encoding="utf-8")
+            m = dict(self.rows[0]["metrics"], atom_to_Fe_A=d, model_sha256=sha,
+                     adapter_sha256=hashlib.sha256(adapter.read_bytes()).hexdigest(),
+                     C2_to_Fe_A=d["C2"], C3_to_Fe_A=d["C3"], fe_sg_A=sg)
+            (folder/"metrics.json").write_text(json.dumps(m), encoding="utf-8")
+            pose = {a+"_to_Fe_A": d[a] for a in ("C2", "C3", "C1p", "O4p", "O7")}
+            pose.update(closest_dist_A=4, closest_atom_to_Fe="C3", cip_3D="S", clashes_lt2A=0)
+            case = dict(self.data[b.WT], prediction_id="synthetic", pose=pose, fe_sg_A=sg)
+            with patch("benchmark.panel", return_value={b.WT: case}):
+                self.assertIn(b.WT, ac.verify(Path(tmp), adapter)["cases"])
+                model.write_bytes(model.read_bytes()+b"\n")
+                with self.assertRaises(ValueError):
+                    ac.verify(Path(tmp), adapter)
+            idx["C2"], idx["C3"] = idx["C3"], idx["C2"]
+            with self.assertRaises(ValueError):
+                ac.coordinate_metrics(atoms, mapping)
+            path.write_text("\n".join(lines + [lines[-1]]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                ac.atom_rows(path)
