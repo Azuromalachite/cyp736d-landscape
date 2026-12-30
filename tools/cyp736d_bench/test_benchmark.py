@@ -18,6 +18,37 @@ def fake_check(adapter_hash):
                 metrics_sha256="d"*64) for k in b.panel()})
 
 
+def manifest(root, case, data):
+    import run_pairs
+    (root / "fixture").write_bytes(b"synthetic")
+    item = dict(path="fixture", sha256=run_pairs.digest(root / "fixture"))
+    return dict(case=case, expected_cip=data[case]["expected_cip"],
+                assets={k:item for k in run_pairs.ASSETS}, identity=IDENTITY)
+
+
+def synthetic_model():
+    xy = {"O1": (0, 0), "C2": (1, 0), "C3": (1, 1), "C4": (0, 2),
+          "C10": (-1, 2), "C9": (-1, 1), "C5": (-2, 3), "C6": (-3, 3),
+          "C7": (-3, 2), "C8": (-2, 1), "O4": (0, 3), "O5": (-2, 4),
+          "O7": (-4, 2), "C1p": (2, 0), "C2p": (3, 0), "C3p": (4, -1),
+          "C4p": (4, -2), "C5p": (3, -2), "C6p": (2, -1), "O4p": (5, -2)}
+    edges = ("O1-C2 C2-C3 C3-C4 C4-C10 C10-C9 C9-O1 C10-C5 C5-C6 C6-C7 "
+             "C7-C8 C8-C9 C2-C1p C1p-C2p C2p-C3p C3p-C4p C4p-C5p C5p-C6p "
+             "C6p-C1p C4-O4 C5-O5 C7-O7 C4p-O4p")
+    idx = {k: str(i+1) for i, k in enumerate(xy)}
+    identity = dict(protein_chain="A", heme_chain="B", ligand_chain="L", ligand_comp="LIG")
+    mapping = dict(identity=identity, ligand=idx, fe="21", sg="22",
+                   bonds=[[idx[k] for k in e.split("-")] for e in edges.split()])
+    fields = "id label_asym_id label_comp_id label_seq_id type_symbol label_atom_id Cartn_x Cartn_y Cartn_z"
+    lines = ["data_fixture", "loop_", *["_atom_site."+k for k in fields.split()]]
+    lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} {-0.4 if k == 'C2' else 0}" for k, (x, y) in xy.items()]
+    lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7",
+              "23 A CYS 464 C CA 3 1 7", "24 B HEM . C CHA 2 1 4",
+              "25 B HEM . N NA 3 1 4", "26 B HEM . N NB 1 3 4",
+              "27 B HEM . N NC -1 1 4", "28 B HEM . N ND 1 -1 4"]
+    return lines, mapping, identity, idx
+
+
 class Audit(unittest.TestCase):
     def setUp(self):
         self.data = b.panel()
@@ -125,7 +156,7 @@ class Audit(unittest.TestCase):
             root = Path(tmp)
             for row in self.rows:
                 (root / (row["case"] + ".json")).write_text(
-                    json.dumps(dict(row["metrics"], identity=IDENTITY)), encoding="utf-8")
+                    json.dumps(dict(row["metrics"], **manifest(root,row["case"],self.data))), encoding="utf-8")
             for arm in b.ARMS:
                 (root / arm).write_text(arm, encoding="utf-8")
             adapter = root / "adapter"
@@ -149,6 +180,7 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
             out = root / "out"
             def stub(folder, case, row, identity):
                 return dict(digest=row["model_sha256"], clashes={"protein": 0, "heme": 0},
+                            heme={k: (i, 0, 0) for i, k in enumerate(sorted(b.ATOMS))},
                             local={k: (i, 0, 0) for i, k in enumerate(sorted(b.ATOMS))})
             with patch("run_pairs.validate_model", side_effect=stub):
                 report = run_pairs.run(root, adapter, out, 10, root)
@@ -256,7 +288,7 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
-                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(dict(key=k, identity=IDENTITY)), encoding="utf-8")
+                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(manifest(root,k,self.data) if k in self.data else k), encoding="utf-8")
             for error, status in ((KeyboardInterrupt(), "interrupted"),
                                   (PermissionError(), "launch_failed"),
                                   (subprocess.TimeoutExpired("x", 1), "timed_out")):
@@ -275,7 +307,7 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
-                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(dict(key=k, identity=IDENTITY)), encoding="utf-8")
+                (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(manifest(root,k,self.data) if k in self.data else k), encoding="utf-8")
             with patch("run_pairs.subprocess.run") as launch, self.assertRaises(FileNotFoundError):
                 run_pairs.run(root, root/"adapter", root/"out", 1, root/"absent")
             launch.assert_not_called()
@@ -325,23 +357,7 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
     def test_mapped_coordinates(self):
         import tempfile
         # Topology fixture in arbitrary planar coordinates, never a model prediction.
-        xy = {"O1": (0, 0), "C2": (1, 0), "C3": (1, 1), "C4": (0, 2),
-              "C10": (-1, 2), "C9": (-1, 1), "C5": (-2, 3), "C6": (-3, 3),
-              "C7": (-3, 2), "C8": (-2, 1), "O4": (0, 3), "O5": (-2, 4),
-              "O7": (-4, 2), "C1p": (2, 0), "C2p": (3, 0), "C3p": (4, -1),
-              "C4p": (4, -2), "C5p": (3, -2), "C6p": (2, -1), "O4p": (5, -2)}
-        edges = ("O1-C2 C2-C3 C3-C4 C4-C10 C10-C9 C9-O1 C10-C5 C5-C6 C6-C7 "
-                 "C7-C8 C8-C9 C2-C1p C1p-C2p C2p-C3p C3p-C4p C4p-C5p C5p-C6p "
-                 "C6p-C1p C4-O4 C5-O5 C7-O7 C4p-O4p")
-        idx = {k: str(i+1) for i, k in enumerate(xy)}
-        identity = dict(protein_chain="A", heme_chain="B", ligand_chain="L", ligand_comp="LIG")
-        mapping = dict(identity=identity, ligand=idx, fe="21", sg="22",
-                       bonds=[[idx[k] for k in e.split("-")] for e in edges.split()])
-        fields = "id label_asym_id label_comp_id label_seq_id type_symbol label_atom_id Cartn_x Cartn_y Cartn_z"
-        lines = ["data_fixture", "loop_", *["_atom_site."+k for k in fields.split()]]
-        lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} {-0.4 if k == 'C2' else 0}" for k, (x, y) in xy.items()]
-        lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7",
-                  "23 A CYS 464 C CA 3 1 7", "24 B HEM . C CHA 2 1 4"]
+        lines, mapping, identity, idx = synthetic_model()
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "model.cif"
             path.write_text("\n".join(lines), encoding="utf-8")

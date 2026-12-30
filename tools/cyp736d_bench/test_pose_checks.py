@@ -13,6 +13,8 @@ def example():
         "sg": (("A", "CYS", "464"), "S", "SG", (0, 0, 3)),
         "ca": (("A", "CYS", "464"), "C", "CA", (2, 0, 3)),
     }
+    for name, point in zip(("NA", "NB", "NC", "ND"), ((2,0,0),(0,2,0),(-2,0,0),(0,-2,0))):
+        atoms[name] = (("B", "HEM", "."), "N", name, point)
     mapping = dict(fe="fe", sg="sg", ligand={k: k for k in b.ATOMS})
     for i, label in enumerate(sorted(b.ATOMS)):
         atoms[label] = (("L", "LIG", "."), label[0], label, (i/5, 1, -4))
@@ -99,9 +101,40 @@ class PoseTests(unittest.TestCase):
         self.assertIsNone(result["median_case_speedup"])
         self.assertEqual(result["timing_only_speedup"], 2)
         cand["local"] = {pc.SWAP.get(k, k): v for k, v in self.ref["local"].items()}
+        cand["heme"] = {pc.SWAP.get(k, k): v for k, v in self.ref["heme"].items()}
         for i, atom in enumerate(sorted(pc.SWAP)):
             x.rows[0]["metrics"]["atom_to_Fe_A"][atom] = 8+i
             x.rows[1]["metrics"]["atom_to_Fe_A"][pc.SWAP[atom]] = 8+i
         result = b.score(x.rows, x.data, x.checked, geo)
         self.assertFalse(result["review_required"])
         self.assertTrue(result["cases"][b.WT]["poses"][0]["swap"])
+
+    def test_cross_seed_labels(self):
+        x, geo = self.panel()
+        for row in x.rows:
+            if row["case"] != b.WT:
+                continue
+            key = (b.WT, row["seed"], row["arm"])
+            flip = (row["seed"] % 2 == 0) ^ (row["arm"] == "candidate")
+            if flip:
+                for frame in ("local", "heme"):
+                    geo[key][frame] = {pc.SWAP.get(k, k): v for k, v in self.ref[frame].items()}
+            name = "C6p" if flip else "C2p"
+            m = row["metrics"]
+            m["closest_atom_to_Fe"] = name
+            m["atom_to_Fe_A"][name] = 3.3 + (0.15 if row["arm"] == "candidate" else 0)
+        wt = b.score(x.rows, x.data, x.checked, geo)["cases"][b.WT]
+        self.assertEqual({v[2] for v in wt["nearest_margins_A"]}, {"C2p"})
+        self.assertEqual(wt["exact"], 4)
+        self.assertEqual(wt["systematic_A"], {"C2p_to_Fe_A": 0.15})
+
+    def test_independent_heme_frame(self):
+        for moving in ({"ca"}, {"ca"} | b.ATOMS, b.ATOMS):
+            atoms = move(self.atoms, lambda k,x,y,z: (-y,x,z) if k in moving else (x,y,z))
+            result = pc.dual_frame(self.ref, inspect(atoms, self.mapping))
+            self.assertEqual(result["cys_alert"], moving != ({"ca"} | b.ATOMS))
+            self.assertEqual(result["heme"]["alert"], "C2" in moving)
+            self.assertTrue(result["alert"])
+            self.assertEqual(result["frame_disagreement"], "ca" in moving)
+        with self.assertRaises(ValueError):
+            inspect({k:v for k,v in self.atoms.items() if k!="NA"}, self.mapping)

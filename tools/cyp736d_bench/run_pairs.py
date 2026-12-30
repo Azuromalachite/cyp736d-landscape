@@ -1,5 +1,6 @@
 """Time a preflighted local adapter and retain one directory per attempt."""
 import argparse
+import os
 import pose_checks as pc
 import hashlib
 import json
@@ -12,7 +13,11 @@ import archive_check
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    sha = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1048576), b""):
+            sha.update(chunk)
+    return sha.hexdigest()
 
 
 def persist(out, rows):
@@ -30,8 +35,13 @@ def validate_model(folder, case, row, identity):
             or digest(folder / "mapping.json") != row["mapping_sha256"]):
         raise ValueError("artifact changed")
     atoms = archive_check.atom_rows(model)
-    distances, sg = archive_check.coordinate_metrics(atoms, mapping, case)
     m = row["metrics"]
+    # Validate the observed geometry against the export. decision() separately
+    # compares the observation with the intended stereochemistry and residue.
+    observed = dict(case, expected_cip=m["cip_3D"], axial_cys=m["axial_cys"])
+    if not isinstance(m["axial_cys"], str) or not m["axial_cys"].startswith("CYS") or not m["axial_cys"][3:].isdigit():
+        raise ValueError("invalid observed Cys")
+    distances, sg = archive_check.coordinate_metrics(atoms, mapping, observed)
     if (round(sg*1000) != round(m["fe_sg_A"]*1000)
             or any(round(distances[k]*1000) != round(m["atom_to_Fe_A"][k]*1000)
                    for k in b.ATOMS)):
@@ -55,7 +65,36 @@ def replay(path, data):
     return b.score(rows, data, checked, geometry)
 
 
-def run(root, adapter, out, timeout, archives):
+ASSETS = ("sequence", "msa", "weights", "heme", "ligand", "templates", "settings")
+
+
+def freeze(paths, data):
+    assets = {}
+    shared = {}
+    for case, path in paths.items():
+        manifest = b.read_json(path)
+        if manifest["case"] != case or manifest["expected_cip"] != data[case]["expected_cip"]:
+            raise ValueError("wrong manifest identity")
+        for name in ASSETS:
+            item = manifest["assets"][name]
+            file = (path.parent / item["path"]).resolve()
+            pin = item["sha256"]
+            if (not b.digest_ok(pin) or not file.is_file() or not file.stat().st_size
+                    or assets.setdefault(file, pin) != pin):
+                raise ValueError("missing or inconsistent asset")
+            if name in ("weights", "settings", "heme") and shared.setdefault(name, pin) != pin:
+                raise ValueError("mismatched common settings")
+    verify_assets(assets)
+    return assets
+
+
+def verify_assets(assets):
+    for path, pin in assets.items():
+        if digest(path) != pin:
+            raise ValueError("asset digest mismatch")
+
+
+def run(root, adapter, out, timeout, archives, *, preflight_only=False, expected_pin=None):
     data = b.panel()
     rows = list(b.plan(data))
     if not b.positive(timeout):
@@ -68,10 +107,18 @@ def run(root, adapter, out, timeout, archives):
     checked = archive_check.verify(archives, adapter)
     if checked["adapter_sha256"] != hashes[adapter]:
         raise ValueError("adapter changed during validation")
+    assets = freeze(paths, data)
     checked.update(timeout_s=timeout, builds={a: hashes[p] for a, p in binaries.items()},
                    live={k: dict(input_sha256=hashes[p], identity=b.read_json(p)["identity"])
                          for k, p in paths.items()})
     pin = b.check_preflight(checked, data)
+    if expected_pin is not None and expected_pin != pin:
+        raise ValueError("preflight changed since review")
+    if preflight_only:
+        if not all(os.access(p, os.X_OK) for p in (adapter, *binaries.values())):
+            raise ValueError("adapter and both builds must be executable")
+        return dict(preflight_sha256=pin, cases=len(paths), unique_assets=len(assets),
+                    slots=len(rows), launched=0)
     out.mkdir(parents=True, exist_ok=False)
     (out / "preflight.json").write_text(json.dumps(checked, indent=2), encoding="utf-8")
     persist(out, rows)
@@ -137,6 +184,7 @@ def run(root, adapter, out, timeout, archives):
             raise RuntimeError("wall clock deadline exceeded")
         if rc is None:
             raise RuntimeError("timeout: check for surviving workers before a fresh run")
+    verify_assets(assets)
     return replay(out / "attempts.json", data)
 
 
@@ -146,6 +194,10 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--timeout", required=True, type=float)
     parser.add_argument("--archives", type=Path, required=True)
+    parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--expected-pin")
     args = parser.parse_args()
+    if not args.preflight_only and not args.expected_pin:
+        parser.error("supply --expected-pin from the reviewed --preflight-only output")
     print(json.dumps(run(args.root.resolve(), args.adapter.resolve(), args.out.resolve(),
-                         args.timeout, args.archives.resolve()), indent=2))
+                         args.timeout, args.archives.resolve(), preflight_only=args.preflight_only, expected_pin=args.expected_pin), indent=2))

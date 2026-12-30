@@ -41,6 +41,26 @@ def inspect_model(atoms, mapping, metrics):
     ligand = {name: atoms[idx][3] for name, idx in mapping["ligand"].items()}
     local = {name: tuple(sum(a*b for a, b in zip(sub(point, origin), axis))
                          for axis in axes) for name, point in ligand.items()}
+    # Independent porphyrin axes. Atom identity comes from CCD labels or
+    # an explicit, reviewed crosswalk for exporters that rename atoms.
+    labels = ("NA", "NB", "NC", "ND")
+    ids = mapping.get("heme_n")
+    if ids is None:
+        ids = {}
+        for key in labels:
+            matches = [i for i, a in atoms.items() if a[:3] == (fe[0], "N", key)]
+            if len(matches) != 1:
+                raise ValueError("need a unique CCD nitrogen crosswalk")
+            ids[key] = matches[0]
+    if set(ids) != set(labels) or len(set(ids.values())) != 4 or any(
+            atoms[i][:2] != (fe[0], "N") for i in ids.values()):
+        raise ValueError("invalid heme nitrogen mapping")
+    na, nb, nc, nd = (atoms[ids[key]][3] for key in labels)
+    hx = unit(sub(na, nc))
+    hz = unit(cross(hx, unit(sub(nb, nd))))
+    heme_axes = (hx, cross(hz, hx), hz)
+    heme = {name: tuple(sum(a*b for a, b in zip(sub(point, origin), axis))
+                        for axis in heme_axes) for name, point in ligand.items()}
     counts = {}
     for role, chain in (("protein", sg[0][0]), ("heme", fe[0][0])):
         targets = [p for group, element, _, p in atoms.values()
@@ -50,10 +70,10 @@ def inspect_model(atoms, mapping, metrics):
         counts[role] = sum(math.dist(p, q) < 2.0 for p in ligand.values() for q in targets)
     if sum(counts.values()) != metrics["clashes_lt2A"]:
         raise ValueError("coordinate clash count disagrees with export")
-    return dict(digest=coordinate_id(atoms), local=local, clashes=counts)
+    return dict(digest=coordinate_id(atoms), local=local, heme=heme, clashes=counts)
 
 
-def compare(reference, candidate):
+def compare(reference, candidate, swap=None):
     """Choose one whole-ring assignment. Do not independently fit the ligand."""
     left, right = reference["local"], candidate["local"]
     def errors(permutation):
@@ -61,8 +81,16 @@ def compare(reference, candidate):
     direct, flipped = errors({}), errors(SWAP)
     def mse(d):
         return math.fsum(x*x for x in d.values()) / len(d)
-    flip = mse(flipped) < mse(direct)
+    flip = mse(flipped) < mse(direct) if swap is None else swap
     chosen = flipped if flip else direct
     rms, peak = math.sqrt(mse(chosen)), max(chosen.values())
     return dict(swap=flip, rms_A=round(rms, 6), max_A=round(peak, 6),
                 worst_atom=max(chosen, key=chosen.get), alert=rms >= 0.5 or peak >= 1.0)
+
+def dual_frame(reference, candidate):
+    primary = compare(reference, candidate)
+    secondary = compare({"local": reference["heme"]}, {"local": candidate["heme"]},
+                        swap=primary["swap"])
+    return dict(primary, heme=secondary, cys_alert=primary["alert"],
+                frame_disagreement=primary["alert"] != secondary["alert"],
+                alert=primary["alert"] or secondary["alert"])

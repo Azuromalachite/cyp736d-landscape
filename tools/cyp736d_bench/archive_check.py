@@ -61,7 +61,7 @@ def c2_configuration(atoms, ids):
     (a, b1, c), (d, e, f), (g, h, i) = map(unit, ("O1", "C1p", "C3"))
     volume = a*(e*i-f*h) - b1*(d*i-f*g) + c*(d*h-e*g)
     if not math.isfinite(volume) or abs(volume) < 0.1:
-        raise ValueError("ambiguous C2 handedness")
+        return "unassigned"
     return "S" if volume > 0 else "R"
 
 

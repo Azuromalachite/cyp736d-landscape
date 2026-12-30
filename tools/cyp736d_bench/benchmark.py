@@ -166,6 +166,17 @@ def register_coordinates(seen, digest, case, seed):
         raise ValueError("coordinate reuse across archives, cases or seeds")
 
 
+def align_label(row, label, swap):
+    if not swap:
+        return row, label
+    m = row["metrics"]
+    atom = m["closest_atom_to_Fe"]
+    swapped = {pc.SWAP.get(f, f): v for f, v in m["atom_to_Fe_A"].items()}
+    return (dict(row, metrics=dict(m, atom_to_Fe_A=swapped,
+                                   closest_atom_to_Fe=pc.SWAP.get(atom, atom))),
+            pc.SWAP.get(label, label))
+
+
 def score(rows, data, preflight, geometry=None):
     seen_coords = {c["coordinate_sha256"]: None for c in preflight["cases"].values()}
     pin = check_preflight(preflight, data)
@@ -229,6 +240,7 @@ def score(rows, data, preflight, geometry=None):
         logs, exact, broad, changes, holds, shifts = [], [], [], [], [], []
         eligible_logs, margins, near_ties = [], [], []
         drifts, identical, poses = [], [], []
+        anchor = None
         order = {a: [] for a in ARMS}
         for s in SEEDS:
             pair = pairs[k, s]
@@ -241,20 +253,19 @@ def score(rows, data, preflight, geometry=None):
             order[next(iter(pair))].append(log_ratio)
             if geometry is not None:
                 ref, cand = (geometry[k, s, arm] for arm in ARMS)
-                pose = pc.compare(ref, cand)
+                if anchor is None:
+                    anchor = ref
+                flip = pc.compare(anchor, ref)["swap"]
+                pose = pc.dual_frame(ref, cand)
+                pose["reference_swap"] = flip
                 poses.append(dict(seed=s, **pose, identical_coordinates=ref["digest"] == cand["digest"],
                                   clashes=[ref["clashes"], cand["clashes"]]))
-                if pose["swap"]:
-                    m = c["metrics"]
-                    atom = m["closest_atom_to_Fe"]
-                    swapped = {pc.SWAP.get(f, f): v for f, v in m["atom_to_Fe_A"].items()}
-                    c = dict(c, metrics=dict(m, atom_to_Fe_A=swapped,
-                                             closest_atom_to_Fe=pc.SWAP.get(atom, atom)))
-                    y = pc.SWAP.get(y, y)
+                r, x = align_label(r, x, flip)
+                c, y = align_label(c, y, flip ^ pose["swap"])
             if r["model_sha256"] == c["model_sha256"]:
                 identical.append(s)
-            for arm in ARMS:
-                atom, gap = nearest(pair[arm][0]["metrics"]["atom_to_Fe_A"])
+            for arm, aligned in zip(ARMS, (r, c)):
+                atom, gap = nearest(aligned["metrics"]["atom_to_Fe_A"])
                 margins.append([s, arm, atom, round(gap, 6)])
                 if gap <= 0.1000000001:
                     near_ties.append([s, arm])
