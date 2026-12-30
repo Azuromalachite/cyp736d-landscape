@@ -1,5 +1,6 @@
 """Offline, paired Boltz-2 benchmark for the CYP736D ternary panel."""
 import argparse
+import pose_checks as pc
 import hashlib
 import json
 import math
@@ -141,8 +142,10 @@ def check_preflight(record, data):
                    and identity[k] not in (".", "?") for k in
                    ("protein_chain", "heme_chain", "ligand_chain", "ligand_comp")):
             raise ValueError("invalid copy identity")
+    if len({v["coordinate_sha256"] for v in cases.values()}) != len(data):
+        raise ValueError("duplicate archive coordinates")
     for case in cases.values():
-        if not all(digest_ok(case[k+"_sha256"]) for k in ("model", "mapping", "metrics")):
+        if not all(digest_ok(case[k+"_sha256"]) for k in ("model", "mapping", "metrics", "coordinate")):
             raise ValueError("incomplete archive hashes")
     return fingerprint(record)
 
@@ -157,7 +160,14 @@ def check_output(row):
         raise ValueError("invalid output digest")
 
 
-def score(rows, data, preflight):
+def register_coordinates(seen, digest, case, seed):
+    key = (case, seed)
+    if not digest_ok(digest) or seen.setdefault(digest, key) != key:
+        raise ValueError("coordinate reuse across archives, cases or seeds")
+
+
+def score(rows, data, preflight, geometry=None):
+    seen_coords = {c["coordinate_sha256"]: None for c in preflight["cases"].values()}
     pin = check_preflight(preflight, data)
     previous_end = 0
     outputs = {}
@@ -191,6 +201,9 @@ def score(rows, data, preflight):
             raise ValueError("elapsed_s")
         if row["status"] == "completed":
             check_output(row)
+            if geometry is not None:
+                digest = geometry[k, s, a]["digest"]
+                register_coordinates(seen_coords, digest, k, s)
             model = row["model_sha256"]
             if model in archived or (model in outputs and outputs[model][:2] != (k, s)):
                 raise ValueError("model reused across inputs, seeds or archives")
@@ -215,7 +228,7 @@ def score(rows, data, preflight):
     for k in data:
         logs, exact, broad, changes, holds, shifts = [], [], [], [], [], []
         eligible_logs, margins, near_ties = [], [], []
-        drifts, identical = [], []
+        drifts, identical, poses = [], [], []
         order = {a: [] for a in ARMS}
         for s in SEEDS:
             pair = pairs[k, s]
@@ -226,6 +239,18 @@ def score(rows, data, preflight):
             log_ratio = math.log(r["elapsed_s"]) - math.log(c["elapsed_s"])
             logs.append(log_ratio)
             order[next(iter(pair))].append(log_ratio)
+            if geometry is not None:
+                ref, cand = (geometry[k, s, arm] for arm in ARMS)
+                pose = pc.compare(ref, cand)
+                poses.append(dict(seed=s, **pose, identical_coordinates=ref["digest"] == cand["digest"],
+                                  clashes=[ref["clashes"], cand["clashes"]]))
+                if pose["swap"]:
+                    m = c["metrics"]
+                    atom = m["closest_atom_to_Fe"]
+                    swapped = {pc.SWAP.get(f, f): v for f, v in m["atom_to_Fe_A"].items()}
+                    c = dict(c, metrics=dict(m, atom_to_Fe_A=swapped,
+                                             closest_atom_to_Fe=pc.SWAP.get(atom, atom)))
+                    y = pc.SWAP.get(y, y)
             if r["model_sha256"] == c["model_sha256"]:
                 identical.append(s)
             for arm in ARMS:
@@ -258,7 +283,7 @@ def score(rows, data, preflight):
                 values = [d[field] for d in drifts]
                 if min(values) >= 100 or max(values) <= -100:
                     systematic[field] = median(values)/1000
-        result[k] = dict(systematic_A=systematic, paired_identity_seeds=identical,
+        result[k] = dict(poses=poses, systematic_A=systematic, paired_identity_seeds=identical,
                          signed_deltas_mA=drifts, completed_pairs=len(logs), median_speedup=speed(logs),
                          speedup_by_first_arm={a: speed(v) for a, v in order.items()},
                          timing_sensitivity=sensitivity(logs),
@@ -269,9 +294,9 @@ def score(rows, data, preflight):
     complete = len(case_logs) == len(data)
     same = all(v["broad"] == len(SEEDS) for v in result.values())
     clean = same and preserved and all(v["exact"] == len(SEEDS) and not v["geometry_alerts"]
-                                       and not v["systematic_A"]
+                                       and not v["systematic_A"] and not any(p["alert"] for p in v["poses"])
                                        for v in result.values())
-    return dict(evidence_tier="M2", cases=result, controls=controls,
+    return dict(evidence_tier="M2", coordinates_checked=geometry is not None, cases=result, controls=controls,
                 controls_preserved=preserved, all_pairs_same_class=same,
                 review_required=not clean,
                 case_sensitivity=sensitivity(case_logs) if complete else None,

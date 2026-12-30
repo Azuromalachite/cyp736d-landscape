@@ -14,7 +14,7 @@ IDENTITY = dict(protein_chain="A", heme_chain="B", ligand_chain="L", ligand_comp
 
 def fake_check(adapter_hash):
     return dict(panel=b.DIGEST, adapter_sha256=adapter_hash, cases={
-        k: dict(identity=IDENTITY, model_sha256=b.fingerprint(k), mapping_sha256="c"*64,
+        k: dict(identity=IDENTITY, coordinate_sha256=b.fingerprint([k]), model_sha256=b.fingerprint(k), mapping_sha256="c"*64,
                 metrics_sha256="d"*64) for k in b.panel()})
 
 
@@ -147,11 +147,20 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
 """, encoding="utf-8")
             adapter.chmod(0o700)
             out = root / "out"
-            with patch("run_pairs.validate_model"):
+            def stub(folder, case, row, identity):
+                return dict(digest=row["model_sha256"], clashes={"protein": 0, "heme": 0},
+                            local={k: (i, 0, 0) for i, k in enumerate(sorted(b.ATOMS))})
+            with patch("run_pairs.validate_model", side_effect=stub):
                 report = run_pairs.run(root, adapter, out, 10, root)
                 (out / "0" / "metrics.json").write_text("{}", encoding="utf-8")
                 with self.assertRaises(ValueError):
                     run_pairs.replay(out / "attempts.json", self.data)
+            with patch("run_pairs.validate_model", return_value={"digest": "f"*64}):
+                with self.assertRaisesRegex(ValueError, "coordinate reuse"):
+                    run_pairs.run(root, adapter, root/"repeat", 10, root)
+            stopped = b.read_json(root/"repeat"/"attempts.json")
+            self.assertEqual(stopped[2]["status"], "coordinate_reuse")
+            self.assertIsNone(stopped[3]["status"])
             self.assertTrue(report["all_pairs_same_class"])
             rows = json.loads((out / "attempts.json").read_text(encoding="utf-8"))
             self.assertEqual(len(rows), 64)
@@ -331,7 +340,8 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
         fields = "id label_asym_id label_comp_id label_seq_id type_symbol label_atom_id Cartn_x Cartn_y Cartn_z"
         lines = ["data_fixture", "loop_", *["_atom_site."+k for k in fields.split()]]
         lines += [f"{idx[k]} L LIG . {k[0]} {k} {x} {y} {-0.4 if k == 'C2' else 0}" for k, (x, y) in xy.items()]
-        lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7"]
+        lines += ["21 B HEM . Fe FE 1 1 4", "22 A CYS 464 S SG 1 1 7",
+                  "23 A CYS 464 C CA 3 1 7", "24 B HEM . C CHA 2 1 4"]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "model.cif"
             path.write_text("\n".join(lines), encoding="utf-8")

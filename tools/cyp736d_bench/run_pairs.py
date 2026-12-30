@@ -1,5 +1,6 @@
 """Time a preflighted local adapter and retain one directory per attempt."""
 import argparse
+import pose_checks as pc
 import hashlib
 import json
 import subprocess
@@ -28,25 +29,30 @@ def validate_model(folder, case, row, identity):
     if (digest(model) != row["model_sha256"]
             or digest(folder / "mapping.json") != row["mapping_sha256"]):
         raise ValueError("artifact changed")
-    distances, sg = archive_check.coordinate_metrics(archive_check.atom_rows(model), mapping, case)
+    atoms = archive_check.atom_rows(model)
+    distances, sg = archive_check.coordinate_metrics(atoms, mapping, case)
     m = row["metrics"]
     if (round(sg*1000) != round(m["fe_sg_A"]*1000)
             or any(round(distances[k]*1000) != round(m["atom_to_Fe_A"][k]*1000)
                    for k in b.ATOMS)):
         raise ValueError("model and metrics differ")
+    return pc.inspect_model(atoms, mapping, m)
 
 
 def replay(path, data):
     rows = b.read_json(path)
     checked = b.read_json(path.parent / "preflight.json")
-    result = b.score(rows, data, checked)
+    b.score(rows, data, checked)  # reject invalid schedules before reading slot paths
+    geometry = {}
     for i, row in enumerate(rows):
         if row["status"] == "completed":
             folder = path.parent / str(i)
             if b.fingerprint(b.read_json(folder / "metrics.json")) != b.fingerprint(row["metrics"]):
                 raise ValueError("metrics changed")
-            validate_model(folder, data[row["case"]], row, checked["live"][row["case"]]["identity"])
-    return result
+            key = (row["case"], row["seed"], row["arm"])
+            geometry[key] = validate_model(folder, data[row["case"]], row,
+                                           checked["live"][row["case"]]["identity"])
+    return b.score(rows, data, checked, geometry)
 
 
 def run(root, adapter, out, timeout, archives):
@@ -69,6 +75,7 @@ def run(root, adapter, out, timeout, archives):
     out.mkdir(parents=True, exist_ok=False)
     (out / "preflight.json").write_text(json.dumps(checked, indent=2), encoding="utf-8")
     persist(out, rows)
+    seen = {v["coordinate_sha256"]: None for v in checked["cases"].values()}
     for i, row in enumerate(rows):
         case, arm, seed = row["case"], row["arm"], row["seed"]
         src, exe = paths[case], binaries[arm]
@@ -110,10 +117,16 @@ def run(root, adapter, out, timeout, archives):
                 row.update(metrics=m, model_sha256=digest(folder / "model.cif"),
                            mapping_sha256=digest(folder / "mapping.json"))
                 b.check_output(row)
-                validate_model(folder, data[case], row, checked["live"][case]["identity"])
+                info = validate_model(folder, data[case], row, checked["live"][case]["identity"])
             except (OSError, TypeError, KeyError, ValueError):
                 row.update(invalid_metrics=True, metrics=None)
             else:
+                try:
+                    b.register_coordinates(seen, info["digest"], case, seed)
+                except ValueError:
+                    row["status"] = "coordinate_reuse"
+                    persist(out, rows)
+                    raise
                 row.update(metrics=m, status="completed")
         persist(out, rows)
         if any(digest(p) != hashes[p] for p in (src, exe, adapter)):

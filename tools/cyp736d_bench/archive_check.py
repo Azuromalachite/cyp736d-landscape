@@ -1,5 +1,6 @@
 """CPU replay against mapped single-model mmCIFs. Never fetch coordinates."""
 import argparse
+import pose_checks as pc
 import hashlib
 import json
 import math
@@ -144,9 +145,14 @@ def verify(root, adapter):
                 or metrics["adapter_sha256"] != digest):
             raise ValueError("duplicate archive or mismatched provenance: " + key)
         seen.add(sha)
-        distances, sg = coordinate_metrics(atom_rows(source), mapping, case)
+        atoms = atom_rows(source)
+        distances, sg = coordinate_metrics(atoms, mapping, case)
+        coord = pc.inspect_model(atoms, mapping, metrics)["digest"]
+        if coord in seen:
+            raise ValueError("duplicate archived coordinates")
+        seen.add(coord)
         verify_case(case, metrics, distances, sg)
-        receipts[key] = dict(identity=mapping["identity"], model_sha256=sha, **{name+"_sha256": hashlib.sha256(
+        receipts[key] = dict(coordinate_sha256=coord, identity=mapping["identity"], model_sha256=sha, **{name+"_sha256": hashlib.sha256(
             (folder / (name+".json")).read_bytes()).hexdigest() for name in ("mapping", "metrics")})
     return dict(adapter_sha256=digest, panel=b.DIGEST, cases=receipts)
 
