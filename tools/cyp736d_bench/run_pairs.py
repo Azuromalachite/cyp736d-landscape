@@ -41,12 +41,18 @@ def run(root, adapter, out, timeout):
                                     timeout=timeout, check=False).returncode
             except subprocess.TimeoutExpired:
                 rc = None
+            except OSError as exc:
+                rc = None
+                row["launch_error"] = type(exc).__name__
             row["elapsed_s"] = time.perf_counter() - start
         row["returncode"] = rc
         row["status"] = {None: "timed_out", 42: "oom"}.get(rc, "failed")
+        if "launch_error" in row:
+            row["status"] = "launch_failed"
         if rc == 0:
             try:
                 m = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
+                json.dumps(m, allow_nan=False)
                 b.decision(m, data[case])
             except (OSError, TypeError, KeyError, ValueError):
                 row["invalid_metrics"] = True
@@ -55,6 +61,8 @@ def run(root, adapter, out, timeout):
         partial = out / "partial.json"
         partial.write_text(json.dumps(rows, indent=2, allow_nan=False), encoding="utf-8")
         partial.replace(out / "attempts.json")
+        if "launch_error" in row:
+            raise RuntimeError("adapter launch failed: inspect partial receipt")
         if rc is None:
             raise RuntimeError("timeout: check for surviving workers before a fresh run")
     return b.score(rows, data)

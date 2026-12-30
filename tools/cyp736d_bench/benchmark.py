@@ -13,6 +13,15 @@ ARMS = ("reference", "candidate")
 SEEDS = (101, 102, 103, 104)
 
 
+WT = "bcifs_wt_hem_2s_nar"
+SA = "sacyp736a107_hem_2s_nar"
+ATOMS = ({f"C{i}" for i in range(2, 11)} | {f"C{i}p" for i in range(1, 7)}
+         | {"O1", "O4", "O5", "O7", "O4p"})
+DISTANCES = ("C3_to_Fe_A", "C2_to_Fe_A", "fe_sg_A")
+# Pilot review triggers only. Compare integer milliangstroms at panel precision.
+SHIFT_MA = 200
+
+
 def panel():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     if hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() != DIGEST:
@@ -32,7 +41,8 @@ def plan(data):
         for i, seed in enumerate(SEEDS):
             for arm in (ARMS if i in (0, 3) else ARMS[::-1]):
                 yield dict(case=k, seed=seed, arm=arm, input_sha256=None,
-                           build_sha256=None, status=None, elapsed_s=None, metrics=None)
+                           build_sha256=None, adapter_sha256=None, returncode=None,
+                           status=None, elapsed_s=None, metrics=None)
 
 
 def positive(v):
@@ -45,35 +55,60 @@ def decision(m, case):
     if type(m["clashes_lt2A"]) is not int or m["clashes_lt2A"] < 0:
         raise ValueError("bad clash count")
     atom = m["closest_atom_to_Fe"]
-    if not isinstance(atom, str) or not re.fullmatch("[CO][0-9]+[p']?", atom):
-        raise ValueError("bad atom label")
+    distances = m["atom_to_Fe_A"]
+    if (not isinstance(distances, dict) or set(distances) != ATOMS
+            or not all(positive(v) for v in distances.values())):
+        raise ValueError("expected 20 mapped ligand heavy atoms")
+    if (atom not in ATOMS or distances[atom] != min(distances.values())
+            or any(distances[a] != m[a + "_to_Fe_A"] for a in ("C2", "C3"))):
+        raise ValueError("inconsistent nearest atom or distance")
     if m["cip_3D"] not in ("S", "R", "unassigned"):
         raise ValueError("bad CIP")
     if (m["cip_3D"] != case["expected_cip"] or m["clashes_lt2A"]
             or m["axial_cys"] != case["axial_cys"]):
         return "qc_hold"
-    gap = m["C3_to_Fe_A"] - m["C2_to_Fe_A"]
-    if (atom == "C3" and gap > 0) or (atom == "C2" and gap < 0):
-        raise ValueError("inconsistent nearest atom")
-    if atom in ("C2", "C3"):
-        return "C2/C3"
-    return atom
+    first, second = sorted(distances.values())[:2]
+    if second - first <= 0.0010000001:
+        return "ambiguous"
+    if not 1.8 <= m["fe_sg_A"] <= 3.5 or first < 2:
+        return "geometry_hold"
+    return "C2/C3" if atom in ("C2", "C3") else atom
+
+
+def validate_exit(row):
+    rc = row["returncode"]
+    if "launch_error" in row:
+        raise ValueError("incomplete run after launch failure")
+    invalid = row.get("invalid_metrics", False)
+    if type(invalid) is not bool or (rc is not None and type(rc) is not int):
+        raise ValueError("invalid exit metadata")
+    if invalid and rc != 0:
+        raise ValueError("invalid_metrics requires successful process exit")
+    status = {None: "timed_out", 42: "oom", 0: "failed" if invalid else "completed"}
+    if row["status"] != status.get(rc, "failed"):
+        raise ValueError("status contradicts adapter exit")
+
+
+def speed(logs):
+    return math.exp(median(logs)) if logs else None
 
 
 def score(rows, data):
     schedule = list(plan(data))
     if len(rows) != len(schedule):
         raise ValueError("retain all attempts, including failures")
-    builds, inputs, pairs = {}, {}, {}
+    builds, inputs, adapters, pairs = {}, {}, {}, {}
     for expected, row in zip(schedule, rows):
         k, s, a = (row[f] for f in ("case", "seed", "arm"))
-        if (k, s, a) != tuple(expected[f] for f in ("case", "seed", "arm")):
+        if type(s) is not int or (k, s, a) != tuple(expected[f] for f in ("case", "seed", "arm")):
             raise ValueError("schedule mismatch")
         for field, index, registry in (("input_sha256", k, inputs),
-                                       ("build_sha256", a, builds)):
+                                       ("build_sha256", a, builds),
+                                       ("adapter_sha256", "common", adapters)):
             h = row[field]
             if not isinstance(h, str) or not re.fullmatch("[0-9a-f]{64}", h) or registry.setdefault(index, h) != h:
                 raise ValueError(field)
+        validate_exit(row)
         if not positive(row["elapsed_s"]):
             raise ValueError("elapsed_s")
         if row["status"] == "completed":
@@ -85,32 +120,52 @@ def score(rows, data):
         pairs.setdefault((k, s), {})[a] = (row, label)
     if len(set(builds.values())) != 2 or len(set(inputs.values())) != len(data):
         raise ValueError("expected distinct builds and case manifests")
-    result = {}
+    controls = {}
+    for arm in ARMS:
+        controls[arm] = {}
+        for seed in SEEDS:
+            labels = [pairs[k, seed][arm][1] for k in (WT, SA)]
+            controls[arm][str(seed)] = dict(wt=labels[0], sa=labels[1],
+                                            preserved=labels == ["C2/C3", "C6"])
+    preserved = all(v["preserved"] for arm in controls.values() for v in arm.values())
+    result, case_logs = {}, []
     for k in data:
-        ratios, exact, broad, changes, holds = [], [], [], [], []
+        logs, exact, broad, changes, holds, shifts = [], [], [], [], [], []
+        order = {a: [] for a in ARMS}
         for s in SEEDS:
-            (r, x), (c, y) = (pairs[k, s][a] for a in ARMS)
+            pair = pairs[k, s]
+            (r, x), (c, y) = (pair[a] for a in ARMS)
             if "failure" in (x, y):
                 holds.append([s, r["status"], c["status"]])
                 continue
-            ratios.append(r["elapsed_s"] / c["elapsed_s"])
-            if "qc_hold" in (x, y):
+            log_ratio = math.log(r["elapsed_s"]) - math.log(c["elapsed_s"])
+            logs.append(log_ratio)
+            order[next(iter(pair))].append(log_ratio)
+            if {x, y} & {"qc_hold", "ambiguous", "geometry_hold"}:
                 holds.append([s, x, y])
                 continue
             m, n = r["metrics"], c["metrics"]
             exact.append(m["closest_atom_to_Fe"] == n["closest_atom_to_Fe"])
             broad.append(x == y)
-            changes.append([s, x, y, *[round(n[f] - m[f], 5) for f in
-                                       ("C3_to_Fe_A", "C2_to_Fe_A", "fe_sg_A")]])
-        result[k] = dict(completed_pairs=len(ratios),
-                         median_speedup=median(ratios) if ratios else None,
+            changes.append([s, x, y, *[round(n[f] - m[f], 5) for f in DISTANCES]])
+            fields = [f for f in DISTANCES if abs(round(n[f]*1000) - round(m[f]*1000)) >= SHIFT_MA]
+            if fields:
+                shifts.append([s, fields])
+        if len(logs) == len(SEEDS):
+            case_logs.append(median(logs))
+        result[k] = dict(completed_pairs=len(logs), median_speedup=speed(logs),
+                         speedup_by_first_arm={a: speed(v) for a, v in order.items()},
                          eligible=len(broad), exact=sum(exact), broad=sum(broad),
-                         holds=holds, paired_changes=changes)
-    speeds = [v["median_speedup"] for v in result.values()]
-    complete = all(v["completed_pairs"] == len(SEEDS) for v in result.values())
-    return dict(evidence_tier="M2", cases=result,
-                median_case_speedup=median(speeds) if complete else None,
-                all_pairs_same_class=all(v["broad"] == len(SEEDS) for v in result.values()),
+                         holds=holds, paired_changes=changes, geometry_alerts=shifts)
+    complete = len(case_logs) == len(data)
+    same = all(v["broad"] == len(SEEDS) for v in result.values())
+    clean = same and preserved and all(v["exact"] == len(SEEDS) and not v["geometry_alerts"]
+                                       for v in result.values())
+    return dict(evidence_tier="M2", cases=result, controls=controls,
+                controls_preserved=preserved, all_pairs_same_class=same,
+                review_required=not clean,
+                timing_only_speedup=speed(case_logs) if complete else None,
+                median_case_speedup=speed(case_logs) if clean else None,
                 failures={a: sum(r["status"] != "completed" for r in rows if r["arm"] == a)
                           for a in ARMS})
 
