@@ -3,6 +3,7 @@ import argparse
 import os
 import pose_checks as pc
 import hashlib
+import protocol_freeze as pf
 import json
 import subprocess
 import time
@@ -49,10 +50,14 @@ def validate_model(folder, case, row, identity):
     return pc.inspect_model(atoms, mapping, m)
 
 
-def replay(path, data):
+def replay(path, data, expected_pin):
     rows = b.read_json(path)
     checked = b.read_json(path.parent / "preflight.json")
-    b.score(rows, data, checked)  # reject invalid schedules before reading slot paths
+    pin = b.check_preflight(checked, data)
+    receipt = pf.receipt(checked, pin, b.fingerprint)
+    if pin != expected_pin or b.read_json(path.parent / "freeze.json") != receipt:
+        raise ValueError("freeze receipt or reviewed pin mismatch")
+    b.score(rows, data, checked)
     geometry = {}
     for i, row in enumerate(rows):
         if row["status"] == "completed":
@@ -62,10 +67,12 @@ def replay(path, data):
             key = (row["case"], row["seed"], row["arm"])
             geometry[key] = validate_model(folder, data[row["case"]], row,
                                            checked["live"][row["case"]]["identity"])
-    return b.score(rows, data, checked, geometry)
+    report = b.score(rows, data, checked, geometry)
+    report.update(preflight_sha256=pin, protocol_sha256=receipt["protocol_sha256"])
+    return report
 
 
-ASSETS = ("sequence", "msa", "weights", "heme", "ligand", "templates", "settings")
+ASSETS = pf.ASSETS
 
 
 def freeze(paths, data):
@@ -96,6 +103,7 @@ def verify_assets(assets):
 
 def run(root, adapter, out, timeout, archives, *, preflight_only=False, expected_pin=None):
     data = b.panel()
+    protocol = b.protocol(data)
     rows = list(b.plan(data))
     if not b.positive(timeout):
         raise ValueError("timeout")
@@ -108,22 +116,27 @@ def run(root, adapter, out, timeout, archives, *, preflight_only=False, expected
     if checked["adapter_sha256"] != hashes[adapter]:
         raise ValueError("adapter changed during validation")
     assets = freeze(paths, data)
-    checked.update(timeout_s=timeout, builds={a: hashes[p] for a, p in binaries.items()},
+    checked.update(protocol=protocol, timeout_s=timeout, builds={a: hashes[p] for a, p in binaries.items()},
                    live={k: dict(input_sha256=hashes[p], identity=b.read_json(p)["identity"])
                          for k, p in paths.items()})
     pin = b.check_preflight(checked, data)
     if expected_pin is not None and expected_pin != pin:
         raise ValueError("preflight changed since review")
+    receipt = pf.receipt(checked, pin, b.fingerprint)
+    if not preflight_only and expected_pin is None:
+        raise ValueError("missing reviewed pin")
     if preflight_only:
         if not all(os.access(p, os.X_OK) for p in (adapter, *binaries.values())):
             raise ValueError("adapter and both builds must be executable")
-        return dict(preflight_sha256=pin, cases=len(paths), unique_assets=len(assets),
+        return dict(**receipt, cases=len(paths), unique_assets=len(assets),
                     slots=len(rows), launched=0)
     out.mkdir(parents=True, exist_ok=False)
     (out / "preflight.json").write_text(json.dumps(checked, indent=2), encoding="utf-8")
+    (out / "freeze.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     persist(out, rows)
     seen = {v["coordinate_sha256"]: None for v in checked["cases"].values()}
     for i, row in enumerate(rows):
+        b.verify_protocol(checked, data)
         case, arm, seed = row["case"], row["arm"], row["seed"]
         src, exe = paths[case], binaries[arm]
         if any(digest(p) != hashes[p] for p in (src, exe, adapter)):
@@ -176,6 +189,7 @@ def run(root, adapter, out, timeout, archives, *, preflight_only=False, expected
                     raise
                 row.update(metrics=m, status="completed")
         persist(out, rows)
+        b.verify_protocol(checked, data)
         if any(digest(p) != hashes[p] for p in (src, exe, adapter)):
             raise ValueError("input drift during launch")
         if "launch_error" in row:
@@ -185,7 +199,7 @@ def run(root, adapter, out, timeout, archives, *, preflight_only=False, expected
         if rc is None:
             raise RuntimeError("timeout: check for surviving workers before a fresh run")
     verify_assets(assets)
-    return replay(out / "attempts.json", data)
+    return replay(out / "attempts.json", data, pin)
 
 
 if __name__ == "__main__":

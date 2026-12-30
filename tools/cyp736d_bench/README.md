@@ -21,7 +21,7 @@ All eight match intended stereochemistry and report zero clashes. Fe–Sγ spans
 
 ## Reproduce from the repository root
 
-Python 3.10+ standard library. The POSIX runner test uses a synthetic Python exporter. No network or prediction is involved in these checks.
+Python 3.10+ standard library and Git. Use a fresh checkout with the reviewed commit at HEAD. The POSIX runner test uses a synthetic Python exporter. No network or prediction is involved in these checks.
 
 ```sh
 B=tools/cyp736d_bench
@@ -40,10 +40,11 @@ Write metrics.json in OUTPUT_DIR with fe_sg_A, axial_cys, cip_3D, closest_atom_t
 
 ```sh
 python3 "$B/archive_check.py" "$ARCHIVES" "$ADAPTER"
-python3 "$B/run_pairs.py" "$INPUT" "$ADAPTER" "$OUT" --archives "$ARCHIVES" --timeout "$LIMIT_S" --preflight-only
+python3 "$B/run_pairs.py" "$INPUT" "$ADAPTER" "$OUT" --archives "$ARCHIVES" --timeout "$LIMIT_S" --preflight-only > "$REVIEW_JSON"
 # After independent review, set PIN to the approved preflight_sha256.
 python3 "$B/run_pairs.py" "$INPUT" "$ADAPTER" "$OUT" --archives "$ARCHIVES" --timeout "$LIMIT_S" --expected-pin "$PIN" > "$REPORT"
-python3 "$B/benchmark.py" --score "$OUT/attempts.json" | diff - "$REPORT"
+python3 "$B/benchmark.py" --score "$OUT/attempts.json" --expected-pin "$PIN" > "$RESCORE"
+diff "$RESCORE" "$REPORT"
 ```
 
 Set paths outside Git, a fresh OUT and a common timeout in seconds. Time a fresh adapter process through metrics export with cached inputs, including startup and I/O. Exclude remote search, installation and initial asset preparation. No concurrent jobs. Four paired seeds (101–104) per case balance order AB, BA, BA, AB. Preserve every failure. A timeout stops the run for worker cleanup and leaves an incomplete receipt. Retain it separately and disclose any restart.
@@ -80,7 +81,7 @@ Every successful adapter invocation must export model.cif, mapping.json and metr
 - case and arm are the input manifest stem and executable basename. seed is the supplied integer. Record actual invocation metadata.
 - input_sha256, build_sha256 and adapter_sha256 cover the exact bytes of the manifest, executable and adapter. model_sha256 and mapping_sha256 cover the two output files. Use lowercase hex. No circular hashes are required.
 
-The runner pins the archive report, declared identities, timeout and build and manifest hashes in preflight.json. Each row binds the canonical JSON digest of that record. Keep the entire local output directory for replay. The score CLI validates preflight.json and reopens completed model, mapping and metric files. It independently recomputes distances and checks identities after the timed adapter exits. Those additional checks are excluded from adapter time. Standalone in-memory score tests exercise receipt logic only. Digests detect inconsistent records, but do not establish that a binary performed inference or used a seed. Retain logs and inspect them.
+The runner pins the benchmark protocol, archive report, declared identities, timeout and build and manifest hashes in preflight.json. Each row binds the canonical JSON digest of that record. Keep the entire local output directory for replay. The score CLI validates preflight.json and reopens completed model, mapping and metric files. It independently recomputes distances and checks identities after the timed adapter exits. Those additional checks are excluded from adapter time. Standalone in-memory score tests exercise receipt logic only. Digests detect inconsistent records, but do not establish that a binary performed inference or used a seed. Retain logs and inspect them.
 
 Monotonic start and end times are integer nanoseconds from one run. Require ordered, nonoverlapping intervals, matching elapsed seconds and one positive frozen timeout. An overrun or timeout stops collection and makes the schedule unscoreable. An invalid export counts as a failure. Reject exact archive reuse and byte-identical models across cases or seeds. Identical model bytes within a matched arm pair are reported in paired_identity_seeds and require provenance inspection. Review repeated deterministic outputs before attempting another run. Never edit a receipt to avoid a hold.
 
@@ -133,3 +134,20 @@ The preflight-only command verifies the archived models, asset pins, manifests a
 **Independent heme frame.** Supply the four CCD heme nitrogen labels NA, NB, NC and ND. For renamed atoms supply mapping.json field heme_n mapping these names to four distinct atom_site.id strings from the same heme. Verify their orientation against the original CCD mapping. Use Fe as origin, NC to NA as x, the normalized cross product of x and the ND-to-NB direction as z and z cross x as y. No protein atom or ligand fit defines these axes. Reuse the primary frame's symmetry choice. The heme object reports the second displacement check. cys_alert and frame_disagreement distinguish anchor-sensitive calls. Either frame crossing the same provisional RMS or maximum threshold requires review. Inspect both anchors before interpreting motion.
 
 The POSIX rehearsal substitutes a synthetic eight-case panel, temporary files and disposable executables. It runs all 64 slots through archive validation, manifest checks, process launch, coordinate replay and rescoring. It injects a truthful QC hold and a deliberately inconsistent export. This tests the workflow only. No hardware result or validation of an installed inference adapter is implied.
+
+## Protocol freeze v1
+
+Use a clean detached Git checkout at the exact reviewed revision, including for retrospective replay. Use separate paths outside the checkout for REVIEW_JSON, OUT, REPORT and RESCORE. Run the commands above with shell error handling enabled. Preserve the preflight-only JSON independently of the run. It includes zero launches and the following machine-readable fields.
+
+| Field | Bound evidence |
+|---|---|
+| protocol | Git commit, hashes of the five runtime files, panel and case digests, ordered case/seed/arm triples, control identities, atom names, symmetry mapping, timing method, comparison frames and numerical rules |
+| protocol_sha256 | SHA-256 of the canonical protocol JSON |
+| preflight_sha256 | SHA-256 of the full preflight including protocol, timeout, executable and input hashes, archive receipts and identities |
+| inputs_sha256 and archives_sha256 | Compact digests of the corresponding detailed sections in preflight.json |
+
+Review the revision, 64 ordered slots and settings before recording preflight_sha256 as PIN. Independently repeat the zero-launch check and compare both digests before approving the pin. Do not derive an approval pin from a completed run. The pin is a reproducibility check, not a signature or permission to execute.
+
+The source check reads the Git commit and compares each runtime file to the committed blob, allowing CRLF checkout conversion. Committed bytes supply the implementation SHA-256 hashes. A changed HEAD, including a merge commit with identical code, requires a fresh preflight. Source archives without Git metadata and uncommitted runtime edits cannot be used for the frozen run. No host path or timestamp enters the compact receipt.
+
+The runner writes freeze.json beside preflight.json and attempts.json. It rechecks the protocol at slot boundaries outside timed inference. On drift retain the partial directory and stop. Replay requires the original independent PIN, verifies the receipt and regenerates the current protocol before scoring. Keep the full evidence directory. Old unversioned receipts must not be retrofitted or pooled. Keep the original revision for historical inspection. No scored conclusion follows from the synthetic freeze tests alone.

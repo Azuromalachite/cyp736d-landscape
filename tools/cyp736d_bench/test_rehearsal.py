@@ -97,7 +97,22 @@ class Rehearsal(unittest.TestCase):
                 asset.write_bytes(b"synthetic")
                 with self.assertRaisesRegex(ValueError, "preflight changed"):
                     rp.run(*args, expected_pin="0"*64)
-                report = rp.run(*args, expected_pin=pre["preflight_sha256"])
+                pin = pre["preflight_sha256"]
+                with patch.object(b, "SEEDS", (201,202,203,204)):
+                    with self.assertRaisesRegex(ValueError, "preflight changed"):
+                        rp.run(*args, expected_pin=pin)
+                self.assertFalse(out.exists())
+                def drift(*args, **kwargs):
+                    b.SHIFT_MA = 500
+                    return rp.subprocess.CompletedProcess([], 1)
+                interrupted = root/"drift"
+                with patch.object(b, "SHIFT_MA", 200), patch("run_pairs.subprocess.run", side_effect=drift):
+                    with self.assertRaisesRegex(ValueError, "protocol drift"):
+                        rp.run(root, adapter, interrupted, 10, archives, expected_pin=pin)
+                partial = b.read_json(interrupted/"attempts.json")
+                self.assertEqual(partial[0]["status"], "failed")
+                self.assertIsNone(partial[1]["status"])
+                report = rp.run(*args, expected_pin=pin)
                 rows = b.read_json(out/"attempts.json")
                 self.assertEqual(len(rows), 64)
                 self.assertEqual(rows[0]["preflight_sha256"], pre["preflight_sha256"])
@@ -105,4 +120,16 @@ class Rehearsal(unittest.TestCase):
                 self.assertEqual(report["cases"][b.WT]["holds"][0], [101,"qc_hold","qc_hold"])
                 self.assertTrue(rows[2]["invalid_metrics"])
                 self.assertEqual(report["failures"], {"reference":0,"candidate":1})
-                self.assertEqual(report, rp.replay(out/"attempts.json", panel))
+                self.assertEqual(report, rp.replay(out/"attempts.json", panel, pre["preflight_sha256"]))
+
+                receipt = b.read_json(out/"freeze.json")
+                self.assertEqual(receipt, {k: pre[k] for k in receipt})
+                with patch.object(b, "SHIFT_MA", 500):
+                    with self.assertRaisesRegex(ValueError, "protocol drift"):
+                        rp.replay(out/"attempts.json", panel, pin)
+                with self.assertRaisesRegex(ValueError, "reviewed pin"):
+                    rp.replay(out/"attempts.json", panel, "0"*64)
+                receipt["protocol"]["seeds"].reverse()
+                write(out/"freeze.json", receipt)
+                with self.assertRaisesRegex(ValueError, "freeze receipt"):
+                    rp.replay(out/"attempts.json", panel, pin)

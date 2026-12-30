@@ -2,6 +2,7 @@
 import argparse
 import pose_checks as pc
 import hashlib
+import protocol_freeze as pf
 import json
 import math
 from pathlib import Path
@@ -60,7 +61,7 @@ def c2_configuration(atoms, ids):
         return tuple((x-y)/length for x, y in zip(point, center))
     (a, b1, c), (d, e, f), (g, h, i) = map(unit, ("O1", "C1p", "C3"))
     volume = a*(e*i-f*h) - b1*(d*i-f*g) + c*(d*h-e*g)
-    if not math.isfinite(volume) or abs(volume) < 0.1:
+    if not math.isfinite(volume) or abs(volume) < pf.CIP_MIN:
         return "unassigned"
     return "S" if volume > 0 else "R"
 
@@ -103,7 +104,7 @@ def coordinate_metrics(atoms, mapping, case):
             or {frozenset(edge) for edge in bonds} != expected):
         raise ValueError("ligand connectivity mismatch")
     for u, v in bonds:
-        if not 1.0 <= math.dist(atoms[u][3], atoms[v][3]) <= 1.9:
+        if not pf.BOND_RANGE[0] <= math.dist(atoms[u][3], atoms[v][3]) <= pf.BOND_RANGE[1]:
             raise ValueError("check mapped bond length")
     distances = {name: math.dist(atoms[idx][3], fe[3]) for name, idx in ids.items()}
     return distances, math.dist(fe[3], sg[3])

@@ -2,6 +2,7 @@
 import argparse
 import pose_checks as pc
 import hashlib
+import protocol_freeze as pf
 import json
 import math
 import re
@@ -84,9 +85,9 @@ def decision(m, case):
             or m["axial_cys"] != case["axial_cys"]):
         return "qc_hold"
     first = distances[winner]
-    if gap <= 0.0010000001:
+    if gap <= pf.AMBIGUOUS_A:
         return "ambiguous"
-    if not 1.8 <= m["fe_sg_A"] <= 3.5 or first < 2:
+    if not pf.SG_RANGE[0] <= m["fe_sg_A"] <= pf.SG_RANGE[1] or first < pf.MIN_FE:
         return "geometry_hold"
     return "C2/C3" if winner in ("C2", "C3") else winner
 
@@ -127,7 +128,21 @@ def digest_ok(value):
     return isinstance(value, str) and bool(re.fullmatch("[0-9a-f]{64}", value))
 
 
+def protocol(data):
+    slots = [[r["case"], r["seed"], r["arm"]] for r in plan(data)]
+    return dict(**pf.source(), panel=DIGEST, cases_sha256=fingerprint(data),
+                seeds=list(SEEDS), arms=list(ARMS), slots=slots, wt=WT, control=SA,
+                atoms=sorted(ATOMS), swap=dict(pc.SWAP), distances=list(DISTANCES),
+                shift_mA=SHIFT_MA, settings=pf.settings())
+
+
+def verify_protocol(record, data):
+    if fingerprint(record.get("protocol")) != fingerprint(protocol(data)):
+        raise ValueError("benchmark protocol drift")
+
+
 def check_preflight(record, data):
+    verify_protocol(record, data)
     cases = record["cases"]
     if (record["panel"] != DIGEST or set(cases) != set(data)
             or not digest_ok(record["adapter_sha256"])
@@ -267,7 +282,7 @@ def score(rows, data, preflight, geometry=None):
             for arm, aligned in zip(ARMS, (r, c)):
                 atom, gap = nearest(aligned["metrics"]["atom_to_Fe_A"])
                 margins.append([s, arm, atom, round(gap, 6)])
-                if gap <= 0.1000000001:
+                if gap <= pf.NEAR_A:
                     near_ties.append([s, arm])
             if {x, y} & {"qc_hold", "ambiguous", "geometry_hold"}:
                 holds.append([s, x, y])
@@ -292,7 +307,7 @@ def score(rows, data, preflight, geometry=None):
         if len(drifts) == len(SEEDS):
             for field in drifts[0]:
                 values = [d[field] for d in drifts]
-                if min(values) >= 100 or max(values) <= -100:
+                if min(values) >= pf.SYSTEMATIC_MA or max(values) <= -pf.SYSTEMATIC_MA:
                     systematic[field] = median(values)/1000
         result[k] = dict(poses=poses, systematic_A=systematic, paired_identity_seeds=identical,
                          signed_deltas_mA=drifts, completed_pairs=len(logs), median_speedup=speed(logs),
@@ -322,11 +337,14 @@ if __name__ == "__main__":
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--plan", action="store_true")
     options.add_argument("--score", type=Path)
+    parser.add_argument("--expected-pin")
     args = parser.parse_args()
+    if args.score and not args.expected_pin:
+        parser.error("--score requires the independently reviewed --expected-pin")
     data = panel()
     if args.score:
         from run_pairs import replay
-        output = replay(args.score, data)
+        output = replay(args.score, data, args.expected_pin)
     elif args.plan:
         output = list(plan(data))
     else:

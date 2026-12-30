@@ -54,7 +54,7 @@ class Audit(unittest.TestCase):
         self.data = b.panel()
         self.rows = list(b.plan(self.data))
         self.checked = fake_check("a"*64)
-        self.checked.update(timeout_s=100, builds={k: hashlib.sha256(k.encode()).hexdigest()
+        self.checked.update(protocol=b.protocol(self.data), timeout_s=100, builds={k: hashlib.sha256(k.encode()).hexdigest()
                                                     for k in b.ARMS},
                             live={k: dict(identity=IDENTITY, input_sha256=hashlib.sha256(k.encode()).hexdigest())
                                   for k in self.data})
@@ -159,6 +159,7 @@ class Audit(unittest.TestCase):
                     json.dumps(dict(row["metrics"], **manifest(root,row["case"],self.data))), encoding="utf-8")
             for arm in b.ARMS:
                 (root / arm).write_text(arm, encoding="utf-8")
+                (root / arm).chmod(0o700)
             adapter = root / "adapter"
             adapter.write_text("""#!/usr/bin/env python3
 import hashlib, json, sys
@@ -182,14 +183,15 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
                 return dict(digest=row["model_sha256"], clashes={"protein": 0, "heme": 0},
                             heme={k: (i, 0, 0) for i, k in enumerate(sorted(b.ATOMS))},
                             local={k: (i, 0, 0) for i, k in enumerate(sorted(b.ATOMS))})
+            pin = run_pairs.run(root, adapter, out, 10, root, preflight_only=True)["preflight_sha256"]
             with patch("run_pairs.validate_model", side_effect=stub):
-                report = run_pairs.run(root, adapter, out, 10, root)
+                report = run_pairs.run(root, adapter, out, 10, root, expected_pin=pin)
                 (out / "0" / "metrics.json").write_text("{}", encoding="utf-8")
                 with self.assertRaises(ValueError):
-                    run_pairs.replay(out / "attempts.json", self.data)
+                    run_pairs.replay(out / "attempts.json", self.data, pin)
             with patch("run_pairs.validate_model", return_value={"digest": "f"*64}):
                 with self.assertRaisesRegex(ValueError, "coordinate reuse"):
-                    run_pairs.run(root, adapter, root/"repeat", 10, root)
+                    run_pairs.run(root, adapter, root/"repeat", 10, root, expected_pin=pin)
             stopped = b.read_json(root/"repeat"/"attempts.json")
             self.assertEqual(stopped[2]["status"], "coordinate_reuse")
             self.assertIsNone(stopped[3]["status"])
@@ -197,7 +199,7 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
             rows = json.loads((out / "attempts.json").read_text(encoding="utf-8"))
             self.assertEqual(len(rows), 64)
             with self.assertRaises(FileExistsError):
-                run_pairs.run(root, adapter, out, 10, root)
+                run_pairs.run(root, adapter, out, 10, root, expected_pin=pin)
 
     def test_table(self):
         doc = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
@@ -289,12 +291,16 @@ m.update(arm=exe.name, case=src.stem, seed=int(str(seed)), model_sha256=digest(m
             root = Path(tmp)
             for k in [*self.data, *b.ARMS, "adapter"]:
                 (root / (k + ".json" if k in self.data else k)).write_text(json.dumps(manifest(root,k,self.data) if k in self.data else k), encoding="utf-8")
+            for f in ("adapter", *b.ARMS):
+                (root / f).chmod(0o700)
+            pin = run_pairs.run(root, root/"adapter", root/"unused", 1, root,
+                                preflight_only=True)["preflight_sha256"]
             for error, status in ((KeyboardInterrupt(), "interrupted"),
                                   (PermissionError(), "launch_failed"),
                                   (subprocess.TimeoutExpired("x", 1), "timed_out")):
                 out = root / status
                 with patch("run_pairs.subprocess.run", side_effect=error), self.assertRaises(KeyboardInterrupt if status == "interrupted" else RuntimeError):
-                    run_pairs.run(root, root/"adapter", out, 1, root)
+                    run_pairs.run(root, root/"adapter", out, 1, root, expected_pin=pin)
                 rows = json.loads((out/"attempts.json").read_text(encoding="utf-8"))
                 self.assertEqual(rows[0]["status"], status)
                 self.assertIsNone(rows[1]["status"])

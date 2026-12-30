@@ -1,5 +1,6 @@
 """Coordinate evidence for ternary replay. All coordinates are in angstroms."""
 import hashlib
+import protocol_freeze as pf
 import math
 
 SWAP = {"C2p": "C6p", "C6p": "C2p", "C3p": "C5p", "C5p": "C3p"}
@@ -7,7 +8,7 @@ SWAP = {"C2p": "C6p", "C6p": "C2p", "C3p": "C5p", "C5p": "C3p"}
 
 def coordinate_id(atoms):
     # Preserve positions and multiplicity while ignoring headers, IDs and row order.
-    points = sorted((element, *(round(x*100000) for x in xyz))
+    points = sorted((element, *(round(x*pf.COORD_SCALE) for x in xyz))
                     for _, element, _, xyz in atoms.values() if element not in ("H", "D"))
     return hashlib.sha256(repr(points).encode("ascii")).hexdigest()
 
@@ -67,7 +68,7 @@ def inspect_model(atoms, mapping, metrics):
                    if group[0] == chain and element not in ("H", "D")]
         if len(targets) < 2:
             raise ValueError("missing heavy-atom context")
-        counts[role] = sum(math.dist(p, q) < 2.0 for p in ligand.values() for q in targets)
+        counts[role] = sum(math.dist(p, q) < pf.CLASH_A for p in ligand.values() for q in targets)
     if sum(counts.values()) != metrics["clashes_lt2A"]:
         raise ValueError("coordinate clash count disagrees with export")
     return dict(digest=coordinate_id(atoms), local=local, heme=heme, clashes=counts)
@@ -85,7 +86,7 @@ def compare(reference, candidate, swap=None):
     chosen = flipped if flip else direct
     rms, peak = math.sqrt(mse(chosen)), max(chosen.values())
     return dict(swap=flip, rms_A=round(rms, 6), max_A=round(peak, 6),
-                worst_atom=max(chosen, key=chosen.get), alert=rms >= 0.5 or peak >= 1.0)
+                worst_atom=max(chosen, key=chosen.get), alert=rms >= pf.RMS_A or peak >= pf.PEAK_A)
 
 def dual_frame(reference, candidate):
     primary = compare(reference, candidate)
