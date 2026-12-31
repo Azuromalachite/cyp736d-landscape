@@ -265,7 +265,12 @@ class LineageBlockedPermutationTests(unittest.TestCase):
         self.assertEqual(r1["informative_blocks"], 3)
         self.assertAlmostEqual(r1["observed_diff"], 10.0, places=12)
         self.assertAlmostEqual(r1["null_expected_diff"], 0.0, places=12)
+        self.assertGreaterEqual(r1["p_two_sided"], 1.0 / (1000 + 1))
+        self.assertAlmostEqual(
+            r1["p_two_sided"] * 1001, round(r1["p_two_sided"] * 1001), places=12
+        )
         self.assertLess(r1["p_two_sided"], 0.01)
+        self.assertGreaterEqual(r1["p_greater"], 1.0 / (1000 + 1))
         self.assertLess(r1["p_greater"], 0.01)
         self.assertGreater(r1["p_less"], 0.99)
         self.assertGreater(r1["perm_sd"], 0.0)
@@ -435,8 +440,10 @@ class WilsonIntervalTests(unittest.TestCase):
         self.assertEqual(hi10, 1.0)
         self.assertAlmostEqual(lo10, 1.0 - hi0, places=12)
 
-        # 5 / 10 -> exact symmetry around 0.5
+        # 5 / 10 -> exact symmetry around 0.5 with strictly ordered bounds
         lo5, hi5 = wilson_interval(5, 10)
+        self.assertLess(lo5, 0.5)
+        self.assertGreater(hi5, 0.5)
         self.assertAlmostEqual(lo5 + hi5, 1.0, places=12)
         self.assertAlmostEqual(0.5 - lo5, hi5 - 0.5, places=12)
         self.assertGreater(lo5, 0.0)

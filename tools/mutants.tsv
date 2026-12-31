@@ -14,3 +14,17 @@ agrees_drops_decimal_floor	docs/readme_claim_audit_checks.py	tests/test_readme_c
 agrees_tolerance_too_loose	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	return abs(float(stated) - got) <= 0.5 * 10 ** -decimals + 1e-9	return abs(float(stated) - got) <= 5.0 * 10 ** -decimals + 1e-9
 readme_claims_drop_missing_fail	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	failed.append(f"README mapping: {label}")	pass
 readme_claims_skip_ambiguous	docs/readme_claim_audit_checks.py	tests/test_readme_claim_audit_checks.py	if len(found) > 1:	if False:
+kish_neff_drops_square_numerator	src/cyp_landscape/statistics.py	tests/test_statistics.py	return (sum_w * sum_w) / sum_w_sq	return sum_w / sum_w_sq
+cluster_weights_symmetry_bypass	src/cyp_landscape/statistics.py	tests/test_statistics.py	if abs(matrix[i][j] - matrix[j][i]) > _SYMMETRY_TOL:	if False:
+weighted_mi_half_gap_bypass	src/cyp_landscape/statistics.py	tests/test_statistics.py	if a in skip_gaps or b in skip_gaps:	if a in skip_gaps and b in skip_gaps:
+weighted_mi_sign_inverted	src/cyp_landscape/statistics.py	tests/test_statistics.py	mi_raw = h_a + h_b - h_joint	mi_raw = h_joint - h_a - h_b
+perm_confounded_fail_closed_bypass	src/cyp_landscape/statistics.py	tests/test_statistics.py	if n_informative == 0:	if False:
+perm_phipson_smyth_drops_plus_one	src/cyp_landscape/statistics.py	tests/test_statistics.py	(count_two_sided + 1) / (n_perm + 1)	count_two_sided / n_perm
+bg_percentile_tree_tol_bypass	src/cyp_landscape/statistics.py	tests/test_statistics.py	and abs(bg_tree - d0) <= tree_bound	and True
+wilson_interval_bound_swap	src/cyp_landscape/statistics.py	tests/test_statistics.py	return lower, upper	return upper, lower
+prov_write_json_crlf_regression	src/cyp_landscape/provenance.py	tests/test_provenance.py	text = json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"	text = json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False).replace("\n", "\r\n") + "\r\n"
+prov_write_json_unsorted_keys	src/cyp_landscape/provenance.py	tests/test_provenance.py	text = json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"	text = json.dumps(payload, sort_keys=False, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+prov_verify_digests_mismatch_bypass	src/cyp_landscape/provenance.py	tests/test_provenance.py	if actual != expected.lower():	if False:
+prov_rarefaction_drops_covariance	src/cyp_landscape/provenance.py	tests/test_provenance.py	var_terms.append(2 * m1 * m2 * (q12 - q1 * q2))	pass
+prov_rarefaction_accepts_bool_int	src/cyp_landscape/provenance.py	tests/test_provenance.py	if isinstance(value, bool) or not isinstance(value, int):	if not isinstance(value, int):
+prov_label_diversity_drops_sixth_tie	src/cyp_landscape/provenance.py	tests/test_provenance.py	if len(ranked) > 6 and ranked[6][1] == ranked[5][1]:	if False:
