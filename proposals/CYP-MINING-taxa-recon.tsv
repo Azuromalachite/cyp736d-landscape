@@ -1,0 +1,22 @@
+taxon	group	ncbi_assemblies	ncbi_tsa_records	ncbi_rnaseq_sra_runs	onekp_prje21674_match	recommended_stratum	audited_utc
+Asteliaceae	Asparagales_unsampled	0	0	2	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Blandfordiaceae	Asparagales_unsampled	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Boryaceae	Asparagales_unsampled	0	0	1	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Doryanthaceae	Asparagales_unsampled	1	0	1	none	stratum_1_miniprot_wgs_and_stratum_2_tsa_rnaseq	2026-12-31T08:07:00Z
+Hypoxidaceae	Asparagales_unsampled	0	0	35	ERR3487379 (Curculigo sp. 1KP)	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Ixioliriaceae	Asparagales_unsampled	0	0	1	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Lanariaceae	Asparagales_unsampled	0	0	1	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Tecophilaeaceae	Asparagales_unsampled	0	0	28	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Xeronemataceae	Asparagales_unsampled	0	0	1	none	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Moraea	Iridaceae_sister	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Dietes	Iridaceae_sister	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Ferraria	Iridaceae_sister	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Sisyrinchium	Iridaceae_sister	0	0	8	ERR2040737 (Sisyrinchium angustifolium)	stratum_2_logan_or_1kp_rnaseq_only	2026-12-31T08:07:00Z
+Nivenia	Iridaceae_subfamily	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Aristea	Iridaceae_subfamily	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Isophysis	Iridaceae_subfamily	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Patersonia	Iridaceae_subfamily	0	0	0	none	true_public_archive_absence	2026-12-31T08:07:00Z
+Maclura	NonMonocot_isoflavonoid	2	0	47	none	stratum_1_miniprot_wgs_and_stratum_2_tsa_rnaseq	2026-12-31T08:07:00Z
+Ficus	NonMonocot_isoflavonoid	19	141736	378	ERR2040415 (Ficus religiosa)	stratum_1_miniprot_wgs_and_stratum_2_tsa_rnaseq	2026-12-31T08:07:00Z
+Araucaria	NonMonocot_isoflavonoid	0	70476	44	ERR2040798 (Araucaria rulei)	stratum_2_tsa_and_rnaseq	2026-12-31T08:07:00Z
+Bryum	NonMonocot_isoflavonoid	5	1	24	none	stratum_1_miniprot_wgs_and_stratum_2_tsa_rnaseq	2026-12-31T08:07:00Z
