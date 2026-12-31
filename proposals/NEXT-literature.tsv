@@ -33,3 +33,15 @@ dynamics	binding site vectors 2026	https://doi.org/10.1021/acs.jcim.5c02705	comp
 dynamics	BioEmu2	https://arxiv.org/abs/2611.27924	learned ensemble sampling	discussion_lead
 dynamics	ColabFold-JAX	https://github.com/sokrypton/colabfold-jax	implementation pin and heme support audit	discussion_lead
 dynamics	CAVER 3	https://doi.org/10.1371/journal.pcbi.1002708	ensemble channel geometry	discussion_lead
+mining	Chikhi et al. 2024 (Logan)	https://doi.org/10.1101/2024.07.30.605881	petabase SRA assembly & RNA-seq vs Prodigal WGS stratum boundary	discussion_lead
+mining	Karasikov et al. 2025 (MetaGraph)	https://doi.org/10.1038/s41586-025-09603-w	petabase nucleotide sequence search	discussion_lead
+mining	Carpenter et al. 2019 (1KP)	https://doi.org/10.1093/gigascience/giz126	1,173-species green plant transcriptome archive	discussion_lead
+mining	Li 2023 (miniprot)	https://doi.org/10.1093/bioinformatics/btad014	splice-aware eukaryotic protein-to-genome alignment	discussion_lead
+mining	Bruna et al. 2023 (GALBA)	https://doi.org/10.1186/s12859-023-05449-z	miniprot + AUGUSTUS annotation for unannotated genomes	discussion_lead
+mining	Fang et al. 2024	https://doi.org/10.1093/gbe/evae240	plant CYP copy number, evolution & motif review	discussion_lead
+mining	Del Pup et al. 2026 (plantiSMASH 2.0)	https://doi.org/10.1016/j.jmb.2026.169798	plant biosynthetic gene cluster detection & prioritization	discussion_lead
+mining	Ntelkis et al. 2025	https://doi.org/10.1093/plphys/kiaf375	single-cell co-expression for plant specialized metabolism	discussion_lead
+mining	Castillo et al. 2025 (ActSeek)	https://doi.org/10.1093/bioinformatics/btaf424	active-site 3D search across AlphaFold Database	discussion_lead
+mining	Zhang et al. 2023 (P450Rdb)	https://doi.org/10.1016/j.jare.2023.10.012	manually curated cross-kingdom P450 reaction anchors	discussion_lead
+mining	Wang et al. 2021 (PCPD)	https://doi.org/10.1016/j.synbio.2021.04.004	plant P450 structural & docking database	discussion_lead
+mining	Du et al. 2025 (FusionESP)	https://doi.org/10.1021/acs.jcim.4c02357	enzyme-substrate pair prioritization	discussion_lead

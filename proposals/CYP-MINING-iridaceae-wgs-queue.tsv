@@ -1,0 +1,50 @@
+assembly_accession	organism	assembly_level	total_bp	scaffold_n50_bp	contig_n50_bp	ncbi_annotated	wave2_scanned	miniprot_queue_tier	audited_utc
+GCA_061082515.1	Iris potaninii (juan qiao yuan wei)	Chromosome	5569290200	381510186	1511602	false	false	P0_wave3_chromosome_primary	2026-12-31T08:07:00Z
+GCA_964204905.1	Iris foetidissima (monocots)	Chromosome	6994939389	330135341	6530302	false	false	P0_wave3_chromosome_primary	2026-12-31T08:07:00Z
+GCA_966184185.1	Crocus tommasinianus (monocots)	Chromosome	2047981947	260274685	1136016	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_964204935.1	Iris foetidissima (monocots)	Scaffold	6884123664	316385812	5051614	false	false	P1_wave3_alt_haplotype	2026-12-31T08:07:00Z
+GCA_966184055.1	Crocus tommasinianus (monocots)	Scaffold	2003823669	227524349	1159226	false	false	P1_wave3_alt_haplotype	2026-12-31T08:07:00Z
+GCA_036927795.1	Iris macrosiphon (monocots)	Scaffold	4330080758	189712906	1642552	false	false	P1_wave3_alt_haplotype	2026-12-31T08:07:00Z
+GCA_036927545.1	Iris macrosiphon (monocots)	Scaffold	3764550786	176748129	1715002	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_029216955.1	Iris pallida (sweet iris)	Scaffold	13489124238	14342615	403274	true	false	P0_positive_control	2026-12-31T08:07:00Z
+GCA_056904815.1	Tigridia tuitensis (monocots)	Scaffold	785968109	4938	4938	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_056523685.1	Cobana guatemalensis (monocots)	Scaffold	1523536484	4880	4649	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_050573495.1	Alophia silvestris (monocots)	Scaffold	2020706411	4827	4577	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056523365.1	Alophia intermedia (monocots)	Scaffold	1844073928	4797	4674	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_051253715.1	Nemastylis tenuis (monocots)	Scaffold	989423256	4792	4514	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_056523385.1	Alophia drummondii (monocots)	Scaffold	1751172414	4686	4535	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_051016665.1	Eleutherine latifolia (monocots)	Scaffold	903658145	4497	4173	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_056747825.1	Tigridia fosteri (monocots)	Scaffold	1723795371	4442	4265	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_052075405.1	Tigridia latifolia (monocots)	Scaffold	1720019049	4164	3965	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_058369915.1	Tigridia convoluta (monocots)	Scaffold	806275784	4091	4004	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_051254315.1	Tigridia pavonia (monocots)	Scaffold	2134224105	4070	3890	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593135.1	Trimezia candida (monocots)	Scaffold	612663668	4038	3949	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_057733275.1	Tigridia oaxacana (monocots)	Scaffold	785565601	4003	4003	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593035.1	Tigridia mortonii (monocots)	Scaffold	785971067	3799	3799	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056904795.1	Tigridia purpusii (monocots)	Contig	786000611	3761	3761	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_050573595.1	Tigridia conzattii (monocots)	Scaffold	1746538028	3746	3566	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056747275.1	Tigridia longispatha (monocots)	Scaffold	1341563480	3556	3469	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_025631175.1	Iris virginica (monocots)	Scaffold	390949329	3373	3202	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_056593235.1	Tigridia bicolor (monocots)	Scaffold	785978391	3350	3350	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056592995.1	Tigridia mariaetrinitatis (monocots)	Scaffold	785970519	3302	3302	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056592955.1	Tigridia flammea (monocots)	Scaffold	785970311	3246	3246	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593055.1	Tigridia potosina (monocots)	Scaffold	785975662	3244	3244	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056592935.1	Tigridia durangensis (monocots)	Contig	785964374	3105	3105	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593115.1	Tigridia tepoxtlana (monocots)	Contig	785970127	3091	3091	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593095.1	Tigridia pugana (monocots)	Contig	785973659	3032	3032	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056592975.1	Tigridia ehrenbergii (monocots)	Scaffold	785977587	3024	3024	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593015.1	Tigridia multiflora (monocots)	Contig	785972751	3021	3021	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056523705.1	Herbertia lahue (monocots)	Scaffold	1049881576	2990	2938	false	true	done_wave2	2026-12-31T08:07:00Z
+GCA_056523645.1	Nemastylis floridana (monocots)	Scaffold	1300042877	2975	2920	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056593255.1	Tigridia dugesii (monocots)	Scaffold	785973011	2943	2943	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_051419835.1	Tigridia orthantha (monocots)	Scaffold	1741367399	2898	2708	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_052075385.1	Sessilanthera heliantha (monocots)	Scaffold	1422029496	2882	2857	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056747855.1	Tigridia coerulea (monocots)	Scaffold	1265873018	2731	2676	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056592035.1	Alophia veracruzana (monocots)	Scaffold	1504498489	2556	2504	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_052075765.1	Tigridia meleagris (monocots)	Scaffold	1882463814	1920	1865	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_053630375.1	Cipura campanulata (monocots)	Scaffold	2236803957	1879	1838	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_029339355.1	Crocus sativus (saffron crocus)	Scaffold	3011142691	1862	1759	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_056903015.1	Cypella rosei (monocots)	Scaffold	1686960673	1824	1785	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_052075805.1	Larentia mexicana (monocots)	Scaffold	2700935140	1791	1732	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_052075785.1	Tigridia mexicana (monocots)	Scaffold	1585351428	953	927	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
+GCA_028566135.1	Iris sibirica (Siberian iris)	Scaffold	226626337	842	837	false	false	P2_short_read_draft	2026-12-31T08:07:00Z
