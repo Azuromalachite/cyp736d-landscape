@@ -1,0 +1,247 @@
+{
+  "RCA01": {
+    "conditional_lower_A": 2.98375,
+    "default_cli_physical_guidance": false,
+    "parameters": {
+      "buffer": 0.225,
+      "connection_upper": 2.0,
+      "fe": 2.05,
+      "sulfur": 1.8
+    },
+    "public_revision": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+    "source_sha256_lf": {
+      "data/const.py": "d4cfbcf19e8791f298e8c90db6a723ddbf4ffa85fdc445e5ba1dea33fbbc74d5",
+      "main.py": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+      "model/potentials/potentials.py": "1e4a79f1454e5a71ca5a3eb82fca5451a7dc2bed8a45df9f0a814f62a6219f38"
+    }
+  },
+  "RCA02": {
+    "connected": false,
+    "guidance": true,
+    "off": false,
+    "one_atom": false,
+    "padded": false,
+    "resampling": true,
+    "same_chain": false
+  },
+  "RCA03": {
+    "external_sidecars": "unavailable",
+    "hosted_configuration": "unverified",
+    "records": 15,
+    "unique_predictions": 11,
+    "unknown_in_summary_by_field": {
+      "bonds": 11,
+      "fk_steering": 11,
+      "physical_guidance_update": 11,
+      "postprocessing": 11,
+      "use_potentials": 11
+    }
+  },
+  "RCA04": {
+    "M2_summary_A": {
+      "BcIFS_WT_HEM_only": 3.059,
+      "OsCYP93G1": 3.053,
+      "OsCYP93G2": 3.006,
+      "bcifs_d322a_hem_2s_nar": 3.035,
+      "bcifs_hem_2r_nar": 3.045,
+      "bcifs_l391a_hem_2s_nar": 3.034,
+      "bcifs_v326a_hem_2s_nar": 3.031,
+      "bcifs_wt_hem_2s_nar": 3.046,
+      "gecyp93c2_hem_2s_nar": 3.042,
+      "mtcyp93c20_hem_2s_nar": 3.032,
+      "sacyp736a107_hem_2s_nar": 3.022
+    },
+    "archived_remeasurement": "unavailable",
+    "heme_only_minus_wt_A": 0.013
+  },
+  "RCA05": {
+    "E1_all_chains": {
+      "maximum": 2.956,
+      "median": 2.339,
+      "minimum": 2.041,
+      "n": 511
+    },
+    "E1_best_per_uniprot_excluding_8E83": {
+      "maximum": 2.803,
+      "median": 2.342,
+      "minimum": 2.041,
+      "n": 159
+    },
+    "E1_chains_above": 0,
+    "M2_AF3_template_guided": {
+      "maximum": 2.36496,
+      "median": 2.21791,
+      "minimum": 2.11907,
+      "n": 55
+    },
+    "M2_Boltz": {
+      "maximum": 3.059,
+      "median": 3.035,
+      "minimum": 3.006,
+      "n": 11
+    },
+    "above_boundary": 11,
+    "excess_A": {
+      "maximum": 0.07525,
+      "median": 0.05125,
+      "minimum": 0.02225,
+      "n": 11
+    },
+    "median_minus_E1_NR_A": 0.693
+  },
+  "RCA06": {
+    "fixed_ligand": {
+      "OsCYP93G1": {
+        "c2_minus_c3_A": -0.683,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": false
+        }
+      },
+      "OsCYP93G2": {
+        "c2_minus_c3_A": -0.685,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": false
+        }
+      },
+      "bcifs_d322a_hem_2s_nar": {
+        "c2_minus_c3_A": 1.385,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": true
+        }
+      },
+      "bcifs_hem_2r_nar": {
+        "c2_minus_c3_A": 1.075,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": true
+        }
+      },
+      "bcifs_l391a_hem_2s_nar": {
+        "c2_minus_c3_A": 1.515,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": true
+        }
+      },
+      "bcifs_v326a_hem_2s_nar": {
+        "c2_minus_c3_A": -0.131,
+        "guaranteed_order": {
+          "0.1": false,
+          "0.2": false,
+          "0.4": false
+        }
+      },
+      "bcifs_wt_hem_2s_nar": {
+        "c2_minus_c3_A": 0.727,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": true,
+          "0.4": false
+        }
+      },
+      "gecyp93c2_hem_2s_nar": {
+        "c2_minus_c3_A": 0.09,
+        "guaranteed_order": {
+          "0.1": false,
+          "0.2": false,
+          "0.4": false
+        }
+      },
+      "mtcyp93c20_hem_2s_nar": {
+        "c2_minus_c3_A": -0.313,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": false,
+          "0.4": false
+        }
+      },
+      "sacyp736a107_hem_2s_nar": {
+        "c2_minus_c3_A": 0.226,
+        "guaranteed_order": {
+          "0.1": true,
+          "0.2": false,
+          "0.4": false
+        }
+      }
+    },
+    "wt_axial_c2_minus_c3_A": {
+      "-0.2": 0.6971,
+      "-0.4": 0.6692,
+      "0": 0.726,
+      "0.2": 0.756,
+      "0.4": 0.7871
+    }
+  },
+  "RCA07": {
+    "2CPP/A": {
+      "fe_sg_A": 2.198,
+      "role": "development",
+      "rscc": "NA"
+    },
+    "2VE3/A": {
+      "fe_sg_A": 2.559,
+      "role": "holdout_sensitivity_chain",
+      "rscc": "0.987"
+    },
+    "2VE3/B": {
+      "fe_sg_A": 2.313,
+      "role": "holdout_candidate",
+      "rscc": "0.989"
+    },
+    "3G5H/A": {
+      "fe_sg_A": 2.351,
+      "role": "holdout_candidate",
+      "rscc": "0.987"
+    },
+    "6A15/A": {
+      "fe_sg_A": 2.382,
+      "role": "holdout_candidate",
+      "rscc": "0.973"
+    },
+    "8E83/A": {
+      "fe_sg_A": 2.561,
+      "role": "stress_only",
+      "rscc": "NA"
+    },
+    "8E83/B": {
+      "fe_sg_A": 2.622,
+      "role": "stress_only",
+      "rscc": "NA"
+    },
+    "8X3E/A": {
+      "fe_sg_A": 2.694,
+      "role": "stress_only",
+      "rscc": "0.485"
+    }
+  },
+  "RCA08": {
+    "causal_status": "unresolved",
+    "gate": "HOLD",
+    "missing": [
+      "verified hosted settings",
+      "matched stage traces",
+      "independent raw replay"
+    ],
+    "protocol": "docs/heme_rca.md"
+  },
+  "input_sha256_lf": {
+    "ACT-BENCH/bench_r01_audit.json": "0b726dc6dffcc757a14470d075d7481912bfc7dba241d10fbd99cd1a765e7791",
+    "COFOLD/bcifs_wt_geometry_qc.json": "0ae280259a4cfdd2ce8a2672450c432c92ba227dd47f25109611d3715d4d6bc7",
+    "COFOLD/boltz21_8panel_report.md": "fb5aacce4486cf810fa6d24a6e4ca4ae60f8fc9c3527951b827e9a0a1fe79a45",
+    "COFOLD/boltz21_8panel_summary.json": "fc69f3945218d9e1c158c5c58ba8dd3999651011d8bc0da018db2de1a1a29a97",
+    "NEXT-E/README.md": "87f7ace16ed794f26c26162f1311357dc1986a747a874071c53a08b7d7ab849a",
+    "NEXT-E/results/boltz21_rice_fu04_summary.json": "6a72bc31fe812599d722cec96ebbcb88fd74bd7d2d82c72c4ad8e2404a5b40d1",
+    "PHASE-V/density.tsv": "a9f9d96d238fb1913b04115d617675c15984d9d3fc8d5d6f185993b75e595286",
+    "STR-R02/str_r02_heme_atlas.csv": "189b183b2bd5ca4138c5305e6af67626af9bb690f903f2192f49c2c4dcacdc8d",
+    "STR-R03/af3_heme_panel_metrics.csv": "d312629a951592371b3d756f7d74e21d45f91a273492de334b891934fd983be9",
+    "STR-R03/template_manifest.tsv": "3d687d0a223d22796147944ac16e0f4b79eeb2603ed77df32f0a0c057b01bd69"
+  }
+}
