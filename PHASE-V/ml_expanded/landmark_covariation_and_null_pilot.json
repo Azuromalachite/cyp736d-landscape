@@ -1,0 +1,533 @@
+{
+  "evidence_tier": "H",
+  "input_files_sha256": {
+    "NEXT-E/results/functional_group_cyp736_4site_combos.tsv": "ae8c2a203faf4c5e2277dc0fac53d7ee36005be50beffbf993bf38a377577c95",
+    "NEXT-E/results/functional_group_cyp736_4site_mi.tsv": "c519f7e340f09f8e60124174b64cc3308323ddef273ed1d43722f9fef7ee35e9",
+    "PHASE-V/ml_expanded/expanded_combined.fasta": "039706645dd05726ef4c2ffd6ecd1bc346d39ac18d59c989addbdd8dc10e2b26",
+    "PHASE-V/ml_expanded/expanded_panel_provenance.tsv": "e1753d9dec01f39dc18ac789e26d214708a264ac3c0354da85f936ee6eed01c7",
+    "PHASE-V/ml_expanded/ml_expanded.treefile": "8d5b22183f4369e048f89b268885121afc23d202cf660f2ce4b44dac32198491",
+    "PHASE-V/ml_expanded/ml_expanded_12landmarks.tsv": "3c4f2f4d9f1f7753fc470b55779d77ce4f0fbee14e861beeceacdd0fd57b01dd"
+  },
+  "part_a_next_e_4site_mi_reaudit": {
+    "all_6_pairs_match_committed_mi_tsv_within_1e_4": true,
+    "cluster90_weight_sum": 130.0,
+    "evidence_tier": "H",
+    "kish_n_eff_note": "Per-sequence 90%-cluster weights are aggregated to 34 distinct 4-site combos in functional_group_cyp736_4site_combos.tsv, so marginal entropies, MI, and NMI are reproduced identically (within 1e-4 rounding of committed 4-decimal TSV values), while combo-uniform expansion yields a Cauchy-Schwarz upper bound on per-sequence Kish N_eff (180.44 vs. committed per-sequence 153.75; combo-level N_eff = 9.37).",
+    "max_abs_diff_vs_committed_mi_tsv": 4.7308403643142594e-05,
+    "n_distinct_combos": 34,
+    "n_sequences": 221,
+    "pairs": [
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 1.6671624659839712,
+          "h_b": 2.1537435088875605,
+          "h_joint": 3.6162446433931708,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.20466133147836096,
+          "nmi": 0.12276028020914469,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 1.4732,
+          "H_site1_wt_bits": 1.6672,
+          "H_site2_raw_bits": 2.0296,
+          "H_site2_wt_bits": 2.1537,
+          "MI_raw_bits": 0.2731,
+          "MI_wt_bits": 0.2047,
+          "NMI_min_raw": 0.1854,
+          "NMI_min_wt": 0.1228,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 4.3508887560328446e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "L391/I395",
+        "unweighted": {
+          "h_a": 1.4732211037838565,
+          "h_b": 2.0296096040711724,
+          "h_joint": 3.229704790227499,
+          "kish_n_eff": 221.0,
+          "mi": 0.27312591762753025,
+          "n_valid": 221,
+          "nmi": 0.18539370426206023
+        }
+      },
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 0.4787002518895631,
+          "h_b": 2.1537435088875605,
+          "h_joint": 2.565333773040893,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.06710998773623045,
+          "nmi": 0.14019208778631023,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 0.7671,
+          "H_site1_wt_bits": 0.4787,
+          "H_site2_raw_bits": 2.0296,
+          "H_site2_wt_bits": 2.1537,
+          "MI_raw_bits": 0.1273,
+          "MI_wt_bits": 0.0671,
+          "NMI_min_raw": 0.166,
+          "NMI_min_wt": 0.1402,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 4.3508887560328446e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "T330/I395",
+        "unweighted": {
+          "h_a": 0.7671360181516876,
+          "h_b": 2.0296096040711724,
+          "h_joint": 2.6694208285609475,
+          "kish_n_eff": 221.0,
+          "mi": 0.1273247936619124,
+          "n_valid": 221,
+          "nmi": 0.16597420880939026
+        }
+      },
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 0.4787002518895631,
+          "h_b": 0.21583944996052967,
+          "h_joint": 0.6484826308664728,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.046057070983619885,
+          "nmi": 0.2133857874083829,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 0.7671,
+          "H_site1_wt_bits": 0.4787,
+          "H_site2_raw_bits": 0.1578,
+          "H_site2_wt_bits": 0.2158,
+          "MI_raw_bits": 0.0309,
+          "MI_wt_bits": 0.0461,
+          "NMI_min_raw": 0.196,
+          "NMI_min_wt": 0.2134,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 4.292901638011659e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "T330/S456",
+        "unweighted": {
+          "h_a": 0.7671360181516876,
+          "h_b": 0.15778211848440898,
+          "h_joint": 0.8939987663321306,
+          "kish_n_eff": 221.0,
+          "mi": 0.030919370303965965,
+          "n_valid": 221,
+          "nmi": 0.19596244872970964
+        }
+      },
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 2.1537435088875605,
+          "h_b": 0.21583944996052967,
+          "h_joint": 2.3034132578158504,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.06616970103223974,
+          "nmi": 0.30656907735976957,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 2.0296,
+          "H_site1_wt_bits": 2.1537,
+          "H_site2_raw_bits": 0.1578,
+          "H_site2_wt_bits": 0.2158,
+          "MI_raw_bits": 0.0575,
+          "MI_wt_bits": 0.0662,
+          "NMI_min_raw": 0.3645,
+          "NMI_min_wt": 0.3066,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 4.7308403643142594e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "I395/S456",
+        "unweighted": {
+          "h_a": 2.0296096040711724,
+          "h_b": 0.15778211848440898,
+          "h_joint": 2.1298726759478654,
+          "kish_n_eff": 221.0,
+          "mi": 0.05751904660771601,
+          "n_valid": 221,
+          "nmi": 0.36454730840364313
+        }
+      },
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 1.6671624659839712,
+          "h_b": 0.21583944996052967,
+          "h_joint": 1.8401305988989465,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.04287131704555436,
+          "nmi": 0.19862595578979741,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 1.4732,
+          "H_site1_wt_bits": 1.6672,
+          "H_site2_raw_bits": 0.1578,
+          "H_site2_wt_bits": 0.2158,
+          "MI_raw_bits": 0.0319,
+          "MI_wt_bits": 0.0429,
+          "NMI_min_raw": 0.202,
+          "NMI_min_wt": 0.1986,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 3.944996052968053e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "L391/S456",
+        "unweighted": {
+          "h_a": 1.4732211037838565,
+          "h_b": 0.15778211848440898,
+          "h_joint": 1.5991261249119653,
+          "kish_n_eff": 221.0,
+          "mi": 0.03187709735630029,
+          "n_valid": 221,
+          "nmi": 0.2020323827725141
+        }
+      },
+      {
+        "cluster90_weighted": {
+          "committed_per_sequence_kish_n_eff": 153.75,
+          "h_a": 0.4787002518895631,
+          "h_b": 1.6671624659839712,
+          "h_joint": 2.0706369082784986,
+          "kish_n_eff_combo_level": 9.36528985689589,
+          "kish_n_eff_combo_uniform_upper_bound": 180.44170364691223,
+          "mi": 0.07522580959503555,
+          "nmi": 0.15714595782663232,
+          "weight_sum": 130.0
+        },
+        "committed_mi_tsv_cross_check": {
+          "H_site1_raw_bits": 0.7671,
+          "H_site1_wt_bits": 0.4787,
+          "H_site2_raw_bits": 1.4732,
+          "H_site2_wt_bits": 1.6672,
+          "MI_raw_bits": 0.0687,
+          "MI_wt_bits": 0.0752,
+          "NMI_min_raw": 0.0895,
+          "NMI_min_wt": 0.1571,
+          "all_within_4dec_rounding": true,
+          "max_abs_diff": 4.595782663233128e-05,
+          "n_clusters_sum_w": 130.0
+        },
+        "pair": "T330/L391",
+        "unweighted": {
+          "h_a": 0.7671360181516876,
+          "h_b": 1.4732211037838565,
+          "h_joint": 2.1716978074759745,
+          "kish_n_eff": 221.0,
+          "mi": 0.06865931445956974,
+          "n_valid": 221,
+          "nmi": 0.08950083536032534
+        }
+      }
+    ],
+    "s456_raw_state_counts": {
+      "A": 1,
+      "L": 2,
+      "P": 217,
+      "S": 1
+    },
+    "source_combos_tsv": "NEXT-E/results/functional_group_cyp736_4site_combos.tsv",
+    "source_mi_tsv": "NEXT-E/results/functional_group_cyp736_4site_mi.tsv"
+  },
+  "part_b_dipeptide_background_null": {
+    "dipeptide_feature_dim": 400,
+    "evidence_tier": "H",
+    "excluded_ifs_anchors": [
+      "WYV92565.1",
+      "Q9SXS3",
+      "A0A072UMR6"
+    ],
+    "length_tol": 20,
+    "methodological_caveats": [
+      "Background pairs share endpoints (dyadic dependence), so fraction_le is an empirical background percentile rather than an independent-pair p-value.",
+      "Background sequences are predominantly unassayed H-tier plant P450s rather than biochemically assayed E2 non-IFS negatives.",
+      "Whole-chain 400-dim dipeptide Euclidean distance is a global sequence-composition control and does not directly measure active-site positional or 3D structural convergence."
+    ],
+    "n_fasta_sequences": 261,
+    "n_tree_tips": 261,
+    "nonstandard_dipeptides_skipped": 0,
+    "slices": {
+      "clean_sequence_qc_254_slice": {
+        "n_background_pairs": 31375,
+        "n_background_taxa": 251,
+        "n_excluded_ifs_anchors": 3,
+        "n_taxa_in_slice": 254,
+        "targets": {
+          "BcIFS_vs_GeCYP93C2": {
+            "length_a": 531,
+            "length_b": 523,
+            "seq_a": "WYV92565.1",
+            "seq_b": "Q9SXS3",
+            "target_distance": 0.060016267105534364,
+            "target_tree_distance": 3.2860554872,
+            "tolerances": {
+              "tree_rel_tol_0.05": {
+                "fraction_le": 0.4457274826789838,
+                "iqr": 0.006731623380008198,
+                "length_tol": 20,
+                "median": 0.06078655083087119,
+                "n_background": 31375,
+                "n_le": 193,
+                "n_matched": 433,
+                "q25": 0.05807236489432835,
+                "q75": 0.06480398827433655,
+                "tree_rel_tol": 0.05
+              },
+              "tree_rel_tol_0.10": {
+                "fraction_le": 0.45465994962216627,
+                "iqr": 0.006978813195022644,
+                "length_tol": 20,
+                "median": 0.06046854605421753,
+                "n_background": 31375,
+                "n_le": 361,
+                "n_matched": 794,
+                "q25": 0.05797544078818417,
+                "q75": 0.06495425398320681,
+                "tree_rel_tol": 0.1
+              }
+            }
+          },
+          "BcIFS_vs_MtCYP93C20": {
+            "length_a": 531,
+            "length_b": 522,
+            "seq_a": "WYV92565.1",
+            "seq_b": "A0A072UMR6",
+            "target_distance": 0.060933072880538224,
+            "target_tree_distance": 3.3259908450999998,
+            "tolerances": {
+              "tree_rel_tol_0.05": {
+                "fraction_le": 0.5121412803532008,
+                "iqr": 0.006883758057568627,
+                "length_tol": 20,
+                "median": 0.060682031687698056,
+                "n_background": 31375,
+                "n_le": 232,
+                "n_matched": 453,
+                "q25": 0.057946380395360604,
+                "q75": 0.06483013845292923,
+                "tree_rel_tol": 0.05
+              },
+              "tree_rel_tol_0.10": {
+                "fraction_le": 0.5334928229665071,
+                "iqr": 0.007678163653956675,
+                "length_tol": 20,
+                "median": 0.06057006614097166,
+                "n_background": 31375,
+                "n_le": 446,
+                "n_matched": 836,
+                "q25": 0.05797823950876383,
+                "q75": 0.0656564031627205,
+                "tree_rel_tol": 0.1
+              }
+            }
+          }
+        }
+      },
+      "full_261_panel": {
+        "n_background_pairs": 33153,
+        "n_background_taxa": 258,
+        "n_excluded_ifs_anchors": 3,
+        "n_taxa_in_slice": 261,
+        "targets": {
+          "BcIFS_vs_GeCYP93C2": {
+            "length_a": 531,
+            "length_b": 523,
+            "seq_a": "WYV92565.1",
+            "seq_b": "Q9SXS3",
+            "target_distance": 0.060016267105534364,
+            "target_tree_distance": 3.2860554872,
+            "tolerances": {
+              "tree_rel_tol_0.05": {
+                "fraction_le": 0.44469525959367945,
+                "iqr": 0.006703550690294116,
+                "length_tol": 20,
+                "median": 0.060793738759073665,
+                "n_background": 33153,
+                "n_le": 197,
+                "n_matched": 443,
+                "q25": 0.05807633273915562,
+                "q75": 0.06477988342944974,
+                "tree_rel_tol": 0.05
+              },
+              "tree_rel_tol_0.10": {
+                "fraction_le": 0.45264452644526443,
+                "iqr": 0.00680695726890701,
+                "length_tol": 20,
+                "median": 0.060539856486049225,
+                "n_background": 33153,
+                "n_le": 368,
+                "n_matched": 813,
+                "q25": 0.05802318118402222,
+                "q75": 0.06483013845292923,
+                "tree_rel_tol": 0.1
+              }
+            }
+          },
+          "BcIFS_vs_MtCYP93C20": {
+            "length_a": 531,
+            "length_b": 522,
+            "seq_a": "WYV92565.1",
+            "seq_b": "A0A072UMR6",
+            "target_distance": 0.060933072880538224,
+            "target_tree_distance": 3.3259908450999998,
+            "tolerances": {
+              "tree_rel_tol_0.05": {
+                "fraction_le": 0.5086206896551724,
+                "iqr": 0.006859687869042709,
+                "length_tol": 20,
+                "median": 0.06077100109770268,
+                "n_background": 33153,
+                "n_le": 236,
+                "n_matched": 464,
+                "q25": 0.05795083794994201,
+                "q75": 0.06481052581898472,
+                "tree_rel_tol": 0.05
+              },
+              "tree_rel_tol_0.10": {
+                "fraction_le": 0.5315420560747663,
+                "iqr": 0.007443612311671469,
+                "length_tol": 20,
+                "median": 0.06058790033800894,
+                "n_background": 33153,
+                "n_le": 455,
+                "n_matched": 856,
+                "q25": 0.05804243941064745,
+                "q75": 0.06548605172231892,
+                "tree_rel_tol": 0.1
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_fasta": "PHASE-V/ml_expanded/expanded_combined.fasta",
+    "source_provenance_tsv": "PHASE-V/ml_expanded/expanded_panel_provenance.tsv",
+    "source_treefile": "PHASE-V/ml_expanded/ml_expanded.treefile",
+    "tips_match_fasta_ids": true,
+    "total_tree_length": 74.0602930505,
+    "tree_rel_tols": [
+      0.05,
+      0.1
+    ]
+  },
+  "part_c_clade_confounding_and_wilson": {
+    "clade_confounding_interpretation": "The binary indicator Iris_CYP736D_Step2 (n=4, all match_of_12=12) vs. other clades (n=10, mean match_of_12=6.8) is 100% collinear with the 7 clade blocks. lineage_blocked_permutation_test fails closed with informative_blocks=0 and p_two_sided=None rather than reporting an anti-conservative unblocked p-value.",
+    "clade_counts": {
+      "Asparagaceae_Step1": 1,
+      "Crocoideae_P456_rev": 1,
+      "Iris_CYP736D_Step2": 4,
+      "Iris_Limniris_Y456": 2,
+      "Iris_Step1_SLF": 2,
+      "Legume_CYP93C_IFS": 1,
+      "Tigridieae_Step1_SLF": 3
+    },
+    "evidence_tier": "H",
+    "n_rows": 14,
+    "source_landmarks_tsv": "PHASE-V/ml_expanded/ml_expanded_12landmarks.tsv",
+    "step2_vs_other_clades_match_of_12_lineage_blocked_test": {
+      "informative_blocks": 0,
+      "n_blocks": 7,
+      "n_neg": 10,
+      "n_permutations": 1000,
+      "n_pos": 4,
+      "n_total": 14,
+      "null_expected_diff": 5.2,
+      "observed_diff": 5.2,
+      "p_greater": null,
+      "p_less": null,
+      "p_two_sided": null,
+      "perm_mean": null,
+      "perm_sd": null,
+      "seed": 0
+    },
+    "wilson_95_intervals": [
+      {
+        "description": "Iris_CYP736D_Step2 rows conserving all 12/12 BcIFS landmarks",
+        "id": "step2_iris_cyp736d_12_of_12_conservation",
+        "proportion": 1.0,
+        "successes": 4,
+        "total": 4,
+        "wilson_95_lower": 0.5101091635454027,
+        "wilson_95_upper": 1.0
+      },
+      {
+        "description": "Iris_Limniris_Y456 rows conserving 11/12 BcIFS landmarks (Y456 switch)",
+        "id": "limniris_y456_11_of_12_conservation",
+        "proportion": 1.0,
+        "successes": 2,
+        "total": 2,
+        "wilson_95_lower": 0.3423802275066531,
+        "wilson_95_upper": 1.0
+      },
+      {
+        "description": "All Iris_CYP736D (Step2 + Limniris) rows conserving all 11 non-456 BcIFS landmarks",
+        "id": "all_iris_cyp736d_11_of_11_non_456_landmarks",
+        "proportion": 1.0,
+        "successes": 6,
+        "total": 6,
+        "wilson_95_lower": 0.6096657120978346,
+        "wilson_95_upper": 1.0
+      },
+      {
+        "description": "Step-1 clade representatives (Iris/Tigridieae/Asparagaceae) carrying pre-heme S456",
+        "id": "step1_clades_preheme_s456",
+        "proportion": 0.8333333333333334,
+        "successes": 5,
+        "total": 6,
+        "wilson_95_lower": 0.43649717781352987,
+        "wilson_95_upper": 0.9699466302516935
+      },
+      {
+        "description": "All 14 landmark-panel representatives carrying pre-heme S456",
+        "id": "all_14_panel_preheme_s456_exact",
+        "proportion": 0.6428571428571429,
+        "successes": 9,
+        "total": 14,
+        "wilson_95_lower": 0.38764423103907397,
+        "wilson_95_upper": 0.8365526824644587
+      },
+      {
+        "description": "All 14 landmark-panel representatives carrying canonical I-helix T330",
+        "id": "all_14_panel_ihelix_t330_exact",
+        "proportion": 0.8571428571428571,
+        "successes": 12,
+        "total": 14,
+        "wilson_95_lower": 0.6005862050302965,
+        "wilson_95_upper": 0.9599060787285351
+      },
+      {
+        "description": "NEXT-E EXXR+C464 CYP736 background sequences carrying canonical pre-heme P456",
+        "id": "next_e_cyp736_n221_preheme_p456",
+        "proportion": 0.9819004524886877,
+        "successes": 217,
+        "total": 221,
+        "wilson_95_lower": 0.9543946918751873,
+        "wilson_95_upper": 0.9929394924749619
+      },
+      {
+        "description": "NEXT-E EXXR+C464 CYP736 background sequences carrying pre-heme S456",
+        "id": "next_e_cyp736_n221_preheme_s456",
+        "proportion": 0.004524886877828055,
+        "successes": 1,
+        "total": 221,
+        "wilson_95_lower": 0.0007992007057196163,
+        "wilson_95_upper": 0.025181144962436508
+      }
+    ]
+  },
+  "schema_version": 1
+}

@@ -170,7 +170,8 @@
       "migration_status": "partial",
       "shared_owners": [
         "src/cyp_landscape/provenance.py",
-        "src/cyp_landscape/sequence.py"
+        "src/cyp_landscape/sequence.py",
+        "src/cyp_landscape/statistics.py"
       ]
     },
     {
