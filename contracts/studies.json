@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Canonical registry of top-level study directories in cyp736d-landscape. Validated against tracked Git index paths, PEP 723 script headers, and AST cyp_landscape imports by tools/check_repo.py. `entry_doc` points to the primary README or summary/manifest file until ADR-04 READMEs land.",
+  "note": "Canonical registry of top-level study directories in cyp736d-landscape. Validated against tracked Git index paths, PEP 723 script headers, and AST cyp_landscape imports by tools/check_repo.py. Every registered study points `entry_doc` to its directory README.md.",
   "infrastructure_dirs": [
     ".githooks",
     ".github",
@@ -20,7 +20,7 @@
       "status": "completed",
       "evidence_tiers": ["E1"],
       "runtime": "mixed",
-      "entry_doc": "STR-R01/str_r01_audit.md",
+      "entry_doc": "STR-R01/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -31,7 +31,7 @@
       "status": "completed",
       "evidence_tiers": ["E1"],
       "runtime": "stdlib",
-      "entry_doc": "STR-R02/str_r02_summary.md",
+      "entry_doc": "STR-R02/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -53,7 +53,7 @@
       "status": "completed",
       "evidence_tiers": ["E2", "H"],
       "runtime": "stdlib",
-      "entry_doc": "MIN-R01/min_r01_seed_manifest.csv",
+      "entry_doc": "MIN-R01/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -64,7 +64,7 @@
       "status": "partial",
       "evidence_tiers": ["E2", "H"],
       "runtime": "mixed",
-      "entry_doc": "MIN-R02/min_r02_summary.md",
+      "entry_doc": "MIN-R02/README.md",
       "migration_status": "partial",
       "shared_owners": ["src/cyp_landscape/sequence.py"]
     },
@@ -75,7 +75,7 @@
       "status": "partial",
       "evidence_tiers": ["E2", "H"],
       "runtime": "data_only",
-      "entry_doc": "SEED-R01/package_a_report.md",
+      "entry_doc": "SEED-R01/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -86,7 +86,7 @@
       "status": "partial",
       "evidence_tiers": ["H"],
       "runtime": "stdlib",
-      "entry_doc": "SEED-R02/provenance_summary.json",
+      "entry_doc": "SEED-R02/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -203,7 +203,7 @@
       "status": "partial",
       "evidence_tiers": ["E1", "E2", "M2"],
       "runtime": "uv_pep723",
-      "entry_doc": "ACT/act_f03_f06_visualization_pilot.md",
+      "entry_doc": "ACT/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
@@ -214,7 +214,7 @@
       "status": "partial",
       "evidence_tiers": ["E1"],
       "runtime": "stdlib",
-      "entry_doc": "ACT-BENCH/bench_r01_report.md",
+      "entry_doc": "ACT-BENCH/README.md",
       "migration_status": "unmigrated",
       "shared_owners": []
     },
