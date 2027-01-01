@@ -56,6 +56,10 @@ jobs:
           # Byte-identical replay of the CYP736D paired benchmark baseline.
           offline tools/cyp736d_bench/benchmark.py > "$RUNNER_TEMP/cyp736d_baseline_replay.json"
           offline -c 'import pathlib, sys; a=pathlib.Path("tools/cyp736d_bench/baseline.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/cyp736d_baseline_replay.json"
+          # Self-test and byte-identical LF replay of the offline HEME-RCA audit.
+          offline -IBS -X utf8 tools/heme_rca.py --self-test
+          offline -IBS -X utf8 tools/heme_rca.py --out-json "$RUNNER_TEMP/heme_rca_replay.json"
+          cmp "$RUNNER_TEMP/heme_rca_replay.json" docs/heme_rca.json
 
   windows-guards:
     name: windows / python 3.12 (native locale, hooks, and MIN-R02 replay)
@@ -83,3 +87,6 @@ jobs:
           python -c 'import pathlib, sys; a=pathlib.Path("MIN-R02/cyp736_boundary_audit.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/min_r02_replay.json"
           python tools/cyp736d_bench/benchmark.py > "$RUNNER_TEMP/cyp736d_baseline_replay.json"
           python -c 'import pathlib, sys; a=pathlib.Path("tools/cyp736d_bench/baseline.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/cyp736d_baseline_replay.json"
+          python -IBS -X utf8 tools/heme_rca.py --self-test
+          python -IBS -X utf8 tools/heme_rca.py --out-json "$RUNNER_TEMP/heme_rca_replay.json"
+          python -c 'import pathlib, sys; a=pathlib.Path("docs/heme_rca.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes(); sys.exit(0 if a == b and b"\r\n" not in b else 1)' "$RUNNER_TEMP/heme_rca_replay.json"
