@@ -1,0 +1,41 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "applicationCategory": "Bioinformatics",
+  "author": [
+    {
+      "@type": "Person",
+      "familyName": "Wongsatit",
+      "givenName": "Thanakrit",
+      "identifier": "https://github.com/Azuromalachite"
+    }
+  ],
+  "codeRepository": "https://github.com/Azuromalachite/cyp736d-landscape",
+  "dateModified": "2027-01-01",
+  "description": "Reproducible structural, sequence, and co-folding audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C vs. 159 experimental P450s) and convergently evolved monocot CYP736D (BcIFS).",
+  "issueTracker": "https://github.com/Azuromalachite/cyp736d-landscape/issues",
+  "keywords": [
+    "bioinformatics",
+    "boltz",
+    "colabfold",
+    "crystallography",
+    "cyp736d",
+    "cyp93c",
+    "cytochrome-p450",
+    "heme-geometry",
+    "isoflavone-synthase",
+    "pdb",
+    "phylogenomics",
+    "plant-biochemistry",
+    "protein-folding",
+    "structural-biology"
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "name": "cyp736d-landscape",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": "Python 3.10+ (stdlib and uv PEP 723)",
+  "url": "https://azuromalachite.github.io",
+  "version": "0.1.0"
+}

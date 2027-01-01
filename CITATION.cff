@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you use this repository, its P450 heme geometry atlas, or the CYP736D sequence and co-folding audits, please cite it using the metadata below."
 title: "cyp736d-landscape: Structural and sequence audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C) and monocot CYP736D (BcIFS)"
 type: software
+version: "0.1.0"
+date-released: "2027-01-01"
+license: MIT
 authors:
   - family-names: Wongsatit
     given-names: Thanakrit

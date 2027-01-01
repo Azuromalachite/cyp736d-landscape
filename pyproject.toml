@@ -7,8 +7,18 @@ name = "cyp-landscape"
 version = "0.1.0"
 description = "Structural and sequence audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C vs. 159 P450s) and convergently evolved monocot CYP736D (BcIFS)"
 readme = "README.md"
+license = { file = "LICENSE" }
 authors = [
     { name = "Thanakrit (Austin) Wongsatit" },
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 keywords = [
     "cytochrome-p450",
