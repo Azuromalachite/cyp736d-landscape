@@ -1,0 +1,11 @@
+# Local Unsteered Boltz-2 64-Fold Paired Ablation (`M2`)
+
+## Plain Summary
+
+Running the same 8 CYP736D/CYP93C heme-naringenin ternary complexes from [`../boltz21_8panel_report.md`](../boltz21_8panel_report.md) through **local unsteered `colabfold-cuda` Boltz-2** (`cf-af3 --model=boltz2`, `3d55a56f8b66`, 4 seeds `101..104` × 2 arms `--no-fp8` vs. `--fp8 --approx=2` = `64` folds in `184.64 s` on an RTX 5090, `0` failures) provides a clean natural ablation directly testing the [`HEME-RCA01–08`](../../docs/heme_rca.md) steering-potential hypothesis:
+
+- **Experimental `Fe–Sγ` bond length is immediately restored (`64/64` folds):** Local unsteered Boltz-2 yields median `Fe–Sγ = 2.351 Å` (`[2.313–2.406 Å]`, `--no-fp8`, `n = 32`) and `2.359 Å` (`[2.326–2.418 Å]`, `--fp8 --approx=2`, `n = 32`), closely matching the `STR-R02` 159-enzyme crystallographic PDB median (`2.342 Å`) in contrast to the `3.022–3.046 Å` elongation observed on the hosted Boltz-2.1 API (`8/8`).
+- **Chirality and clash trade-off explains why hosted Boltz-2.1 stretched `Fe–Sγ`:** Without inference-time FK steering potentials (`VDWOverlapPotential` / `ChiralAtomPotential`), local Boltz-2 achieves only **`36/64` (`56.3%`) 3D C2 CIP stereochemical match** (`18/32` ref, `18/32` cand) and **`7` heavy-atom clashes `< 2.0 Å`** (`4` ref, `3` cand; `64/64` distal). Hosted Boltz-2.1's steering enforces `8/8` CIP fidelity and `0` clashes at the collateral cost of activating the `2.98375 Å` inter-chain `VDWOverlapPotential` floor across the non-covalent `Fe–Sγ` contact.
+- **Precision & seed-variance guardrails:** `--fp8 --approx=2` delivers a `1.3608×` median-of-cases fold speedup (`1.2819×` wall speedup) with identical CIP accuracy (`18/32` vs. `18/32`) and `+0.008 Å` median `Fe–Sγ` delta, while revealing substantial seed-to-seed pose variance even under `--no-fp8` (confirming single-seed `n = 1` poses are insufficient for fine regioselectivity claims).
+
+> **Evidence Governance (`M2`):** All coordinates and distances are computational model predictions (`evidence_tier = M2`). Raw `.cif` structures and MSA caches remain outside Git. Full per-fold metrics are recorded in [`summary_64fold.json`](summary_64fold.json).
