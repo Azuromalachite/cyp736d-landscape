@@ -1,0 +1,320 @@
+{
+  "versions": {
+    "mafft": "v7.526 (2024/Apr/26)",
+    "iqtree3": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026",
+    "mmseqs": "16.747c6",
+    "combined_fasta_sha256": "039706645dd05726ef4c2ffd6ecd1bc346d39ac18d59c989addbdd8dc10e2b26",
+    "full_aln_sha256": "ff9634a8d3d3d15498e3f271f65f4140f02ae0d6b4548a75bd197844e5979889"
+  },
+  "elapsed_total_s": 3363.1,
+  "runs": [
+    {
+      "run": "trim_catcore",
+      "n_taxa": 261,
+      "aln_cols": 479,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 899.2,
+      "bc456_col": 425,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/84.7/100",
+          "n_descendants": 5
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node259/99.9/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node5/50.8/97",
+          "n_descendants": 7
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node257/99.4/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node252/91/97",
+          "n_descendants": 8
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node251/98.9/100",
+          "n_descendants": 9
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node249/88.1/100",
+          "n_descendants": 11
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node6/100/100",
+          "n_descendants": 18
+        }
+      },
+      "n_state_nodes": 259
+    },
+    {
+      "run": "trim_catcore_mfp",
+      "n_taxa": 261,
+      "aln_cols": 479,
+      "model_spec": "MFP",
+      "best_model": "Q.PLANT+I+R6",
+      "elapsed_s": 1087.1,
+      "bc456_col": 425,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/84.6/100",
+          "n_descendants": 5
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node259/99.9/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node5/54/99",
+          "n_descendants": 7
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node257/99.4/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node252/91/96",
+          "n_descendants": 8
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node251/98.9/100",
+          "n_descendants": 9
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node249/87.9/99",
+          "n_descendants": 11
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node6/100/100",
+          "n_descendants": 18
+        }
+      },
+      "n_state_nodes": 259
+    },
+    {
+      "run": "trim_gap30",
+      "n_taxa": 261,
+      "aln_cols": 486,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 768.8,
+      "bc456_col": 418,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/92/100",
+          "n_descendants": 5
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node259/99.9/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node5/51.3/98",
+          "n_descendants": 7
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node257/100/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node253/61.3/100",
+          "n_descendants": 7
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node251/98.6/100",
+          "n_descendants": 9
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node249/93.4/100",
+          "n_descendants": 11
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node6/100/100",
+          "n_descendants": 18
+        }
+      },
+      "n_state_nodes": 259
+    },
+    {
+      "run": "clust_90",
+      "n_taxa": 169,
+      "aln_cols": 861,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 326.6,
+      "bc456_col": 741,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/99.6/100",
+          "n_descendants": 4
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node167/100/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node4/40.9/95",
+          "n_descendants": 6
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node165/98.2/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node162/99.2/100",
+          "n_descendants": 6
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node161/98.6/100",
+          "n_descendants": 7
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node159/96.2/100",
+          "n_descendants": 9
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node5/100/100",
+          "n_descendants": 15
+        }
+      },
+      "n_state_nodes": 167
+    },
+    {
+      "run": "clust_70",
+      "n_taxa": 97,
+      "aln_cols": 809,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 201.9,
+      "bc456_col": 695,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/98.3/100",
+          "n_descendants": 4
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node95/99.6/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node4/20/73",
+          "n_descendants": 6
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node93/100/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node91/31.7/88",
+          "n_descendants": 5
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node89/99.2/100",
+          "n_descendants": 7
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node87/92.6/99",
+          "n_descendants": 9
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node5/100/100",
+          "n_descendants": 15
+        }
+      },
+      "n_state_nodes": 95
+    },
+    {
+      "run": "clust_50",
+      "n_taxa": 34,
+      "aln_cols": 741,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 39.3,
+      "bc456_col": 629,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/98.2/100",
+          "n_descendants": 4
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node32/99.8/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node4/34.6/71",
+          "n_descendants": 6
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node30/98.6/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node27/96.3/97",
+          "n_descendants": 6
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node26/99.1/100",
+          "n_descendants": 7
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node25/91.4/96",
+          "n_descendants": 8
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node5/100/100",
+          "n_descendants": 14
+        }
+      },
+      "n_state_nodes": 32
+    },
+    {
+      "run": "clust_40",
+      "n_taxa": 25,
+      "aln_cols": 698,
+      "model_spec": "Q.PLANT+I+R7",
+      "best_model": "Q.PLANT+I+R7",
+      "elapsed_s": 26.8,
+      "bc456_col": 579,
+      "clade_support": {
+        "Iris_Bearded_S456_MRCA": {
+          "support": "Node2/97.2/99",
+          "n_descendants": 4
+        },
+        "Iris_Limniris_Y456_MRCA": {
+          "support": "Node23/99.9/100",
+          "n_descendants": 2
+        },
+        "Iris_CYP736D_MRCA": {
+          "support": "Node4/49.1/73",
+          "n_descendants": 6
+        },
+        "Tigridieae_SLF_MRCA": {
+          "support": "Node21/98.4/100",
+          "n_descendants": 3
+        },
+        "Iridoideae_SLF_MRCA": {
+          "support": "Node19/97.6/99",
+          "n_descendants": 5
+        },
+        "Iridaceae_SLF_plus_Crocus_MRCA": {
+          "support": "Node18/99.6/100",
+          "n_descendants": 6
+        },
+        "Asp_plus_Irid_SLF_MRCA": {
+          "support": "Node17/85.7/91",
+          "n_descendants": 7
+        },
+        "Asparagales_CYP736_MRCA": {
+          "support": "Node5/100/100",
+          "n_descendants": 13
+        }
+      },
+      "n_state_nodes": 23
+    }
+  ]
+}

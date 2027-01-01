@@ -29,3 +29,4 @@
 | [`act_r08_ligand_conformer_summary.tsv`](act_r08_ligand_conformer_summary.tsv) | `9`-row per-seed (`42`, `43`, `44`) conformer ensemble summary (`ΔE_ax − eq`, `5-OH` chelation penalty). |
 | [`act_r08_ligand_conformers_per_basin.tsv`](act_r08_ligand_conformers_per_basin.tsv) | `77`-row deduplicated (`0.25 Å` all-atom RMSD) per-basin conformer energy and dihedral table. |
 | [`act_r08_six_substrate_assay_curation.tsv`](act_r08_six_substrate_assay_curation.tsv) | `6`-substrate orthogonal flavanone perturbation curation (`E2`) reusing [`../MECH/substrate_assays.tsv`](../MECH/substrate_assays.tsv). |
+| [`espmap_cyp736d_panel/README.md`](espmap_cyp736d_panel/README.md) / [`espmap_cyp736d_panel/espmap_cyp736d_summary.json`](espmap_cyp736d_panel/espmap_cyp736d_summary.json) | `espmap 0.3.2` DFT (`B3LYP/def2-TZVP`, `ρ = 0.002`) ESP panel across `5` CYP736D/IFS flavonoids (`(2S)/(2R)`-naringenin, `2-hydroxyisoflavanone`, `genistein`, `6-hydroxynaringenin`; `M2`). |
