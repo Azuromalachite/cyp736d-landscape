@@ -1,0 +1,277 @@
+{
+  "schema": "cyp736d.espmap_dft_panel/1",
+  "evidence_tier": "M2",
+  "method_note": "Single lowest-energy MMFF94s conformer (20 embedded, seed 0xC0FFEE) evaluated at B3LYP/def2-TZVP (--density-fit) in vacuum on the rho = 0.002 e/bohr^3 electron-density isosurface via espmap 0.3.2 (v0.3.1-25-g979891ca03a2).",
+  "ligands": [
+    {
+      "slug": "2S_naringenin",
+      "label": "(2S)-naringenin (natural BcIFS / CYP93C substrate; PubChem CID 439246)",
+      "smiles": "C1[C@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "settings": {
+        "xc": "b3lyp",
+        "basis": "def2-tzvp",
+        "density_fit": true,
+        "iso": 0.002,
+        "spacing_bohr": 0.26,
+        "margin_bohr": 5.0,
+        "seed": 12648430,
+        "nconfs": 20,
+        "solvent": "vacuum"
+      },
+      "results": {
+        "e_tot_Ha": -955.3256290183051,
+        "nao": 692,
+        "dipole_D": 2.4646981639855925,
+        "V_min_kcal_mol": -35.31174882097346,
+        "V_max_kcal_mol": 68.12450203070942,
+        "homo_eV": -6.375947626891327,
+        "lumo_eV": -1.6940275838259453,
+        "n_verts": 20684,
+        "surface_valid": true,
+        "surface_closed": true,
+        "surface_genus": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "area_A2": 265.0209501796228,
+        "area_pos_A2": 141.15119878110778,
+        "area_neg_A2": 123.86975139851495,
+        "V_p05_kcal_mol": -23.728110639750355,
+        "V_p50_kcal_mol": 1.4149636498307256,
+        "V_p95_kcal_mol": 33.01966521345639,
+        "sigma2_tot_kcal2_mol2": 254.77793513745763,
+        "sigma2_pos_kcal2_mol2": 179.14841869352375,
+        "sigma2_neg_kcal2_mol2": 75.62951644393388,
+        "nu": 0.2087279826439017
+      },
+      "provenance": {
+        "espmap_version": "0.3.2",
+        "code": "v0.3.1-25-g979891ca03a2",
+        "pyscf": "2.15.1",
+        "rdkit": "2026.9.3"
+      }
+    },
+    {
+      "slug": "2R_naringenin",
+      "label": "(2R)-naringenin (mirror enantiomer control)",
+      "smiles": "C1[C@@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "settings": {
+        "xc": "b3lyp",
+        "basis": "def2-tzvp",
+        "density_fit": true,
+        "iso": 0.002,
+        "spacing_bohr": 0.26,
+        "margin_bohr": 5.0,
+        "seed": 12648430,
+        "nconfs": 20,
+        "solvent": "vacuum"
+      },
+      "results": {
+        "e_tot_Ha": -955.325641876,
+        "nao": 692,
+        "dipole_D": 2.4647178434652504,
+        "V_min_kcal_mol": -35.33944718078988,
+        "V_max_kcal_mol": 67.75099790849856,
+        "homo_eV": -6.375916198772254,
+        "lumo_eV": -1.6940730973986529,
+        "n_verts": 20624,
+        "surface_valid": true,
+        "surface_closed": true,
+        "surface_genus": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "area_A2": 265.0211254009092,
+        "area_pos_A2": 141.14436183817173,
+        "area_neg_A2": 123.87676356273745,
+        "V_p05_kcal_mol": -23.72128639074937,
+        "V_p50_kcal_mol": 1.4284303578235686,
+        "V_p95_kcal_mol": 33.02088294792865,
+        "sigma2_tot_kcal2_mol2": 254.79580963088475,
+        "sigma2_pos_kcal2_mol2": 179.15794773106052,
+        "sigma2_neg_kcal2_mol2": 75.63786189982423,
+        "nu": 0.2087328294498011
+      },
+      "provenance": {
+        "espmap_version": "0.3.2",
+        "code": "v0.3.1-25-g979891ca03a2",
+        "pyscf": "2.15.1",
+        "rdkit": "2026.9.3"
+      }
+    },
+    {
+      "slug": "2_hydroxyisoflavanone",
+      "label": "(2R,3S)-2-hydroxyisoflavanone (IFS aryl-migration intermediate)",
+      "smiles": "O=C1[C@H](c2ccc(O)cc2)[C@H](O)Oc2cc(O)cc(O)c12",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "settings": {
+        "xc": "b3lyp",
+        "basis": "def2-tzvp",
+        "density_fit": true,
+        "iso": 0.002,
+        "spacing_bohr": 0.26,
+        "margin_bohr": 5.0,
+        "seed": 12648430,
+        "nconfs": 20,
+        "solvent": "vacuum"
+      },
+      "results": {
+        "e_tot_Ha": -1030.576366124768,
+        "nao": 723,
+        "dipole_D": 2.4433539820055654,
+        "V_min_kcal_mol": -39.36174286647413,
+        "V_max_kcal_mol": 67.09520173321778,
+        "homo_eV": -6.3119142767875696,
+        "lumo_eV": -1.6868062266617467,
+        "n_verts": 20940,
+        "surface_valid": true,
+        "surface_closed": true,
+        "surface_genus": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "area_A2": 269.7795997616838,
+        "area_pos_A2": 124.98352466782069,
+        "area_neg_A2": 144.79607509386312,
+        "V_p05_kcal_mol": -25.26323384945283,
+        "V_p50_kcal_mol": -1.7136615107561102,
+        "V_p95_kcal_mol": 40.080162500593964,
+        "sigma2_tot_kcal2_mol2": 304.99450054965143,
+        "sigma2_pos_kcal2_mol2": 229.5114673881483,
+        "sigma2_neg_kcal2_mol2": 75.48303316150313,
+        "nu": 0.18623860753837237
+      },
+      "provenance": {
+        "espmap_version": "0.3.2",
+        "code": "v0.3.1-25-g979891ca03a2",
+        "pyscf": "2.15.1",
+        "rdkit": "2026.9.3"
+      }
+    },
+    {
+      "slug": "genistein",
+      "label": "genistein (dehydrated isoflavone product; PubChem CID 5280961)",
+      "smiles": "O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "settings": {
+        "xc": "b3lyp",
+        "basis": "def2-tzvp",
+        "density_fit": true,
+        "iso": 0.002,
+        "spacing_bohr": 0.26,
+        "margin_bohr": 5.0,
+        "seed": 12648430,
+        "nconfs": 20,
+        "solvent": "vacuum"
+      },
+      "results": {
+        "e_tot_Ha": -954.1145858018012,
+        "nao": 680,
+        "dipole_D": 1.4076083006613762,
+        "V_min_kcal_mol": -38.764487092346485,
+        "V_max_kcal_mol": 69.18927988037315,
+        "homo_eV": -6.140043126433472,
+        "lumo_eV": -1.7942520630810164,
+        "n_verts": 19788,
+        "surface_valid": true,
+        "surface_closed": true,
+        "surface_genus": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "area_A2": 257.76692198000836,
+        "area_pos_A2": 138.85022337480024,
+        "area_neg_A2": 118.91669860520815,
+        "V_p05_kcal_mol": -24.599196978482023,
+        "V_p50_kcal_mol": 1.2482044306774964,
+        "V_p95_kcal_mol": 33.11453020897355,
+        "sigma2_tot_kcal2_mol2": 274.06194203138307,
+        "sigma2_pos_kcal2_mol2": 191.52052827185165,
+        "sigma2_neg_kcal2_mol2": 82.54141375953144,
+        "nu": 0.21046979226766724
+      },
+      "provenance": {
+        "espmap_version": "0.3.2",
+        "code": "v0.3.1-25-g979891ca03a2",
+        "pyscf": "2.15.1",
+        "rdkit": "2026.9.3"
+      }
+    },
+    {
+      "slug": "6_hydroxynaringenin",
+      "label": "6-hydroxy-(2S)-naringenin / carthamidin (competing A-ring C6-OH product)",
+      "smiles": "C1[C@H](OC2=CC(=C(C(=C2C1=O)O)O)O)C3=CC=C(C=C3)O",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "settings": {
+        "xc": "b3lyp",
+        "basis": "def2-tzvp",
+        "density_fit": true,
+        "iso": 0.002,
+        "spacing_bohr": 0.26,
+        "margin_bohr": 5.0,
+        "seed": 12648430,
+        "nconfs": 20,
+        "solvent": "vacuum"
+      },
+      "results": {
+        "e_tot_Ha": -1030.580274419037,
+        "nao": 723,
+        "dipole_D": 2.006167166698649,
+        "V_min_kcal_mol": -33.512375565961584,
+        "V_max_kcal_mol": 67.53896060801479,
+        "homo_eV": -5.960429053165562,
+        "lumo_eV": -1.781469316413524,
+        "n_verts": 21130,
+        "surface_valid": true,
+        "surface_closed": true,
+        "surface_genus": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "area_A2": 271.4234613449303,
+        "area_pos_A2": 149.55912728175565,
+        "area_neg_A2": 121.8643340631746,
+        "V_p05_kcal_mol": -21.46736702082066,
+        "V_p50_kcal_mol": 1.8306612726016092,
+        "V_p95_kcal_mol": 30.729099053928504,
+        "sigma2_tot_kcal2_mol2": 209.6552953137368,
+        "sigma2_pos_kcal2_mol2": 149.78493025289862,
+        "sigma2_neg_kcal2_mol2": 59.87036506083817,
+        "nu": 0.20401793895284726
+      },
+      "provenance": {
+        "espmap_version": "0.3.2",
+        "code": "v0.3.1-25-g979891ca03a2",
+        "pyscf": "2.15.1",
+        "rdkit": "2026.9.3"
+      }
+    }
+  ]
+}

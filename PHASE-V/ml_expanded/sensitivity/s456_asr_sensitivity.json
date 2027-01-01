@@ -1,0 +1,429 @@
+[
+  {
+    "run": "trim_catcore",
+    "n_taxa": 261,
+    "cols": 479,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 425,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node6",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.99124,
+      "p_Y": 0.0,
+      "p_P": 0.00474,
+      "p_T": 0.00367
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node249",
+      "support": "88.1/100",
+      "map_state": "S",
+      "p_S": 0.99724,
+      "p_Y": 0.0,
+      "p_P": 0.00249,
+      "p_T": 0.00025
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node251",
+      "support": "98.9/100",
+      "map_state": "S",
+      "p_S": 0.99527,
+      "p_Y": 0.0,
+      "p_P": 0.00454,
+      "p_T": 0.00011
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node5",
+      "support": "50.8/97",
+      "map_state": "S",
+      "p_S": 0.99609,
+      "p_Y": 0.00248,
+      "p_P": 6e-05,
+      "p_T": 0.00011
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "84.7/100",
+      "map_state": "S",
+      "p_S": 1.0,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 0.0
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node259",
+      "support": "99.9/100",
+      "map_state": "Y",
+      "p_S": 2e-05,
+      "p_Y": 0.99997,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "trim_catcore_mfp",
+    "n_taxa": 261,
+    "cols": 479,
+    "model": "Q.PLANT+I+R6",
+    "bc456_col": 425,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node6",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.99089,
+      "p_Y": 0.0,
+      "p_P": 0.00496,
+      "p_T": 0.00377
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node249",
+      "support": "87.9/99",
+      "map_state": "S",
+      "p_S": 0.99708,
+      "p_Y": 0.0,
+      "p_P": 0.00263,
+      "p_T": 0.00026
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node251",
+      "support": "98.9/100",
+      "map_state": "S",
+      "p_S": 0.99503,
+      "p_Y": 0.0,
+      "p_P": 0.00476,
+      "p_T": 0.00012
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node5",
+      "support": "54/99",
+      "map_state": "S",
+      "p_S": 0.99588,
+      "p_Y": 0.00258,
+      "p_P": 6e-05,
+      "p_T": 0.00011
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "84.6/100",
+      "map_state": "S",
+      "p_S": 1.0,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 0.0
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node259",
+      "support": "99.9/100",
+      "map_state": "Y",
+      "p_S": 2e-05,
+      "p_Y": 0.99996,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "trim_gap30",
+    "n_taxa": 261,
+    "cols": 486,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 418,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node6",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.98995,
+      "p_Y": 0.0,
+      "p_P": 0.00634,
+      "p_T": 0.00338
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node249",
+      "support": "93.4/100",
+      "map_state": "S",
+      "p_S": 0.99607,
+      "p_Y": 0.0,
+      "p_P": 0.0037,
+      "p_T": 0.00021
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node251",
+      "support": "98.6/100",
+      "map_state": "S",
+      "p_S": 0.99373,
+      "p_Y": 0.0,
+      "p_P": 0.00606,
+      "p_T": 0.00011
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node5",
+      "support": "51.3/98",
+      "map_state": "S",
+      "p_S": 0.99603,
+      "p_Y": 0.00247,
+      "p_P": 8e-05,
+      "p_T": 0.00011
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "92/100",
+      "map_state": "S",
+      "p_S": 1.0,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 0.0
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node259",
+      "support": "99.9/100",
+      "map_state": "Y",
+      "p_S": 2e-05,
+      "p_Y": 0.99997,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "clust_90",
+    "n_taxa": 169,
+    "cols": 861,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 741,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node5",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.98845,
+      "p_Y": 0.0,
+      "p_P": 0.00782,
+      "p_T": 0.00339
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node159",
+      "support": "96.2/100",
+      "map_state": "S",
+      "p_S": 0.9943,
+      "p_Y": 0.0,
+      "p_P": 0.00542,
+      "p_T": 0.00024
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node161",
+      "support": "98.6/100",
+      "map_state": "S",
+      "p_S": 0.99142,
+      "p_Y": 0.0,
+      "p_P": 0.00832,
+      "p_T": 0.00015
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node4",
+      "support": "40.9/95",
+      "map_state": "S",
+      "p_S": 0.99689,
+      "p_Y": 0.00186,
+      "p_P": 0.0001,
+      "p_T": 0.0001
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "99.6/100",
+      "map_state": "S",
+      "p_S": 0.99999,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 0.0
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node167",
+      "support": "100/100",
+      "map_state": "Y",
+      "p_S": 2e-05,
+      "p_Y": 0.99997,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "clust_70",
+    "n_taxa": 97,
+    "cols": 809,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 695,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node5",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.98749,
+      "p_Y": 0.0,
+      "p_P": 0.00837,
+      "p_T": 0.00371
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node87",
+      "support": "92.6/99",
+      "map_state": "S",
+      "p_S": 0.99433,
+      "p_Y": 0.0,
+      "p_P": 0.00529,
+      "p_T": 0.00033
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node89",
+      "support": "99.2/100",
+      "map_state": "S",
+      "p_S": 0.99152,
+      "p_Y": 0.0,
+      "p_P": 0.0082,
+      "p_T": 0.00016
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node4",
+      "support": "20/73",
+      "map_state": "S",
+      "p_S": 0.99615,
+      "p_Y": 0.00228,
+      "p_P": 0.0001,
+      "p_T": 0.00011
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "98.3/100",
+      "map_state": "S",
+      "p_S": 0.99999,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 0.0
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node95",
+      "support": "99.6/100",
+      "map_state": "Y",
+      "p_S": 2e-05,
+      "p_Y": 0.99997,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "clust_50",
+    "n_taxa": 34,
+    "cols": 741,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 629,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node5",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.95242,
+      "p_Y": 1e-05,
+      "p_P": 0.03859,
+      "p_T": 0.00732
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node25",
+      "support": "91.4/96",
+      "map_state": "S",
+      "p_S": 0.96603,
+      "p_Y": 0.0,
+      "p_P": 0.03144,
+      "p_T": 0.00191
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node26",
+      "support": "99.1/100",
+      "map_state": "S",
+      "p_S": 0.96333,
+      "p_Y": 0.0,
+      "p_P": 0.03558,
+      "p_T": 0.00063
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node4",
+      "support": "34.6/71",
+      "map_state": "S",
+      "p_S": 0.99094,
+      "p_Y": 0.00422,
+      "p_P": 0.00052,
+      "p_T": 0.00031
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "98.2/100",
+      "map_state": "S",
+      "p_S": 0.99994,
+      "p_Y": 0.0,
+      "p_P": 0.0,
+      "p_T": 1e-05
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node32",
+      "support": "99.8/100",
+      "map_state": "Y",
+      "p_S": 3e-05,
+      "p_Y": 0.99992,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  },
+  {
+    "run": "clust_40",
+    "n_taxa": 25,
+    "cols": 698,
+    "model": "Q.PLANT+I+R7",
+    "bc456_col": 579,
+    "Asparagales_CYP736_MRCA": {
+      "node": "Node5",
+      "support": "100/100",
+      "map_state": "S",
+      "p_S": 0.93351,
+      "p_Y": 1e-05,
+      "p_P": 0.0544,
+      "p_T": 0.00948
+    },
+    "Asp_plus_Irid_SLF_MRCA": {
+      "node": "Node17",
+      "support": "85.7/91",
+      "map_state": "S",
+      "p_S": 0.95152,
+      "p_Y": 0.0,
+      "p_P": 0.04448,
+      "p_T": 0.00283
+    },
+    "Iridaceae_SLF_plus_Crocus_MRCA": {
+      "node": "Node18",
+      "support": "99.6/100",
+      "map_state": "S",
+      "p_S": 0.94838,
+      "p_Y": 0.0,
+      "p_P": 0.04988,
+      "p_T": 0.00097
+    },
+    "Iris_CYP736D_MRCA": {
+      "node": "Node4",
+      "support": "49.1/73",
+      "map_state": "S",
+      "p_S": 0.98932,
+      "p_Y": 0.00445,
+      "p_P": 0.00074,
+      "p_T": 0.00041
+    },
+    "Iris_Bearded_S456_MRCA": {
+      "node": "Node2",
+      "support": "97.2/99",
+      "map_state": "S",
+      "p_S": 0.99991,
+      "p_Y": 0.0,
+      "p_P": 1e-05,
+      "p_T": 1e-05
+    },
+    "Iris_Limniris_Y456_MRCA": {
+      "node": "Node23",
+      "support": "99.9/100",
+      "map_state": "Y",
+      "p_S": 4e-05,
+      "p_Y": 0.99987,
+      "p_P": 0.0,
+      "p_T": 0.0
+    }
+  }
+]
