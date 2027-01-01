@@ -1,7 +1,9 @@
 {
   "RCA01": {
     "conditional_lower_A": 2.98375,
+    "default_cli_fk_steering": false,
     "default_cli_physical_guidance": false,
+    "default_cli_use_potentials": false,
     "parameters": {
       "buffer": 0.225,
       "connection_upper": 2.0,
@@ -96,7 +98,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "OsCYP93G2": {
@@ -104,7 +107,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "bcifs_d322a_hem_2s_nar": {
@@ -112,7 +116,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": true
+          "0.4": true,
+          "0.7": false
         }
       },
       "bcifs_hem_2r_nar": {
@@ -120,7 +125,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": true
+          "0.4": true,
+          "0.7": false
         }
       },
       "bcifs_l391a_hem_2s_nar": {
@@ -128,7 +134,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": true
+          "0.4": true,
+          "0.7": true
         }
       },
       "bcifs_v326a_hem_2s_nar": {
@@ -136,7 +143,8 @@
         "guaranteed_order": {
           "0.1": false,
           "0.2": false,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "bcifs_wt_hem_2s_nar": {
@@ -144,7 +152,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": true,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "gecyp93c2_hem_2s_nar": {
@@ -152,7 +161,8 @@
         "guaranteed_order": {
           "0.1": false,
           "0.2": false,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "mtcyp93c20_hem_2s_nar": {
@@ -160,7 +170,8 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": false,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       },
       "sacyp736a107_hem_2s_nar": {
@@ -168,58 +179,90 @@
         "guaranteed_order": {
           "0.1": true,
           "0.2": false,
-          "0.4": false
+          "0.4": false,
+          "0.7": false
         }
       }
     },
     "wt_axial_c2_minus_c3_A": {
       "-0.2": 0.6971,
       "-0.4": 0.6692,
+      "-0.7": 0.6296,
       "0": 0.726,
       "0.2": 0.756,
-      "0.4": 0.7871
+      "0.4": 0.7871,
+      "0.7": 0.8354
     }
   },
   "RCA07": {
-    "2CPP/A": {
-      "fe_sg_A": 2.198,
-      "role": "development",
-      "rscc": "NA"
+    "annotation_conflicts": [
+      "3G5H/A"
+    ],
+    "chains": {
+      "2CPP/A": {
+        "ccd": "CAM",
+        "fe_sg_A": 2.198,
+        "ligand_rscc": "NA",
+        "role": "development"
+      },
+      "2VE3/A": {
+        "ccd": "REA",
+        "fe_sg_A": 2.559,
+        "ligand_rscc": "0.987",
+        "role": "holdout_sensitivity_chain"
+      },
+      "2VE3/B": {
+        "ccd": "REA",
+        "fe_sg_A": 2.313,
+        "ligand_rscc": "0.989",
+        "role": "holdout_candidate"
+      },
+      "3G5H/A": {
+        "annotation_conflict": {
+          "audit_enzyme": "Mycobacterium CYP121A1",
+          "audit_ligand": "cyclo(L-Tyr-L-Tyr)",
+          "density_enzyme": "CYP107H1 (P450BioI)",
+          "density_ligand": "tetradecanoic acid (substrate)"
+        },
+        "ccd": "YTT",
+        "fe_sg_A": 2.351,
+        "ligand_rscc": "0.987",
+        "role": "holdout_candidate"
+      },
+      "6A15/A": {
+        "ccd": "CLR",
+        "fe_sg_A": 2.382,
+        "ligand_rscc": "0.973",
+        "role": "holdout_candidate"
+      },
+      "8E83/A": {
+        "ccd": "NA",
+        "fe_sg_A": 2.561,
+        "ligand_rscc": "NA",
+        "role": "stress_only"
+      },
+      "8E83/B": {
+        "ccd": "NA",
+        "fe_sg_A": 2.622,
+        "ligand_rscc": "NA",
+        "role": "stress_only"
+      },
+      "8X3E/A": {
+        "ccd": "A1L3H",
+        "fe_sg_A": 2.694,
+        "ligand_rscc": "0.485",
+        "role": "stress_only"
+      }
     },
-    "2VE3/A": {
-      "fe_sg_A": 2.559,
-      "role": "holdout_sensitivity_chain",
-      "rscc": "0.987"
-    },
-    "2VE3/B": {
-      "fe_sg_A": 2.313,
-      "role": "holdout_candidate",
-      "rscc": "0.989"
-    },
-    "3G5H/A": {
-      "fe_sg_A": 2.351,
-      "role": "holdout_candidate",
-      "rscc": "0.987"
-    },
-    "6A15/A": {
-      "fe_sg_A": 2.382,
-      "role": "holdout_candidate",
-      "rscc": "0.973"
-    },
-    "8E83/A": {
-      "fe_sg_A": 2.561,
-      "role": "stress_only",
-      "rscc": "NA"
-    },
-    "8E83/B": {
-      "fe_sg_A": 2.622,
-      "role": "stress_only",
-      "rscc": "NA"
-    },
-    "8X3E/A": {
-      "fe_sg_A": 2.694,
-      "role": "stress_only",
-      "rscc": "0.485"
+    "density_only_excluded": {
+      "2H7Q/A": {
+        "ccd": "IMD",
+        "fe_sg_A": 2.315,
+        "ligand_rscc": "0.921",
+        "occupancy": "0.72",
+        "reason": "not_in_ACT-BENCH_audit",
+        "role": "development_coordination_only"
+      }
     }
   },
   "RCA08": {
