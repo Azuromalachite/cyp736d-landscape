@@ -16,12 +16,25 @@ SEEDS = (101, 102, 103, 104)
 
 
 WT = "bcifs_wt_hem_2s_nar"
+WT_2R = "bcifs_hem_2r_nar"
+MT = "mtcyp93c20_hem_2s_nar"
+GE = "gecyp93c2_hem_2s_nar"
 SA = "sacyp736a107_hem_2s_nar"
+CONTROLS = (
+    ("wt", WT, "C2/C3"),
+    ("mt", MT, "C2/C3"),
+    ("ge", GE, "C2/C3"),
+    ("sa", SA, "C6"),
+)
 ATOMS = ({f"C{i}" for i in range(2, 11)} | {f"C{i}p" for i in range(1, 7)}
          | {"O1", "O4", "O5", "O7", "O4p"})
 DISTANCES = ("C3_to_Fe_A", "C2_to_Fe_A", "fe_sg_A")
 # Pilot review triggers only. Compare integer milliangstroms at panel precision.
 SHIFT_MA = 200
+
+
+def reject_constant(token):
+    raise ValueError("non-standard JSON constant: " + token)
 
 
 def read_json(path):
@@ -30,7 +43,9 @@ def read_json(path):
         if len(out) != len(pairs):
             raise ValueError("duplicate JSON key")
         return out
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    return json.loads(path.read_text(encoding="utf-8"),
+                      object_pairs_hook=unique,
+                      parse_constant=reject_constant)
 
 
 def nearest(distances):
@@ -42,8 +57,8 @@ def nearest(distances):
 
 
 def panel():
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    if hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() != DIGEST:
+    data = read_json(SOURCE)
+    if hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest() != DIGEST:
         raise ValueError("panel changed: review and version the benchmark")
     return {x["key"]: x for x in data}
 
@@ -69,6 +84,8 @@ def positive(v):
 
 
 def decision(m, case):
+    if not isinstance(m, dict):
+        raise ValueError("metrics must be a JSON object")
     if not all(positive(m[f]) for f in ("C3_to_Fe_A", "C2_to_Fe_A", "fe_sg_A")):
         raise ValueError("bad distance")
     if type(m["clashes_lt2A"]) is not int or m["clashes_lt2A"] < 0:
@@ -81,13 +98,22 @@ def decision(m, case):
         raise ValueError("inconsistent nearest atom or distance")
     if m["cip_3D"] not in ("S", "R", "unassigned"):
         raise ValueError("bad CIP")
+    if "distal_hemisphere" in m and type(m["distal_hemisphere"]) is not bool:
+        raise ValueError("bad distal_hemisphere")
+    if "centroid_height_distal_A" in m:
+        height = m["centroid_height_distal_A"]
+        if type(height) not in (float, int) or not math.isfinite(height):
+            raise ValueError("bad centroid_height_distal_A")
     if (m["cip_3D"] != case["expected_cip"] or m["clashes_lt2A"]
             or m["axial_cys"] != case["axial_cys"]):
         return "qc_hold"
     first = distances[winner]
     if gap <= pf.AMBIGUOUS_A:
         return "ambiguous"
-    if not pf.SG_RANGE[0] <= m["fe_sg_A"] <= pf.SG_RANGE[1] or first < pf.MIN_FE:
+    if (not pf.SG_RANGE[0] <= m["fe_sg_A"] <= pf.SG_RANGE[1]
+            or not pf.MIN_FE <= first <= pf.MAX_FE
+            or ("distal_hemisphere" in m and not m["distal_hemisphere"])
+            or ("centroid_height_distal_A" in m and m["centroid_height_distal_A"] <= 0)):
         return "geometry_hold"
     return "C2/C3" if winner in ("C2", "C3") else winner
 
@@ -132,6 +158,7 @@ def protocol(data):
     slots = [[r["case"], r["seed"], r["arm"]] for r in plan(data)]
     return dict(**pf.source(), panel=DIGEST, cases_sha256=fingerprint(data),
                 seeds=list(SEEDS), arms=list(ARMS), slots=slots, wt=WT, control=SA,
+                controls={alias: [key, expected] for alias, key, expected in CONTROLS},
                 atoms=sorted(ATOMS), swap=dict(pc.SWAP), distances=list(DISTANCES),
                 shift_mA=SHIFT_MA, settings=pf.settings())
 
@@ -162,6 +189,17 @@ def check_preflight(record, data):
     for case in cases.values():
         if not all(digest_ok(case[k+"_sha256"]) for k in ("model", "mapping", "metrics", "coordinate")):
             raise ValueError("incomplete archive hashes")
+    live_seqs = {}
+    for k, entry in record["live"].items():
+        seq_sha = entry.get("sequence_sha256")
+        if not digest_ok(seq_sha):
+            raise ValueError("missing or invalid live sequence digest")
+        live_seqs[k] = seq_sha
+    if WT in live_seqs and WT_2R in live_seqs:
+        if live_seqs[WT] != live_seqs[WT_2R]:
+            raise ValueError("WT 2S and 2R must share sequence digest")
+        if len(set(live_seqs.values())) != len(data) - 1:
+            raise ValueError("expected distinct sequence digests across distinct constructs")
     return fingerprint(record)
 
 
@@ -227,14 +265,18 @@ def score(rows, data, preflight, geometry=None):
             raise ValueError("elapsed_s")
         if row["status"] == "completed":
             check_output(row)
+            label = decision(row["metrics"], data[k])
             if geometry is not None:
-                digest = geometry[k, s, a]["digest"]
+                geo = geometry[k, s, a]
+                digest = geo["digest"]
                 register_coordinates(seen_coords, digest, k, s)
+                distal = geo["distal"] if "distal" in geo else pc.is_distal(geo["local"])[0]
+                if not distal and label not in ("qc_hold", "ambiguous"):
+                    label = "geometry_hold"
             model = row["model_sha256"]
             if model in archived or (model in outputs and outputs[model][:2] != (k, s)):
                 raise ValueError("model reused across inputs, seeds or archives")
             outputs.setdefault(model, (k, s, a))
-            label = decision(row["metrics"], data[k])
         elif row["status"] in ("failed", "timed_out", "oom") and row["metrics"] is None:
             label = "failure"
         else:
@@ -246,9 +288,9 @@ def score(rows, data, preflight, geometry=None):
     for arm in ARMS:
         controls[arm] = {}
         for seed in SEEDS:
-            labels = [pairs[k, seed][arm][1] for k in (WT, SA)]
-            controls[arm][str(seed)] = dict(wt=labels[0], sa=labels[1],
-                                            preserved=labels == ["C2/C3", "C6"])
+            entry = {alias: pairs[key, seed][arm][1] for alias, key, _ in CONTROLS}
+            entry["preserved"] = all(entry[alias] == expected for alias, _, expected in CONTROLS)
+            controls[arm][str(seed)] = entry
     preserved = all(v["preserved"] for arm in controls.values() for v in arm.values())
     result, case_logs = {}, []
     for k in data:
@@ -273,8 +315,11 @@ def score(rows, data, preflight, geometry=None):
                 flip = pc.compare(anchor, ref)["swap"]
                 pose = pc.dual_frame(ref, cand)
                 pose["reference_swap"] = flip
+                ref_distal = ref["distal"] if "distal" in ref else pc.is_distal(ref["local"])[0]
+                cand_distal = cand["distal"] if "distal" in cand else pc.is_distal(cand["local"])[0]
                 poses.append(dict(seed=s, **pose, identical_coordinates=ref["digest"] == cand["digest"],
-                                  clashes=[ref["clashes"], cand["clashes"]]))
+                                  clashes=[ref["clashes"], cand["clashes"]],
+                                  distal=[ref_distal, cand_distal]))
                 r, x = align_label(r, x, flip)
                 c, y = align_label(c, y, flip ^ pose["swap"])
             if r["model_sha256"] == c["model_sha256"]:

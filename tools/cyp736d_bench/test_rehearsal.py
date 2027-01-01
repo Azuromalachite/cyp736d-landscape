@@ -8,16 +8,16 @@ from unittest.mock import patch
 import archive_check as ac
 import benchmark as b
 import run_pairs as rp
-from test_benchmark import manifest, synthetic_model
+from test_benchmark import manifest, synthetic_model, synthetic_sequences
 
 
 def write(path, obj):
-    path.write_text(json.dumps(obj), encoding="utf-8")
+    path.write_text(json.dumps(obj, allow_nan=False), encoding="utf-8")
 
 
-def fixture(folder, case, shift, cip):
+def fixture(folder, case, shift, cip, sequence, axial_cys):
     folder.mkdir()
-    lines, mapping, _, _ = synthetic_model()
+    lines, mapping, _, _ = synthetic_model(sequence=sequence, axial_cys=axial_cys)
     for i, line in enumerate(lines):
         parts = line.split()
         if not parts[0].isdigit():
@@ -30,11 +30,11 @@ def fixture(folder, case, shift, cip):
     model.write_text("\n".join(lines), encoding="utf-8")
     mapping.update(prediction_id=case, model_sha256=rp.digest(model))
     write(folder/"mapping.json", mapping)
-    expected = dict(expected_cip=cip, axial_cys="CYS464", prediction_id=case)
+    expected = dict(expected_cip=cip, axial_cys=axial_cys, prediction_id=case)
     d, sg = ac.coordinate_metrics(ac.atom_rows(model), mapping, expected)
     pose = dict(cip_3D=cip, closest_atom_to_Fe=min(d,key=d.get), closest_dist_A=min(d.values()),
                 clashes_lt2A=0, **{k+"_to_Fe_A": d[k] for k in ("C2","C3","C1p","O4p","O7")})
-    write(folder/"metrics.json", dict(pose, axial_cys="CYS464", fe_sg_A=sg,
+    write(folder/"metrics.json", dict(pose, axial_cys=axial_cys, fe_sg_A=sg,
                                       atom_to_Fe_A=d, model_sha256=rp.digest(model)))
     return dict(expected, pose=pose, fe_sg_A=sg)
 
@@ -73,28 +73,33 @@ class Rehearsal(unittest.TestCase):
                 exe = root/arm
                 exe.write_text("#!/bin/sh\n# "+arm+"\nexit 0\n", encoding="utf-8")
                 exe.chmod(0o700)
+            real_panel = b.panel()
+            seqs = synthetic_sequences(real_panel)
             panel = {}
-            for i, case in enumerate(b.panel()):
+            for i, (case, info) in enumerate(real_panel.items()):
                 folder = archives/case
-                panel[case] = fixture(folder, case, i, "S")
+                panel[case] = fixture(folder, case, i, info["expected_cip"],
+                                      seqs[case], info["axial_cys"])
                 metrics = b.read_json(folder/"metrics.json")
                 metrics["adapter_sha256"] = rp.digest(adapter)
                 write(folder/"metrics.json", metrics)
-                write(root/(case+".json"), manifest(root,case,panel))
+                write(root/(case+".json"), manifest(root, case, panel))
                 for seed in b.SEEDS:
-                    cip = "R" if seed == 101 and case == b.WT else "S"
-                    fixture(root/(case+"-"+str(seed)), case, i*10+seed, cip)
+                    cip = "R" if seed == 101 and case == b.WT else info["expected_cip"]
+                    fixture(root/(case+"-"+str(seed)), case, i*10+seed, cip,
+                            seqs[case], info["axial_cys"])
             out = root/"out"
             with patch("benchmark.panel", return_value=panel):
                 args = (root, adapter, out, 10, archives)
                 pre = rp.run(*args, preflight_only=True)
                 self.assertEqual((pre["slots"],pre["launched"]), (64,0))
                 self.assertFalse(out.exists())
-                asset = root/"fixture"
+                asset = root/"weights.bin"
+                old_asset = asset.read_bytes()
                 asset.write_bytes(b"changed")
                 with self.assertRaisesRegex(ValueError, "asset digest"):
                     rp.run(*args, preflight_only=True)
-                asset.write_bytes(b"synthetic")
+                asset.write_bytes(old_asset)
                 with self.assertRaisesRegex(ValueError, "preflight changed"):
                     rp.run(*args, expected_pin="0"*64)
                 pin = pre["preflight_sha256"]

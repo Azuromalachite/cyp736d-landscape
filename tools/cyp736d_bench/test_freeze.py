@@ -30,6 +30,8 @@ class FreezeTests(unittest.TestCase):
         for module, key, value in (
                 (b, "SEEDS", (201,202,203,204)), (b, "ARMS", b.ARMS[::-1]),
                 (b, "SHIFT_MA", 500), (pf, "SYSTEMATIC_MA", 200),
+                (pf, "MAX_FE", 12.0), (pf, "HEM_HEAVY_ATOMS", 40),
+                (pf, "MIN_PROTEIN_RESIDUES", 100),
                 (pf, "CLASH_A", 1.5), (pf, "CIP_MIN", 0.5),
                 (pf, "RMS_A", 2), (pf, "PEAK_A", 4), (b.pc, "SWAP", {})):
             with self.subTest(key=key), patch.object(module, key, value):

@@ -11,6 +11,9 @@ AMBIGUOUS_A = 0.0010000001
 NEAR_A = 0.1000000001
 SG_RANGE = (1.8, 3.5)
 MIN_FE = 2.0
+MAX_FE = 8.0
+HEM_HEAVY_ATOMS = 43
+MIN_PROTEIN_RESIDUES = 400
 CLASH_A = 2.0
 RMS_A = 0.5
 PEAK_A = 1.0
@@ -53,6 +56,9 @@ def source():
 def settings():
     return dict(systematic_mA=SYSTEMATIC_MA, ambiguous_A=AMBIGUOUS_A,
                 near_A=NEAR_A, axial_range_A=list(SG_RANGE), min_Fe_A=MIN_FE,
+                max_Fe_A=MAX_FE, distal_required=True,
+                hem_heavy_atoms=HEM_HEAVY_ATOMS,
+                min_protein_residues=MIN_PROTEIN_RESIDUES,
                 clash_A=CLASH_A, rms_A=RMS_A, peak_A=PEAK_A, cip_min=CIP_MIN,
                 bond_range_A=list(BOND_RANGE), coordinate_scale=COORD_SCALE,
                 assets=list(ASSETS), timing="median-of-case-log-medians",

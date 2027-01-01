@@ -7,14 +7,26 @@ import test_benchmark as fixtures
 
 
 def example():
-    atoms = {
-        "fe": (("B", "HEM", "."), "FE", "FE", (0, 0, 0)),
-        "heme": (("B", "HEM", "."), "C", "CHA", (1, 0, 0)),
-        "sg": (("A", "CYS", "464"), "S", "SG", (0, 0, 3)),
-        "ca": (("A", "CYS", "464"), "C", "CA", (2, 0, 3)),
-    }
-    for name, point in zip(("NA", "NB", "NC", "ND"), ((2,0,0),(0,2,0),(-2,0,0),(0,-2,0))):
-        atoms[name] = (("B", "HEM", "."), "N", name, point)
+    atoms = {}
+    for elem, name, pt in fixtures.synthetic_hem_atoms((0.0, 0.0, 0.0)):
+        key = "fe" if name == "FE" else (name if name in ("NA", "NB", "NC", "ND") else "hem_" + name)
+        atoms[key] = (("B", "HEM", "."), elem.upper(), name, pt)
+    seq = fixtures.synthetic_sequences()[b.WT]
+    for pos, aa in enumerate(seq, 1):
+        comp, atom_defs = fixtures.RESIDUE_ATOMS[aa]
+        if pos == 464:
+            coords = {
+                "SG": (0.0, 0.0, 3.0), "CA": (2.0, 0.0, 3.0),
+                "N": (2.0, 1.4, 4.0), "C": (3.4, 0.0, 4.0),
+                "O": (4.6, 0.0, 4.0), "CB": (1.2, 0.0, 4.0),
+            }
+            for elem, name in atom_defs:
+                key = "sg" if name == "SG" else ("ca" if name == "CA" else f"cys464_{name}")
+                atoms[key] = (("A", comp, "464"), elem, name, coords[name])
+        else:
+            base_z = 12.0 + pos * 0.5
+            for a_i, (elem, name) in enumerate(atom_defs):
+                atoms[f"p{pos}_{name}"] = (("A", comp, str(pos)), elem, name, (10.0 + a_i * 1.4, 10.0, base_z))
     mapping = dict(fe="fe", sg="sg", ligand={k: k for k in b.ATOMS})
     for i, label in enumerate(sorted(b.ATOMS)):
         atoms[label] = (("L", "LIG", "."), label[0], label, (i/5, 1, -4))
@@ -42,15 +54,56 @@ class PoseTests(unittest.TestCase):
             move(self.atoms, lambda i, x, y, z: (x, y, z + (i == "O7")))))
 
     def test_clash_counts_and_boundary(self):
-        for target in ("protein", "heme"):
+        for target, probe_id in (("protein", "p1_CB"), ("heme", "hem_O1A")):
             atoms = self.atoms.copy()
-            group = atoms["ca" if target == "protein" else "heme"][0]
-            atoms["probe"] = (group, "C", "probe", (0, 1, -6))
+            atoms[probe_id] = (*atoms[probe_id][:3], (0, 1, -6))
             inspect(atoms, self.mapping)
-            atoms["probe"] = (group, "C", "probe", (0, 1, -5.999))
+            atoms[probe_id] = (*atoms[probe_id][:3], (0, 1, -5.999))
             with self.assertRaises(ValueError):
                 inspect(atoms, self.mapping)
             self.assertEqual(inspect(atoms, self.mapping, 1)["clashes"][target], 1)
+
+    def test_heme_and_protein_completeness_guards(self):
+        # 42-atom HEM rejected.
+        less_hem = {k: v for k, v in self.atoms.items() if k != "hem_O1A"}
+        with self.assertRaisesRegex(ValueError, "43-atom HEM"):
+            inspect(less_hem, self.mapping)
+        # 44-atom HEM rejected.
+        more_hem = dict(self.atoms, hem_extra=(("B", "HEM", "."), "C", "C99", (6, 0, 0)))
+        with self.assertRaisesRegex(ValueError, "43-atom HEM"):
+            inspect(more_hem, self.mapping)
+        # Wrong HEM stoichiometry (43 atoms, wrong elements) rejected.
+        bad_elem = dict(self.atoms)
+        bad_elem["hem_C1"] = (*bad_elem["hem_C1"][:1], "N", *bad_elem["hem_C1"][2:])
+        with self.assertRaisesRegex(ValueError, "43-atom HEM"):
+            inspect(bad_elem, self.mapping)
+        # Missing protein sidechain heavy atom rejected.
+        missing_sc = {k: v for k, v in self.atoms.items() if k != "p1_CB"}
+        with self.assertRaisesRegex(ValueError, "incomplete protein residue"):
+            inspect(missing_sc, self.mapping)
+        # Truncated protein (< 400 residues) rejected.
+        truncated = {k: v for k, v in self.atoms.items()
+                     if v[0][0] != "A" or int(v[0][2]) <= 10 or v[0][2] == "464"}
+        with self.assertRaisesRegex(ValueError, "incomplete or non-contiguous"):
+            inspect(truncated, self.mapping)
+        # C-terminal OXT on final residue (470) is accepted.
+        with_oxt = dict(self.atoms, p470_OXT=(("A", "ALA", "470"), "O", "OXT", (19.0, 10.0, 247.0)))
+        inspect(with_oxt, self.mapping)
+
+    def test_distal_hemisphere_enforced_in_score(self):
+        self.assertTrue(self.ref["distal"])
+        proximal = move(self.atoms, lambda i, x, y, z: (x, y - 6.0, -z) if i in b.ATOMS else (x, y, z))
+        prox_info = inspect(proximal, self.mapping)
+        self.assertFalse(prox_info["distal"])
+        self.assertGreater(prox_info["centroid_z_A"], 0)
+        x, geo = self.panel()
+        geo[b.WT, 101, "reference"] = dict(prox_info, digest=geo[b.WT, 101, "reference"]["digest"])
+        geo[b.WT, 101, "candidate"] = dict(prox_info, digest=geo[b.WT, 101, "candidate"]["digest"])
+        result = b.score(x.rows, x.data, x.checked, geo)
+        self.assertEqual(result["cases"][b.WT]["holds"][0], [101, "geometry_hold", "geometry_hold"])
+        self.assertFalse(result["controls_preserved"])
+        self.assertTrue(result["review_required"])
+        self.assertIsNone(result["median_case_speedup"])
 
     def test_degenerate_frame(self):
         atoms = move(self.atoms, lambda i, x, y, z: (0 if i == "ca" else x, y, z))
