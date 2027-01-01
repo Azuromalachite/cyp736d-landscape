@@ -1,0 +1,30 @@
+{
+  "elapsed_total_s": 326.2,
+  "n_runs_scanned": 25,
+  "total_orfs_ge120": 698604,
+  "global_max_decoy_bits": 0.0,
+  "global_min_decoy_e": 1.0,
+  "total_decoy_hits_e1e6": 0,
+  "n_dedup_comp_hits": 128,
+  "n_strong_cyp736_hits": 28,
+  "strong_hits_by_group": {
+    "Agave": 3,
+    "Aloe": 2,
+    "Araucaria": 1,
+    "Asparagus": 2,
+    "Asteliaceae": 0,
+    "Boryaceae": 0,
+    "Curculigo": 1,
+    "Doryanthaceae": 0,
+    "Ficus": 1,
+    "Hypoxidaceae": 0,
+    "Ixioliriaceae": 0,
+    "Lanariaceae": 3,
+    "Lomandra": 2,
+    "Picea": 1,
+    "Sisyrinchium": 10,
+    "Taxus": 2,
+    "Tecophilaeaceae": 0,
+    "Yucca": 0
+  }
+}

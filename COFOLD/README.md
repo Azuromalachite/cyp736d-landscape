@@ -12,6 +12,7 @@
 | [`af3_idr_and_qc_report.json`](af3_idr_and_qc_report.json) | Per-residue terminal (`1–42`, `526–531`) & internal (`279–289`) IDR/PAE analysis on full-length `BcIFS` (`WYV92565.1`) |
 | [`boltz21_8panel_report.md`](boltz21_8panel_report.md) / [`boltz21_8panel_summary.json`](boltz21_8panel_summary.json) | 8-complex single-sample (`n = 1`) Boltz-2.1 ternary panel (`+ HEM + naringenin`): regioselectivity (`C3/C2` vs. `C6`), legume IFS comparison, exploratory single mutants, and `(2R)`-naringenin enantiomer control |
 | [`bcifs_wt_cofolding_summary.md`](bcifs_wt_cofolding_summary.md) / [`bcifs_wt_geometry_qc.json`](bcifs_wt_geometry_qc.json) / [`bcifs_wt_plif_interactions.csv`](bcifs_wt_plif_interactions.csv) | Detailed PLIF (protein–ligand interaction fingerprint) and heme/catalytic geometry QC for `BcIFS WT + HEM + (2S)-naringenin` |
+| [`local_boltz2_paired64/README.md`](local_boltz2_paired64/README.md) / [`local_boltz2_paired64/summary_64fold.json`](local_boltz2_paired64/summary_64fold.json) | 64-fold paired local unsteered Boltz-2 ablation (`8` complexes × `4` seeds × `--no-fp8` vs. `--fp8 --approx=2`): restores canonical `Fe–Sγ` (`2.351–2.359 Å`) while exposing the `36/64` CIP and `7`-clash trade-off without FK steering |
 
 ## Key Verified Findings (`M2`)
 
@@ -20,6 +21,8 @@
 3. **Construct disorder reduction:** Trimming N-terminal TM/linker (`1–42`), C-terminal `PPTPTA` (`526–531`), and internal acidic loop `279–289` (`BcIFS_43_525_deltaLoop279_289`) reduces AF3 `fraction_disordered` from `0.11` to `0.00` (`pTM` median `0.85 → 0.92`, `model_0 = 0.93`, accompanied by a `+0.113 Å` median `Fe–Sγ` shift); wet-lab validation remains open (`STR-R03-FU12`).
 4. **Within-family regioselectivity switch (`Boltz-2.1`, `n = 1` per complex):** Monocot `BcIFS` (`C3 → Fe = 4.33 Å`) and legume IFSs (`GeCYP93C2 C3 = 4.18 Å`, placing `Ser310.OG` `3.10 Å` from `C4=O`; `MtCYP93C20 C2/C3 = 4.67/4.99 Å`, canonical `1.98°` tilt) present `C3/C2`, whereas within-family biphenyl-4-hydroxylase `SaCYP736A107` flips `(2S)`-naringenin to present A-ring `C6` (`4.15 Å`, `C3 = 7.91 Å`).
 5. **Stereoselectivity & physical QC limitations (`M2`):** Static resting-state co-folding still places `(2R)`-naringenin in the distal pocket (`C3 = 3.95 Å`), and unrestrained Boltz-2.1 elongates `Fe–Sγ` to `3.02–3.05 Å` with distal Fe displacement (`+0.217 Å`, shortening `atom → Fe` distances by `~0.2–0.4 Å`). Ground-state co-folding resolves gross regioselectivity (`C3` vs `C6`) but requires kinetic assays (`E2`), matched `HEM`-only baselines (`STR-R03-FU04`), and Compound I QM/MM modeling for enantioselectivity.
+
+6. **Local unsteered Boltz-2 natural ablation (`M2`, `64` folds):** Removing hosted Boltz-2.1's inference-time FK steering (via local `colabfold-cuda` `cf-af3 --model=boltz2`, [`local_boltz2_paired64/summary_64fold.json`](local_boltz2_paired64/summary_64fold.json)) immediately restores canonical `Fe–Sγ` (`2.351 Å` `--no-fp8`, `2.359 Å` `--fp8 --approx=2`, `64/64` folds, matching `STR-R02` PDB median `2.342 Å`), while dropping 3D CIP stereochemistry accuracy to `36/64` (`18/32` per arm) and introducing `7` clashes `< 2.0 Å` — directly confirming the [`HEME-RCA01–08`](../docs/heme_rca.md) steering-potential diagnosis.
 
 ## Residue Numbering & Reproduction
 

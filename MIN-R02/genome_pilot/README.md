@@ -85,6 +85,33 @@ Executed on WS2 (`2026-12-17 UTC`, `miniprot 0.18-r281 --gff --trans`, `20` CPUs
 
 ---
 
+## 7. Wave 3A High-Contiguity *Iris* WGS `miniprot` Sweep (`3` Assemblies, `2027-01-01 UTC`)
+
+Executed under [`proposals/CYP-MINING-PLAYBOOK.md`](../../proposals/CYP-MINING-PLAYBOOK.md) using splice-aware `miniprot --gff --trans --outs=0.7 -N 40` (`20` CPUs) + `5`-sequence `pyfamsa` MSA aligned-residue identity against the same 5-protein query panel (`evidence_tier = H`; raw `.fna.gz` and `.miniprot.gff` files remain outside Git with full SHA-256 receipts in [`wave3a_iridaceae_wgs/wave3a_manifest.tsv`](wave3a_iridaceae_wgs/wave3a_manifest.tsv), [`wave3a_iridaceae_wgs/wave3a_cyp736_candidates.tsv`](wave3a_iridaceae_wgs/wave3a_cyp736_candidates.tsv), and [`wave3a_iridaceae_wgs/wave3a_cyp736_candidates.faa`](wave3a_iridaceae_wgs/wave3a_cyp736_candidates.faa)):
+
+| Assembly (`Organism`, `Clade`) | `CYP736` Loci | `S456` / `Y456` | Key Recovered Chromosomal Loci (`0` stops, `0` frameshifts; `5`-seq `pyfamsa` MSA) |
+|---|---:|---:|---|
+| `GCA_029216955.1` (*Iris pallida*, `P0` positive control) | `5` | `5 / 0` | Exact SHA-256 recovery of annotated `KAJ6813203.1` (`e50d8d3d7739`, `514 aa`, `91.44%` BcIFS, `VF\|DT\|LVI\|SCT`) at `JANAVB010030620.1` and `JANAVB010043017.1` (`15 kb` tandem with `92.04%` copy `cd920d21fa5c`), plus `2` intact Step-1 `AS\|DT\|SLF\|SCT` loci (`91.63–91.83%` SLF). |
+| `GCA_061082515.1` (*Iris potaninii*, `Pseudoregelia`, Chr) | `2` | `2 / 0` | Clean 2-chromosome architecture: intact Step-1 `AS\|DT\|SLF\|SCT` on `CM194536.1` (`516 aa`, `92.43%` SLF) + intact **12/12 BcIFS-type Step-2 `VF\|DT\|LVI\|SCT`** on `CM194542.1` (`525 aa`, **`90.02%`** BcIFS). |
+| `GCA_964204905.1` (*Iris foetidissima*, `Limniris`, Chr) | `4` | `2 / 1` | **Tandem chromosomal co-localization on `OZ123571.1` (`89 kb` apart):** Step-2 `Limniris` **`VF\|DT\|LVI\|YCT`** (`511 aa`, **`85.32%`** BcIFS, `2.62 Mb`) directly adjacent to a Step-2 **`VF\|DT\|LLV\|SCT`** paralog (`497 aa`, **`81.85%`** BcIFS, `2.72 Mb`), with an `AT\|DA\|SLF\|PCT` paralog `370 kb` upstream (`2.25 Mb`) and canonical Step-1 `AS\|DT\|SLF\|SCT` on `OZ123579.1` (`512 aa`, `85.85%` SLF). |
+
+- **Evolutionary implication (`H` tier):** *I. potaninii* extends the intact 12/12 `VF|DT|LVI|S456` motif into section *Pseudoregelia*, while *I. foetidissima* demonstrates that subgenus *Limniris* carries both `Y456` (`VF|DT|LVI|YCT`) and `S456` (`VF|DT|LLV|SCT`) Step-2 paralogs in an `89 kb` tandem array on the same chromosome (`OZ123571.1`), showing `S456`/`Y456` divergence occurred within a tandem `CYP736D` locus rather than via whole-lineage replacement.
+
+---
+
+## 8. Wave 3B 1KP (`PRJEB21674`) & Unsampled Asparagales Logan RNA-seq Scan (`25` Runs, `2027-01-01 UTC`)
+
+Executed across `25` verified pre-assembled Logan S3 RNA-seq contig archives (`390.0 MB` compressed total, `698,604` translated 6-frame ORFs `≥ 120 aa`; raw `.contigs.fa.zst` archives deleted after SHA-256 logging) using competitive differential `pyhmmer 0.12.3` (`CYP736_target` `17`-seq profile vs. `CYP71_competitor` `15`-seq non-`CYP736` clan-71 profile, fixed `Z = 100,000`, `E ≤ 1e-6`) co-searched with a column-reversed decoy HMM (`CYP736_REVDECOY`) and audited by `pyfamsa` MSA (`evidence_tier = H`; [`wave3b_1kp_logan/wave3b_run_manifest.tsv`](wave3b_1kp_logan/wave3b_run_manifest.tsv), [`wave3b_1kp_logan/wave3b_competitive_hits.tsv`](wave3b_1kp_logan/wave3b_competitive_hits.tsv), [`wave3b_1kp_logan/wave3b_cyp736_candidates.faa`](wave3b_1kp_logan/wave3b_cyp736_candidates.faa), [`wave3b_1kp_logan/wave3b_summary.json`](wave3b_1kp_logan/wave3b_summary.json)):
+
+- **Empirical decoy calibration:** **`0` decoy hits across all `698,604` ORFs** (`global_max_decoy_bits = 0.0`, `min E = 1.0`).
+- **Competitive yield:** `128` deduplicated competitive (`Δ-bits > 0`, `E ≤ 1e-6`) hits, of which **`28` are strong competitive `CYP736` hits** (`bits_736 ≥ 100`, `Δ-bits ≥ +10`) spanning `12` groups:
+  - ***Aloe vera*** (`ERR2040732`, Asphodelaceae): full-length `524 aa` hit `W3B_3b13424bbafee327` (`bits_736 = 764.48`, **`Δ-bits = +213.19`**, `E = 2.49e-229`, `ETLR` / `FGAGRRSCAG`, `AS|DT|SLF|TCT`), independently reproducing the `GFOB01` TSA `T456` Step-1 scaffold in 1KP.
+  - ***Sisyrinchium angustifolium*** (Iridaceae tribe `Sisyrinchieae`, `10` strong hits across `ERR2040737` and `SRR40545604` — closing the zero-NCBI-TSA gap for `Sisyrinchieae`): `W3B_9769a0b43c2094cd` (`ERR2040737`, `Δ-bits = +62.21`, `ETLR` / `FGSGRRMCAG`) recovers the exact Step-1 `S391–L394–F395` + `S456` C-terminal signature alongside full-length `448–470 aa` `P456` paralogs (`Δ-bits = +135.85 to +140.28`).
+  - **Additional recoveries:** `Lanariaceae` (*Lanaria lanata* `SRR6127591`, `3` hits — first sampling of this Asparagales family), *Agave tequilana* (`3`), *Asparagus densiflorus* (`2`), *Lomandra longifolia* (`2`), *Taxus cuspidata* (`2`), *Curculigo* sp. 1KP (`1`), *Ficus religiosa* (`1`), *Araucaria rulei* (`1`), *Picea engelmannii* (`1`).
+  - **RNA-seq non-detection caveat:** `0` strong hits in sampled RNA-seq runs of `Asteliaceae`, `Boryaceae`, `Doryanthaceae`, non-1KP `Hypoxidaceae` SRA runs, `Ixioliriaceae`, `Tecophilaeaceae`, and `Yucca`; per Stratum-2 guardrails, expression absence never proves genomic absence.
+
+---
+
 ## 6. Reproduction
 
 ```bash
