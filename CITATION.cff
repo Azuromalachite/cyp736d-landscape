@@ -4,6 +4,14 @@ title: "cyp736d-landscape: Structural and sequence audit of isoflavone synthase 
 type: software
 version: "0.1.0"
 date-released: "2027-01-01"
+doi: "10.5281/zenodo.25857282"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25857282"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25857283"
+    description: "Zenodo version DOI (v0.1.0)"
 license: MIT
 authors:
   - family-names: Wongsatit

@@ -1,5 +1,7 @@
 # cyp736d-landscape
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25857282.svg)](https://doi.org/10.5281/zenodo.25857282) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A 2.00 Å crystal structure of the legume isoflavone synthase `CYP93C`
 (PDB [`8E83`](https://www.rcsb.org/structure/8E83), *Medicago truncatula*) shows
 a heme that is displaced and steeply tilted, with a long proximal `Fe–Sγ` bond.
