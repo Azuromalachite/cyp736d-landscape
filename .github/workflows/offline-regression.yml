@@ -44,6 +44,7 @@ jobs:
           offline -I -X utf8 tools/check_mutants.py --self-test
           offline -m unittest discover -s tests -v
           offline -m unittest discover -s PROFILE-R01/tests -v
+          offline -m unittest discover -s tools/cyp736d_bench -v
           offline docs/readme_claim_audit_checks.py
           offline PROFILE-R01/run_profiles.py --help
           offline MIN-R02/analyze_cyp736_boundary.py --help
@@ -52,6 +53,9 @@ jobs:
           # changed score, tie-break or rounding only shows up here.
           offline MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
           cmp "$RUNNER_TEMP/min_r02_replay.json" MIN-R02/cyp736_boundary_audit.json
+          # Byte-identical replay of the CYP736D paired benchmark baseline.
+          offline tools/cyp736d_bench/benchmark.py > "$RUNNER_TEMP/cyp736d_baseline_replay.json"
+          offline -c 'import pathlib, sys; a=pathlib.Path("tools/cyp736d_bench/baseline.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/cyp736d_baseline_replay.json"
 
   windows-guards:
     name: windows / python 3.12 (native locale, hooks, and MIN-R02 replay)
@@ -73,6 +77,9 @@ jobs:
           python -I -X utf8 tools/check_local_main_guard.py
           PYTHONPATH=src python -m unittest discover -s tests -v
           PYTHONPATH=src python -m unittest discover -s PROFILE-R01/tests -v
+          python -m unittest discover -s tools/cyp736d_bench -v
           python docs/readme_claim_audit_checks.py
           python MIN-R02/analyze_cyp736_boundary.py --out-json "$RUNNER_TEMP/min_r02_replay.json"
           python -c 'import pathlib, sys; a=pathlib.Path("MIN-R02/cyp736_boundary_audit.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/min_r02_replay.json"
+          python tools/cyp736d_bench/benchmark.py > "$RUNNER_TEMP/cyp736d_baseline_replay.json"
+          python -c 'import pathlib, sys; a=pathlib.Path("tools/cyp736d_bench/baseline.json").read_bytes().replace(b"\r\n", b"\n"); b=pathlib.Path(sys.argv[1]).read_bytes().replace(b"\r\n", b"\n"); sys.exit(0 if a == b else 1)' "$RUNNER_TEMP/cyp736d_baseline_replay.json"
