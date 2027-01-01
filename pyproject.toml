@@ -5,9 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cyp-landscape"
 version = "0.1.0"
-description = "Shared computational utilities for CYP landscape research"
+description = "Structural and sequence audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C vs. 159 P450s) and convergently evolved monocot CYP736D (BcIFS)"
+readme = "README.md"
+authors = [
+    { name = "Thanakrit (Austin) Wongsatit" },
+]
+keywords = [
+    "cytochrome-p450",
+    "isoflavone-synthase",
+    "cyp736d",
+    "cyp93c",
+    "heme-geometry",
+    "structural-biology",
+    "protein-folding",
+    "phylogenomics",
+]
 requires-python = ">=3.10"
 dependencies = []
+
+[project.urls]
+Homepage = "https://azuromalachite.github.io"
+Repository = "https://github.com/Azuromalachite/cyp736d-landscape"
+Issues = "https://github.com/Azuromalachite/cyp736d-landscape/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

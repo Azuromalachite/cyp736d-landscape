@@ -19,6 +19,12 @@ three times: in legumes (`CYP93C`), in the iris family (`CYP736D`), and in wheat
 same substrate without migrating the aryl group. That spread of outcomes over
 one substrate is what makes the comparison worth measuring rather than arguing.
 
+### Quick navigation
+
+- **Key results & bounds:** [What was found, and how far each finding reaches](#what-was-found-and-how-far-each-finding-reaches) · [What this cannot tell you](#what-this-cannot-tell-you) · [Reading the numbers](#reading-the-numbers)
+- **Primary datasets:** [159-enzyme PDB P450 heme atlas](STR-R02/str_r02_summary.md) (`STR-R02/`) · [ACBC experimental geometry & crystal packing](ACBC/README.md) (`ACBC/`) · [CYP736D sequence & profile audits](MIN-R02/README.md) (`MIN-R02/`, `ORTH-3WAY/`, `PHASE-V/`) · [Co-folding & ternary panel](COFOLD/README.md) (`COFOLD/`)
+- **Reproducibility & citation:** [What is here](#what-is-here) · [Reproduction](#reproduction) · [Claim audit](docs/readme-claim-audit.md) · [Citation metadata](CITATION.cff)
+
 ---
 
 ## What was found, and how far each finding reaches
