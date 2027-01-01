@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this repository, its P450 heme geometry atlas, or the CYP736D sequence and co-folding audits, please cite it using the metadata below."
+title: "cyp736d-landscape: Structural and sequence audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C) and monocot CYP736D (BcIFS)"
+type: software
+version: "0.1.0"
+date-released: "2027-01-01"
+license: MIT
+authors:
+  - family-names: Wongsatit
+    given-names: Thanakrit
+    alias: Azuromalachite
+repository-code: "https://github.com/Azuromalachite/cyp736d-landscape"
+url: "https://azuromalachite.github.io"
+abstract: >-
+  Reproducible structural, sequence, and co-folding audit examining whether the
+  displaced heme in Medicago truncatula isoflavone synthase (PDB 8E83, CYP93C)
+  represents catalytic specialization or a crystallization-associated state,
+  alongside a global 511-chain / 159-enzyme PDB cytochrome P450 heme-geometry
+  atlas and sequence/structural analyses of convergently evolved monocot
+  isoflavone synthase CYP736D (BcIFS, Iris domestica).
+keywords:
+  - cytochrome-p450
+  - isoflavone-synthase
+  - cyp736d
+  - cyp93c
+  - heme-geometry
+  - structural-biology
+  - crystallography
+  - protein-folding
+  - colabfold
+  - boltz
+  - phylogenomics
+  - plant-biochemistry

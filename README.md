@@ -19,6 +19,12 @@ three times: in legumes (`CYP93C`), in the iris family (`CYP736D`), and in wheat
 same substrate without migrating the aryl group. That spread of outcomes over
 one substrate is what makes the comparison worth measuring rather than arguing.
 
+### Quick navigation
+
+- **Key results & bounds:** [What was found, and how far each finding reaches](#what-was-found-and-how-far-each-finding-reaches) · [What this cannot tell you](#what-this-cannot-tell-you) · [Reading the numbers](#reading-the-numbers)
+- **Primary datasets:** [159-enzyme PDB P450 heme atlas](STR-R02/str_r02_summary.md) (`STR-R02/`) · [ACBC experimental geometry & crystal packing](ACBC/README.md) (`ACBC/`) · [CYP736D sequence & profile audits](MIN-R02/README.md) (`MIN-R02/`, `ORTH-3WAY/`, `PHASE-V/`) · [Co-folding & ternary panel](COFOLD/README.md) (`COFOLD/`)
+- **Reproducibility, FAIR & license:** [What is here](#what-is-here) · [Reproduction](#reproduction) · [Claim audit](docs/readme-claim-audit.md) · [FAIR & license](#fair-and-license) · [Citation](CITATION.cff) · [CodeMeta](codemeta.json) · [MIT License](LICENSE)
+
 ---
 
 ## What was found, and how far each finding reaches
@@ -467,3 +473,29 @@ narrowed nine claims of the previous README; a second pass over this version
 narrowed eight more and withdrew one; a third pass audited the `ORTH-3WAY`
 additions (`C30–C33`, `F22–F25`). The audit says which and why, and lists the
 corrections made to its own first version.
+
+---
+
+## FAIR and license
+
+This repository is organized to align with the **FAIR4RS** (Findable,
+Accessible, Interoperable, Reusable for Research Software and Data) guidelines:
+
+- **Findable:** Rich machine-readable metadata in [`CITATION.cff`](CITATION.cff)
+  (CFF 1.2.0), [`codemeta.json`](codemeta.json) (CodeMeta 2.0), and
+  [`pyproject.toml`](pyproject.toml), a machine-checked study registry in
+  [`contracts/studies.json`](contracts/studies.json), and persistent upstream
+  accession identifiers (PDB, UniProtKB, INSDC/NCBI, Pfam/InterPro, DOIs).
+- **Accessible:** Publicly hosted over HTTPS with open retrieval scripts for
+  RCSB PDB, wwPDB validation reports, UniProtKB, and NCBI; dated retrieval
+  manifests log HTTP status codes and explicitly mark unavailable accessions as
+  `manual_pending`.
+- **Interoperable:** Plain-text community formats (`CSV`, `TSV`, `JSON`,
+  `FASTA`, `Newick`, `SVG`) validated against Draft 2020-12 JSON Schemas in
+  [`schemas/`](schemas/) (`receipt.schema.json`, `source_manifest.schema.json`)
+  and explicit alignment/superposition frame contracts in [`AGENTS.md`](AGENTS.md).
+- **Reusable:** Code and original documentation are released under the
+  [**MIT License**](LICENSE), with offline CI regression guards
+  (`tools/check_repo.py`, `tools/check_mutants.py`, `docs/readme_claim_audit_checks.py`)
+  and explicit evidence-tier / non-claim boundaries. Upstream public database
+  records remain subject to their respective source terms.
