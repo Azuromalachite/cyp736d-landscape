@@ -13,6 +13,7 @@
   "codeRepository": "https://github.com/Azuromalachite/cyp736d-landscape",
   "dateModified": "2027-01-01",
   "description": "Reproducible structural, sequence, and co-folding audit of isoflavone synthase heme geometry (PDB 8E83 CYP93C vs. 159 experimental P450s) and convergently evolved monocot CYP736D (BcIFS).",
+  "identifier": "https://doi.org/10.5281/zenodo.25857282",
   "issueTracker": "https://github.com/Azuromalachite/cyp736d-landscape/issues",
   "keywords": [
     "bioinformatics",
