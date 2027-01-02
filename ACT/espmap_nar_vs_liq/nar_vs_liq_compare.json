@@ -1,0 +1,1704 @@
+{
+  "schema": "espmap.compare/1",
+  "subject_A": "2S_naringenin",
+  "subject_B": "2S_liquiritigenin",
+  "inputs": {
+    "A": {
+      "kind": "ensemble",
+      "path": "2S_naringenin/ensemble.json",
+      "sha256": "095eda2643197d1ef830ee7a64ebf42cb1c28227c23a98d98d8ade19c6acffca",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "espmap_version": "0.3.2",
+      "n_members": 3,
+      "member_records": [
+        {
+          "record": "conformers/conf_00.json",
+          "sha256": "736fc84fc07d2a1d12d7f7a6e245355faef19426c65df9c74da928292f179df2"
+        },
+        {
+          "record": "conformers/conf_01.json",
+          "sha256": "fcc8699466a3e87e38afb52b73ec789d7aa95939ce31aef14edac5cc5df920dd"
+        },
+        {
+          "record": "conformers/conf_02.json",
+          "sha256": "3fe27c67b5649eedc77986d77f989c3f41b4e8ce94d98dd99976a9736653564e"
+        }
+      ],
+      "excluded": 0,
+      "excluded_folded": [],
+      "unbiased": true,
+      "converged": false,
+      "smiles": "O=C1C[C@H](c2ccc(O)cc2)Oc2cc(O)cc(O)c21"
+    },
+    "B": {
+      "kind": "ensemble",
+      "path": "2S_liquiritigenin/ensemble.json",
+      "sha256": "5da4988cf6385209c2f55525c9096fa51559ee229bc2cfd2189d15d22b1e0d21",
+      "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+      "espmap_version": "0.3.2",
+      "n_members": 3,
+      "member_records": [
+        {
+          "record": "conformers/conf_00.json",
+          "sha256": "778d89b6eb5415a1f8aa76cbda119cf493bb22ffc21cef888159e90a55e930f7"
+        },
+        {
+          "record": "conformers/conf_01.json",
+          "sha256": "786ed5a2497a033fb41c480add82dae5cc4c8004c328b9eb0f8139d7f5613d2d"
+        },
+        {
+          "record": "conformers/conf_02.json",
+          "sha256": "0e59444edf7204aa90130d480c3fd187f268fae11234235096efa854a66d307f"
+        }
+      ],
+      "excluded": 0,
+      "excluded_folded": [],
+      "unbiased": true,
+      "converged": false,
+      "smiles": "O=C1C[C@H](c2ccc(O)cc2)Oc2cc(O)ccc21"
+    }
+  },
+  "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+  "flags": [
+    "NOT_CONVERGED"
+  ],
+  "correspondence": {
+    "by": "map",
+    "pairs": [
+      {
+        "name": "C4_carbonyl_O",
+        "A": [
+          "1"
+        ],
+        "B": [
+          "1"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          0
+        ],
+        "atoms_B": [
+          0
+        ]
+      },
+      {
+        "name": "C4_carbonyl",
+        "A": [
+          "1",
+          "2"
+        ],
+        "B": [
+          "1",
+          "2"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          0,
+          1
+        ],
+        "atoms_B": [
+          0,
+          1
+        ]
+      },
+      {
+        "name": "C3_methylene",
+        "A": [
+          "3+H"
+        ],
+        "B": [
+          "3+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          2,
+          20,
+          21
+        ],
+        "atoms_B": [
+          2,
+          19,
+          20
+        ]
+      },
+      {
+        "name": "C2_chiral",
+        "A": [
+          "4+H"
+        ],
+        "B": [
+          "4+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          3,
+          22
+        ],
+        "atoms_B": [
+          3,
+          21
+        ]
+      },
+      {
+        "name": "B_ring_aromatic",
+        "A": [
+          "5",
+          "6+H",
+          "7+H",
+          "8",
+          "10+H",
+          "11+H"
+        ],
+        "B": [
+          "5",
+          "6+H",
+          "7+H",
+          "8",
+          "10+H",
+          "11+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          23,
+          24,
+          26,
+          27
+        ],
+        "atoms_B": [
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          22,
+          23,
+          25,
+          26
+        ]
+      },
+      {
+        "name": "C4p_phenol_OH",
+        "A": [
+          "9+H"
+        ],
+        "B": [
+          "9+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          8,
+          25
+        ],
+        "atoms_B": [
+          8,
+          24
+        ]
+      },
+      {
+        "name": "O1_pyranone",
+        "A": [
+          "12"
+        ],
+        "B": [
+          "12"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          11
+        ],
+        "atoms_B": [
+          11
+        ]
+      },
+      {
+        "name": "C7_phenol_OH",
+        "A": [
+          "16+H"
+        ],
+        "B": [
+          "16+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          15,
+          29
+        ],
+        "atoms_B": [
+          15,
+          28
+        ]
+      },
+      {
+        "name": "C6_Ar_CH",
+        "A": [
+          "17+H"
+        ],
+        "B": [
+          "17+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          16,
+          30
+        ],
+        "atoms_B": [
+          16,
+          29
+        ]
+      },
+      {
+        "name": "C8_Ar_CH",
+        "A": [
+          "14+H"
+        ],
+        "B": [
+          "14+H"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          13,
+          28
+        ],
+        "atoms_B": [
+          13,
+          27
+        ]
+      },
+      {
+        "name": "C5_carbon",
+        "A": [
+          "18"
+        ],
+        "B": [
+          "18"
+        ],
+        "include_h": false,
+        "atoms_A": [
+          17
+        ],
+        "atoms_B": [
+          17
+        ]
+      }
+    ]
+  },
+  "rule": {
+    "id": "espmap-0.3-provisional",
+    "formula": "U = k*sqrt(sd_A^2 + sd_B^2) + |partition|; resolved iff |delta_mean| > U and sign_consistency >= s_min",
+    "k": 2.0,
+    "s_min": 0.9,
+    "sd": "member standard deviation, ddof 1 (0 for a single geometry)",
+    "partition_definition": "delta_between_rules: |delta_mean(nearest_nucleus) - delta_mean(radius_scaled)|",
+    "status": "provisional",
+    "source": null
+  },
+  "uncertainty_included": [
+    "conformational",
+    "partition"
+  ],
+  "uncertainty_not_included": [
+    "method",
+    "basis",
+    "solvent",
+    "geometry_source"
+  ],
+  "sites": [
+    {
+      "name": "C4_carbonyl_O",
+      "partition": 1.065861567322262,
+      "partition_descriptive": {
+        "between_side_means": 0.7892843747696716,
+        "max_member": 1.1283549230841246
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": -20.732233303764854,
+          "mean_B": -31.11267699301303,
+          "delta_mean": -10.380443689248175,
+          "conformational": {
+            "A": {
+              "mean": -20.732233303764854,
+              "sd": 0.2649665784268046,
+              "min": -21.038031663828495,
+              "max": -20.570801250828843,
+              "range": 0.4672304129996512,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -31.11267699301303,
+              "sd": 0.1127620911823593,
+              "min": -31.235775205842508,
+              "max": -31.01437993826835,
+              "range": 0.2213952675741595,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 1.64178717672343,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": -20.455656111212264,
+          "mean_B": -31.9019613677827,
+          "delta_mean": -11.446305256570437,
+          "conformational": {
+            "A": {
+              "mean": -20.455656111212264,
+              "sd": 0.20760996096665005,
+              "min": -20.60763954576502,
+              "max": -20.219110127070334,
+              "range": 0.38852941869468793,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -31.9019613677827,
+              "sd": 0.598808977585677,
+              "min": -32.342906327952676,
+              "max": -31.220242914042952,
+              "range": 1.1226634139097236,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 2.3334168324366122,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -20.570801250828843,
+            "radius_scaled": -20.540218660801436
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -21.038031663828495,
+            "radius_scaled": -20.219110127070334
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -20.587866996637224,
+            "radius_scaled": -20.60763954576502
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -31.235775205842508,
+            "radius_scaled": -32.342906327952676
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -31.087875834928234,
+            "radius_scaled": -31.220242914042952
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -31.01437993826835,
+            "radius_scaled": -32.14273486135247
+          }
+        ]
+      }
+    },
+    {
+      "name": "C4_carbonyl",
+      "partition": 0.4507329293652589,
+      "partition_descriptive": {
+        "between_side_means": 3.5817300864408708,
+        "max_member": 3.613395846675955
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": -15.889580271653529,
+          "mean_B": -26.543197919841063,
+          "delta_mean": -10.653617648187534,
+          "conformational": {
+            "A": {
+              "mean": -15.889580271653529,
+              "sd": 1.3236128656469581,
+              "min": -17.413585657266005,
+              "max": -15.027544051596275,
+              "range": 2.38604160566973,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -26.543197919841063,
+              "sd": 1.016512525351714,
+              "min": -27.716926828866654,
+              "max": -25.948084205657526,
+              "range": 1.768842623209128,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 3.7885458254414135,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": -12.307850185212658,
+          "mean_B": -23.41220076276545,
+          "delta_mean": -11.104350577552793,
+          "conformational": {
+            "A": {
+              "mean": -12.307850185212658,
+              "sd": 1.347042671773915,
+              "min": -13.860352889732969,
+              "max": -11.448982406482653,
+              "range": 2.411370483250316,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -23.41220076276545,
+              "sd": 1.0679443103735047,
+              "min": -24.643687474191058,
+              "max": -22.74091094230695,
+              "range": 1.9027765318841077,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 3.8887724926274085,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -15.027544051596275,
+            "radius_scaled": -11.448982406482653
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -17.413585657266005,
+            "radius_scaled": -13.860352889732969
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -15.227611106098308,
+            "radius_scaled": -11.614215259422354
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -25.96458272499901,
+            "radius_scaled": -22.85200387179834
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -27.716926828866654,
+            "radius_scaled": -24.643687474191058
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -25.948084205657526,
+            "radius_scaled": -22.74091094230695
+          }
+        ]
+      }
+    },
+    {
+      "name": "C3_methylene",
+      "partition": 0.06777013141610944,
+      "partition_descriptive": {
+        "between_side_means": 1.3499405109986125,
+        "max_member": 1.5741946527499824
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 15.659849202460606,
+          "mean_B": 11.691846828206295,
+          "delta_mean": -3.9680023742543113,
+          "conformational": {
+            "A": {
+              "mean": 15.659849202460606,
+              "sd": 1.2227235281896744,
+              "min": 14.489546775139972,
+              "max": 16.928993835566008,
+              "range": 2.439447060426035,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 11.691846828206295,
+              "sd": 1.43394467017389,
+              "min": 10.625206973062493,
+              "max": 13.321937872139404,
+              "range": 2.696730899076911,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 3.836722316577769,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 16.94201958204311,
+          "mean_B": 13.041787339204907,
+          "delta_mean": -3.900232242838202,
+          "conformational": {
+            "A": {
+              "mean": 16.94201958204311,
+              "sd": 1.122905777990231,
+              "min": 15.786625668833935,
+              "max": 18.029339993007127,
+              "range": 2.2427143241731926,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 13.041787339204907,
+              "sd": 1.3028731806755411,
+              "min": 11.942060235713944,
+              "max": 14.480711489733809,
+              "range": 2.5386512540198645,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 3.5077677541870598,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 14.489546775139972,
+            "radius_scaled": 15.786625668833935
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 16.928993835566008,
+            "radius_scaled": 18.029339993007127
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 15.561006996675834,
+            "radius_scaled": 17.010093084288265
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 10.625206973062493,
+            "radius_scaled": 11.942060235713944
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 13.321937872139404,
+            "radius_scaled": 14.480711489733809
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 11.128395639416985,
+            "radius_scaled": 12.702590292166967
+          }
+        ]
+      }
+    },
+    {
+      "name": "C2_chiral",
+      "partition": 0.11379880613609217,
+      "partition_descriptive": {
+        "between_side_means": 1.1732402091029748,
+        "max_member": 1.3740558791911823
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 17.730338327013158,
+          "mean_B": 16.054279006932763,
+          "delta_mean": -1.6760593200803946,
+          "conformational": {
+            "A": {
+              "mean": 17.730338327013158,
+              "sd": 0.6578196806336777,
+              "min": 16.987543803787844,
+              "max": 18.239281778790623,
+              "range": 1.2517379750027793,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 16.054279006932763,
+              "sd": 0.768622982344853,
+              "min": 15.518811883558769,
+              "max": 16.934986881970556,
+              "range": 1.4161749984117868,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 2.1371702710111804,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 18.903578536116132,
+          "mean_B": 17.113720409899646,
+          "delta_mean": -1.7898581262164868,
+          "conformational": {
+            "A": {
+              "mean": 18.903578536116132,
+              "sd": 0.4914816423077186,
+              "min": 18.361599682979026,
+              "max": 19.320336260985904,
+              "range": 0.958736578006878,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 17.113720409899646,
+              "sd": 0.7204877417085943,
+              "min": 16.630840280717987,
+              "max": 17.94186540167575,
+              "range": 1.311025120957762,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 1.8581116114297327,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 18.239281778790623,
+            "radius_scaled": 19.320336260985904
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 16.987543803787844,
+            "radius_scaled": 18.361599682979026
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 17.964189398461002,
+            "radius_scaled": 19.028799664383463
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 16.934986881970556,
+            "radius_scaled": 17.94186540167575
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 15.518811883558769,
+            "radius_scaled": 16.768455547305198
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 15.70903825526896,
+            "radius_scaled": 16.630840280717987
+          }
+        ]
+      }
+    },
+    {
+      "name": "B_ring_aromatic",
+      "partition": 0.0015435473719369597,
+      "partition_descriptive": {
+        "between_side_means": 0.16204908720075206,
+        "max_member": 0.3268098326672959
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 6.555731598009082,
+          "mean_B": 5.671901330841689,
+          "delta_mean": -0.8838302671673928,
+          "conformational": {
+            "A": {
+              "mean": 6.555731598009082,
+              "sd": 0.9631440965354396,
+              "min": 5.446443332502405,
+              "max": 7.179341002442873,
+              "range": 1.7328976699404688,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 5.671901330841689,
+              "sd": 0.902524056273248,
+              "min": 4.751855276882024,
+              "max": 6.555818349400612,
+              "range": 1.803963072518588,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.7777777777777778,
+          "U": 2.6413891662239073,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 6.717780685209834,
+          "mean_B": 5.832406870670504,
+          "delta_mean": -0.8853738145393297,
+          "conformational": {
+            "A": {
+              "mean": 6.717780685209834,
+              "sd": 0.8421204598653772,
+              "min": 5.746836616029973,
+              "max": 7.2492698885220275,
+              "range": 1.5024332724920546,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 5.832406870670504,
+              "sd": 0.7869308378347885,
+              "min": 5.07866510954932,
+              "max": 6.648783339013338,
+              "range": 1.5701182294640184,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.7777777777777778,
+          "U": 2.3066917096029345,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 7.041410459081968,
+            "radius_scaled": 7.157235551077504
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 5.446443332502405,
+            "radius_scaled": 5.746836616029973
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 7.179341002442873,
+            "radius_scaled": 7.2492698885220275
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 6.555818349400612,
+            "radius_scaled": 6.648783339013338
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 4.751855276882024,
+            "radius_scaled": 5.07866510954932
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 5.708030366242434,
+            "radius_scaled": 5.769772163448857
+          }
+        ]
+      }
+    },
+    {
+      "name": "C4p_phenol_OH",
+      "partition": 0.03599487486048769,
+      "partition_descriptive": {
+        "between_side_means": 0.20750157764424326,
+        "max_member": 0.22753296511135535
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 7.773569000543628,
+          "mean_B": 7.157824089088929,
+          "delta_mean": -0.6157449114546996,
+          "conformational": {
+            "A": {
+              "mean": 7.773569000543628,
+              "sd": 0.5973098115421557,
+              "min": 7.167880624843441,
+              "max": 8.362131939302333,
+              "range": 1.1942513144588922,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 7.157824089088929,
+              "sd": 0.3737495819875585,
+              "min": 6.759381138631607,
+              "max": 7.500646265774869,
+              "range": 0.7412651271432624,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.7777777777777778,
+          "U": 1.4452042432659071,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 7.602062297759873,
+          "mean_B": 6.950322511444686,
+          "delta_mean": -0.6517397863151873,
+          "conformational": {
+            "A": {
+              "mean": 7.602062297759873,
+              "sd": 0.5833564143980134,
+              "min": 6.999072509805293,
+              "max": 8.163571023938788,
+              "range": 1.164498514133495,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 6.950322511444686,
+              "sd": 0.3470630910292186,
+              "min": 6.583239565069565,
+              "max": 7.273113300663514,
+              "range": 0.6898737355939488,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.8888888888888888,
+          "U": 1.3935772780671034,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 7.790694437485113,
+            "radius_scaled": 7.643543359535538
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 7.167880624843441,
+            "radius_scaled": 6.999072509805293
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 8.362131939302333,
+            "radius_scaled": 8.163571023938788
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 7.500646265774869,
+            "radius_scaled": 7.273113300663514
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 6.759381138631607,
+            "radius_scaled": 6.583239565069565
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 7.213444862860311,
+            "radius_scaled": 6.9946146686009785
+          }
+        ]
+      }
+    },
+    {
+      "name": "O1_pyranone",
+      "partition": 0.09020285188346655,
+      "partition_descriptive": {
+        "between_side_means": 0.511551108318848,
+        "max_member": 1.0808573803027777
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": -11.949074007381126,
+          "mean_B": -11.432193922298817,
+          "delta_mean": 0.5168800850823096,
+          "conformational": {
+            "A": {
+              "mean": -11.949074007381126,
+              "sd": 1.285997125952958,
+              "min": -13.418555470271746,
+              "max": -11.0292474022855,
+              "range": 2.3893080679862457,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -11.432193922298817,
+              "sd": 2.4970746149355008,
+              "min": -14.284015166146126,
+              "max": -9.637883616049606,
+              "range": 4.64613155009652,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.6666666666666666,
+          "U": 5.7077362039925745,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": -11.437522899062278,
+          "mean_B": -11.010845665863435,
+          "delta_mean": 0.4266772331988431,
+          "conformational": {
+            "A": {
+              "mean": -11.437522899062278,
+              "sd": 1.54413428817604,
+              "min": -13.199207769572807,
+              "max": -10.318561769283354,
+              "range": 2.8806460002894525,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -11.010845665863435,
+              "sd": 2.7636467381725107,
+              "min": -14.201237782162154,
+              "max": -9.354071189369712,
+              "range": 4.847166592792442,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.6666666666666666,
+          "U": 6.421741051509994,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -11.0292474022855,
+            "radius_scaled": -10.794799158330672
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -11.399419149586132,
+            "radius_scaled": -10.318561769283354
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -13.418555470271746,
+            "radius_scaled": -13.199207769572807
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -9.637883616049606,
+            "radius_scaled": -9.354071189369712
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -10.37468298470072,
+            "radius_scaled": -9.47722802605844
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -14.284015166146126,
+            "radius_scaled": -14.201237782162154
+          }
+        ]
+      }
+    },
+    {
+      "name": "C7_phenol_OH",
+      "partition": 0.04628241709978731,
+      "partition_descriptive": {
+        "between_side_means": 0.17097281995650881,
+        "max_member": 0.1896872379307606
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 8.263203386716802,
+          "mean_B": 9.387438389761876,
+          "delta_mean": 1.124235003045074,
+          "conformational": {
+            "A": {
+              "mean": 8.263203386716802,
+              "sd": 0.3776858502132183,
+              "min": 7.82955792872371,
+              "max": 8.520154833893137,
+              "range": 0.6905969051694276,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 9.387438389761876,
+              "sd": 0.6085366617725562,
+              "min": 8.70191418074729,
+              "max": 9.863839140859445,
+              "range": 1.161924960112156,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 1.4787117803461123,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 8.13851298386008,
+          "mean_B": 9.216465569805367,
+          "delta_mean": 1.0779525859452868,
+          "conformational": {
+            "A": {
+              "mean": 8.13851298386008,
+              "sd": 0.3969260670552771,
+              "min": 7.683629503749014,
+              "max": 8.414545539400688,
+              "range": 0.7309160356516742,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 9.216465569805367,
+              "sd": 0.5841448002064156,
+              "min": 8.560874178343182,
+              "max": 9.681647921324787,
+              "range": 1.120773742981605,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 1.458763143079669,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 8.520154833893137,
+            "radius_scaled": 8.414545539400688
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 7.82955792872371,
+            "radius_scaled": 7.683629503749014
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 8.439897397533557,
+            "radius_scaled": 8.317363908430536
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 9.863839140859445,
+            "radius_scaled": 9.681647921324787
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 8.70191418074729,
+            "radius_scaled": 8.560874178343182
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 9.596561847678892,
+            "radius_scaled": 9.406874609748131
+          }
+        ]
+      }
+    },
+    {
+      "name": "C6_Ar_CH",
+      "partition": 0.6876899853722644,
+      "partition_descriptive": {
+        "between_side_means": 0.9382817481352852,
+        "max_member": 0.9737509800429587
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": 6.417960435343855,
+          "mean_B": 5.547483657613673,
+          "delta_mean": -0.8704767777301825,
+          "conformational": {
+            "A": {
+              "mean": 6.417960435343855,
+              "sd": 0.6769164692473808,
+              "min": 5.6405078963633155,
+              "max": 6.876626454353798,
+              "range": 1.2361185579904825,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 5.547483657613673,
+              "sd": 6.012205247870706,
+              "min": 1.526193307844798,
+              "max": 12.458999151601223,
+              "range": 10.932805843756425,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.6666666666666666,
+          "U": 12.788074747661833,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 7.35624218347914,
+          "mean_B": 5.798075420376693,
+          "delta_mean": -1.558166763102447,
+          "conformational": {
+            "A": {
+              "mean": 7.35624218347914,
+              "sd": 0.6938266251437196,
+              "min": 6.563035243276592,
+              "max": 7.850377434396757,
+              "range": 1.2873421911201648,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 5.798075420376693,
+              "sd": 6.046042336588136,
+              "min": 1.7477927068076422,
+              "max": 12.74775080495907,
+              "range": 10.999958098151428,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.6666666666666666,
+          "U": 12.859135802788444,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 6.876626454353798,
+            "radius_scaled": 7.850377434396757
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 5.6405078963633155,
+            "radius_scaled": 6.563035243276592
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 6.736746955314452,
+            "radius_scaled": 7.655313872764071
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 2.657258513394997,
+            "radius_scaled": 2.8986827493633687
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 1.526193307844798,
+            "radius_scaled": 1.7477927068076422
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 12.458999151601223,
+            "radius_scaled": 12.74775080495907
+          }
+        ]
+      }
+    },
+    {
+      "name": "C8_Ar_CH",
+      "partition": 0.22486803909378494,
+      "partition_descriptive": {
+        "between_side_means": 0.6275440549026747,
+        "max_member": 0.7497742210625269
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": -0.037191220575149016,
+          "mean_B": 8.010669561189316,
+          "delta_mean": 8.047860781764465,
+          "conformational": {
+            "A": {
+              "mean": -0.037191220575149016,
+              "sd": 0.39206700830706864,
+              "min": -0.48822558728334275,
+              "max": 0.22212742782055503,
+              "range": 0.7103530151038978,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 8.010669561189316,
+              "sd": 5.2874338168979635,
+              "min": 1.9538945824752563,
+              "max": 11.705063064778685,
+              "range": 9.751168482303429,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 10.828767870208566,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": 0.3654847952337401,
+          "mean_B": 8.63821361609199,
+          "delta_mean": 8.27272882085825,
+          "conformational": {
+            "A": {
+              "mean": 0.3654847952337401,
+              "sd": 0.4194473838478863,
+              "min": -0.11730249466277912,
+              "max": 0.6403960825903916,
+              "range": 0.7576985772531707,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": 8.63821361609199,
+              "sd": 5.4406161790399965,
+              "min": 2.4084040975127756,
+              "max": 12.454837285841212,
+              "range": 10.046433188328436,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 11.138390021560967,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 0.22212742782055503,
+            "radius_scaled": 0.6403960825903916
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -0.48822558728334275,
+            "radius_scaled": -0.11730249466277912
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 0.15452449773734064,
+            "radius_scaled": 0.5733607977736077
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": 11.705063064778685,
+            "radius_scaled": 12.454837285841212
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": 10.373051036314004,
+            "radius_scaled": 11.051399464921985
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": 1.9538945824752563,
+            "radius_scaled": 2.4084040975127756
+          }
+        ]
+      }
+    },
+    {
+      "name": "C5_carbon",
+      "partition": 3.646813185193051,
+      "partition_descriptive": {
+        "between_side_means": 3.061608929480672,
+        "max_member": 3.252787392209048
+      },
+      "evaluable": true,
+      "not_evaluable": [],
+      "by_rule": {
+        "nearest_nucleus": {
+          "mean_A": -2.576130489352559,
+          "mean_B": -6.760963740430611,
+          "delta_mean": -4.184833251078052,
+          "conformational": {
+            "A": {
+              "mean": -2.576130489352559,
+              "sd": 1.0469085899698731,
+              "min": -3.773946199542017,
+              "max": -1.8359932496730318,
+              "range": 1.9379529498689854,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -6.760963740430611,
+              "sd": 1.3097038969686061,
+              "min": -8.18431455034059,
+              "max": -5.606706533227484,
+              "range": 2.5776080171131053,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 1.0,
+          "U": 7.0002245190365215,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        },
+        "radius_scaled": {
+          "mean_A": -3.1613347450649383,
+          "mean_B": -3.6993548109499392,
+          "delta_mean": -0.538020065885001,
+          "conformational": {
+            "A": {
+              "mean": -3.1613347450649383,
+              "sd": 0.9731559620627355,
+              "min": -4.278314124808361,
+              "max": -2.4965420664335154,
+              "range": 1.7817720583748455,
+              "n": 3,
+              "measured": "members"
+            },
+            "B": {
+              "mean": -3.6993548109499392,
+              "sd": 1.3394124431300054,
+              "min": -5.03266165306648,
+              "max": -2.3539191410184364,
+              "range": 2.6787425120480437,
+              "n": 3,
+              "measured": "members"
+            }
+          },
+          "sign_consistency": 0.5555555555555556,
+          "U": 6.9580414885933095,
+          "resolved": false,
+          "resolved_under": "espmap-0.3-provisional",
+          "not_resolvable": "ensemble convergence not established on side A (false), B (false)"
+        }
+      },
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -1.8359932496730318,
+            "radius_scaled": -2.4965420664335154
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -3.773946199542017,
+            "radius_scaled": -4.278314124808361
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -2.118452018842628,
+            "radius_scaled": -2.7091480439529385
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "nearest_nucleus": -6.491870137723761,
+            "radius_scaled": -3.711483638764902
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "nearest_nucleus": -8.18431455034059,
+            "radius_scaled": -5.03266165306648
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "nearest_nucleus": -5.606706533227484,
+            "radius_scaled": -2.3539191410184364
+          }
+        ]
+      }
+    }
+  ],
+  "global_extrema": {
+    "V_min_kcal_mol": {
+      "mean_A": -35.11034579387064,
+      "mean_B": -43.37390449859358,
+      "delta_mean": -8.26355870472294,
+      "conformational": {
+        "A": {
+          "mean": -35.11034579387064,
+          "sd": 0.14884961294713392,
+          "min": -35.2157799908048,
+          "max": -34.940074750926364,
+          "range": 0.27570523987843387,
+          "n": 3,
+          "measured": "members"
+        },
+        "B": {
+          "mean": -43.37390449859358,
+          "sd": 0.62221381502525,
+          "min": -43.94616077650227,
+          "max": -42.71155555226164,
+          "range": 1.2346052242406245,
+          "n": 3,
+          "measured": "members"
+        }
+      },
+      "sign_consistency": 1.0,
+      "U": 1.279540915926939,
+      "resolved": false,
+      "resolved_under": "espmap-0.3-provisional",
+      "not_resolvable": "ensemble convergence not established on side A (false), B (false)",
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "value": -35.2157799908048
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "value": -34.940074750926364
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "value": -35.17518263988077
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "value": -43.94616077650227
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "value": -42.71155555226164
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "value": -43.46399716701682
+          }
+        ]
+      },
+      "partition": "not applicable"
+    },
+    "V_max_kcal_mol": {
+      "mean_A": 67.8825221395205,
+      "mean_B": 68.82972491799514,
+      "delta_mean": 0.9472027784746331,
+      "conformational": {
+        "A": {
+          "mean": 67.8825221395205,
+          "sd": 0.46576288449049746,
+          "min": 67.35103190297274,
+          "max": 68.21949689284685,
+          "range": 0.8684649898741128,
+          "n": 3,
+          "measured": "members"
+        },
+        "B": {
+          "mean": 68.82972491799514,
+          "sd": 0.6050202182524691,
+          "min": 68.40732566606701,
+          "max": 69.52283077806723,
+          "range": 1.1155051120002213,
+          "n": 3,
+          "measured": "members"
+        }
+      },
+      "sign_consistency": 1.0,
+      "U": 1.5270684713701266,
+      "resolved": false,
+      "resolved_under": "espmap-0.3-provisional",
+      "not_resolvable": "ensemble convergence not established on side A (false), B (false)",
+      "members": {
+        "A": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "value": 68.21949689284685
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "value": 67.35103190297274
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "value": 68.07703762274193
+          }
+        ],
+        "B": [
+          {
+            "conformer": "conf_00",
+            "folded": false,
+            "value": 69.52283077806723
+          },
+          {
+            "conformer": "conf_01",
+            "folded": false,
+            "value": 68.55901830985117
+          },
+          {
+            "conformer": "conf_02",
+            "folded": false,
+            "value": 68.40732566606701
+          }
+        ]
+      },
+      "partition": "not applicable"
+    }
+  }
+}

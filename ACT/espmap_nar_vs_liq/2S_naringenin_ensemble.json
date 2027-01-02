@@ -1,0 +1,5039 @@
+{
+  "schema": "espmap.ensemble/1",
+  "subject": "2S_naringenin",
+  "ensemble_key": "1ec0645882f8fe1c3f8179c4f322c73940e94af0",
+  "analysis_key": "0e01df5388b4efa22dbfabf0509ece0d09f6ecfc",
+  "analysis": {
+    "xc": "b3lyp",
+    "basis": "def2tzvp",
+    "solvent": null,
+    "solvent_esp": null,
+    "spacing_bohr": 0.26,
+    "margin_bohr": 5.0,
+    "density_fit": true,
+    "geometry_method": "etkdg_mmff94s",
+    "surface_definition": {
+      "property": "electron_density",
+      "isovalue_e_bohr3": 0.002
+    }
+  },
+  "espmap": {
+    "version": "0.3.2",
+    "commit": null,
+    "code": "v0.3.1-25-g979891ca03a2",
+    "rdkit": "2026.9.3",
+    "pyscf": "2.15.1"
+  },
+  "identity": {
+    "smiles": "O=C1C[C@H](c2ccc(O)cc2)Oc2cc(O)cc(O)c21",
+    "inchikey": "FTVWIRXFELQLPI-CYBMUJFWSA-N",
+    "charge": 0,
+    "n_radical": 0,
+    "atom_maps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "configuration": {},
+    "isotopes": "must_match",
+    "isotope_labels": []
+  },
+  "protocol": {
+    "source": "generated",
+    "input_file": null,
+    "n_embed": 100,
+    "n_embedded": 100,
+    "n_converged": 100,
+    "seed": 2027,
+    "forcefield": "MMFF94s",
+    "n_other_configuration": 0,
+    "selection": {
+      "method": "lowest MMFF + 5 across Rg of 100 ETKDG, heavy-atom RMSD 0.35 A",
+      "rule": "rg_spread",
+      "rg_definition": "rdkit_Descriptors3D_mass_weighted_all_atoms",
+      "dedup_rmsd_A": 0.35,
+      "dedup_atoms": "heavy",
+      "dedup_status": "measured",
+      "dedup_source": "docs/ensemble-spec.md 8.2",
+      "mirror_images_merged": false,
+      "n_unique": 3,
+      "n_symmetry_matches": 2,
+      "symmetry_match_cap": 10000
+    },
+    "weighting": "none",
+    "weights_are": null,
+    "temperature_K": null
+  },
+  "k_requested": 6,
+  "k_obtained": 3,
+  "folded_rule": {
+    "min_bonds": 6,
+    "slack_A": 0.5,
+    "radii": "Bondi; Mantina 2009 for B",
+    "status": "measured",
+    "source": "docs/ensemble-spec.md 8.2"
+  },
+  "members": [
+    {
+      "conformer": "conf_00",
+      "member_id": "04cbafc98cf95f0028a795d02a3130badd67aedd",
+      "embed_conf_id": 43,
+      "source_record": null,
+      "record": "conformers/conf_00.json",
+      "record_sha256": "736fc84fc07d2a1d12d7f7a6e245355faef19426c65df9c74da928292f179df2",
+      "npz": "conf_00.npz",
+      "npz_sha256": "3fd07c6bac3e2559abd0580558f567ddd69196dde46840cee3dc426d704af0d3",
+      "geometry_sha1": "04cbafc98cf95f0028a795d02a3130badd67aedd",
+      "mmff_dE_kcal": 0.0,
+      "rg_angstrom": 3.5715161550563668,
+      "extent_angstrom": 10.805610107182202,
+      "asphericity": 0.7573954258482424,
+      "contacts": [],
+      "folded": false,
+      "shape_from": "input",
+      "genus": 0,
+      "genus_excess": 0,
+      "folded_genus_disagree": false,
+      "configuration": {},
+      "relabelled": [],
+      "optimized": false,
+      "scf_energy_Ha": -955.3256375393955,
+      "weight": null,
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "attempts": 1,
+      "earlier_failures": []
+    },
+    {
+      "conformer": "conf_01",
+      "member_id": "63f20e9a0fc913716c9566bb2d8fbadc6a4873eb",
+      "embed_conf_id": 74,
+      "source_record": null,
+      "record": "conformers/conf_01.json",
+      "record_sha256": "fcc8699466a3e87e38afb52b73ec789d7aa95939ce31aef14edac5cc5df920dd",
+      "npz": "conf_01.npz",
+      "npz_sha256": "dd2df258348b10d92713ea8a433160e6fd597c2a77f145b831f60f9af71aedc0",
+      "geometry_sha1": "63f20e9a0fc913716c9566bb2d8fbadc6a4873eb",
+      "mmff_dE_kcal": 1.623425835384026,
+      "rg_angstrom": 3.0907799809797347,
+      "extent_angstrom": 8.514561017248456,
+      "asphericity": 0.4855538544831618,
+      "contacts": [],
+      "folded": false,
+      "shape_from": "input",
+      "genus": 0,
+      "genus_excess": 0,
+      "folded_genus_disagree": false,
+      "configuration": {},
+      "relabelled": [],
+      "optimized": false,
+      "scf_energy_Ha": -955.3217923719999,
+      "weight": null,
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "attempts": 1,
+      "earlier_failures": []
+    },
+    {
+      "conformer": "conf_02",
+      "member_id": "82798b53ba297bdc0658ed04408ddd7a92ca460e",
+      "embed_conf_id": 80,
+      "source_record": null,
+      "record": "conformers/conf_02.json",
+      "record_sha256": "3fe27c67b5649eedc77986d77f989c3f41b4e8ce94d98dd99976a9736653564e",
+      "npz": "conf_02.npz",
+      "npz_sha256": "6ec26a83cc55c60dc2207000e50c0882f60d2d7a6040a53ec57b0237b6015b24",
+      "geometry_sha1": "82798b53ba297bdc0658ed04408ddd7a92ca460e",
+      "mmff_dE_kcal": 1.387889412049958,
+      "rg_angstrom": 3.5680613587613226,
+      "extent_angstrom": 10.717851400840294,
+      "asphericity": 0.7477334166200765,
+      "contacts": [],
+      "folded": false,
+      "shape_from": "input",
+      "genus": 0,
+      "genus_excess": 0,
+      "folded_genus_disagree": false,
+      "configuration": {},
+      "relabelled": [],
+      "optimized": false,
+      "scf_energy_Ha": -955.3242705966866,
+      "weight": null,
+      "validity": {
+        "input": true,
+        "surface": true,
+        "electronic": true,
+        "sites": true
+      },
+      "attempts": 1,
+      "earlier_failures": []
+    }
+  ],
+  "excluded": [],
+  "convergence": {
+    "conv_tol_kcal": 1.0,
+    "status": "provisional",
+    "converged": false,
+    "not_converged": [
+      "site C7 [6, 24] | nearest_nucleus",
+      "site C7 [6, 24] | radius_scaled",
+      "site C10 [9, 26] | nearest_nucleus",
+      "site C10 [9, 26] | radius_scaled",
+      "site C11 [10, 27] | nearest_nucleus",
+      "atom 6 map 7 C | radius_scaled",
+      "atom 24 map 0 H | nearest_nucleus",
+      "atom 24 map 0 H | radius_scaled",
+      "atom 26 map 0 H | nearest_nucleus",
+      "atom 26 map 0 H | radius_scaled",
+      "atom 27 map 0 H | nearest_nucleus",
+      "atom 27 map 0 H | radius_scaled"
+    ],
+    "not_judgeable": [
+      "atom 2 map 3 C | nearest_nucleus",
+      "atom 3 map 4 C | nearest_nucleus"
+    ],
+    "per_site": {
+      "site O1 [0] | nearest_nucleus": {
+        "running_mean": [
+          -20.570801250828843,
+          -20.80441645732867,
+          -20.732233303764854
+        ],
+        "running_range": [
+          0.0,
+          0.4672304129996512,
+          0.4672304129996512
+        ],
+        "shift_last_third": 0.07218315356381666,
+        "converged": true
+      },
+      "site O1 [0] | radius_scaled": {
+        "running_mean": [
+          -20.540218660801436,
+          -20.379664393935883,
+          -20.455656111212264
+        ],
+        "running_range": [
+          0.0,
+          0.3211085337311026,
+          0.38852941869468793
+        ],
+        "shift_last_third": 0.07599171727638065,
+        "converged": true
+      },
+      "site C2 [1] | nearest_nucleus": {
+        "running_mean": [
+          11.51645302547155,
+          9.392866241160979,
+          9.959581172895037
+        ],
+        "running_range": [
+          0.0,
+          4.247173568621143,
+          4.247173568621143
+        ],
+        "shift_last_third": 0.5667149317340581,
+        "converged": true
+      },
+      "site C2 [1] | radius_scaled": {
+        "running_mean": [
+          10.128331702545436,
+          8.33194764687801,
+          8.785129148665181
+        ],
+        "running_range": [
+          0.0,
+          3.592768111334853,
+          3.592768111334853
+        ],
+        "shift_last_third": 0.45318150178717076,
+        "converged": true
+      },
+      "site C3 [2, 20, 21] | nearest_nucleus": {
+        "running_mean": [
+          14.489546775139972,
+          15.709270305352987,
+          15.659849202460604
+        ],
+        "running_range": [
+          0.0,
+          2.4394470604260317,
+          2.4394470604260317
+        ],
+        "shift_last_third": 0.04942110289238322,
+        "converged": true
+      },
+      "site C3 [2, 20, 21] | radius_scaled": {
+        "running_mean": [
+          15.786625668833935,
+          16.90798283092053,
+          16.94201958204311
+        ],
+        "running_range": [
+          0.0,
+          2.242714324173189,
+          2.242714324173189
+        ],
+        "shift_last_third": 0.03403675112257787,
+        "converged": true
+      },
+      "site C4 [3, 22] | nearest_nucleus": {
+        "running_mean": [
+          18.239281778790623,
+          17.613412791289235,
+          17.730338327013158
+        ],
+        "running_range": [
+          0.0,
+          1.2517379750027793,
+          1.2517379750027793
+        ],
+        "shift_last_third": 0.11692553572392228,
+        "converged": true
+      },
+      "site C4 [3, 22] | radius_scaled": {
+        "running_mean": [
+          19.3203362609859,
+          18.840967971982465,
+          18.90357853611613
+        ],
+        "running_range": [
+          0.0,
+          0.9587365780068744,
+          0.9587365780068744
+        ],
+        "shift_last_third": 0.06261056413366362,
+        "converged": true
+      },
+      "site C5 [4] | nearest_nucleus": {
+        "running_mean": [
+          -5.742371278822345,
+          -5.1033230313509845,
+          -5.102415255961763
+        ],
+        "running_range": [
+          0.0,
+          1.2780964949427212,
+          1.2780964949427212
+        ],
+        "shift_last_third": 0.000907775389221932,
+        "converged": true
+      },
+      "site C5 [4] | radius_scaled": {
+        "running_mean": [
+          -4.058528324059061,
+          -2.5975701731585277,
+          -2.66615242096948
+        ],
+        "running_range": [
+          0.0,
+          2.921916301801067,
+          2.921916301801067
+        ],
+        "shift_last_third": 0.06858224781095235,
+        "converged": true
+      },
+      "site C6 [5, 23] | nearest_nucleus": {
+        "running_mean": [
+          10.111427737517639,
+          7.851481387072328,
+          7.671983329555538
+        ],
+        "running_range": [
+          0.0,
+          4.519892700890623,
+          4.519892700890623
+        ],
+        "shift_last_third": 0.17949805751678927,
+        "converged": true
+      },
+      "site C6 [5, 23] | radius_scaled": {
+        "running_mean": [
+          10.04599777231082,
+          8.058400223069087,
+          7.866479164036157
+        ],
+        "running_range": [
+          0.0,
+          3.9751950984834634,
+          3.9751950984834634
+        ],
+        "shift_last_third": 0.19192105903293033,
+        "converged": true
+      },
+      "site C7 [6, 24] | nearest_nucleus": {
+        "running_mean": [
+          4.088366660491274,
+          8.464688000703138,
+          10.239137276076526
+        ],
+        "running_range": [
+          0.0,
+          8.752642680423726,
+          9.699669166332033
+        ],
+        "shift_last_third": 1.7744492753733887,
+        "converged": false
+      },
+      "site C7 [6, 24] | radius_scaled": {
+        "running_mean": [
+          4.409728715920209,
+          8.71763262314013,
+          10.479226127081375
+        ],
+        "running_range": [
+          0.0,
+          8.615807814439844,
+          9.59268441904366
+        ],
+        "shift_last_third": 1.7615935039412456,
+        "converged": false
+      },
+      "site C8 [7] | nearest_nucleus": {
+        "running_mean": [
+          -1.9236509875724797,
+          -2.3188899523608306,
+          -1.9885593041946903
+        ],
+        "running_range": [
+          0.0,
+          0.7904779295767024,
+          1.3862309092867724
+        ],
+        "shift_last_third": 0.33033064816614033,
+        "converged": true
+      },
+      "site C8 [7] | radius_scaled": {
+        "running_mean": [
+          -0.9426813212045329,
+          -1.2975737823512383,
+          -0.9649149291851851
+        ],
+        "running_range": [
+          0.0,
+          0.7097849222934107,
+          1.3528690206448648
+        ],
+        "shift_last_third": 0.33265885316605326,
+        "converged": true
+      },
+      "site O9 [8, 25] | nearest_nucleus": {
+        "running_mean": [
+          7.790694437485113,
+          7.479287531164277,
+          7.773569000543628
+        ],
+        "running_range": [
+          0.0,
+          0.622813812641672,
+          1.1942513144588922
+        ],
+        "shift_last_third": 0.2942814693793512,
+        "converged": true
+      },
+      "site O9 [8, 25] | radius_scaled": {
+        "running_mean": [
+          7.643543359535538,
+          7.321307934670416,
+          7.602062297759875
+        ],
+        "running_range": [
+          0.0,
+          0.6444708497302454,
+          1.1644985141334967
+        ],
+        "shift_last_third": 0.2807543630894589,
+        "converged": true
+      },
+      "site C10 [9, 26] | nearest_nucleus": {
+        "running_mean": [
+          13.350087429106686,
+          7.859689790719944,
+          6.640314281451201
+        ],
+        "running_range": [
+          0.0,
+          10.980795276773485,
+          10.980795276773485
+        ],
+        "shift_last_third": 1.219375509268743,
+        "converged": false
+      },
+      "site C10 [9, 26] | radius_scaled": {
+        "running_mean": [
+          13.555749740922396,
+          8.109274854413488,
+          6.908977259566586
+        ],
+        "running_range": [
+          0.0,
+          10.892949773017815,
+          10.892949773017815
+        ],
+        "shift_last_third": 1.2002975948469023,
+        "converged": false
+      },
+      "site C11 [10, 27] | nearest_nucleus": {
+        "running_mean": [
+          5.763849937005654,
+          5.497236018397533,
+          6.595902799099162
+        ],
+        "running_range": [
+          0.0,
+          0.5332278372162422,
+          3.5626142607130076
+        ],
+        "shift_last_third": 1.0986667807016284,
+        "converged": false
+      },
+      "site C11 [10, 27] | radius_scaled": {
+        "running_mean": [
+          6.25982609437603,
+          5.92874719913273,
+          6.884233039622764
+        ],
+        "running_range": [
+          0.0,
+          0.6621577904865994,
+          3.1975364167134
+        ],
+        "shift_last_third": 0.9554858404900335,
+        "converged": true
+      },
+      "site O12 [11] | nearest_nucleus": {
+        "running_mean": [
+          -11.0292474022855,
+          -11.214333275935816,
+          -11.949074007381126
+        ],
+        "running_range": [
+          0.0,
+          0.3701717473006312,
+          2.3893080679862457
+        ],
+        "shift_last_third": 0.73474073144531,
+        "converged": true
+      },
+      "site O12 [11] | radius_scaled": {
+        "running_mean": [
+          -10.794799158330672,
+          -10.556680463807012,
+          -11.437522899062278
+        ],
+        "running_range": [
+          0.0,
+          0.47623738904731816,
+          2.8806460002894525
+        ],
+        "shift_last_third": 0.880842435255266,
+        "converged": true
+      },
+      "site C13 [12] | nearest_nucleus": {
+        "running_mean": [
+          1.3464348251246363,
+          -0.7237104932551447,
+          -0.25735630805506343
+        ],
+        "running_range": [
+          0.0,
+          4.140290636759562,
+          4.140290636759562
+        ],
+        "shift_last_third": 0.46635418520008126,
+        "converged": true
+      },
+      "site C13 [12] | radius_scaled": {
+        "running_mean": [
+          2.6068954405013645,
+          0.17869179370542443,
+          0.7294421368177516
+        ],
+        "running_range": [
+          0.0,
+          4.8564072935918805,
+          4.8564072935918805
+        ],
+        "shift_last_third": 0.5507503431123272,
+        "converged": true
+      },
+      "site C14 [13, 28] | nearest_nucleus": {
+        "running_mean": [
+          0.22212742782055483,
+          -0.13304907973139396,
+          -0.03719122057514909
+        ],
+        "running_range": [
+          0.0,
+          0.7103530151038976,
+          0.7103530151038976
+        ],
+        "shift_last_third": 0.09585785915624487,
+        "converged": true
+      },
+      "site C14 [13, 28] | radius_scaled": {
+        "running_mean": [
+          0.6403960825903926,
+          0.26154679396380687,
+          0.3654847952337404
+        ],
+        "running_range": [
+          0.0,
+          0.7576985772531715,
+          0.7576985772531715
+        ],
+        "shift_last_third": 0.10393800126993352,
+        "converged": true
+      },
+      "site C15 [14] | nearest_nucleus": {
+        "running_mean": [
+          -1.4728539364345765,
+          -2.207084218129888,
+          -2.0226071721080388
+        ],
+        "running_range": [
+          0.0,
+          1.4684605633906231,
+          1.4684605633906231
+        ],
+        "shift_last_third": 0.18447704602184922,
+        "converged": true
+      },
+      "site C15 [14] | radius_scaled": {
+        "running_mean": [
+          -0.5870199882847958,
+          -1.235087018291943,
+          -1.0326756750623385
+        ],
+        "running_range": [
+          0.0,
+          1.2961340600142939,
+          1.2961340600142939
+        ],
+        "shift_last_third": 0.2024113432296044,
+        "converged": true
+      },
+      "site O16 [15, 29] | nearest_nucleus": {
+        "running_mean": [
+          8.520154833893137,
+          8.174856381308423,
+          8.263203386716802
+        ],
+        "running_range": [
+          0.0,
+          0.6905969051694276,
+          0.6905969051694276
+        ],
+        "shift_last_third": 0.08834700540837837,
+        "converged": true
+      },
+      "site O16 [15, 29] | radius_scaled": {
+        "running_mean": [
+          8.414545539400688,
+          8.049087521574851,
+          8.13851298386008
+        ],
+        "running_range": [
+          0.0,
+          0.730916035651676,
+          0.730916035651676
+        ],
+        "shift_last_third": 0.08942546228522907,
+        "converged": true
+      },
+      "site C17 [16, 30] | nearest_nucleus": {
+        "running_mean": [
+          6.8766264543538,
+          6.258567175358557,
+          6.417960435343855
+        ],
+        "running_range": [
+          0.0,
+          1.2361185579904843,
+          1.2361185579904843
+        ],
+        "shift_last_third": 0.15939325998529785,
+        "converged": true
+      },
+      "site C17 [16, 30] | radius_scaled": {
+        "running_mean": [
+          7.850377434396757,
+          7.206706338836675,
+          7.35624218347914
+        ],
+        "running_range": [
+          0.0,
+          1.2873421911201648,
+          1.2873421911201648
+        ],
+        "shift_last_third": 0.1495358446424655,
+        "converged": true
+      },
+      "site C18 [17] | nearest_nucleus": {
+        "running_mean": [
+          -1.8359932496730318,
+          -2.8049697246075245,
+          -2.576130489352559
+        ],
+        "running_range": [
+          0.0,
+          1.9379529498689854,
+          1.9379529498689854
+        ],
+        "shift_last_third": 0.22883923525496552,
+        "converged": true
+      },
+      "site C18 [17] | radius_scaled": {
+        "running_mean": [
+          -2.4965420664335154,
+          -3.387428095620938,
+          -3.1613347450649383
+        ],
+        "running_range": [
+          0.0,
+          1.7817720583748455,
+          1.7817720583748455
+        ],
+        "shift_last_third": 0.22609335055599988,
+        "converged": true
+      },
+      "site O19 [18, 31] | nearest_nucleus": {
+        "running_mean": [
+          -11.090089440322991,
+          -11.61648074514677,
+          -11.476217255439119
+        ],
+        "running_range": [
+          0.0,
+          1.052782609647556,
+          1.052782609647556
+        ],
+        "shift_last_third": 0.14026348970765135,
+        "converged": true
+      },
+      "site O19 [18, 31] | radius_scaled": {
+        "running_mean": [
+          -12.194725672350197,
+          -12.694773278814905,
+          -12.56698856522736
+        ],
+        "running_range": [
+          0.0,
+          1.0000952129294163,
+          1.0000952129294163
+        ],
+        "shift_last_third": 0.12778471358754473,
+        "converged": true
+      },
+      "site C20 [19] | nearest_nucleus": {
+        "running_mean": [
+          1.8083550063886369,
+          0.04189423152328042,
+          0.4797765562272262
+        ],
+        "running_range": [
+          0.0,
+          3.532921549730713,
+          3.532921549730713
+        ],
+        "shift_last_third": 0.4378823247039458,
+        "converged": true
+      },
+      "site C20 [19] | radius_scaled": {
+        "running_mean": [
+          2.6485909581863463,
+          0.6427216486462929,
+          1.1635873162912151
+        ],
+        "running_range": [
+          0.0,
+          4.0117386190801065,
+          4.0117386190801065
+        ],
+        "shift_last_third": 0.5208656676449223,
+        "converged": true
+      },
+      "atom 0 map 1 O | nearest_nucleus": {
+        "running_mean": [
+          -20.570801250828843,
+          -20.80441645732867,
+          -20.732233303764854
+        ],
+        "running_range": [
+          0.0,
+          0.4672304129996512,
+          0.4672304129996512
+        ],
+        "shift_last_third": 0.07218315356381666,
+        "converged": true
+      },
+      "atom 0 map 1 O | radius_scaled": {
+        "running_mean": [
+          -20.540218660801436,
+          -20.379664393935883,
+          -20.455656111212264
+        ],
+        "running_range": [
+          0.0,
+          0.3211085337311026,
+          0.38852941869468793
+        ],
+        "shift_last_third": 0.07599171727638065,
+        "converged": true
+      },
+      "atom 1 map 2 C | nearest_nucleus": {
+        "running_mean": [
+          11.51645302547155,
+          9.392866241160979,
+          9.959581172895037
+        ],
+        "running_range": [
+          0.0,
+          4.247173568621143,
+          4.247173568621143
+        ],
+        "shift_last_third": 0.5667149317340581,
+        "converged": true
+      },
+      "atom 1 map 2 C | radius_scaled": {
+        "running_mean": [
+          10.128331702545436,
+          8.33194764687801,
+          8.785129148665181
+        ],
+        "running_range": [
+          0.0,
+          3.592768111334853,
+          3.592768111334853
+        ],
+        "shift_last_third": 0.45318150178717076,
+        "converged": true
+      },
+      "atom 2 map 3 C | nearest_nucleus": {
+        "running_mean": [],
+        "running_range": [],
+        "shift_last_third": null,
+        "converged": null
+      },
+      "atom 2 map 3 C | radius_scaled": {
+        "running_mean": [
+          11.158169144716013,
+          12.649389716927496,
+          12.672964695698745
+        ],
+        "running_range": [
+          0.0,
+          2.9824411444229675,
+          2.9824411444229675
+        ],
+        "shift_last_third": 0.023574978771248922,
+        "converged": true
+      },
+      "atom 3 map 4 C | nearest_nucleus": {
+        "running_mean": [],
+        "running_range": [],
+        "shift_last_third": null,
+        "converged": null
+      },
+      "atom 3 map 4 C | radius_scaled": {
+        "running_mean": [
+          13.042566365485284,
+          14.027775862942159,
+          14.526691414424024
+        ],
+        "running_range": [
+          0.0,
+          1.97041899491375,
+          2.481956151902473
+        ],
+        "shift_last_third": 0.49891555148186484,
+        "converged": true
+      },
+      "atom 4 map 5 C | nearest_nucleus": {
+        "running_mean": [
+          -5.742371278822345,
+          -5.1033230313509845,
+          -5.102415255961763
+        ],
+        "running_range": [
+          0.0,
+          1.2780964949427212,
+          1.2780964949427212
+        ],
+        "shift_last_third": 0.000907775389221932,
+        "converged": true
+      },
+      "atom 4 map 5 C | radius_scaled": {
+        "running_mean": [
+          -4.058528324059061,
+          -2.5975701731585277,
+          -2.66615242096948
+        ],
+        "running_range": [
+          0.0,
+          2.921916301801067,
+          2.921916301801067
+        ],
+        "shift_last_third": 0.06858224781095235,
+        "converged": true
+      },
+      "atom 5 map 6 C | nearest_nucleus": {
+        "running_mean": [
+          -5.027322618996377,
+          -5.562987198097613,
+          -5.791581499255504
+        ],
+        "running_range": [
+          0.0,
+          1.071329158202471,
+          1.2214474825749102
+        ],
+        "shift_last_third": 0.2285943011578917,
+        "converged": true
+      },
+      "atom 5 map 6 C | radius_scaled": {
+        "running_mean": [
+          2.549040317762115,
+          1.2814960423635464,
+          0.874735984333667
+        ],
+        "running_range": [
+          0.0,
+          2.5350885507971372,
+          2.5350885507971372
+        ],
+        "shift_last_third": 0.40676005802987947,
+        "converged": true
+      },
+      "atom 6 map 7 C | nearest_nucleus": {
+        "running_mean": [
+          -6.634414974986991,
+          -5.605914234193037,
+          -4.9455148146503145
+        ],
+        "running_range": [
+          0.0,
+          2.057001481587908,
+          3.009698999422121
+        ],
+        "shift_last_third": 0.6603994195427223,
+        "converged": true
+      },
+      "atom 6 map 7 C | radius_scaled": {
+        "running_mean": [
+          -1.7332289765876434,
+          1.1480134010978378,
+          2.4388755996800953
+        ],
+        "running_range": [
+          0.0,
+          5.762484755370962,
+          6.753828973432253
+        ],
+        "shift_last_third": 1.2908621985822575,
+        "converged": false
+      },
+      "atom 7 map 8 C | nearest_nucleus": {
+        "running_mean": [
+          -1.9236509875724797,
+          -2.3188899523608306,
+          -1.9885593041946903
+        ],
+        "running_range": [
+          0.0,
+          0.7904779295767024,
+          1.3862309092867724
+        ],
+        "shift_last_third": 0.33033064816614033,
+        "converged": true
+      },
+      "atom 7 map 8 C | radius_scaled": {
+        "running_mean": [
+          -0.9426813212045329,
+          -1.2975737823512383,
+          -0.9649149291851851
+        ],
+        "running_range": [
+          0.0,
+          0.7097849222934107,
+          1.3528690206448648
+        ],
+        "shift_last_third": 0.33265885316605326,
+        "converged": true
+      },
+      "atom 8 map 9 O | nearest_nucleus": {
+        "running_mean": [
+          -14.901600178607008,
+          -15.343101078997329,
+          -15.052160257209229
+        ],
+        "running_range": [
+          0.0,
+          0.8830018007806384,
+          1.3143233657546176
+        ],
+        "shift_last_third": 0.29094082178809977,
+        "converged": true
+      },
+      "atom 8 map 9 O | radius_scaled": {
+        "running_mean": [
+          -10.199244813702055,
+          -10.620160406069353,
+          -10.322884800221036
+        ],
+        "running_range": [
+          0.0,
+          0.841831184734593,
+          1.3127424099122447
+        ],
+        "shift_last_third": 0.29727560584831636,
+        "converged": true
+      },
+      "atom 9 map 10 C | nearest_nucleus": {
+        "running_mean": [
+          -3.8423052731713487,
+          -5.9474656494749505,
+          -6.1917988596375935
+        ],
+        "running_range": [
+          0.0,
+          4.210320752607204,
+          4.210320752607204
+        ],
+        "shift_last_third": 0.24433321016264298,
+        "converged": true
+      },
+      "atom 9 map 10 C | radius_scaled": {
+        "running_mean": [
+          4.606680342346253,
+          0.6013466157101024,
+          -0.16335213696076387
+        ],
+        "running_range": [
+          0.0,
+          8.010667453272301,
+          8.010667453272301
+        ],
+        "shift_last_third": 0.7646987526708663,
+        "converged": true
+      },
+      "atom 10 map 11 C | nearest_nucleus": {
+        "running_mean": [
+          -6.00149251319752,
+          -6.055737704771234,
+          -5.816474361456444
+        ],
+        "running_range": [
+          0.0,
+          0.10849038314742909,
+          0.7720352215180837
+        ],
+        "shift_last_third": 0.23926334331479016,
+        "converged": true
+      },
+      "atom 10 map 11 C | radius_scaled": {
+        "running_mean": [
+          -0.025828497528592984,
+          -0.2059344887417442,
+          0.3278590415883322
+        ],
+        "running_range": [
+          0.0,
+          0.36021198242630237,
+          1.7814865822033803
+        ],
+        "shift_last_third": 0.5337935303300764,
+        "converged": true
+      },
+      "atom 11 map 12 O | nearest_nucleus": {
+        "running_mean": [
+          -11.0292474022855,
+          -11.214333275935816,
+          -11.949074007381126
+        ],
+        "running_range": [
+          0.0,
+          0.3701717473006312,
+          2.3893080679862457
+        ],
+        "shift_last_third": 0.73474073144531,
+        "converged": true
+      },
+      "atom 11 map 12 O | radius_scaled": {
+        "running_mean": [
+          -10.794799158330672,
+          -10.556680463807012,
+          -11.437522899062278
+        ],
+        "running_range": [
+          0.0,
+          0.47623738904731816,
+          2.8806460002894525
+        ],
+        "shift_last_third": 0.880842435255266,
+        "converged": true
+      },
+      "atom 12 map 13 C | nearest_nucleus": {
+        "running_mean": [
+          1.3464348251246363,
+          -0.7237104932551447,
+          -0.25735630805506343
+        ],
+        "running_range": [
+          0.0,
+          4.140290636759562,
+          4.140290636759562
+        ],
+        "shift_last_third": 0.46635418520008126,
+        "converged": true
+      },
+      "atom 12 map 13 C | radius_scaled": {
+        "running_mean": [
+          2.6068954405013645,
+          0.17869179370542443,
+          0.7294421368177516
+        ],
+        "running_range": [
+          0.0,
+          4.8564072935918805,
+          4.8564072935918805
+        ],
+        "shift_last_third": 0.5507503431123272,
+        "converged": true
+      },
+      "atom 13 map 14 C | nearest_nucleus": {
+        "running_mean": [
+          -6.698578399563158,
+          -7.773006755223278,
+          -7.493251057755113
+        ],
+        "running_range": [
+          0.0,
+          2.1488567113202395,
+          2.1488567113202395
+        ],
+        "shift_last_third": 0.27975569746816564,
+        "converged": true
+      },
+      "atom 13 map 14 C | radius_scaled": {
+        "running_mean": [
+          -4.855383970173389,
+          -5.5601546068771555,
+          -5.3769292925709955
+        ],
+        "running_range": [
+          0.0,
+          1.409541273407533,
+          1.409541273407533
+        ],
+        "shift_last_third": 0.18322531430615996,
+        "converged": true
+      },
+      "atom 14 map 15 C | nearest_nucleus": {
+        "running_mean": [
+          -1.4728539364345765,
+          -2.207084218129888,
+          -2.0226071721080388
+        ],
+        "running_range": [
+          0.0,
+          1.4684605633906231,
+          1.4684605633906231
+        ],
+        "shift_last_third": 0.18447704602184922,
+        "converged": true
+      },
+      "atom 14 map 15 C | radius_scaled": {
+        "running_mean": [
+          -0.5870199882847958,
+          -1.235087018291943,
+          -1.0326756750623385
+        ],
+        "running_range": [
+          0.0,
+          1.2961340600142939,
+          1.2961340600142939
+        ],
+        "shift_last_third": 0.2024113432296044,
+        "converged": true
+      },
+      "atom 15 map 16 O | nearest_nucleus": {
+        "running_mean": [
+          -14.041340593466797,
+          -14.401989516574577,
+          -14.324733451036115
+        ],
+        "running_range": [
+          0.0,
+          0.7212978462155597,
+          0.7212978462155597
+        ],
+        "shift_last_third": 0.07725606553846198,
+        "converged": true
+      },
+      "atom 15 map 16 O | radius_scaled": {
+        "running_mean": [
+          -9.31149085841269,
+          -9.638755682635916,
+          -9.558622188794368
+        ],
+        "running_range": [
+          0.0,
+          0.6545296484464522,
+          0.6545296484464522
+        ],
+        "shift_last_third": 0.08013349384154722,
+        "converged": true
+      },
+      "atom 16 map 17 C | nearest_nucleus": {
+        "running_mean": [
+          -5.384766633921174,
+          -6.203546028248638,
+          -5.997978329045004
+        ],
+        "running_range": [
+          0.0,
+          1.6375587886549292,
+          1.6375587886549292
+        ],
+        "shift_last_third": 0.20556769920363394,
+        "converged": true
+      },
+      "atom 16 map 17 C | radius_scaled": {
+        "running_mean": [
+          -0.18972882916820147,
+          -0.8418735225644005,
+          -0.6864111440007173
+        ],
+        "running_range": [
+          0.0,
+          1.304289386792398,
+          1.304289386792398
+        ],
+        "shift_last_third": 0.15546237856368317,
+        "converged": true
+      },
+      "atom 17 map 18 C | nearest_nucleus": {
+        "running_mean": [
+          -1.8359932496730318,
+          -2.8049697246075245,
+          -2.576130489352559
+        ],
+        "running_range": [
+          0.0,
+          1.9379529498689854,
+          1.9379529498689854
+        ],
+        "shift_last_third": 0.22883923525496552,
+        "converged": true
+      },
+      "atom 17 map 18 C | radius_scaled": {
+        "running_mean": [
+          -2.4965420664335154,
+          -3.387428095620938,
+          -3.1613347450649383
+        ],
+        "running_range": [
+          0.0,
+          1.7817720583748455,
+          1.7817720583748455
+        ],
+        "shift_last_third": 0.22609335055599988,
+        "converged": true
+      },
+      "atom 18 map 19 O | nearest_nucleus": {
+        "running_mean": [
+          -21.274003132076828,
+          -21.798905058502765,
+          -21.669066185176963
+        ],
+        "running_range": [
+          0.0,
+          1.0498038528518734,
+          1.0498038528518734
+        ],
+        "shift_last_third": 0.12983887332580224,
+        "converged": true
+      },
+      "atom 18 map 19 O | radius_scaled": {
+        "running_mean": [
+          -18.326504917635173,
+          -18.847001202899346,
+          -18.710641506566077
+        ],
+        "running_range": [
+          0.0,
+          1.0409925705283456,
+          1.0409925705283456
+        ],
+        "shift_last_third": 0.13635969633326894,
+        "converged": true
+      },
+      "atom 19 map 20 C | nearest_nucleus": {
+        "running_mean": [
+          1.8083550063886369,
+          0.04189423152328042,
+          0.4797765562272262
+        ],
+        "running_range": [
+          0.0,
+          3.532921549730713,
+          3.532921549730713
+        ],
+        "shift_last_third": 0.4378823247039458,
+        "converged": true
+      },
+      "atom 19 map 20 C | radius_scaled": {
+        "running_mean": [
+          2.6485909581863463,
+          0.6427216486462929,
+          1.1635873162912151
+        ],
+        "running_range": [
+          0.0,
+          4.0117386190801065,
+          4.0117386190801065
+        ],
+        "shift_last_third": 0.5208656676449223,
+        "converged": true
+      },
+      "atom 20 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          12.420034130288261,
+          15.30220237441069,
+          14.780451186031106
+        ],
+        "running_range": [
+          0.0,
+          5.764336488244858,
+          5.764336488244858
+        ],
+        "shift_last_third": 0.521751188379584,
+        "converged": true
+      },
+      "atom 20 map 0 H | radius_scaled": {
+        "running_mean": [
+          15.270900985378228,
+          17.879764627341203,
+          17.332098432733734
+        ],
+        "running_range": [
+          0.0,
+          5.217727283925948,
+          5.217727283925948
+        ],
+        "shift_last_third": 0.5476661946074692,
+        "converged": true
+      },
+      "atom 21 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          16.556104094573527,
+          15.986048007894693,
+          16.453659317372686
+        ],
+        "running_range": [
+          0.0,
+          1.140112173357668,
+          1.9728900151128137
+        ],
+        "shift_last_third": 0.46761130947799323,
+        "converged": true
+      },
+      "atom 21 map 0 H | radius_scaled": {
+        "running_mean": [
+          19.553987727172444,
+          18.86786163432608,
+          19.333891531831153
+        ],
+        "running_range": [
+          0.0,
+          1.37225218569273,
+          2.084215785361579
+        ],
+        "shift_last_third": 0.4660298975050736,
+        "converged": true
+      },
+      "atom 22 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          18.239281778790623,
+          17.613412791289235,
+          17.730338327013158
+        ],
+        "running_range": [
+          0.0,
+          1.2517379750027793,
+          1.2517379750027793
+        ],
+        "shift_last_third": 0.11692553572392228,
+        "converged": true
+      },
+      "atom 22 map 0 H | radius_scaled": {
+        "running_mean": [
+          20.89754400467209,
+          20.136624535276624,
+          20.058390282849093
+        ],
+        "running_range": [
+          0.0,
+          1.5218389387909284,
+          1.5218389387909284
+        ],
+        "shift_last_third": 0.07823425242753146,
+        "converged": true
+      },
+      "atom 23 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          15.133421841867335,
+          12.315184278941375,
+          12.170373830794084
+        ],
+        "running_range": [
+          0.0,
+          5.63647512585192,
+          5.63647512585192
+        ],
+        "shift_last_third": 0.14481044814729138,
+        "converged": true
+      },
+      "atom 23 map 0 H | radius_scaled": {
+        "running_mean": [
+          20.259057437075807,
+          17.271161767465994,
+          17.201754107023806
+        ],
+        "running_range": [
+          0.0,
+          5.975791339219624,
+          5.975791339219624
+        ],
+        "shift_last_third": 0.06940766044218805,
+        "converged": true
+      },
+      "atom 24 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          7.506588906181428,
+          13.18949606424898,
+          15.424635377569698
+        ],
+        "running_range": [
+          0.0,
+          11.365814316135104,
+          12.388325098029707
+        ],
+        "shift_last_third": 2.235139313320719,
+        "converged": false
+      },
+      "atom 24 map 0 H | radius_scaled": {
+        "running_mean": [
+          12.86525648434267,
+          19.29238752935471,
+          21.759019236659427
+        ],
+        "running_range": [
+          0.0,
+          12.85426209002408,
+          13.827026166926188
+        ],
+        "shift_last_third": 2.4666317073047175,
+        "converged": false
+      },
+      "atom 25 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          32.12110080422456,
+          31.759390777432998,
+          32.102583998516444
+        ],
+        "running_range": [
+          0.0,
+          0.7234200535831263,
+          1.3912896900418872
+        ],
+        "shift_last_third": 0.3431932210834461,
+        "converged": true
+      },
+      "atom 25 map 0 H | radius_scaled": {
+        "running_mean": [
+          45.492463672139,
+          45.2061425684616,
+          45.50035934631945
+        ],
+        "running_range": [
+          0.0,
+          0.5726422073548108,
+          1.1689714372509528
+        ],
+        "shift_last_third": 0.29421677785784794,
+        "converged": true
+      },
+      "atom 26 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          19.285943290749447,
+          12.492261479598078,
+          10.86999951132635
+        ],
+        "running_range": [
+          0.0,
+          13.587363622302739,
+          13.587363622302739
+        ],
+        "shift_last_third": 1.6222619682717276,
+        "converged": false
+      },
+      "atom 26 map 0 H | radius_scaled": {
+        "running_mean": [
+          26.06569775489084,
+          18.526276842231816,
+          16.685681532707935
+        ],
+        "running_range": [
+          0.0,
+          15.078841825318055,
+          15.078841825318055
+        ],
+        "shift_last_third": 1.8405953095238807,
+        "converged": false
+      },
+      "atom 27 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          9.815441242584026,
+          9.766422445623688,
+          11.315556329043558
+        ],
+        "running_range": [
+          0.0,
+          0.0980375939206759,
+          4.696420447219948
+        ],
+        "shift_last_third": 1.54913388341987,
+        "converged": false
+      },
+      "atom 27 map 0 H | radius_scaled": {
+        "running_mean": [
+          14.732550083167913,
+          14.793070310007352,
+          16.608616056985948
+        ],
+        "running_range": [
+          0.0,
+          0.12104045367887473,
+          5.507157467775224
+        ],
+        "shift_last_third": 1.8155457469785965,
+        "converged": false
+      },
+      "atom 28 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          2.4421122062290532,
+          2.3171346710802903,
+          2.3554840967080453
+        ],
+        "running_range": [
+          0.0,
+          0.2499550702975264,
+          0.2499550702975264
+        ],
+        "shift_last_third": 0.03834942562775501,
+        "converged": true
+      },
+      "atom 28 map 0 H | radius_scaled": {
+        "running_mean": [
+          8.063774121920774,
+          8.157244391005978,
+          8.141313305701322
+        ],
+        "running_range": [
+          0.0,
+          0.18694053817040945,
+          0.18694053817040945
+        ],
+        "shift_last_third": 0.015931085304655923,
+        "converged": true
+      },
+      "atom 29 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          32.718133536229296,
+          32.212392816960914,
+          32.283611291282504
+        ],
+        "running_range": [
+          0.0,
+          1.0114814385367694,
+          1.0114814385367694
+        ],
+        "shift_last_third": 0.07121847432159001,
+        "converged": true
+      },
+      "atom 29 map 0 H | radius_scaled": {
+        "running_mean": [
+          46.120776310562164,
+          45.6439017580073,
+          45.75554406916373
+        ],
+        "running_range": [
+          0.0,
+          0.9537491051097149,
+          0.9537491051097149
+        ],
+        "shift_last_third": 0.1116423111564302,
+        "converged": true
+      },
+      "atom 30 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          11.13040556764071,
+          10.580122904766977,
+          10.704908074098832
+        ],
+        "running_range": [
+          0.0,
+          1.100565325747466,
+          1.100565325747466
+        ],
+        "shift_last_third": 0.12478516933185446,
+        "converged": true
+      },
+      "atom 30 map 0 H | radius_scaled": {
+        "running_mean": [
+          18.804768732568817,
+          18.23961556521177,
+          18.377976463512326
+        ],
+        "running_range": [
+          0.0,
+          1.1303063347140885,
+          1.1303063347140885
+        ],
+        "shift_last_third": 0.13836089830055442,
+        "converged": true
+      },
+      "atom 31 map 0 H | nearest_nucleus": {
+        "running_mean": [
+          0.9878038298885851,
+          0.5564572745710801,
+          0.6812117464288706
+        ],
+        "running_range": [
+          0.0,
+          0.86269311063501,
+          0.86269311063501
+        ],
+        "shift_last_third": 0.12475447185779054,
+        "converged": true
+      },
+      "atom 31 map 0 H | radius_scaled": {
+        "running_mean": [
+          9.532758122348994,
+          9.135181773347108,
+          9.297011633679007
+        ],
+        "running_range": [
+          0.0,
+          0.795152698003772,
+          0.8830659299975867
+        ],
+        "shift_last_third": 0.16182986033189906,
+        "converged": true
+      }
+    }
+  },
+  "kish_n": null,
+  "results": {
+    "per_member": {
+      "conf_00": {
+        "V_min_kcal_mol": -35.2157799908048,
+        "V_max_kcal_mol": 68.21949689284685
+      },
+      "conf_01": {
+        "V_min_kcal_mol": -34.940074750926364,
+        "V_max_kcal_mol": 67.35103190297274
+      },
+      "conf_02": {
+        "V_min_kcal_mol": -35.17518263988077,
+        "V_max_kcal_mol": 68.07703762274193
+      }
+    },
+    "V_min_kcal_mol": {
+      "all": {
+        "mean": -35.11034579387064,
+        "sd": 0.14884961294713392,
+        "min": -35.2157799908048,
+        "max": -34.940074750926364,
+        "range": 0.27570523987843387,
+        "n": 3
+      },
+      "extended": {
+        "mean": -35.11034579387064,
+        "sd": 0.14884961294713392,
+        "min": -35.2157799908048,
+        "max": -34.940074750926364,
+        "range": 0.27570523987843387,
+        "n": 3
+      }
+    },
+    "V_max_kcal_mol": {
+      "all": {
+        "mean": 67.8825221395205,
+        "sd": 0.46576288449049746,
+        "min": 67.35103190297274,
+        "max": 68.21949689284685,
+        "range": 0.8684649898741128,
+        "n": 3
+      },
+      "extended": {
+        "mean": 67.8825221395205,
+        "sd": 0.46576288449049746,
+        "min": 67.35103190297274,
+        "max": 68.21949689284685,
+        "range": 0.8684649898741128,
+        "n": 3
+      }
+    }
+  },
+  "sites": {
+    "site O1 [0]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -20.570801250828843,
+          "conf_01": -21.038031663828495,
+          "conf_02": -20.587866996637224
+        },
+        "all": {
+          "mean": -20.732233303764854,
+          "sd": 0.2649665784268046,
+          "min": -21.038031663828495,
+          "max": -20.570801250828843,
+          "range": 0.4672304129996512,
+          "n": 3,
+          "bootstrap95_mean": [
+            -21.038031663828495,
+            -20.570801250828843
+          ]
+        },
+        "extended": {
+          "mean": -20.732233303764854,
+          "sd": 0.2649665784268046,
+          "min": -21.038031663828495,
+          "max": -20.570801250828843,
+          "range": 0.4672304129996512,
+          "n": 3,
+          "bootstrap95_mean": [
+            -21.038031663828495,
+            -20.570801250828843
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -20.540218660801436,
+          "conf_01": -20.219110127070334,
+          "conf_02": -20.60763954576502
+        },
+        "all": {
+          "mean": -20.455656111212264,
+          "sd": 0.20760996096665005,
+          "min": -20.60763954576502,
+          "max": -20.219110127070334,
+          "range": 0.38852941869468793,
+          "n": 3,
+          "bootstrap95_mean": [
+            -20.60763954576502,
+            -20.219110127070334
+          ]
+        },
+        "extended": {
+          "mean": -20.455656111212264,
+          "sd": 0.20760996096665005,
+          "min": -20.60763954576502,
+          "max": -20.219110127070334,
+          "range": 0.38852941869468793,
+          "n": 3,
+          "bootstrap95_mean": [
+            -20.60763954576502,
+            -20.219110127070334
+          ]
+        }
+      }
+    },
+    "site C2 [1]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 11.51645302547155,
+          "conf_01": 7.269279456850407,
+          "conf_02": 11.093011036363155
+        },
+        "all": {
+          "mean": 9.959581172895037,
+          "sd": 2.3394696561506265,
+          "min": 7.269279456850407,
+          "max": 11.51645302547155,
+          "range": 4.247173568621143,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.269279456850408,
+            11.51645302547155
+          ]
+        },
+        "extended": {
+          "mean": 9.959581172895037,
+          "sd": 2.3394696561506265,
+          "min": 7.269279456850407,
+          "max": 11.51645302547155,
+          "range": 4.247173568621143,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.269279456850408,
+            11.51645302547155
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 10.128331702545436,
+          "conf_01": 6.535563591210583,
+          "conf_02": 9.691492152239523
+        },
+        "all": {
+          "mean": 8.785129148665181,
+          "sd": 1.9603867210686716,
+          "min": 6.535563591210583,
+          "max": 10.128331702545436,
+          "range": 3.592768111334853,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.535563591210583,
+            10.128331702545436
+          ]
+        },
+        "extended": {
+          "mean": 8.785129148665181,
+          "sd": 1.9603867210686716,
+          "min": 6.535563591210583,
+          "max": 10.128331702545436,
+          "range": 3.592768111334853,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.535563591210583,
+            10.128331702545436
+          ]
+        }
+      }
+    },
+    "site C3 [2, 20, 21]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 14.489546775139972,
+          "conf_01": 16.928993835566004,
+          "conf_02": 15.561006996675834
+        },
+        "all": {
+          "mean": 15.659849202460604,
+          "sd": 1.2227235281896724,
+          "min": 14.489546775139972,
+          "max": 16.928993835566004,
+          "range": 2.4394470604260317,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.489546775139972,
+            16.928993835566004
+          ]
+        },
+        "extended": {
+          "mean": 15.659849202460604,
+          "sd": 1.2227235281896724,
+          "min": 14.489546775139972,
+          "max": 16.928993835566004,
+          "range": 2.4394470604260317,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.489546775139972,
+            16.928993835566004
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 15.786625668833935,
+          "conf_01": 18.029339993007124,
+          "conf_02": 17.010093084288265
+        },
+        "all": {
+          "mean": 16.94201958204311,
+          "sd": 1.1229057779902292,
+          "min": 15.786625668833935,
+          "max": 18.029339993007124,
+          "range": 2.242714324173189,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.786625668833935,
+            18.029339993007124
+          ]
+        },
+        "extended": {
+          "mean": 16.94201958204311,
+          "sd": 1.1229057779902292,
+          "min": 15.786625668833935,
+          "max": 18.029339993007124,
+          "range": 2.242714324173189,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.786625668833935,
+            18.029339993007124
+          ]
+        }
+      }
+    },
+    "site C4 [3, 22]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 18.239281778790623,
+          "conf_01": 16.987543803787844,
+          "conf_02": 17.964189398461002
+        },
+        "all": {
+          "mean": 17.730338327013158,
+          "sd": 0.6578196806336777,
+          "min": 16.987543803787844,
+          "max": 18.239281778790623,
+          "range": 1.2517379750027793,
+          "n": 3,
+          "bootstrap95_mean": [
+            16.987543803787844,
+            18.239281778790623
+          ]
+        },
+        "extended": {
+          "mean": 17.730338327013158,
+          "sd": 0.6578196806336777,
+          "min": 16.987543803787844,
+          "max": 18.239281778790623,
+          "range": 1.2517379750027793,
+          "n": 3,
+          "bootstrap95_mean": [
+            16.987543803787844,
+            18.239281778790623
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 19.3203362609859,
+          "conf_01": 18.361599682979026,
+          "conf_02": 19.02879966438346
+        },
+        "all": {
+          "mean": 18.90357853611613,
+          "sd": 0.4914816423077167,
+          "min": 18.361599682979026,
+          "max": 19.3203362609859,
+          "range": 0.9587365780068744,
+          "n": 3,
+          "bootstrap95_mean": [
+            18.361599682979026,
+            19.3203362609859
+          ]
+        },
+        "extended": {
+          "mean": 18.90357853611613,
+          "sd": 0.4914816423077167,
+          "min": 18.361599682979026,
+          "max": 19.3203362609859,
+          "range": 0.9587365780068744,
+          "n": 3,
+          "bootstrap95_mean": [
+            18.361599682979026,
+            19.3203362609859
+          ]
+        }
+      }
+    },
+    "site C5 [4]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -5.742371278822345,
+          "conf_01": -4.464274783879624,
+          "conf_02": -5.100599705183318
+        },
+        "all": {
+          "mean": -5.102415255961763,
+          "sd": 0.6390501817265128,
+          "min": -5.742371278822345,
+          "max": -4.464274783879624,
+          "range": 1.2780964949427212,
+          "n": 3,
+          "bootstrap95_mean": [
+            -5.742371278822344,
+            -4.464274783879624
+          ]
+        },
+        "extended": {
+          "mean": -5.102415255961763,
+          "sd": 0.6390501817265128,
+          "min": -5.742371278822345,
+          "max": -4.464274783879624,
+          "range": 1.2780964949427212,
+          "n": 3,
+          "bootstrap95_mean": [
+            -5.742371278822344,
+            -4.464274783879624
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -4.058528324059061,
+          "conf_01": -1.1366120222579938,
+          "conf_02": -2.803316916591385
+        },
+        "all": {
+          "mean": -2.66615242096948,
+          "sd": 1.4657794147917056,
+          "min": -4.058528324059061,
+          "max": -1.1366120222579938,
+          "range": 2.921916301801067,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.058528324059061,
+            -1.1366120222579938
+          ]
+        },
+        "extended": {
+          "mean": -2.66615242096948,
+          "sd": 1.4657794147917056,
+          "min": -4.058528324059061,
+          "max": -1.1366120222579938,
+          "range": 2.921916301801067,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.058528324059061,
+            -1.1366120222579938
+          ]
+        }
+      }
+    },
+    "site C6 [5, 23]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 10.111427737517639,
+          "conf_01": 5.591535036627016,
+          "conf_02": 7.31298721452196
+        },
+        "all": {
+          "mean": 7.671983329555538,
+          "sd": 2.281231282629621,
+          "min": 5.591535036627016,
+          "max": 10.111427737517639,
+          "range": 4.519892700890623,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.591535036627016,
+            10.111427737517639
+          ]
+        },
+        "extended": {
+          "mean": 7.671983329555538,
+          "sd": 2.281231282629621,
+          "min": 5.591535036627016,
+          "max": 10.111427737517639,
+          "range": 4.519892700890623,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.591535036627016,
+            10.111427737517639
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 10.04599777231082,
+          "conf_01": 6.070802673827356,
+          "conf_02": 7.4826370459702956
+        },
+        "all": {
+          "mean": 7.866479164036157,
+          "sd": 2.015203487604342,
+          "min": 6.070802673827356,
+          "max": 10.04599777231082,
+          "range": 3.9751950984834634,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.070802673827356,
+            10.04599777231082
+          ]
+        },
+        "extended": {
+          "mean": 7.866479164036157,
+          "sd": 2.015203487604342,
+          "min": 6.070802673827356,
+          "max": 10.04599777231082,
+          "range": 3.9751950984834634,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.070802673827356,
+            10.04599777231082
+          ]
+        }
+      }
+    },
+    "site C7 [6, 24]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 4.088366660491274,
+          "conf_01": 12.841009340915,
+          "conf_02": 13.788035826823306
+        },
+        "all": {
+          "mean": 10.239137276076526,
+          "sd": 5.347728411710266,
+          "min": 4.088366660491274,
+          "max": 13.788035826823306,
+          "range": 9.699669166332033,
+          "n": 3,
+          "bootstrap95_mean": [
+            4.088366660491274,
+            13.788035826823306
+          ]
+        },
+        "extended": {
+          "mean": 10.239137276076526,
+          "sd": 5.347728411710266,
+          "min": 4.088366660491274,
+          "max": 13.788035826823306,
+          "range": 9.699669166332033,
+          "n": 3,
+          "bootstrap95_mean": [
+            4.088366660491274,
+            13.788035826823306
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 4.409728715920209,
+          "conf_01": 13.025536530360052,
+          "conf_02": 14.002413134963868
+        },
+        "all": {
+          "mean": 10.479226127081375,
+          "sd": 5.278983907270854,
+          "min": 4.409728715920209,
+          "max": 14.002413134963868,
+          "range": 9.59268441904366,
+          "n": 3,
+          "bootstrap95_mean": [
+            4.409728715920209,
+            14.002413134963868
+          ]
+        },
+        "extended": {
+          "mean": 10.479226127081375,
+          "sd": 5.278983907270854,
+          "min": 4.409728715920209,
+          "max": 14.002413134963868,
+          "range": 9.59268441904366,
+          "n": 3,
+          "bootstrap95_mean": [
+            4.409728715920209,
+            14.002413134963868
+          ]
+        }
+      }
+    },
+    "site C8 [7]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.9236509875724797,
+          "conf_01": -2.714128917149182,
+          "conf_02": -1.3278980078624096
+        },
+        "all": {
+          "mean": -1.9885593041946903,
+          "sd": 0.695391149383248,
+          "min": -2.714128917149182,
+          "max": -1.3278980078624096,
+          "range": 1.3862309092867724,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.714128917149182,
+            -1.3278980078624096
+          ]
+        },
+        "extended": {
+          "mean": -1.9885593041946903,
+          "sd": 0.695391149383248,
+          "min": -2.714128917149182,
+          "max": -1.3278980078624096,
+          "range": 1.3862309092867724,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.714128917149182,
+            -1.3278980078624096
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.9426813212045329,
+          "conf_01": -1.6524662434979436,
+          "conf_02": -0.2995972228530787
+        },
+        "all": {
+          "mean": -0.9649149291851851,
+          "sd": 0.6767085020509399,
+          "min": -1.6524662434979436,
+          "max": -0.2995972228530787,
+          "range": 1.3528690206448648,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.6524662434979434,
+            -0.2995972228530787
+          ]
+        },
+        "extended": {
+          "mean": -0.9649149291851851,
+          "sd": 0.6767085020509399,
+          "min": -1.6524662434979436,
+          "max": -0.2995972228530787,
+          "range": 1.3528690206448648,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.6524662434979434,
+            -0.2995972228530787
+          ]
+        }
+      }
+    },
+    "site O9 [8, 25]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 7.790694437485113,
+          "conf_01": 7.167880624843441,
+          "conf_02": 8.362131939302333
+        },
+        "all": {
+          "mean": 7.773569000543628,
+          "sd": 0.5973098115421557,
+          "min": 7.167880624843441,
+          "max": 8.362131939302333,
+          "range": 1.1942513144588922,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.167880624843441,
+            8.362131939302333
+          ]
+        },
+        "extended": {
+          "mean": 7.773569000543628,
+          "sd": 0.5973098115421557,
+          "min": 7.167880624843441,
+          "max": 8.362131939302333,
+          "range": 1.1942513144588922,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.167880624843441,
+            8.362131939302333
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 7.643543359535538,
+          "conf_01": 6.999072509805293,
+          "conf_02": 8.16357102393879
+        },
+        "all": {
+          "mean": 7.602062297759875,
+          "sd": 0.5833564143980142,
+          "min": 6.999072509805293,
+          "max": 8.16357102393879,
+          "range": 1.1644985141334967,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.999072509805292,
+            8.16357102393879
+          ]
+        },
+        "extended": {
+          "mean": 7.602062297759875,
+          "sd": 0.5833564143980142,
+          "min": 6.999072509805293,
+          "max": 8.16357102393879,
+          "range": 1.1644985141334967,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.999072509805292,
+            8.16357102393879
+          ]
+        }
+      }
+    },
+    "site C10 [9, 26]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 13.350087429106686,
+          "conf_01": 2.369292152333202,
+          "conf_02": 4.201563262913715
+        },
+        "all": {
+          "mean": 6.640314281451201,
+          "sd": 5.882609635647766,
+          "min": 2.369292152333202,
+          "max": 13.350087429106686,
+          "range": 10.980795276773485,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.369292152333202,
+            13.350087429106686
+          ]
+        },
+        "extended": {
+          "mean": 6.640314281451201,
+          "sd": 5.882609635647766,
+          "min": 2.369292152333202,
+          "max": 13.350087429106686,
+          "range": 10.980795276773485,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.369292152333202,
+            13.350087429106686
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 13.555749740922396,
+          "conf_01": 2.6627999679045806,
+          "conf_02": 4.508382069872781
+        },
+        "all": {
+          "mean": 6.908977259566586,
+          "sd": 5.829771147991831,
+          "min": 2.6627999679045806,
+          "max": 13.555749740922396,
+          "range": 10.892949773017815,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.6627999679045806,
+            13.555749740922396
+          ]
+        },
+        "extended": {
+          "mean": 6.908977259566586,
+          "sd": 5.829771147991831,
+          "min": 2.6627999679045806,
+          "max": 13.555749740922396,
+          "range": 10.892949773017815,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.6627999679045806,
+            13.555749740922396
+          ]
+        }
+      }
+    },
+    "site C11 [10, 27]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 5.763849937005654,
+          "conf_01": 5.230622099789412,
+          "conf_02": 8.79323636050242
+        },
+        "all": {
+          "mean": 6.595902799099162,
+          "sd": 1.9215329991044703,
+          "min": 5.230622099789412,
+          "max": 8.79323636050242,
+          "range": 3.5626142607130076,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.230622099789412,
+            8.79323636050242
+          ]
+        },
+        "extended": {
+          "mean": 6.595902799099162,
+          "sd": 1.9215329991044703,
+          "min": 5.230622099789412,
+          "max": 8.79323636050242,
+          "range": 3.5626142607130076,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.230622099789412,
+            8.79323636050242
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 6.25982609437603,
+          "conf_01": 5.597668303889431,
+          "conf_02": 8.79520472060283
+        },
+        "all": {
+          "mean": 6.884233039622764,
+          "sd": 1.6877419260675965,
+          "min": 5.597668303889431,
+          "max": 8.79520472060283,
+          "range": 3.1975364167134,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.597668303889431,
+            8.79520472060283
+          ]
+        },
+        "extended": {
+          "mean": 6.884233039622764,
+          "sd": 1.6877419260675965,
+          "min": 5.597668303889431,
+          "max": 8.79520472060283,
+          "range": 3.1975364167134,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.597668303889431,
+            8.79520472060283
+          ]
+        }
+      }
+    },
+    "site O12 [11]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -11.0292474022855,
+          "conf_01": -11.399419149586132,
+          "conf_02": -13.418555470271746
+        },
+        "all": {
+          "mean": -11.949074007381126,
+          "sd": 1.285997125952958,
+          "min": -13.418555470271746,
+          "max": -11.0292474022855,
+          "range": 2.3893080679862457,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.418555470271746,
+            -11.0292474022855
+          ]
+        },
+        "extended": {
+          "mean": -11.949074007381126,
+          "sd": 1.285997125952958,
+          "min": -13.418555470271746,
+          "max": -11.0292474022855,
+          "range": 2.3893080679862457,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.418555470271746,
+            -11.0292474022855
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -10.794799158330672,
+          "conf_01": -10.318561769283354,
+          "conf_02": -13.199207769572807
+        },
+        "all": {
+          "mean": -11.437522899062278,
+          "sd": 1.54413428817604,
+          "min": -13.199207769572807,
+          "max": -10.318561769283354,
+          "range": 2.8806460002894525,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.199207769572807,
+            -10.318561769283354
+          ]
+        },
+        "extended": {
+          "mean": -11.437522899062278,
+          "sd": 1.54413428817604,
+          "min": -13.199207769572807,
+          "max": -10.318561769283354,
+          "range": 2.8806460002894525,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.199207769572807,
+            -10.318561769283354
+          ]
+        }
+      }
+    },
+    "site C13 [12]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 1.3464348251246363,
+          "conf_01": -2.7938558116349257,
+          "conf_02": 0.6753520623450991
+        },
+        "all": {
+          "mean": -0.25735630805506343,
+          "sd": 2.222152181415715,
+          "min": -2.7938558116349257,
+          "max": 1.3464348251246363,
+          "range": 4.140290636759562,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.7938558116349257,
+            1.3464348251246363
+          ]
+        },
+        "extended": {
+          "mean": -0.25735630805506343,
+          "sd": 2.222152181415715,
+          "min": -2.7938558116349257,
+          "max": 1.3464348251246363,
+          "range": 4.140290636759562,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.7938558116349257,
+            1.3464348251246363
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 2.6068954405013645,
+          "conf_01": -2.2495118530905156,
+          "conf_02": 1.830942823042406
+        },
+        "all": {
+          "mean": 0.7294421368177516,
+          "sd": 2.608860052135442,
+          "min": -2.2495118530905156,
+          "max": 2.6068954405013645,
+          "range": 4.8564072935918805,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.2495118530905156,
+            2.6068954405013645
+          ]
+        },
+        "extended": {
+          "mean": 0.7294421368177516,
+          "sd": 2.608860052135442,
+          "min": -2.2495118530905156,
+          "max": 2.6068954405013645,
+          "range": 4.8564072935918805,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.2495118530905156,
+            2.6068954405013645
+          ]
+        }
+      }
+    },
+    "site C14 [13, 28]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 0.22212742782055483,
+          "conf_01": -0.48822558728334275,
+          "conf_02": 0.15452449773734064
+        },
+        "all": {
+          "mean": -0.03719122057514909,
+          "sd": 0.39206700830706853,
+          "min": -0.48822558728334275,
+          "max": 0.22212742782055483,
+          "range": 0.7103530151038976,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.48822558728334275,
+            0.22212742782055483
+          ]
+        },
+        "extended": {
+          "mean": -0.03719122057514909,
+          "sd": 0.39206700830706853,
+          "min": -0.48822558728334275,
+          "max": 0.22212742782055483,
+          "range": 0.7103530151038976,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.48822558728334275,
+            0.22212742782055483
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 0.6403960825903926,
+          "conf_01": -0.1173024946627789,
+          "conf_02": 0.5733607977736076
+        },
+        "all": {
+          "mean": 0.3654847952337404,
+          "sd": 0.4194473838478865,
+          "min": -0.1173024946627789,
+          "max": 0.6403960825903926,
+          "range": 0.7576985772531715,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.11730249466277891,
+            0.6403960825903926
+          ]
+        },
+        "extended": {
+          "mean": 0.3654847952337404,
+          "sd": 0.4194473838478865,
+          "min": -0.1173024946627789,
+          "max": 0.6403960825903926,
+          "range": 0.7576985772531715,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.11730249466277891,
+            0.6403960825903926
+          ]
+        }
+      }
+    },
+    "site C15 [14]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.4728539364345765,
+          "conf_01": -2.9413144998251997,
+          "conf_02": -1.6536530800643399
+        },
+        "all": {
+          "mean": -2.0226071721080388,
+          "sd": 0.8007430599669405,
+          "min": -2.9413144998251997,
+          "max": -1.4728539364345765,
+          "range": 1.4684605633906231,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.9413144998251997,
+            -1.4728539364345765
+          ]
+        },
+        "extended": {
+          "mean": -2.0226071721080388,
+          "sd": 0.8007430599669405,
+          "min": -2.9413144998251997,
+          "max": -1.4728539364345765,
+          "range": 1.4684605633906231,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.9413144998251997,
+            -1.4728539364345765
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.5870199882847958,
+          "conf_01": -1.8831540482990898,
+          "conf_02": -0.6278529886031293
+        },
+        "all": {
+          "mean": -1.0326756750623385,
+          "sd": 0.7368187911463189,
+          "min": -1.8831540482990898,
+          "max": -0.5870199882847958,
+          "range": 1.2961340600142939,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.8831540482990896,
+            -0.5870199882847958
+          ]
+        },
+        "extended": {
+          "mean": -1.0326756750623385,
+          "sd": 0.7368187911463189,
+          "min": -1.8831540482990898,
+          "max": -0.5870199882847958,
+          "range": 1.2961340600142939,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.8831540482990896,
+            -0.5870199882847958
+          ]
+        }
+      }
+    },
+    "site O16 [15, 29]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 8.520154833893137,
+          "conf_01": 7.82955792872371,
+          "conf_02": 8.43989739753356
+        },
+        "all": {
+          "mean": 8.263203386716802,
+          "sd": 0.3776858502132191,
+          "min": 7.82955792872371,
+          "max": 8.520154833893137,
+          "range": 0.6905969051694276,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.82955792872371,
+            8.520154833893137
+          ]
+        },
+        "extended": {
+          "mean": 8.263203386716802,
+          "sd": 0.3776858502132191,
+          "min": 7.82955792872371,
+          "max": 8.520154833893137,
+          "range": 0.6905969051694276,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.82955792872371,
+            8.520154833893137
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 8.414545539400688,
+          "conf_01": 7.683629503749012,
+          "conf_02": 8.317363908430536
+        },
+        "all": {
+          "mean": 8.13851298386008,
+          "sd": 0.39692606705527816,
+          "min": 7.683629503749012,
+          "max": 8.414545539400688,
+          "range": 0.730916035651676,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.683629503749013,
+            8.414545539400688
+          ]
+        },
+        "extended": {
+          "mean": 8.13851298386008,
+          "sd": 0.39692606705527816,
+          "min": 7.683629503749012,
+          "max": 8.414545539400688,
+          "range": 0.730916035651676,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.683629503749013,
+            8.414545539400688
+          ]
+        }
+      }
+    },
+    "site C17 [16, 30]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 6.8766264543538,
+          "conf_01": 5.6405078963633155,
+          "conf_02": 6.736746955314453
+        },
+        "all": {
+          "mean": 6.417960435343855,
+          "sd": 0.6769164692473816,
+          "min": 5.6405078963633155,
+          "max": 6.8766264543538,
+          "range": 1.2361185579904843,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.640507896363315,
+            6.8766264543538
+          ]
+        },
+        "extended": {
+          "mean": 6.417960435343855,
+          "sd": 0.6769164692473816,
+          "min": 5.6405078963633155,
+          "max": 6.8766264543538,
+          "range": 1.2361185579904843,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.640507896363315,
+            6.8766264543538
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 7.850377434396757,
+          "conf_01": 6.563035243276592,
+          "conf_02": 7.655313872764071
+        },
+        "all": {
+          "mean": 7.35624218347914,
+          "sd": 0.6938266251437196,
+          "min": 6.563035243276592,
+          "max": 7.850377434396757,
+          "range": 1.2873421911201648,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.563035243276592,
+            7.850377434396758
+          ]
+        },
+        "extended": {
+          "mean": 7.35624218347914,
+          "sd": 0.6938266251437196,
+          "min": 6.563035243276592,
+          "max": 7.850377434396757,
+          "range": 1.2873421911201648,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.563035243276592,
+            7.850377434396758
+          ]
+        }
+      }
+    },
+    "site C18 [17]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.8359932496730318,
+          "conf_01": -3.773946199542017,
+          "conf_02": -2.118452018842628
+        },
+        "all": {
+          "mean": -2.576130489352559,
+          "sd": 1.0469085899698731,
+          "min": -3.773946199542017,
+          "max": -1.8359932496730318,
+          "range": 1.9379529498689854,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.773946199542017,
+            -1.8359932496730318
+          ]
+        },
+        "extended": {
+          "mean": -2.576130489352559,
+          "sd": 1.0469085899698731,
+          "min": -3.773946199542017,
+          "max": -1.8359932496730318,
+          "range": 1.9379529498689854,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.773946199542017,
+            -1.8359932496730318
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -2.4965420664335154,
+          "conf_01": -4.278314124808361,
+          "conf_02": -2.7091480439529385
+        },
+        "all": {
+          "mean": -3.1613347450649383,
+          "sd": 0.9731559620627355,
+          "min": -4.278314124808361,
+          "max": -2.4965420664335154,
+          "range": 1.7817720583748455,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.278314124808361,
+            -2.4965420664335154
+          ]
+        },
+        "extended": {
+          "mean": -3.1613347450649383,
+          "sd": 0.9731559620627355,
+          "min": -4.278314124808361,
+          "max": -2.4965420664335154,
+          "range": 1.7817720583748455,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.278314124808361,
+            -2.4965420664335154
+          ]
+        }
+      }
+    },
+    "site O19 [18, 31]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -11.090089440322991,
+          "conf_01": -12.142872049970547,
+          "conf_02": -11.19569027602382
+        },
+        "all": {
+          "mean": -11.476217255439119,
+          "sd": 0.5797493815684357,
+          "min": -12.142872049970547,
+          "max": -11.090089440322991,
+          "range": 1.052782609647556,
+          "n": 3,
+          "bootstrap95_mean": [
+            -12.142872049970547,
+            -11.090089440322991
+          ]
+        },
+        "extended": {
+          "mean": -11.476217255439119,
+          "sd": 0.5797493815684357,
+          "min": -12.142872049970547,
+          "max": -11.090089440322991,
+          "range": 1.052782609647556,
+          "n": 3,
+          "bootstrap95_mean": [
+            -12.142872049970547,
+            -11.090089440322991
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -12.194725672350197,
+          "conf_01": -13.194820885279613,
+          "conf_02": -12.311419138052267
+        },
+        "all": {
+          "mean": -12.56698856522736,
+          "sd": 0.5468403860460902,
+          "min": -13.194820885279613,
+          "max": -12.194725672350197,
+          "range": 1.0000952129294163,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.194820885279613,
+            -12.194725672350197
+          ]
+        },
+        "extended": {
+          "mean": -12.56698856522736,
+          "sd": 0.5468403860460902,
+          "min": -13.194820885279613,
+          "max": -12.194725672350197,
+          "range": 1.0000952129294163,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.194820885279613,
+            -12.194725672350197
+          ]
+        }
+      }
+    },
+    "site C20 [19]": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 1.8083550063886369,
+          "conf_01": -1.724566543342076,
+          "conf_02": 1.3555412056351177
+        },
+        "all": {
+          "mean": 0.4797765562272262,
+          "sd": 1.9223960205957331,
+          "min": -1.724566543342076,
+          "max": 1.8083550063886369,
+          "range": 3.532921549730713,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7245665433420758,
+            1.8083550063886369
+          ]
+        },
+        "extended": {
+          "mean": 0.4797765562272262,
+          "sd": 1.9223960205957331,
+          "min": -1.724566543342076,
+          "max": 1.8083550063886369,
+          "range": 3.532921549730713,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7245665433420758,
+            1.8083550063886369
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 2.6485909581863463,
+          "conf_01": -1.3631476608937605,
+          "conf_02": 2.20531865158106
+        },
+        "all": {
+          "mean": 1.1635873162912151,
+          "sd": 2.1994123801934604,
+          "min": -1.3631476608937605,
+          "max": 2.6485909581863463,
+          "range": 4.0117386190801065,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.3631476608937605,
+            2.6485909581863463
+          ]
+        },
+        "extended": {
+          "mean": 1.1635873162912151,
+          "sd": 2.1994123801934604,
+          "min": -1.3631476608937605,
+          "max": 2.6485909581863463,
+          "range": 4.0117386190801065,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.3631476608937605,
+            2.6485909581863463
+          ]
+        }
+      }
+    },
+    "atom 0 map 1 O": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -20.570801250828843,
+          "conf_01": -21.038031663828495,
+          "conf_02": -20.587866996637224
+        },
+        "all": {
+          "mean": -20.732233303764854,
+          "sd": 0.2649665784268046,
+          "min": -21.038031663828495,
+          "max": -20.570801250828843,
+          "range": 0.4672304129996512,
+          "n": 3,
+          "bootstrap95_mean": [
+            -21.038031663828495,
+            -20.570801250828843
+          ]
+        },
+        "extended": {
+          "mean": -20.732233303764854,
+          "sd": 0.2649665784268046,
+          "min": -21.038031663828495,
+          "max": -20.570801250828843,
+          "range": 0.4672304129996512,
+          "n": 3,
+          "bootstrap95_mean": [
+            -21.038031663828495,
+            -20.570801250828843
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -20.540218660801436,
+          "conf_01": -20.219110127070334,
+          "conf_02": -20.60763954576502
+        },
+        "all": {
+          "mean": -20.455656111212264,
+          "sd": 0.20760996096665005,
+          "min": -20.60763954576502,
+          "max": -20.219110127070334,
+          "range": 0.38852941869468793,
+          "n": 3,
+          "bootstrap95_mean": [
+            -20.60763954576502,
+            -20.219110127070334
+          ]
+        },
+        "extended": {
+          "mean": -20.455656111212264,
+          "sd": 0.20760996096665005,
+          "min": -20.60763954576502,
+          "max": -20.219110127070334,
+          "range": 0.38852941869468793,
+          "n": 3,
+          "bootstrap95_mean": [
+            -20.60763954576502,
+            -20.219110127070334
+          ]
+        }
+      }
+    },
+    "atom 1 map 2 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 11.51645302547155,
+          "conf_01": 7.269279456850407,
+          "conf_02": 11.093011036363155
+        },
+        "all": {
+          "mean": 9.959581172895037,
+          "sd": 2.3394696561506265,
+          "min": 7.269279456850407,
+          "max": 11.51645302547155,
+          "range": 4.247173568621143,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.269279456850408,
+            11.51645302547155
+          ]
+        },
+        "extended": {
+          "mean": 9.959581172895037,
+          "sd": 2.3394696561506265,
+          "min": 7.269279456850407,
+          "max": 11.51645302547155,
+          "range": 4.247173568621143,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.269279456850408,
+            11.51645302547155
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 10.128331702545436,
+          "conf_01": 6.535563591210583,
+          "conf_02": 9.691492152239523
+        },
+        "all": {
+          "mean": 8.785129148665181,
+          "sd": 1.9603867210686716,
+          "min": 6.535563591210583,
+          "max": 10.128331702545436,
+          "range": 3.592768111334853,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.535563591210583,
+            10.128331702545436
+          ]
+        },
+        "extended": {
+          "mean": 8.785129148665181,
+          "sd": 1.9603867210686716,
+          "min": 6.535563591210583,
+          "max": 10.128331702545436,
+          "range": 3.592768111334853,
+          "n": 3,
+          "bootstrap95_mean": [
+            6.535563591210583,
+            10.128331702545436
+          ]
+        }
+      }
+    },
+    "atom 2 map 3 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": null,
+          "conf_01": null,
+          "conf_02": null
+        },
+        "all": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "range": null,
+          "n": 0,
+          "bootstrap95_mean": null
+        },
+        "extended": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "range": null,
+          "n": 0,
+          "bootstrap95_mean": null
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 11.158169144716013,
+          "conf_01": 14.14061028913898,
+          "conf_02": 12.720114653241245
+        },
+        "all": {
+          "mean": 12.672964695698745,
+          "sd": 1.4917795191847016,
+          "min": 11.158169144716013,
+          "max": 14.14061028913898,
+          "range": 2.9824411444229675,
+          "n": 3,
+          "bootstrap95_mean": [
+            11.158169144716013,
+            14.140610289138982
+          ]
+        },
+        "extended": {
+          "mean": 12.672964695698745,
+          "sd": 1.4917795191847016,
+          "min": 11.158169144716013,
+          "max": 14.14061028913898,
+          "range": 2.9824411444229675,
+          "n": 3,
+          "bootstrap95_mean": [
+            11.158169144716013,
+            14.140610289138982
+          ]
+        }
+      }
+    },
+    "atom 3 map 4 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": null,
+          "conf_01": null,
+          "conf_02": null
+        },
+        "all": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "range": null,
+          "n": 0,
+          "bootstrap95_mean": null
+        },
+        "extended": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "range": null,
+          "n": 0,
+          "bootstrap95_mean": null
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 13.042566365485284,
+          "conf_01": 15.012985360399034,
+          "conf_02": 15.524522517387757
+        },
+        "all": {
+          "mean": 14.526691414424024,
+          "sd": 1.310491486584553,
+          "min": 13.042566365485284,
+          "max": 15.524522517387757,
+          "range": 2.481956151902473,
+          "n": 3,
+          "bootstrap95_mean": [
+            13.042566365485284,
+            15.524522517387757
+          ]
+        },
+        "extended": {
+          "mean": 14.526691414424024,
+          "sd": 1.310491486584553,
+          "min": 13.042566365485284,
+          "max": 15.524522517387757,
+          "range": 2.481956151902473,
+          "n": 3,
+          "bootstrap95_mean": [
+            13.042566365485284,
+            15.524522517387757
+          ]
+        }
+      }
+    },
+    "atom 4 map 5 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -5.742371278822345,
+          "conf_01": -4.464274783879624,
+          "conf_02": -5.100599705183318
+        },
+        "all": {
+          "mean": -5.102415255961763,
+          "sd": 0.6390501817265128,
+          "min": -5.742371278822345,
+          "max": -4.464274783879624,
+          "range": 1.2780964949427212,
+          "n": 3,
+          "bootstrap95_mean": [
+            -5.742371278822344,
+            -4.464274783879624
+          ]
+        },
+        "extended": {
+          "mean": -5.102415255961763,
+          "sd": 0.6390501817265128,
+          "min": -5.742371278822345,
+          "max": -4.464274783879624,
+          "range": 1.2780964949427212,
+          "n": 3,
+          "bootstrap95_mean": [
+            -5.742371278822344,
+            -4.464274783879624
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -4.058528324059061,
+          "conf_01": -1.1366120222579938,
+          "conf_02": -2.803316916591385
+        },
+        "all": {
+          "mean": -2.66615242096948,
+          "sd": 1.4657794147917056,
+          "min": -4.058528324059061,
+          "max": -1.1366120222579938,
+          "range": 2.921916301801067,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.058528324059061,
+            -1.1366120222579938
+          ]
+        },
+        "extended": {
+          "mean": -2.66615242096948,
+          "sd": 1.4657794147917056,
+          "min": -4.058528324059061,
+          "max": -1.1366120222579938,
+          "range": 2.921916301801067,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.058528324059061,
+            -1.1366120222579938
+          ]
+        }
+      }
+    },
+    "atom 5 map 6 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -5.027322618996377,
+          "conf_01": -6.098651777198848,
+          "conf_02": -6.248770101571287
+        },
+        "all": {
+          "mean": -5.791581499255504,
+          "sd": 0.6661100546225813,
+          "min": -6.248770101571287,
+          "max": -5.027322618996377,
+          "range": 1.2214474825749102,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.248770101571286,
+            -5.027322618996377
+          ]
+        },
+        "extended": {
+          "mean": -5.791581499255504,
+          "sd": 0.6661100546225813,
+          "min": -6.248770101571287,
+          "max": -5.027322618996377,
+          "range": 1.2214474825749102,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.248770101571286,
+            -5.027322618996377
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 2.549040317762115,
+          "conf_01": 0.013951766964977668,
+          "conf_02": 0.061215868273908125
+        },
+        "all": {
+          "mean": 0.874735984333667,
+          "sd": 1.4501826521238956,
+          "min": 0.013951766964977668,
+          "max": 2.549040317762115,
+          "range": 2.5350885507971372,
+          "n": 3,
+          "bootstrap95_mean": [
+            0.013951766964977666,
+            2.549040317762115
+          ]
+        },
+        "extended": {
+          "mean": 0.874735984333667,
+          "sd": 1.4501826521238956,
+          "min": 0.013951766964977668,
+          "max": 2.549040317762115,
+          "range": 2.5350885507971372,
+          "n": 3,
+          "bootstrap95_mean": [
+            0.013951766964977666,
+            2.549040317762115
+          ]
+        }
+      }
+    },
+    "atom 6 map 7 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -6.634414974986991,
+          "conf_01": -4.577413493399083,
+          "conf_02": -3.6247159755648704
+        },
+        "all": {
+          "mean": -4.9455148146503145,
+          "sd": 1.53824443890131,
+          "min": -6.634414974986991,
+          "max": -3.6247159755648704,
+          "range": 3.009698999422121,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.634414974986991,
+            -3.6247159755648704
+          ]
+        },
+        "extended": {
+          "mean": -4.9455148146503145,
+          "sd": 1.53824443890131,
+          "min": -6.634414974986991,
+          "max": -3.6247159755648704,
+          "range": 3.009698999422121,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.634414974986991,
+            -3.6247159755648704
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -1.7332289765876434,
+          "conf_01": 4.029255778783319,
+          "conf_02": 5.02059999684461
+        },
+        "all": {
+          "mean": 2.4388755996800953,
+          "sd": 3.6469896196941036,
+          "min": -1.7332289765876434,
+          "max": 5.02059999684461,
+          "range": 6.753828973432253,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7332289765876434,
+            5.02059999684461
+          ]
+        },
+        "extended": {
+          "mean": 2.4388755996800953,
+          "sd": 3.6469896196941036,
+          "min": -1.7332289765876434,
+          "max": 5.02059999684461,
+          "range": 6.753828973432253,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7332289765876434,
+            5.02059999684461
+          ]
+        }
+      }
+    },
+    "atom 7 map 8 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.9236509875724797,
+          "conf_01": -2.714128917149182,
+          "conf_02": -1.3278980078624096
+        },
+        "all": {
+          "mean": -1.9885593041946903,
+          "sd": 0.695391149383248,
+          "min": -2.714128917149182,
+          "max": -1.3278980078624096,
+          "range": 1.3862309092867724,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.714128917149182,
+            -1.3278980078624096
+          ]
+        },
+        "extended": {
+          "mean": -1.9885593041946903,
+          "sd": 0.695391149383248,
+          "min": -2.714128917149182,
+          "max": -1.3278980078624096,
+          "range": 1.3862309092867724,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.714128917149182,
+            -1.3278980078624096
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.9426813212045329,
+          "conf_01": -1.6524662434979436,
+          "conf_02": -0.2995972228530787
+        },
+        "all": {
+          "mean": -0.9649149291851851,
+          "sd": 0.6767085020509399,
+          "min": -1.6524662434979436,
+          "max": -0.2995972228530787,
+          "range": 1.3528690206448648,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.6524662434979434,
+            -0.2995972228530787
+          ]
+        },
+        "extended": {
+          "mean": -0.9649149291851851,
+          "sd": 0.6767085020509399,
+          "min": -1.6524662434979436,
+          "max": -0.2995972228530787,
+          "range": 1.3528690206448648,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.6524662434979434,
+            -0.2995972228530787
+          ]
+        }
+      }
+    },
+    "atom 8 map 9 O": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -14.901600178607008,
+          "conf_01": -15.784601979387647,
+          "conf_02": -14.47027861363303
+        },
+        "all": {
+          "mean": -15.052160257209229,
+          "sd": 0.6699721862836296,
+          "min": -15.784601979387647,
+          "max": -14.47027861363303,
+          "range": 1.3143233657546176,
+          "n": 3,
+          "bootstrap95_mean": [
+            -15.784601979387647,
+            -14.47027861363303
+          ]
+        },
+        "extended": {
+          "mean": -15.052160257209229,
+          "sd": 0.6699721862836296,
+          "min": -15.784601979387647,
+          "max": -14.47027861363303,
+          "range": 1.3143233657546176,
+          "n": 3,
+          "bootstrap95_mean": [
+            -15.784601979387647,
+            -14.47027861363303
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -10.199244813702055,
+          "conf_01": -11.041075998436648,
+          "conf_02": -9.728333588524404
+        },
+        "all": {
+          "mean": -10.322884800221036,
+          "sd": 0.6650475873163981,
+          "min": -11.041075998436648,
+          "max": -9.728333588524404,
+          "range": 1.3127424099122447,
+          "n": 3,
+          "bootstrap95_mean": [
+            -11.041075998436648,
+            -9.728333588524404
+          ]
+        },
+        "extended": {
+          "mean": -10.322884800221036,
+          "sd": 0.6650475873163981,
+          "min": -11.041075998436648,
+          "max": -9.728333588524404,
+          "range": 1.3127424099122447,
+          "n": 3,
+          "bootstrap95_mean": [
+            -11.041075998436648,
+            -9.728333588524404
+          ]
+        }
+      }
+    },
+    "atom 9 map 10 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -3.8423052731713487,
+          "conf_01": -8.052626025778553,
+          "conf_02": -6.680465279962881
+        },
+        "all": {
+          "mean": -6.1917988596375935,
+          "sd": 2.147276498898982,
+          "min": -8.052626025778553,
+          "max": -3.8423052731713487,
+          "range": 4.210320752607204,
+          "n": 3,
+          "bootstrap95_mean": [
+            -8.052626025778553,
+            -3.8423052731713487
+          ]
+        },
+        "extended": {
+          "mean": -6.1917988596375935,
+          "sd": 2.147276498898982,
+          "min": -8.052626025778553,
+          "max": -3.8423052731713487,
+          "range": 4.210320752607204,
+          "n": 3,
+          "bootstrap95_mean": [
+            -8.052626025778553,
+            -3.8423052731713487
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 4.606680342346253,
+          "conf_01": -3.4039871109260478,
+          "conf_02": -1.6927496423024964
+        },
+        "all": {
+          "mean": -0.16335213696076387,
+          "sd": 4.218647983505873,
+          "min": -3.4039871109260478,
+          "max": 4.606680342346253,
+          "range": 8.010667453272301,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.4039871109260478,
+            4.606680342346253
+          ]
+        },
+        "extended": {
+          "mean": -0.16335213696076387,
+          "sd": 4.218647983505873,
+          "min": -3.4039871109260478,
+          "max": 4.606680342346253,
+          "range": 8.010667453272301,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.4039871109260478,
+            4.606680342346253
+          ]
+        }
+      }
+    },
+    "atom 10 map 11 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -6.00149251319752,
+          "conf_01": -6.109982896344949,
+          "conf_02": -5.337947674826865
+        },
+        "all": {
+          "mean": -5.816474361456444,
+          "sd": 0.4179514124529091,
+          "min": -6.109982896344949,
+          "max": -5.337947674826865,
+          "range": 0.7720352215180837,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.109982896344949,
+            -5.337947674826865
+          ]
+        },
+        "extended": {
+          "mean": -5.816474361456444,
+          "sd": 0.4179514124529091,
+          "min": -6.109982896344949,
+          "max": -5.337947674826865,
+          "range": 0.7720352215180837,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.109982896344949,
+            -5.337947674826865
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.025828497528592984,
+          "conf_01": -0.3860404799548954,
+          "conf_02": 1.395446102248485
+        },
+        "all": {
+          "mean": 0.3278590415883322,
+          "sd": 0.9419367107919779,
+          "min": -0.3860404799548954,
+          "max": 1.395446102248485,
+          "range": 1.7814865822033803,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.3860404799548954,
+            1.395446102248485
+          ]
+        },
+        "extended": {
+          "mean": 0.3278590415883322,
+          "sd": 0.9419367107919779,
+          "min": -0.3860404799548954,
+          "max": 1.395446102248485,
+          "range": 1.7814865822033803,
+          "n": 3,
+          "bootstrap95_mean": [
+            -0.3860404799548954,
+            1.395446102248485
+          ]
+        }
+      }
+    },
+    "atom 11 map 12 O": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -11.0292474022855,
+          "conf_01": -11.399419149586132,
+          "conf_02": -13.418555470271746
+        },
+        "all": {
+          "mean": -11.949074007381126,
+          "sd": 1.285997125952958,
+          "min": -13.418555470271746,
+          "max": -11.0292474022855,
+          "range": 2.3893080679862457,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.418555470271746,
+            -11.0292474022855
+          ]
+        },
+        "extended": {
+          "mean": -11.949074007381126,
+          "sd": 1.285997125952958,
+          "min": -13.418555470271746,
+          "max": -11.0292474022855,
+          "range": 2.3893080679862457,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.418555470271746,
+            -11.0292474022855
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -10.794799158330672,
+          "conf_01": -10.318561769283354,
+          "conf_02": -13.199207769572807
+        },
+        "all": {
+          "mean": -11.437522899062278,
+          "sd": 1.54413428817604,
+          "min": -13.199207769572807,
+          "max": -10.318561769283354,
+          "range": 2.8806460002894525,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.199207769572807,
+            -10.318561769283354
+          ]
+        },
+        "extended": {
+          "mean": -11.437522899062278,
+          "sd": 1.54413428817604,
+          "min": -13.199207769572807,
+          "max": -10.318561769283354,
+          "range": 2.8806460002894525,
+          "n": 3,
+          "bootstrap95_mean": [
+            -13.199207769572807,
+            -10.318561769283354
+          ]
+        }
+      }
+    },
+    "atom 12 map 13 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 1.3464348251246363,
+          "conf_01": -2.7938558116349257,
+          "conf_02": 0.6753520623450991
+        },
+        "all": {
+          "mean": -0.25735630805506343,
+          "sd": 2.222152181415715,
+          "min": -2.7938558116349257,
+          "max": 1.3464348251246363,
+          "range": 4.140290636759562,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.7938558116349257,
+            1.3464348251246363
+          ]
+        },
+        "extended": {
+          "mean": -0.25735630805506343,
+          "sd": 2.222152181415715,
+          "min": -2.7938558116349257,
+          "max": 1.3464348251246363,
+          "range": 4.140290636759562,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.7938558116349257,
+            1.3464348251246363
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 2.6068954405013645,
+          "conf_01": -2.2495118530905156,
+          "conf_02": 1.830942823042406
+        },
+        "all": {
+          "mean": 0.7294421368177516,
+          "sd": 2.608860052135442,
+          "min": -2.2495118530905156,
+          "max": 2.6068954405013645,
+          "range": 4.8564072935918805,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.2495118530905156,
+            2.6068954405013645
+          ]
+        },
+        "extended": {
+          "mean": 0.7294421368177516,
+          "sd": 2.608860052135442,
+          "min": -2.2495118530905156,
+          "max": 2.6068954405013645,
+          "range": 4.8564072935918805,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.2495118530905156,
+            2.6068954405013645
+          ]
+        }
+      }
+    },
+    "atom 13 map 14 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -6.698578399563158,
+          "conf_01": -8.847435110883398,
+          "conf_02": -6.933739662818782
+        },
+        "all": {
+          "mean": -7.493251057755113,
+          "sd": 1.1786373667265972,
+          "min": -8.847435110883398,
+          "max": -6.698578399563158,
+          "range": 2.1488567113202395,
+          "n": 3,
+          "bootstrap95_mean": [
+            -8.847435110883398,
+            -6.698578399563158
+          ]
+        },
+        "extended": {
+          "mean": -7.493251057755113,
+          "sd": 1.1786373667265972,
+          "min": -8.847435110883398,
+          "max": -6.698578399563158,
+          "range": 2.1488567113202395,
+          "n": 3,
+          "bootstrap95_mean": [
+            -8.847435110883398,
+            -6.698578399563158
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -4.855383970173389,
+          "conf_01": -6.264925243580922,
+          "conf_02": -5.0104786639586765
+        },
+        "all": {
+          "mean": -5.3769292925709955,
+          "sd": 0.7729270326283106,
+          "min": -6.264925243580922,
+          "max": -4.855383970173389,
+          "range": 1.409541273407533,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.264925243580922,
+            -4.855383970173389
+          ]
+        },
+        "extended": {
+          "mean": -5.3769292925709955,
+          "sd": 0.7729270326283106,
+          "min": -6.264925243580922,
+          "max": -4.855383970173389,
+          "range": 1.409541273407533,
+          "n": 3,
+          "bootstrap95_mean": [
+            -6.264925243580922,
+            -4.855383970173389
+          ]
+        }
+      }
+    },
+    "atom 14 map 15 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.4728539364345765,
+          "conf_01": -2.9413144998251997,
+          "conf_02": -1.6536530800643399
+        },
+        "all": {
+          "mean": -2.0226071721080388,
+          "sd": 0.8007430599669405,
+          "min": -2.9413144998251997,
+          "max": -1.4728539364345765,
+          "range": 1.4684605633906231,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.9413144998251997,
+            -1.4728539364345765
+          ]
+        },
+        "extended": {
+          "mean": -2.0226071721080388,
+          "sd": 0.8007430599669405,
+          "min": -2.9413144998251997,
+          "max": -1.4728539364345765,
+          "range": 1.4684605633906231,
+          "n": 3,
+          "bootstrap95_mean": [
+            -2.9413144998251997,
+            -1.4728539364345765
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.5870199882847958,
+          "conf_01": -1.8831540482990898,
+          "conf_02": -0.6278529886031293
+        },
+        "all": {
+          "mean": -1.0326756750623385,
+          "sd": 0.7368187911463189,
+          "min": -1.8831540482990898,
+          "max": -0.5870199882847958,
+          "range": 1.2961340600142939,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.8831540482990896,
+            -0.5870199882847958
+          ]
+        },
+        "extended": {
+          "mean": -1.0326756750623385,
+          "sd": 0.7368187911463189,
+          "min": -1.8831540482990898,
+          "max": -0.5870199882847958,
+          "range": 1.2961340600142939,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.8831540482990896,
+            -0.5870199882847958
+          ]
+        }
+      }
+    },
+    "atom 15 map 16 O": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -14.041340593466797,
+          "conf_01": -14.762638439682357,
+          "conf_02": -14.170221319959193
+        },
+        "all": {
+          "mean": -14.324733451036115,
+          "sd": 0.3846727761698902,
+          "min": -14.762638439682357,
+          "max": -14.041340593466797,
+          "range": 0.7212978462155597,
+          "n": 3,
+          "bootstrap95_mean": [
+            -14.762638439682357,
+            -14.041340593466797
+          ]
+        },
+        "extended": {
+          "mean": -14.324733451036115,
+          "sd": 0.3846727761698902,
+          "min": -14.762638439682357,
+          "max": -14.041340593466797,
+          "range": 0.7212978462155597,
+          "n": 3,
+          "bootstrap95_mean": [
+            -14.762638439682357,
+            -14.041340593466797
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -9.31149085841269,
+          "conf_01": -9.966020506859142,
+          "conf_02": -9.398355201111272
+        },
+        "all": {
+          "mean": -9.558622188794368,
+          "sd": 0.3554805137832723,
+          "min": -9.966020506859142,
+          "max": -9.31149085841269,
+          "range": 0.6545296484464522,
+          "n": 3,
+          "bootstrap95_mean": [
+            -9.966020506859142,
+            -9.31149085841269
+          ]
+        },
+        "extended": {
+          "mean": -9.558622188794368,
+          "sd": 0.3554805137832723,
+          "min": -9.966020506859142,
+          "max": -9.31149085841269,
+          "range": 0.6545296484464522,
+          "n": 3,
+          "bootstrap95_mean": [
+            -9.966020506859142,
+            -9.31149085841269
+          ]
+        }
+      }
+    },
+    "atom 16 map 17 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -5.384766633921174,
+          "conf_01": -7.022325422576103,
+          "conf_02": -5.586842930637736
+        },
+        "all": {
+          "mean": -5.997978329045004,
+          "sd": 0.8928459740867276,
+          "min": -7.022325422576103,
+          "max": -5.384766633921174,
+          "range": 1.6375587886549292,
+          "n": 3,
+          "bootstrap95_mean": [
+            -7.022325422576103,
+            -5.384766633921174
+          ]
+        },
+        "extended": {
+          "mean": -5.997978329045004,
+          "sd": 0.8928459740867276,
+          "min": -7.022325422576103,
+          "max": -5.384766633921174,
+          "range": 1.6375587886549292,
+          "n": 3,
+          "bootstrap95_mean": [
+            -7.022325422576103,
+            -5.384766633921174
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -0.18972882916820147,
+          "conf_01": -1.4940182159605995,
+          "conf_02": -0.3754863868733509
+        },
+        "all": {
+          "mean": -0.6864111440007173,
+          "sd": 0.7055482652312712,
+          "min": -1.4940182159605995,
+          "max": -0.18972882916820147,
+          "range": 1.304289386792398,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.4940182159605995,
+            -0.18972882916820147
+          ]
+        },
+        "extended": {
+          "mean": -0.6864111440007173,
+          "sd": 0.7055482652312712,
+          "min": -1.4940182159605995,
+          "max": -0.18972882916820147,
+          "range": 1.304289386792398,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.4940182159605995,
+            -0.18972882916820147
+          ]
+        }
+      }
+    },
+    "atom 17 map 18 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -1.8359932496730318,
+          "conf_01": -3.773946199542017,
+          "conf_02": -2.118452018842628
+        },
+        "all": {
+          "mean": -2.576130489352559,
+          "sd": 1.0469085899698731,
+          "min": -3.773946199542017,
+          "max": -1.8359932496730318,
+          "range": 1.9379529498689854,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.773946199542017,
+            -1.8359932496730318
+          ]
+        },
+        "extended": {
+          "mean": -2.576130489352559,
+          "sd": 1.0469085899698731,
+          "min": -3.773946199542017,
+          "max": -1.8359932496730318,
+          "range": 1.9379529498689854,
+          "n": 3,
+          "bootstrap95_mean": [
+            -3.773946199542017,
+            -1.8359932496730318
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -2.4965420664335154,
+          "conf_01": -4.278314124808361,
+          "conf_02": -2.7091480439529385
+        },
+        "all": {
+          "mean": -3.1613347450649383,
+          "sd": 0.9731559620627355,
+          "min": -4.278314124808361,
+          "max": -2.4965420664335154,
+          "range": 1.7817720583748455,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.278314124808361,
+            -2.4965420664335154
+          ]
+        },
+        "extended": {
+          "mean": -3.1613347450649383,
+          "sd": 0.9731559620627355,
+          "min": -4.278314124808361,
+          "max": -2.4965420664335154,
+          "range": 1.7817720583748455,
+          "n": 3,
+          "bootstrap95_mean": [
+            -4.278314124808361,
+            -2.4965420664335154
+          ]
+        }
+      }
+    },
+    "atom 18 map 19 O": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": -21.274003132076828,
+          "conf_01": -22.3238069849287,
+          "conf_02": -21.409388438525358
+        },
+        "all": {
+          "mean": -21.669066185176963,
+          "sd": 0.5710485368558443,
+          "min": -22.3238069849287,
+          "max": -21.274003132076828,
+          "range": 1.0498038528518734,
+          "n": 3,
+          "bootstrap95_mean": [
+            -22.323806984928705,
+            -21.274003132076828
+          ]
+        },
+        "extended": {
+          "mean": -21.669066185176963,
+          "sd": 0.5710485368558443,
+          "min": -22.3238069849287,
+          "max": -21.274003132076828,
+          "range": 1.0498038528518734,
+          "n": 3,
+          "bootstrap95_mean": [
+            -22.323806984928705,
+            -21.274003132076828
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": -18.326504917635173,
+          "conf_01": -19.36749748816352,
+          "conf_02": -18.43792211389954
+        },
+        "all": {
+          "mean": -18.710641506566077,
+          "sd": 0.5715752647955535,
+          "min": -19.36749748816352,
+          "max": -18.326504917635173,
+          "range": 1.0409925705283456,
+          "n": 3,
+          "bootstrap95_mean": [
+            -19.36749748816352,
+            -18.326504917635173
+          ]
+        },
+        "extended": {
+          "mean": -18.710641506566077,
+          "sd": 0.5715752647955535,
+          "min": -19.36749748816352,
+          "max": -18.326504917635173,
+          "range": 1.0409925705283456,
+          "n": 3,
+          "bootstrap95_mean": [
+            -19.36749748816352,
+            -18.326504917635173
+          ]
+        }
+      }
+    },
+    "atom 19 map 20 C": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 1.8083550063886369,
+          "conf_01": -1.724566543342076,
+          "conf_02": 1.3555412056351177
+        },
+        "all": {
+          "mean": 0.4797765562272262,
+          "sd": 1.9223960205957331,
+          "min": -1.724566543342076,
+          "max": 1.8083550063886369,
+          "range": 3.532921549730713,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7245665433420758,
+            1.8083550063886369
+          ]
+        },
+        "extended": {
+          "mean": 0.4797765562272262,
+          "sd": 1.9223960205957331,
+          "min": -1.724566543342076,
+          "max": 1.8083550063886369,
+          "range": 3.532921549730713,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.7245665433420758,
+            1.8083550063886369
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 2.6485909581863463,
+          "conf_01": -1.3631476608937605,
+          "conf_02": 2.20531865158106
+        },
+        "all": {
+          "mean": 1.1635873162912151,
+          "sd": 2.1994123801934604,
+          "min": -1.3631476608937605,
+          "max": 2.6485909581863463,
+          "range": 4.0117386190801065,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.3631476608937605,
+            2.6485909581863463
+          ]
+        },
+        "extended": {
+          "mean": 1.1635873162912151,
+          "sd": 2.1994123801934604,
+          "min": -1.3631476608937605,
+          "max": 2.6485909581863463,
+          "range": 4.0117386190801065,
+          "n": 3,
+          "bootstrap95_mean": [
+            -1.3631476608937605,
+            2.6485909581863463
+          ]
+        }
+      }
+    },
+    "atom 20 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 12.420034130288261,
+          "conf_01": 18.18437061853312,
+          "conf_02": 13.736948809271937
+        },
+        "all": {
+          "mean": 14.780451186031106,
+          "sd": 3.0205242417756377,
+          "min": 12.420034130288261,
+          "max": 18.18437061853312,
+          "range": 5.764336488244858,
+          "n": 3,
+          "bootstrap95_mean": [
+            12.420034130288263,
+            18.18437061853312
+          ]
+        },
+        "extended": {
+          "mean": 14.780451186031106,
+          "sd": 3.0205242417756377,
+          "min": 12.420034130288261,
+          "max": 18.18437061853312,
+          "range": 5.764336488244858,
+          "n": 3,
+          "bootstrap95_mean": [
+            12.420034130288263,
+            18.18437061853312
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 15.270900985378228,
+          "conf_01": 20.488628269304176,
+          "conf_02": 16.236766043518802
+        },
+        "all": {
+          "mean": 17.332098432733734,
+          "sd": 2.7759654688961426,
+          "min": 15.270900985378228,
+          "max": 20.488628269304176,
+          "range": 5.217727283925948,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.270900985378228,
+            20.488628269304176
+          ]
+        },
+        "extended": {
+          "mean": 17.332098432733734,
+          "sd": 2.7759654688961426,
+          "min": 15.270900985378228,
+          "max": 20.488628269304176,
+          "range": 5.217727283925948,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.270900985378228,
+            20.488628269304176
+          ]
+        }
+      }
+    },
+    "atom 21 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 16.556104094573527,
+          "conf_01": 15.41599192121586,
+          "conf_02": 17.388881936328673
+        },
+        "all": {
+          "mean": 16.453659317372686,
+          "sd": 0.990426651607658,
+          "min": 15.41599192121586,
+          "max": 17.388881936328673,
+          "range": 1.9728900151128137,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.415991921215857,
+            17.388881936328673
+          ]
+        },
+        "extended": {
+          "mean": 16.453659317372686,
+          "sd": 0.990426651607658,
+          "min": 15.41599192121586,
+          "max": 17.388881936328673,
+          "range": 1.9728900151128137,
+          "n": 3,
+          "bootstrap95_mean": [
+            15.415991921215857,
+            17.388881936328673
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 19.553987727172444,
+          "conf_01": 18.181735541479714,
+          "conf_02": 20.265951326841293
+        },
+        "all": {
+          "mean": 19.333891531831153,
+          "sd": 1.0593963429191082,
+          "min": 18.181735541479714,
+          "max": 20.265951326841293,
+          "range": 2.084215785361579,
+          "n": 3,
+          "bootstrap95_mean": [
+            18.181735541479714,
+            20.265951326841293
+          ]
+        },
+        "extended": {
+          "mean": 19.333891531831153,
+          "sd": 1.0593963429191082,
+          "min": 18.181735541479714,
+          "max": 20.265951326841293,
+          "range": 2.084215785361579,
+          "n": 3,
+          "bootstrap95_mean": [
+            18.181735541479714,
+            20.265951326841293
+          ]
+        }
+      }
+    },
+    "atom 22 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 18.239281778790623,
+          "conf_01": 16.987543803787844,
+          "conf_02": 17.964189398461002
+        },
+        "all": {
+          "mean": 17.730338327013158,
+          "sd": 0.6578196806336777,
+          "min": 16.987543803787844,
+          "max": 18.239281778790623,
+          "range": 1.2517379750027793,
+          "n": 3,
+          "bootstrap95_mean": [
+            16.987543803787844,
+            18.239281778790623
+          ]
+        },
+        "extended": {
+          "mean": 17.730338327013158,
+          "sd": 0.6578196806336777,
+          "min": 16.987543803787844,
+          "max": 18.239281778790623,
+          "range": 1.2517379750027793,
+          "n": 3,
+          "bootstrap95_mean": [
+            16.987543803787844,
+            18.239281778790623
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 20.89754400467209,
+          "conf_01": 19.37570506588116,
+          "conf_02": 19.90192177799403
+        },
+        "all": {
+          "mean": 20.058390282849093,
+          "sd": 0.7728908290721006,
+          "min": 19.37570506588116,
+          "max": 20.89754400467209,
+          "range": 1.5218389387909284,
+          "n": 3,
+          "bootstrap95_mean": [
+            19.37570506588116,
+            20.89754400467209
+          ]
+        },
+        "extended": {
+          "mean": 20.058390282849093,
+          "sd": 0.7728908290721006,
+          "min": 19.37570506588116,
+          "max": 20.89754400467209,
+          "range": 1.5218389387909284,
+          "n": 3,
+          "bootstrap95_mean": [
+            19.37570506588116,
+            20.89754400467209
+          ]
+        }
+      }
+    },
+    "atom 23 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 15.133421841867335,
+          "conf_01": 9.496946716015415,
+          "conf_02": 11.880752934499503
+        },
+        "all": {
+          "mean": 12.170373830794084,
+          "sd": 2.82937681455912,
+          "min": 9.496946716015415,
+          "max": 15.133421841867335,
+          "range": 5.63647512585192,
+          "n": 3,
+          "bootstrap95_mean": [
+            9.496946716015415,
+            15.133421841867337
+          ]
+        },
+        "extended": {
+          "mean": 12.170373830794084,
+          "sd": 2.82937681455912,
+          "min": 9.496946716015415,
+          "max": 15.133421841867335,
+          "range": 5.63647512585192,
+          "n": 3,
+          "bootstrap95_mean": [
+            9.496946716015415,
+            15.133421841867337
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 20.259057437075807,
+          "conf_01": 14.283266097856183,
+          "conf_02": 17.062938786139437
+        },
+        "all": {
+          "mean": 17.201754107023806,
+          "sd": 2.9903131612687726,
+          "min": 14.283266097856183,
+          "max": 20.259057437075807,
+          "range": 5.975791339219624,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.283266097856183,
+            20.259057437075807
+          ]
+        },
+        "extended": {
+          "mean": 17.201754107023806,
+          "sd": 2.9903131612687726,
+          "min": 14.283266097856183,
+          "max": 20.259057437075807,
+          "range": 5.975791339219624,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.283266097856183,
+            20.259057437075807
+          ]
+        }
+      }
+    },
+    "atom 24 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 7.506588906181428,
+          "conf_01": 18.87240322231653,
+          "conf_02": 19.894914004211135
+        },
+        "all": {
+          "mean": 15.424635377569698,
+          "sd": 6.876261849076927,
+          "min": 7.506588906181428,
+          "max": 19.894914004211135,
+          "range": 12.388325098029707,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.506588906181428,
+            19.894914004211135
+          ]
+        },
+        "extended": {
+          "mean": 15.424635377569698,
+          "sd": 6.876261849076927,
+          "min": 7.506588906181428,
+          "max": 19.894914004211135,
+          "range": 12.388325098029707,
+          "n": 3,
+          "bootstrap95_mean": [
+            7.506588906181428,
+            19.894914004211135
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 12.86525648434267,
+          "conf_01": 25.71951857436675,
+          "conf_02": 26.692282651268858
+        },
+        "all": {
+          "mean": 21.759019236659427,
+          "sd": 7.717566287904529,
+          "min": 12.86525648434267,
+          "max": 26.692282651268858,
+          "range": 13.827026166926188,
+          "n": 3,
+          "bootstrap95_mean": [
+            12.865256484342671,
+            26.692282651268858
+          ]
+        },
+        "extended": {
+          "mean": 21.759019236659427,
+          "sd": 7.717566287904529,
+          "min": 12.86525648434267,
+          "max": 26.692282651268858,
+          "range": 13.827026166926188,
+          "n": 3,
+          "bootstrap95_mean": [
+            12.865256484342671,
+            26.692282651268858
+          ]
+        }
+      }
+    },
+    "atom 25 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 32.12110080422456,
+          "conf_01": 31.397680750641435,
+          "conf_02": 32.78897044068332
+        },
+        "all": {
+          "mean": 32.102583998516444,
+          "sd": 0.6958296519080205,
+          "min": 31.397680750641435,
+          "max": 32.78897044068332,
+          "range": 1.3912896900418872,
+          "n": 3,
+          "bootstrap95_mean": [
+            31.397680750641438,
+            32.78897044068332
+          ]
+        },
+        "extended": {
+          "mean": 32.102583998516444,
+          "sd": 0.6958296519080205,
+          "min": 31.397680750641435,
+          "max": 32.78897044068332,
+          "range": 1.3912896900418872,
+          "n": 3,
+          "bootstrap95_mean": [
+            31.397680750641438,
+            32.78897044068332
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 45.492463672139,
+          "conf_01": 44.91982146478419,
+          "conf_02": 46.088792902035145
+        },
+        "all": {
+          "mean": 45.50035934631945,
+          "sd": 0.5845257150290416,
+          "min": 44.91982146478419,
+          "max": 46.088792902035145,
+          "range": 1.1689714372509528,
+          "n": 3,
+          "bootstrap95_mean": [
+            44.919821464784185,
+            46.088792902035145
+          ]
+        },
+        "extended": {
+          "mean": 45.50035934631945,
+          "sd": 0.5845257150290416,
+          "min": 44.91982146478419,
+          "max": 46.088792902035145,
+          "range": 1.1689714372509528,
+          "n": 3,
+          "bootstrap95_mean": [
+            44.919821464784185,
+            46.088792902035145
+          ]
+        }
+      }
+    },
+    "atom 26 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 19.285943290749447,
+          "conf_01": 5.698579668446708,
+          "conf_02": 7.6254755747829
+        },
+        "all": {
+          "mean": 10.86999951132635,
+          "sd": 7.351823871140516,
+          "min": 5.698579668446708,
+          "max": 19.285943290749447,
+          "range": 13.587363622302739,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.698579668446708,
+            19.285943290749447
+          ]
+        },
+        "extended": {
+          "mean": 10.86999951132635,
+          "sd": 7.351823871140516,
+          "min": 5.698579668446708,
+          "max": 19.285943290749447,
+          "range": 13.587363622302739,
+          "n": 3,
+          "bootstrap95_mean": [
+            5.698579668446708,
+            19.285943290749447
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 26.06569775489084,
+          "conf_01": 10.986855929572787,
+          "conf_02": 13.00449091366018
+        },
+        "all": {
+          "mean": 16.685681532707935,
+          "sd": 8.18573399143682,
+          "min": 10.986855929572787,
+          "max": 26.06569775489084,
+          "range": 15.078841825318055,
+          "n": 3,
+          "bootstrap95_mean": [
+            10.986855929572789,
+            26.065697754890845
+          ]
+        },
+        "extended": {
+          "mean": 16.685681532707935,
+          "sd": 8.18573399143682,
+          "min": 10.986855929572787,
+          "max": 26.06569775489084,
+          "range": 15.078841825318055,
+          "n": 3,
+          "bootstrap95_mean": [
+            10.986855929572789,
+            26.065697754890845
+          ]
+        }
+      }
+    },
+    "atom 27 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 9.815441242584026,
+          "conf_01": 9.71740364866335,
+          "conf_02": 14.413824095883298
+        },
+        "all": {
+          "mean": 11.315556329043558,
+          "sd": 2.683626316895484,
+          "min": 9.71740364866335,
+          "max": 14.413824095883298,
+          "range": 4.696420447219948,
+          "n": 3,
+          "bootstrap95_mean": [
+            9.71740364866335,
+            14.413824095883298
+          ]
+        },
+        "extended": {
+          "mean": 11.315556329043558,
+          "sd": 2.683626316895484,
+          "min": 9.71740364866335,
+          "max": 14.413824095883298,
+          "range": 4.696420447219948,
+          "n": 3,
+          "bootstrap95_mean": [
+            9.71740364866335,
+            14.413824095883298
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 14.732550083167913,
+          "conf_01": 14.853590536846788,
+          "conf_02": 20.239707550943137
+        },
+        "all": {
+          "mean": 16.608616056985948,
+          "sd": 3.145199799054568,
+          "min": 14.732550083167913,
+          "max": 20.239707550943137,
+          "range": 5.507157467775224,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.732550083167913,
+            20.239707550943137
+          ]
+        },
+        "extended": {
+          "mean": 16.608616056985948,
+          "sd": 3.145199799054568,
+          "min": 14.732550083167913,
+          "max": 20.239707550943137,
+          "range": 5.507157467775224,
+          "n": 3,
+          "bootstrap95_mean": [
+            14.732550083167913,
+            20.239707550943137
+          ]
+        }
+      }
+    },
+    "atom 28 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 2.4421122062290532,
+          "conf_01": 2.192157135931527,
+          "conf_02": 2.432182947963555
+        },
+        "all": {
+          "mean": 2.3554840967080453,
+          "sd": 0.1415323978098176,
+          "min": 2.192157135931527,
+          "max": 2.4421122062290532,
+          "range": 0.2499550702975264,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.192157135931527,
+            2.4421122062290532
+          ]
+        },
+        "extended": {
+          "mean": 2.3554840967080453,
+          "sd": 0.1415323978098176,
+          "min": 2.192157135931527,
+          "max": 2.4421122062290532,
+          "range": 0.2499550702975264,
+          "n": 3,
+          "bootstrap95_mean": [
+            2.192157135931527,
+            2.4421122062290532
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 8.063774121920774,
+          "conf_01": 8.250714660091184,
+          "conf_02": 8.109451135092009
+        },
+        "all": {
+          "mean": 8.141313305701322,
+          "sd": 0.09745814301439021,
+          "min": 8.063774121920774,
+          "max": 8.250714660091184,
+          "range": 0.18694053817040945,
+          "n": 3,
+          "bootstrap95_mean": [
+            8.063774121920774,
+            8.250714660091184
+          ]
+        },
+        "extended": {
+          "mean": 8.141313305701322,
+          "sd": 0.09745814301439021,
+          "min": 8.063774121920774,
+          "max": 8.250714660091184,
+          "range": 0.18694053817040945,
+          "n": 3,
+          "bootstrap95_mean": [
+            8.063774121920774,
+            8.250714660091184
+          ]
+        }
+      }
+    },
+    "atom 29 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 32.718133536229296,
+          "conf_01": 31.706652097692526,
+          "conf_02": 32.42604823992569
+        },
+        "all": {
+          "mean": 32.283611291282504,
+          "sd": 0.5205668913599765,
+          "min": 31.706652097692526,
+          "max": 32.718133536229296,
+          "range": 1.0114814385367694,
+          "n": 3,
+          "bootstrap95_mean": [
+            31.706652097692526,
+            32.718133536229296
+          ]
+        },
+        "extended": {
+          "mean": 32.283611291282504,
+          "sd": 0.5205668913599765,
+          "min": 31.706652097692526,
+          "max": 32.718133536229296,
+          "range": 1.0114814385367694,
+          "n": 3,
+          "bootstrap95_mean": [
+            31.706652097692526,
+            32.718133536229296
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 46.120776310562164,
+          "conf_01": 45.16702720545245,
+          "conf_02": 45.978828691476586
+        },
+        "all": {
+          "mean": 45.75554406916373,
+          "sd": 0.5145885305712133,
+          "min": 45.16702720545245,
+          "max": 46.120776310562164,
+          "range": 0.9537491051097149,
+          "n": 3,
+          "bootstrap95_mean": [
+            45.16702720545245,
+            46.12077631056216
+          ]
+        },
+        "extended": {
+          "mean": 45.75554406916373,
+          "sd": 0.5145885305712133,
+          "min": 45.16702720545245,
+          "max": 46.120776310562164,
+          "range": 0.9537491051097149,
+          "n": 3,
+          "bootstrap95_mean": [
+            45.16702720545245,
+            46.12077631056216
+          ]
+        }
+      }
+    },
+    "atom 30 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 11.13040556764071,
+          "conf_01": 10.029840241893243,
+          "conf_02": 10.954478412762542
+        },
+        "all": {
+          "mean": 10.704908074098832,
+          "sd": 0.5912064144737825,
+          "min": 10.029840241893243,
+          "max": 11.13040556764071,
+          "range": 1.100565325747466,
+          "n": 3,
+          "bootstrap95_mean": [
+            10.029840241893243,
+            11.13040556764071
+          ]
+        },
+        "extended": {
+          "mean": 10.704908074098832,
+          "sd": 0.5912064144737825,
+          "min": 10.029840241893243,
+          "max": 11.13040556764071,
+          "range": 1.100565325747466,
+          "n": 3,
+          "bootstrap95_mean": [
+            10.029840241893243,
+            11.13040556764071
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 18.804768732568817,
+          "conf_01": 17.67446239785473,
+          "conf_02": 18.654698260113435
+        },
+        "all": {
+          "mean": 18.377976463512326,
+          "sd": 0.6138642497403705,
+          "min": 17.67446239785473,
+          "max": 18.804768732568817,
+          "range": 1.1303063347140885,
+          "n": 3,
+          "bootstrap95_mean": [
+            17.67446239785473,
+            18.804768732568817
+          ]
+        },
+        "extended": {
+          "mean": 18.377976463512326,
+          "sd": 0.6138642497403705,
+          "min": 17.67446239785473,
+          "max": 18.804768732568817,
+          "range": 1.1303063347140885,
+          "n": 3,
+          "bootstrap95_mean": [
+            17.67446239785473,
+            18.804768732568817
+          ]
+        }
+      }
+    },
+    "atom 31 map 0 H": {
+      "nearest_nucleus": {
+        "per_member": {
+          "conf_00": 0.9878038298885851,
+          "conf_01": 0.1251107192535751,
+          "conf_02": 0.9307206901444517
+        },
+        "all": {
+          "mean": 0.6812117464288706,
+          "sd": 0.48244262408065286,
+          "min": 0.1251107192535751,
+          "max": 0.9878038298885851,
+          "range": 0.86269311063501,
+          "n": 3,
+          "bootstrap95_mean": [
+            0.1251107192535751,
+            0.9878038298885851
+          ]
+        },
+        "extended": {
+          "mean": 0.6812117464288706,
+          "sd": 0.48244262408065286,
+          "min": 0.1251107192535751,
+          "max": 0.9878038298885851,
+          "range": 0.86269311063501,
+          "n": 3,
+          "bootstrap95_mean": [
+            0.1251107192535751,
+            0.9878038298885851
+          ]
+        }
+      },
+      "radius_scaled": {
+        "per_member": {
+          "conf_00": 9.532758122348994,
+          "conf_01": 8.737605424345222,
+          "conf_02": 9.620671354342809
+        },
+        "all": {
+          "mean": 9.297011633679007,
+          "sd": 0.4864500635941951,
+          "min": 8.737605424345222,
+          "max": 9.620671354342809,
+          "range": 0.8830659299975867,
+          "n": 3,
+          "bootstrap95_mean": [
+            8.737605424345222,
+            9.620671354342809
+          ]
+        },
+        "extended": {
+          "mean": 9.297011633679007,
+          "sd": 0.4864500635941951,
+          "min": 8.737605424345222,
+          "max": 9.620671354342809,
+          "range": 0.8830659299975867,
+          "n": 3,
+          "bootstrap95_mean": [
+            8.737605424345222,
+            9.620671354342809
+          ]
+        }
+      }
+    }
+  },
+  "validity": {
+    "members": true,
+    "convergence": false,
+    "unbiased": true
+  }
+}
