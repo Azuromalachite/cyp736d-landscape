@@ -13,6 +13,7 @@
 | [`boltz21_8panel_report.md`](boltz21_8panel_report.md) / [`boltz21_8panel_summary.json`](boltz21_8panel_summary.json) | 8-complex single-sample (`n = 1`) Boltz-2.1 ternary panel (`+ HEM + naringenin`): regioselectivity (`C3/C2` vs. `C6`), legume IFS comparison, exploratory single mutants, and `(2R)`-naringenin enantiomer control |
 | [`bcifs_wt_cofolding_summary.md`](bcifs_wt_cofolding_summary.md) / [`bcifs_wt_geometry_qc.json`](bcifs_wt_geometry_qc.json) / [`bcifs_wt_plif_interactions.csv`](bcifs_wt_plif_interactions.csv) | Detailed PLIF (protein–ligand interaction fingerprint) and heme/catalytic geometry QC for `BcIFS WT + HEM + (2S)-naringenin` |
 | [`local_boltz2_paired64/README.md`](local_boltz2_paired64/README.md) / [`local_boltz2_paired64/summary_64fold.json`](local_boltz2_paired64/summary_64fold.json) | 64-fold paired local unsteered Boltz-2 ablation (`8` complexes × `4` seeds × `--no-fp8` vs. `--fp8 --approx=2`): restores canonical `Fe–Sγ` (`2.351–2.359 Å`) while exposing the `36/64` CIP and `7`-clash trade-off without FK steering |
+| [`wave3a_boltz2_32fold/README.md`](wave3a_boltz2_32fold/README.md) / [`wave3a_boltz2_32fold/summary_32fold.json`](wave3a_boltz2_32fold/summary_32fold.json) | 32-fold local unsteered Boltz-2 (`Batch 71 --no-fp8`) on Wave 3A wild *Iris* paralogs (*I. foetidissima* `OZ123571.1` `YCT`/`SCT` tandem pair, *I. potaninii*, `BcIFS` WT; apo vs. holo `(2S)`-naringenin): canonical `Fe–Sγ` (`2.323–2.380 Å`), outward `TYR444` (`14.9 Å` from `Sγ`), and `10/10` `(2S)` `Fe–C3 < Fe–C6` |
 
 ## Key Verified Findings (`M2`)
 
